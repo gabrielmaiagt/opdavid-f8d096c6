@@ -300,10 +300,16 @@ function timeline(events,rows){
  return (events||[]).map(([time,event])=>`<div class="event"><time>${time}</time><div>${esc(event)}</div></div>`).join('')+(rows.length?`<details><summary>Movimentações do fechamento</summary>${rows.map(r=>'<div class="item">'+esc(r.detalhe)+'</div>').join('')}</details>`:'')
 }
 function freshness(){
- const stamp=days[dates[i]]?.atualizado_em
+ const d=days[dates[i]],stamp=d?.atualizado_em
  if(!stamp)return 'Fechamento diário'
- const minutes=Math.max(0,Math.floor((Date.now()-Date.parse(stamp))/60000))
- return minutes<1440?'Atualizado há '+minutes+' min':'Atualizado em '+short(dates[i])
+ const age=t=>Math.max(0,Math.floor((Date.now()-Date.parse(t))/60000))
+ if(age(stamp)>=1440)return 'Atualizado em '+short(dates[i])
+ const f=d.fontes||{},nomes={conta:'contas',campanha:'campanhas',anuncio:'anúncios',meta:'Meta'}
+ // Números = horário do dado mais velho entre os níveis da UTMify (campanha manda no resumo).
+ const base=[f.campanha,f.conta,f.anuncio].filter(Boolean).sort()[0]||stamp
+ const hhmm=new Date(base).toLocaleTimeString('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit'})
+ const velhos=Object.entries(nomes).filter(([k])=>f[k]&&age(f[k])>20).map(([k,n])=>n+' '+age(f[k])+' min')
+ return 'Números de '+hhmm+(velhos.length?' · ⚠ atrasado: '+velhos.join(', '):'')
 }
 
 const types=[...document.querySelectorAll('.types button')]
