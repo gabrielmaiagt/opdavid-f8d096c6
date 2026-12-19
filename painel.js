@@ -50,7 +50,7 @@ const mobile=()=>matchMedia('(max-width:740px)').matches
 let mx={bm:'Todas',moeda:'Todas',spend:null,mode:null}
 try{Object.assign(mx,JSON.parse(localStorage.getItem('radar.mx')||'{}'))}catch{}
 function mxSet(k,v){mx[k]=v;try{localStorage.setItem('radar.mx',JSON.stringify(mx))}catch{};render()}
-const mxSpend=()=>mx.spend??mobile(),mxMode=()=>mx.mode??(mobile()?'cards':'table')
+const mxSpend=()=>mx.spend??mobile(),mxMode=()=>mx.mode??'cards'
 function bmOf(conta){
  const n=String(conta).match(/CA(\d+)/)?.[1]
  return BMS.find(b=>b.ca==='CA'+n)||{bm:'Outras',nome:'',ca:''}
