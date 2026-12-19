@@ -436,14 +436,14 @@
       "campanha_id": "120247649250240609",
       "id": "120247649260290609",
       "status": "ACTIVE",
-      "gasto": 8.84,
+      "gasto": 9.19,
       "vendas": 1,
-      "imposto": 1.07,
+      "imposto": 1.12,
       "taxas": 0,
       "pendentes": 9,
       "fat": 33.95,
-      "lucro": 24.04,
-      "roi": 3.84
+      "lucro": 23.65,
+      "roi": 3.69
     },
     {
       "nome": "Abade CTV6 19.12.26",
@@ -473,9 +473,9 @@
   "reprovados": [],
   "reprovados_utmify": [],
   "fontes": {
-    "conta": "2026-12-19T15:50:17.939Z",
+    "conta": "2026-12-19T16:00:55.681Z",
     "campanha": "2026-12-19T15:50:17.939Z",
-    "anuncio": "2026-12-19T15:50:17.939Z"
+    "anuncio": "2026-12-19T16:00:55.681Z"
   },
   "upsell_pendente": {
     "vendas": 3,
@@ -486,5 +486,8 @@
       "vendas": 1,
       "fat": 52.75
     }
-  }
+  },
+  "niveis_pendentes": [
+    "campaign"
+  ]
 }
