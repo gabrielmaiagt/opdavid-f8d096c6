@@ -1,13 +1,20 @@
 {
-  "subidas": [],
+  "subidas": [
+    {
+      "detalhe": "00h00 · Início programado em 18/12 de 15 BIDCAP L13–17 e 6 CBO 1-1-1."
+    },
+    {
+      "detalhe": "00h04 · Reativada CA7 L11 após pausa pela regra apesar de venda."
+    }
+  ],
   "resumo": {
-    "gasto": 327.4,
+    "gasto": 327.65,
     "vendas": 9,
     "imposto": 36.53,
     "taxas": 0,
     "pendentes": 16,
     "fat": 821.67,
-    "lucro": 457.73,
+    "lucro": 457.48,
     "roi": 2.51,
     "upsell": {
       "vendas": 9,
@@ -44,13 +51,13 @@
       "dsl": 50,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 0.94,
+      "gasto": 1.05,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -0.94,
+      "lucro": -1.05,
       "roi": 0
     },
     {
@@ -146,13 +153,13 @@
       "dsl": 103.93,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 1.52,
+      "gasto": 1.66,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -1.52,
+      "lucro": -1.66,
       "roi": 0
     },
     {
@@ -636,13 +643,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 0.94,
+      "gasto": 1.05,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -0.94,
+      "lucro": -1.05,
       "roi": 0,
       "tipo": "Aquecimento",
       "objetivo": "OUTCOME_ENGAGEMENT"
@@ -797,13 +804,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 1.52,
+      "gasto": 1.66,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -1.52,
+      "lucro": -1.66,
       "roi": 0,
       "tipo": "Aquecimento",
       "objetivo": "OUTCOME_ENGAGEMENT"
@@ -2296,7 +2303,7 @@
     {
       "fonte": "meta",
       "tipo": "Venda",
-      "detalhe": "LEVA 11 · CBO 1-1-X",
+      "detalhe": "LEVA 11 · CBO 1-1-X · 0 por spam, 20 sem motivo informado pela API",
       "leva": "LEVA 11",
       "quantidade": 20,
       "total": 105
@@ -2304,7 +2311,7 @@
     {
       "fonte": "meta",
       "tipo": "Venda",
-      "detalhe": "LEVA 13 · BIDCAP 1-1-X",
+      "detalhe": "LEVA 13 · BIDCAP 1-1-X · 0 por spam, 1 sem motivo informado pela API",
       "leva": "LEVA 13",
       "quantidade": 1,
       "total": 48
@@ -2312,7 +2319,7 @@
     {
       "fonte": "meta",
       "tipo": "Venda",
-      "detalhe": "LEVA 14 · BIDCAP 1-1-X",
+      "detalhe": "LEVA 14 · BIDCAP 1-1-X · 3 por spam, 2 sem motivo informado pela API",
       "leva": "LEVA 14",
       "quantidade": 5,
       "total": 45
@@ -2320,7 +2327,7 @@
     {
       "fonte": "meta",
       "tipo": "Venda",
-      "detalhe": "LEVA 16 · BIDCAP 1-1-X",
+      "detalhe": "LEVA 16 · BIDCAP 1-1-X · 2 por spam, 0 sem motivo informado pela API",
       "leva": "LEVA 16",
       "quantidade": 2,
       "total": 45
@@ -2328,7 +2335,7 @@
     {
       "fonte": "meta",
       "tipo": "Venda",
-      "detalhe": "LEVA 12 · CBO 1-1-X",
+      "detalhe": "LEVA 12 · CBO 1-1-X · 0 por spam, 2 sem motivo informado pela API",
       "leva": "LEVA 12",
       "quantidade": 2,
       "total": 133
@@ -2336,7 +2343,7 @@
     {
       "fonte": "meta",
       "tipo": "Venda",
-      "detalhe": "LEVA 15 · BIDCAP 1-1-X",
+      "detalhe": "LEVA 15 · BIDCAP 1-1-X · 3 por spam, 2 sem motivo informado pela API",
       "leva": "LEVA 15",
       "quantidade": 5,
       "total": 45
@@ -2344,19 +2351,19 @@
     {
       "fonte": "meta",
       "tipo": "Venda",
-      "detalhe": "LEVA 17 · BIDCAP 1-1-X",
+      "detalhe": "LEVA 17 · BIDCAP 1-1-X · 4 por spam, 1 sem motivo informado pela API",
       "leva": "LEVA 17",
       "quantidade": 5,
       "total": 45
     }
   ],
   "reprovados_utmify": [],
-  "atualizado_em": "2026-12-19T14:40:17.430Z",
+  "atualizado_em": "2026-12-19T14:42:29.784Z",
   "fontes": {
-    "campanha": "2026-12-19T14:40:17.429Z",
-    "anuncio": "2026-12-19T14:40:17.429Z",
-    "meta": "2026-12-19T14:40:17.429Z",
-    "conta": "2026-12-19T14:40:17.429Z"
+    "campanha": "2026-12-19T14:42:29.783Z",
+    "anuncio": "2026-12-19T14:42:29.783Z",
+    "meta": "2026-12-19T14:42:29.783Z",
+    "conta": "2026-12-19T14:42:29.783Z"
   },
   "upsell_pendente": {
     "vendas": 6,
@@ -2375,5 +2382,6 @@
       "vendas": 5,
       "fat": 282.53
     }
-  }
+  },
+  "nota": "11h42 BRT · Maia rastreado sem upsell recuperado, 9 vendas, US$ 288,69 líquidos e resultado −US$ 75,50. Sync inclui 9 upsells sem UTM (+US$ 532,98). 12 reprovações por spam e 28 sem motivo na API."
 }
