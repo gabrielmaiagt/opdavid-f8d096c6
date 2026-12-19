@@ -47,6 +47,7 @@ function ranking(rows,batch=false){
 }
 const BMS=[{"bm": "BM1", "nome": "2X", "ca": "CA1"}, {"bm": "BM2", "nome": "Casa Dos Químicos", "ca": "CA2"}, {"bm": "BM3", "nome": "Alexsandro", "ca": "CA3"}, {"bm": "BM4", "nome": "A C da Silva", "ca": "CA4"}, {"bm": "BM5", "nome": "Marcos Venancio", "ca": "CA5"}, {"bm": "BM6", "nome": "Giovanni Pacini", "ca": "CA6"}, {"bm": "BM7", "nome": "Vanessa", "ca": "CA7"}]
 const mobile=()=>matchMedia('(max-width:740px)').matches
+let viewSingle=true
 let mx={bm:'Todas',moeda:'Todas',spend:null,mode:null}
 try{Object.assign(mx,JSON.parse(localStorage.getItem('radar.mx')||'{}'))}catch{}
 function mxSet(k,v){mx[k]=v;try{localStorage.setItem('radar.mx',JSON.stringify(mx))}catch{};render()}
@@ -129,16 +130,24 @@ function accountRows(rows){
   const spent=r.gasto*(r.moeda==='BRL'?5.5:1)
   const limit=r.dsl??Number(r.limite?.replace(/[^0-9,]/g,'').replace(',','.'))
   const pct=100*spent/limit
-  const bar=limit>0&&Number.isFinite(pct)?`<div class="track"><div style="width:${Math.min(100,pct)}%;${pct>90?'background:#ff8290':''}"></div></div><small class="${pct>90?'negative':''}">${pct>90?'⚠ ':''}${fmt(pct)}% · ${r.moeda} ${fmt(spent)} de ${fmt(limit)}</small>`:''
+  const bar=viewSingle&&limit>0&&Number.isFinite(pct)?`<div class="track"><div style="width:${Math.min(100,pct)}%;${pct>90?'background:#ff8290':''}"></div></div><small class="${pct>90?'negative':''}">${pct>90?'⚠ ':''}${fmt(pct)}% · ${r.moeda} ${fmt(spent)} de ${fmt(limit)}</small>`:''
   return `<div class="item"><div class="row"><b>${esc(r.conta)}</b><b class="${tone(r.lucro)}">${money(r.lucro)}</b></div><small>Gasto ${money(r.gasto)} · ${fmt(r.vendas)} vendas</small>${bar}</div>`
  }).join('')
 }
 const plots=new Map()
-function chart(){
- const closed=dates.filter(d=>d<today)
- const note=dates.includes(today)?'<small>'+short(today)+' · parcial, fora da curva</small>':''
- if(!closed.length)return box('Evolução diária',note)
- return area('daily','Evolução diária'+(note?' · '+short(today)+' parcial fora da curva':''),closed.map(d=>({...days[d].resumo,label:short(d),t:Date.parse(d)})),['gasto','fat','lucro'])
+function chart(span){
+ const period=!!(span&&span.length)
+ const list=period?span:dates.filter(d=>d<today)
+ const note=!period&&dates.includes(today)?'<small>'+short(today)+' · parcial, fora da curva</small>':''
+ if(!list.length)return box(period?'Dia a dia':'Evolução diária',note||'<small>Sem dias nesta curva.</small>')
+ const rows=list.map(d=>({...days[d].resumo,label:short(d),t:Date.parse(d)}))
+ let legend=null,title=period?'Dia a dia':'Evolução diária'
+ if(period){
+  legend=totals(rows)
+  legend.label=rows.length>1?rows[0].label+'–'+rows.at(-1).label:rows[0].label
+  if(list.includes(today))title+=' · hoje parcial'
+ }else if(note)title+=' · '+short(today)+' parcial fora da curva'
+ return area('daily',title,rows,['gasto','fat','lucro'],legend)
 }
 let hourDelta=false
 function hourly(points=[],date=dates[i]){
@@ -168,12 +177,13 @@ function hourly(points=[],date=dates[i]){
  area('salesHours','Vendas aprovadas por hora',changes,['vendas'])+
  area('hours',hourDelta?'Valores por hora':'Valores acumulados',hourDelta?changes:totals,salesOnly?['fat']:['fat','gasto','lucro'])+'</div>'
 }
-function area(id,title,rows,keys){
+function area(id,title,rows,keys,legendRow){
  if(!rows.length)return ''
- const last=rows.at(-1),colors={vendas:'#66efc1',gasto:'#ffb677',fat:'#82aeff',lucro:'#66efc1'}
+ const shown=legendRow||rows.at(-1),colors={vendas:'#66efc1',gasto:'#ffb677',fat:'#82aeff',lucro:'#66efc1'}
+ const stamp=legendRow?legendRow.label||'':(rows.at(-1).hora||rows.at(-1).label)
  plots.set(id,{rows,keys,colors})
- const legend=keys.map(k=>`<span style="color:${k==='lucro'&&last[k]<0?'#ff858f':colors[k]}">${labels[k]} <b>${k==='vendas'?last[k]??'—':money(last[k])}</b></span>`).join('')
- return box(title,`<div class="legend">${legend}<small>${last.hora||last.label}</small></div><div class="plot"><canvas id="${id}" aria-label="${title}"></canvas><div hidden></div></div>`)
+ const legend=keys.map(k=>`<span style="color:${k==='lucro'&&shown[k]<0?'#ff858f':colors[k]}">${labels[k]} <b>${k==='vendas'?shown[k]??'—':money(shown[k])}</b></span>`).join('')
+ return box(title,`<div class="legend">${legend}<small>${esc(stamp)}</small></div><div class="plot"><canvas id="${id}" aria-label="${title}"></canvas><div hidden></div></div>`)
 }
 const observer=new ResizeObserver(entries=>entries.forEach(({target})=>{
  if(target.isConnected&&target.clientWidth)drawArea(target)

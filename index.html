@@ -37,28 +37,57 @@ strong{display:block;font-size:clamp(24px,2.25vw,34px);letter-spacing:-1.2px;mar
 .matrix{max-height:72vh}.matrix table{border-collapse:separate;border-spacing:0}.matrix thead th{position:sticky;top:0;z-index:2;background:#15212a;text-align:center}.matrix .h2 th{top:37px;font-size:12px}.matrix thead tr:first-child th{height:37px;padding:4px 8px}.matrix .bmh small{display:inline;margin-left:5px;font-size:11px}.matrix thead tr>*:first-child{z-index:3}.matrix td small{font-size:10px;line-height:1.1}.matrix td b{font-weight:600}.matrix .bmstart{border-left:1px solid #ffffff2a}.matrix .tot{background:#ffffff0a;font-weight:650}.matrix tfoot td{position:sticky;bottom:0;background:#15212a;border-top:1px solid #ffffff30}.matrix tfoot td:first-child{z-index:2}.matrix .warm td{border-top:1px dashed #ffb67766}.matrix .warm td:first-child{color:#ffb677}.matrix .empty{color:#ffffff22}.matrix .positive,.matrix .negative{background:none}
 .mxbm{border:1px solid var(--b);border-radius:16px;padding:12px 14px;margin-bottom:10px;background:#ffffff05}.mxbm .item.row{padding:7px 0 7px 14px}
 @media(min-width:741px){.mxcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}}
+.periods{display:flex;gap:2px;padding:3px;background:#09151b;border:1px solid var(--b);border-radius:16px;margin:18px 0 8px;width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.periods button{border:0;background:transparent;min-height:34px;border-radius:12px;padding:6px 14px;white-space:nowrap}
+.periods .selected{background:#62ffc6;color:#092820}
+.navdays{position:relative}.rail{margin:0 0 14px;min-width:0}.rail .chips{flex:1;min-width:0;gap:6px;overflow:hidden}
+.rail .chips button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 4px;line-height:1.15}
+.rail .chips button span{font-size:12px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.rail .chips button span:first-child{font-size:13px;font-weight:650}
+.rail .chips button.in{background:#ffffff10}.calbtn{font-size:18px}
+.calpop{position:absolute;right:0;top:calc(100% + 6px);z-index:30;width:336px;padding:12px 12px 14px;border-radius:18px;background:#101c24f5;border:1px solid var(--b);box-shadow:0 18px 50px #000c;backdrop-filter:blur(22px)}
+.calback{display:none}.calhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}.calhead b{font-size:16px;font-weight:650}.calhead .arrow{width:36px;min-height:36px}
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}.calgrid .dow{text-align:center;font-size:10px;color:var(--s);padding:2px 0 6px}
+.calgrid button{min-height:52px;padding:2px 0;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.05}
+.calgrid button b{font-size:13px;font-weight:650}.calgrid button small{font-size:9px;display:block;line-height:1.1}
+.calgrid .out{opacity:.38}.calgrid .in{box-shadow:inset 0 0 0 1px #ffffff28}.calgrid .is-today{box-shadow:inset 0 0 0 1px #66efc1}.calgrid .picked,.calgrid .picked.is-today{box-shadow:inset 0 0 0 2px #66efc1}
+.grab{display:none}
+@media(max-width:740px){
+.periods{width:100%;margin:10px 0 6px}.periods::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}.periods button{flex:1 0 auto;padding:6px 10px}
+.rail{margin:8px 0 10px;gap:4px}.arrow{width:32px;min-height:40px}
+.rail .chips{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.rail .chips button{flex:0 0 21%;min-width:0;scroll-snap-align:center;padding:6px 1px}
+.calback:not([hidden]){display:block;position:fixed;inset:0;background:#000a;z-index:35}
+.calpop{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;z-index:40;border-radius:20px 20px 0 0;padding:4px 12px calc(14px + env(safe-area-inset-bottom));max-height:86vh;overflow:auto;animation:rise .28s ease}
+.grab{display:flex;align-items:center;justify-content:center;height:28px;touch-action:none}.grab:before{content:"";width:40px;height:5px;border-radius:4px;background:#ffffff66}
+body.sheet{overflow:hidden}
+}
+@keyframes rise{from{transform:translateY(110%)}to{transform:translateY(0)}}
 </style>
 <main><header><div class="brand"><img alt="" src="icon-192.png"><div>Chat Radar<small><span id="fresh"></span></small></div></div>
 <div class="manager" role="group" aria-label="Gestor"><button onclick="choose(0)">Maia</button><button onclick="choose(1)">Abade</button></div><nav><button onclick="view(0)">Resumo</button><button onclick="view(1)">Completo</button></nav><span class="tag">US$ · UTMify</span></header>
 <div class="manager types" role="group" aria-label="Tipo de campanha"><button>Tudo</button><button>Venda</button><button>Aquecimento</button></div>
-<div class="rail"><button class="arrow" aria-label="Dia anterior" onclick="move(-1)">‹</button><div class="chips"></div><button class="arrow" aria-label="Próximo dia" onclick="move(1)">›</button></div>
+<div class="periods" role="tablist" aria-label="Período"><button type="button" role="tab" data-act="kind" data-k="hoje">Hoje</button><button type="button" role="tab" data-act="kind" data-k="ontem">Ontem</button><button type="button" role="tab" data-act="kind" data-k="7">7 dias</button><button type="button" role="tab" data-act="kind" data-k="30">30 dias</button><button type="button" role="tab" data-act="kind" data-k="mes">Mês</button></div>
+<div class="navdays"><div class="rail"><button type="button" class="arrow" data-act="move" data-n="-1" aria-label="Dia anterior">‹</button><div class="chips"></div><button type="button" class="arrow" data-act="move" data-n="1" aria-label="Próximo dia">›</button><button type="button" class="arrow calbtn" data-act="cal" aria-label="Calendário" aria-expanded="false">📅</button></div>
+<div class="calback" data-act="back" hidden></div><div class="calpop" role="dialog" aria-modal="true" aria-label="Calendário" hidden></div></div>
 <div id="panel"></div>
 </main>
 <script>
 let dashboards=[{},{}]; const $=s=>document.querySelector(s)
 let days={},dates=[],i=-1,full=0,abade=false
 function choose(n){
- const date=dates[i]
  abade=n===1
  days=filteredDays(dashboards[n])
  dates=Object.keys(days)
- i=dates.includes(date)?dates.indexOf(date):dates.length-1
+ if(nav.kind==='day'&&nav.date&&!dates.includes(nav.date))nav.date=dates.at(-1)||null
  try{localStorage.setItem('radar.manager',String(n))}catch{}
  document.querySelectorAll('header .manager button').forEach((b,j)=>{
   b.classList.toggle('selected',j===n)
   b.setAttribute('aria-pressed',String(j===n))
  })
- $('.rail').style.display=dates.length?'':'none'
+ const show=dates.length?'':'none'
+ $('.periods').style.display=show
+ $('.navdays').style.display=show
  render()
 }
 const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo'}).format(new Date())
@@ -76,21 +105,183 @@ function table(rows,fields){
 }
 </script><script src="painel.js"></script><script>
 const short=d=>d.slice(5).split('-').reverse().join('/')
+const METRIC=['gasto','fat','lucro','vendas','imposto','taxas','pendentes']
+let nav={kind:'hoje',date:null},calOpen=false,calMonth=today.slice(0,7),campRaw=[]
+function saveNav(){try{localStorage.setItem('radar.nav',JSON.stringify({kind:nav.kind,date:nav.date}))}catch{}}
+function loadNav(){
+ try{
+  const s=JSON.parse(localStorage.getItem('radar.nav')||'null')
+  if(s&&['hoje','ontem','7','30','mes','day'].includes(s.kind)){nav.kind=s.kind; if(s.date)nav.date=s.date}
+ }catch{}
+}
+loadNav()
+function addDays(iso,n){
+ const [y,m,d]=iso.split('-').map(Number)
+ return new Date(Date.UTC(y,m-1,d+n)).toISOString().slice(0,10)
+}
+function diffDays(a,b){return Math.round((Date.parse(b)-Date.parse(a))/86400000)}
+function tiny(n){
+ if(n==null||!Number.isFinite(+n))return ''
+ n=+n
+ if(!n)return '0'
+ const v=Math.abs(n), digits=v>=10?0:1
+ return (n>0?'+':'−')+v.toLocaleString('pt-BR',{maximumFractionDigits:digits})
+}
+function periodBounds(){
+ if(!dates.length)return {start:today,end:today}
+ if(nav.kind==='hoje')return {start:today,end:today}
+ if(nav.kind==='ontem'){const d=addDays(today,-1); return {start:d,end:d}}
+ if(nav.kind==='7')return {start:addDays(today,-6),end:today}
+ if(nav.kind==='30')return {start:addDays(today,-29),end:today}
+ if(nav.kind==='mes')return {start:today.slice(0,8)+'01',end:today}
+ let d=dates.includes(nav.date)?nav.date:dates.at(-1)
+ if(d!==nav.date){nav.kind='day'; nav.date=d; saveNav()}
+ return {start:d,end:d}
+}
+function navSpan(){
+ const hi=dates.length&&dates.at(-1)>today?dates.at(-1):today
+ return {lo:dates[0]||today,hi}
+}
+function focusDay(){const {start,end}=periodBounds(); return start===end?start:end}
+function stripDays(){
+ const focus=focusDay(), {hi}=navSpan(), recent=addDays(hi,-6)
+ const end=focus>=recent&&focus<=hi?hi:focus, start=addDays(end,-6), out=[]
+ for(let d=start;;d=addDays(d,1)){out.push(d); if(d===end)break}
+ return out
+}
+function rangeTitle(start,end){
+ if(start===end)return (start===today?'Hoje · ':'')+short(start)
+ const name={7:'7 dias',30:'30 dias',mes:'Mês'}[nav.kind]
+ return (name?name+' · ':'')+short(start)+'–'+short(end)
+}
+function sumResumos(rows){return totals(rows)}
+function mergeRows(rows,keyFn){
+ const map=new Map()
+ for(const r of rows){
+  const k=keyFn(r)
+  let a=map.get(k)
+  if(!a){a={...r}; for(const f of METRIC)a[f]=0; map.set(k,a)}
+  for(const f of METRIC)a[f]=Math.round((a[f]+Number(r[f]||0))*100)/100
+  for(const f of ['status','status_utmify','status_meta','resultado','limite','moeda','dsl','tipo','estrutura','leva','conta','campanha','nome'])
+   if(r[f]!=null)a[f]=r[f]
+ }
+ return [...map.values()].map(r=>({...r,...totals([r])}))
+}
+function mergeAccounts(bag){
+ const map=new Map()
+ for(const day of bag)for(const a of day.contas||[]){
+  let t=map.get(a.conta)
+  if(!t){t={...a}; for(const f of METRIC)t[f]=0; map.set(a.conta,t)}
+  for(const f of METRIC)t[f]=Math.round((t[f]+Number(a[f]||0))*100)/100
+  for(const f of ['limite','moeda','dsl','status','status_utmify','status_meta']) if(a[f]!=null)t[f]=a[f]
+ }
+ return [...map.values()].map(a=>({...a,...totals([a])}))
+}
+function setKind(kind){
+ nav.kind=kind
+ if(kind==='hoje')nav.date=today
+ else if(kind==='ontem')nav.date=addDays(today,-1)
+ saveNav(); calOpen=false; render()
+}
+function pickDay(iso){nav={kind:'day',date:iso}; saveNav(); calOpen=false; render()}
+function move(n){
+ if(!dates.length)return
+ const {start,end}=periodBounds(), {lo,hi}=navSpan()
+ let cur=start===end?start:end
+ if(cur<lo)cur=n>0?addDays(lo,-1):lo
+ if(cur>hi)cur=n<0?addDays(hi,1):hi
+ const next=addDays(cur,n)
+ if(next<lo||next>hi)return
+ pickDay(next)
+}
+function shiftMonth(n){
+ const [y,m]=calMonth.split('-').map(Number)
+ calMonth=new Date(Date.UTC(y,m-1+n,1)).toISOString().slice(0,7)
+ render()
+}
+function toggleCal(){calOpen=!calOpen; if(calOpen)calMonth=(focusDay()||today).slice(0,7); render()}
+function calendarHTML(picked){
+ const {start,end}=periodBounds(), single=start===end
+ const [y,m]=calMonth.split('-').map(Number)
+ const lead=(new Date(Date.UTC(y,m-1,1)).getUTCDay()+6)%7, cells=[]
+ for(let n=0;n<lead;n++)cells.push(addDays(calMonth+'-01',n-lead))
+ const count=new Date(Date.UTC(y,m,0)).getUTCDate()
+ for(let n=1;n<=count;n++)cells.push(calMonth+'-'+String(n).padStart(2,'0'))
+ while(cells.length%7)cells.push(addDays(cells.at(-1),1))
+ const vals=cells.map(d=>days[d]?.resumo?.lucro).filter(n=>typeof n==='number'&&n)
+ const max=Math.max(1,...vals.map(n=>Math.abs(n)))
+ const dow='seg ter qua qui sex sáb dom'.split(' ').map(x=>`<div class="dow">${x}</div>`).join('')
+ const meses=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro']
+ const btns=cells.map(d=>{
+  const inMonth=d.slice(0,7)===calMonth, lucro=days[d]?.resumo?.lucro
+  const cls=[inMonth?'':'out',lucro>0?'pos':'',lucro<0?'neg':'',d===picked?'picked':'',d===today?'is-today':'',!single&&inMonth&&d>=start&&d<=end?'in':''].filter(Boolean).join(' ')
+  let style=''
+  if(inMonth&&lucro){
+   const a=Math.round(36+90*Math.min(1,Math.abs(lucro)/max)).toString(16).padStart(2,'0')
+   style=`background:${lucro>0?'#1f8a5e':'#a33b48'}${a}`
+  }
+  return `<button type="button" data-act="day" data-d="${d}" class="${cls}" style="${style}" aria-label="${short(d)}${lucro==null?'':', lucro '+tiny(lucro)}"><b>${+d.slice(8)}</b><small class="${tone(lucro)}">${inMonth?(lucro==null?'·':tiny(lucro)):' '}</small></button>`
+ }).join('')
+ return `<div class="grab"></div><div class="calhead"><button type="button" class="arrow" data-act="month" data-n="-1" aria-label="Mês anterior">‹</button><b>${meses[m-1]} de ${y}</b><button type="button" class="arrow" data-act="month" data-n="1" aria-label="Próximo mês">›</button></div><div class="calgrid">${dow}${btns}</div>`
+}
+function paintNav(bounds){
+ const {start,end}=bounds, single=start===end
+ document.querySelectorAll('.periods button').forEach(b=>{
+  const on=b.dataset.k===nav.kind||(single&&((b.dataset.k==='hoje'&&start===today)||(b.dataset.k==='ontem'&&start===addDays(today,-1))))
+  b.classList.toggle('selected',on); b.setAttribute('aria-selected',on?'true':'false')
+ })
+ $('.chips').innerHTML=stripDays().map(t=>{
+  const lucro=days[t]?.resumo?.lucro, on=single&&t===start, inside=!single&&t>=start&&t<=end
+  return `<button type="button" data-act="day" data-d="${t}" class="${on?'selected':''}${inside?' in':''}" aria-pressed="${on}" aria-label="${t===today?'Hoje, ':''}${short(t)}, lucro ${lucro==null?'sem dados':tiny(lucro)}"><span class="${t===today?'today':''}">${t===today?'Hoje':short(t)}</span><span class="${lucro==null?'':tone(lucro)}">${lucro==null?'—':tiny(lucro)}</span></button>`
+ }).join('')
+ const sel=$('.chips .selected')||$('.chips button:last-child')
+ if(sel){const box=sel.parentElement; box.scrollLeft=sel.offsetLeft-(box.clientWidth-sel.clientWidth)/2}
+ const cur=single?start:end, {lo,hi}=navSpan()
+ const left=document.querySelector('[data-n="-1"]'), right=document.querySelector('[data-n="1"]')
+ if(left)left.disabled=cur<=lo
+ if(right)right.disabled=cur>=hi
+ const btn=$('.calbtn'); if(btn)btn.setAttribute('aria-expanded',calOpen?'true':'false')
+ const back=$('.calback'), pop=$('.calpop'), phone=mobile()
+ if(back)back.hidden=!calOpen||!phone
+ if(pop){pop.hidden=!calOpen; if(calOpen)pop.innerHTML=calendarHTML(single?start:null)}
+ document.body.classList.toggle('sheet',calOpen&&phone)
+}
 function view(v){full=v;render();window.scrollTo(0,0)}
-function move(n){if(dates[i+n]){i+=n;render()}}
 function render(){
  observer.disconnect()
  plots.clear()
- if(i<0){$('#panel').textContent='Nenhum fechamento disponível';return}
- const date=dates[i],d=days[date],{resumo:s,campanhas:c=[],contas:a=[],anuncios:ads=[],reprovados:r=[],subidas:u=[]}=d
- const prev=Date.parse(date)-Date.parse(dates[i-1])===86400000?days[dates[i-1]].resumo:null
  document.querySelectorAll('nav button').forEach((b,j)=>b.classList.toggle('selected',j===full))
- $('.chips').innerHTML=dates.map((t,j)=>`<button onclick="move(${j-i})" class="${i===j?'selected':''}"><span class="${t===today?'today':''}">${t===today?'Hoje · ':''}${short(t)}</span>　<span class="${tone(days[t].resumo.lucro)}">${money(days[t].resumo.lucro)}</span></button>`).join('')
- $('.chips').scrollLeft=$('.chips .selected').offsetLeft-$('.chips').offsetLeft-$('.chips').clientWidth/2+$('.chips .selected').clientWidth/2
- document.querySelectorAll('.arrow').forEach((b,j)=>b.disabled=j?i===dates.length-1:i===0)
+ if(!dates.length){$('#panel').textContent='Nenhum fechamento disponível';return}
+ const bounds=periodBounds(), {start,end}=bounds, single=start===end
+ viewSingle=single
+ paintNav(bounds)
+ const bag=dates.filter(t=>t>=start&&t<=end).map(date=>({date,...days[date]}))
+ if(!bag.length){
+  i=-1; $('#fresh').textContent='Sem fechamento'
+  $('#panel').innerHTML=`<div class="intro row"><h1>${full?'Completo':'Resumo'} · ${rangeTitle(start,end)}</h1></div>`+box('Período','Nenhum fechamento nestas datas.')
+  return
+ }
+ const len=diffDays(start,end)+1
+ const prevB={start:addDays(start,-len),end:addDays(start,-1)}
+ const prevRows=dates.filter(t=>t>=prevB.start&&t<=prevB.end).map(t=>days[t].resumo)
+ const prev=prevRows.length?sumResumos(prevRows):null
+ const vsLabel=single?(prevB.end===addDays(today,-1)?'vs. ontem':'vs. dia anterior'):'vs. período anterior'
+ const vsHint=short(prevB.start)+(single?'':'–'+short(prevB.end))
+ i=dates.indexOf(bag.at(-1).date)
+ campRaw=bag.flatMap(x=>x.campanhas||[])
+ const camps=mergeRows(campRaw,r=>r.campanha_id||[r.conta,r.campanha,r.leva,r.estrutura].join('|'))
+ const last=bag.at(-1)
+ const d={...last,resumo:sumResumos(bag.map(x=>x.resumo)),campanhas:camps,contas:mergeAccounts(bag),
+  anuncios:mergeRows(bag.flatMap(x=>x.anuncios||[]),r=>[r.nome,r.conta,r.leva].join('|')),
+  reprovados:last.reprovados||[],subidas:bag.flatMap(x=>x.subidas||[]),
+  eventos:bag.flatMap(x=>(x.eventos||[]).map(([t,e])=>[bag.length>1?short(x.date)+' '+t:t,e])),
+  horas:single?(last.horas||[]):[],registro:single?last.registro:''}
+ const date=single?start:last.date
+ const {resumo:s,campanhas:c,contas:a,anuncios:ads,reprovados:r,subidas:u}=d
+ const spanDates=bag.map(x=>x.date)
  const metrics=['lucro','fat','gasto','imposto','vendas','roi','cpa','ticket'].map(k=>{
  const delta=prev?.[k]!=null&&s[k]!=null?s[k]-prev[k]:null
- return `<section class="${k==='lucro'?'hero '+(s[k]<0?'loss':''):''}"><small>${k==='imposto'?'Imposto Meta':labels[k]}</small><strong class="${k==='lucro'?tone(s[k]):k==='roi'&&s[k]!=null?tone(s[k]-1):''}">${val(s,k)}</strong>${k==="gasto"&&tipo==="Tudo"?splitSpend(c):""}${k==='imposto'&&s.gasto&&s.imposto!=null?`<small>${fmt(100*s.imposto/s.gasto)}% do gasto</small>`:''}${delta==null?'':`<small class="${['gasto','imposto'].includes(k)?'':tone(k==='cpa'?-delta:delta)}">${delta>0?'▲':delta<0?'▼':'='} ${['imposto','cpa','ticket'].includes(k)?money(Math.abs(delta)):fmt(Math.abs(delta))} vs. ontem</small>`}</section>`
+ return `<section class="${k==='lucro'?'hero '+(s[k]<0?'loss':''):''}"><small>${k==='imposto'?'Imposto Meta':labels[k]}</small><strong class="${k==='lucro'?tone(s[k]):k==='roi'&&s[k]!=null?tone(s[k]-1):''}">${val(s,k)}</strong>${k==="gasto"&&tipo==="Tudo"?splitSpend(campRaw):""}${k==='imposto'&&s.gasto&&s.imposto!=null?`<small>${fmt(100*s.imposto/s.gasto)}% do gasto</small>`:''}${delta==null?'':`<small class="${['gasto','imposto'].includes(k)?'':tone(k==='cpa'?-delta:delta)}" title="${vsHint}">${delta>0?'▲':delta<0?'▼':'='} ${['imposto','cpa','ticket'].includes(k)?money(Math.abs(delta)):fmt(Math.abs(delta))} ${vsLabel}</small>`}</section>`
  }).join('')
  const byBatch=groups(c,'leva'),byType=groups(c,'estrutura')
  const pending=u.filter(x=>x.estrutura&&!byType.some(t=>t.name===x.estrutura)).map(x=>`<div class="item row"><b>${esc(x.estrutura)}</b><small>${fmt(x.quantidade)} · Sem resultado</small></div>`).join('')
@@ -100,18 +291,60 @@ function render(){
  const sales=' gasto imposto vendas fat lucro roi'
  const source=abade?'Abade · US$ · UTMify':d.nota||'Maia · US$ · UTMify e Meta'
  const rejected=r.map(x=>`<div class="item">${x.quantidade!=null?`<b class="negative">${x.quantidade}${x.total!=null?' de '+fmt(x.total):''} · </b>`:''}${esc(x.detalhe||x.nome)}</div>`).join('')
- const summary=hourly(d.horas,date)+'<div class="grid">'+box('Levas · lucro',ranking(byBatch,true))+box('Estruturas',ranking(byType)+pending)+'</div>'+matrix(c,accounts)+chart()+
+ const curve=chart(single?null:spanDates)
+ const summary=(single?hourly(d.horas,date):'')+'<div class="grid">'+box('Levas · lucro',ranking(byBatch,true))+box('Estruturas',ranking(byType)+pending)+'</div>'+matrix(c,accounts)+curve+
  '<div class="grid">'+box('Contas · lucro'+(!abade&&(mx.bm!=='Todas'||mx.moeda!=='Todas')?' · '+mx.bm+(mx.moeda!=='Todas'?' '+mx.moeda:''):''),accountList(accountRows))+'<div>'+(!abade?box('Reprovados',rejected):'')+box('Anúncios vencedores',table([...ads].sort((a,b)=>b.roi-a.roi),'nome conta leva vendas roi gasto fat'))+'</div></div>'+(!abade?box('O que subiu e mudou',timeline(d.eventos,u)):'')
- $('#panel').innerHTML=`<div class="intro row"><h1>${full?'Completo':'Resumo'} · ${short(date)}</h1><details class="tax"><summary>ⓘ Fontes</summary>
- <small>${esc(source)}. O lucro já desconta o imposto da Meta. Faturamento e ROI usam a receita antes desse imposto. CPA = gasto por venda. Ticket = faturamento por venda. ${s.taxas?'Outras taxas de '+money(s.taxas)+' já descontadas.':''} ${abade?'':'US$ 1 = R$ '+fmt(5.5)+'. * Pausa pela regra estimada pelo gasto e pelas vendas.'}</small></details></div><div class="grid metrics">${metrics}</div>`+
- (full?chart()+box('Campanhas',table(c.map(x=>({...x,status:situation(x)})),'campanha conta leva estrutura'+sales+' resultado status'))+box('Contas',accountList(rows=>table(rows,'conta moeda limite'+sales+' status')))+box('Anúncios vencedores',table(ads,'nome conta leva'+sales))+(!abade?box('Reprovados',table(r,'nome conta leva quantidade total detalhe'))+box('Movimentações',table(u,'estrutura quantidade detalhe'))+(d.registro?'<section><details><summary>Registro original</summary>'+d.registro+'</details></section>':''):''):summary)
+ const cover=bag.length===len?'':`<small style="font-size:13px;font-weight:450">${bag.length} de ${len} dias</small>`
+ $('#panel').innerHTML=`<div class="intro row"><h1>${full?'Completo':'Resumo'} · ${rangeTitle(start,end)}${cover}</h1><details class="tax"><summary>ⓘ Fontes</summary>
+ <small>${esc(source)}. O lucro já desconta o imposto da Meta. Faturamento e ROI usam a receita antes desse imposto. CPA = gasto por venda. Ticket = faturamento por venda. ${s.taxas?'Outras taxas de '+money(s.taxas)+' já descontadas.':''} ${abade?'':'US$ 1 = R$ '+fmt(5.5)+'. * Pausa pela regra estimada pelo gasto e pelas vendas.'}${single?'':' Totais do período: ROI e CPA saem da soma.'}</small></details></div><div class="grid metrics">${metrics}</div>`+
+ (full?curve+box('Campanhas',table(c.map(x=>({...x,status:situation(x)})),'campanha conta leva estrutura'+sales+' resultado status'))+box('Contas',accountList(rows=>table(rows,'conta moeda limite'+sales+' status')))+box('Anúncios vencedores',table(ads,'nome conta leva'+sales))+(!abade?box('Reprovados',table(r,'nome conta leva quantidade total detalhe'))+box('Movimentações',table(u,'estrutura quantidade detalhe'))+(d.registro?'<section><details><summary>Registro original</summary>'+d.registro+'</details></section>':''):''):summary)
  document.querySelectorAll('.plot canvas').forEach(el=>observer.observe(el))
 }
 setInterval(()=>{$('#fresh').textContent=freshness()},60000)
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-act]')
+ if(!t||t.disabled)return
+ const {act,k,d,n}=t.dataset
+ if(act==='kind')setKind(k)
+ else if(act==='day')pickDay(d)
+ else if(act==='move')move(Number(n))
+ else if(act==='cal')toggleCal()
+ else if(act==='month')shiftMonth(Number(n))
+ else if(act==='back'){calOpen=false; render()}
+})
+document.addEventListener('pointerdown',e=>{
+ if(!calOpen||mobile())return
+ if(e.target.closest('.calpop,.calbtn,[data-act]'))return
+ calOpen=false; render()
+},true)
+let sheetDrag=null
+document.addEventListener('pointerdown',e=>{
+ if(!calOpen||!mobile()||!e.target.closest('.grab'))return
+ sheetDrag={y:e.clientY,id:e.pointerId}
+})
+document.addEventListener('pointermove',e=>{
+ if(!sheetDrag||e.pointerId!==sheetDrag.id)return
+ const dy=Math.max(0,e.clientY-sheetDrag.y), el=$('.calpop')
+ if(el)el.style.transform=dy?`translateY(${dy}px)`:''
+})
+function endSheet(e){
+ if(!sheetDrag||e.pointerId!==sheetDrag.id)return
+ const dy=e.clientY-sheetDrag.y
+ sheetDrag=null
+ const el=$('.calpop'); if(el)el.style.transform=''
+ if(dy>90){calOpen=false; render()}
+}
+document.addEventListener('pointerup',endSheet)
+document.addEventListener('pointercancel',endSheet)
 let start
-document.addEventListener('touchstart',e=>start=e.target.closest('.t,.rail,nav,.plot')?null:e.touches[0],{passive:true})
-document.addEventListener('touchend',e=>{if(!start)return;const t=e.changedTouches[0],dx=t.clientX-start.clientX;if(Math.abs(dx)>65&&Math.abs(dx)>2*Math.abs(t.clientY-start.clientY))move(dx<0?1:-1)})
-document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)})
+document.addEventListener('touchstart',e=>start=e.target.closest('.t,.rail,.periods,.navdays,.calpop,.calback,nav,.plot,.matrix,.mxctl')?null:e.touches[0],{passive:true})
+document.addEventListener('touchend',e=>{if(!start||calOpen)return;const t=e.changedTouches[0],dx=t.clientX-start.clientX;if(Math.abs(dx)>65&&Math.abs(dx)>2*Math.abs(t.clientY-start.clientY))move(dx<0?1:-1)})
+document.addEventListener('keydown',e=>{
+ if(e.target.closest('input,textarea,select'))return
+ if(calOpen&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault(); shiftMonth(e.key==='ArrowLeft'?-1:1); return}
+ if(e.key==='Escape'&&calOpen){calOpen=false; render(); return}
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault(); move(e.key==='ArrowLeft'?-1:1)}
+})
 let saved=0
 try{if(localStorage.getItem('radar.manager')==='1')saved=1}catch{}
 const get=p=>fetch('data/'+p+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)
