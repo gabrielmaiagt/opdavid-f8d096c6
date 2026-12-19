@@ -1,0 +1,142 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#091117"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<title>David · Chat Radar</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f2f7fa;background:#091117 radial-gradient(ellipse at 12% 0%,#12403f88,transparent 54%) fixed;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;--m:#66efc1;--s:#a7bac5;--b:#ffffff18;--r:#ff858f;color-scheme:dark}
+main{max-width:1220px;margin:auto;padding:calc(26px + env(safe-area-inset-top)) 26px 68px}
+header,nav,.row,.brand,.rail,.chips{display:flex;align-items:center;gap:10px}header,.row{justify-content:space-between}.brand{font-size:19px;font-weight:650;letter-spacing:-.6px}.brand img{width:42px;border-radius:14px}.brand small{font-weight:450;letter-spacing:0}
+nav,section,button{border:1px solid var(--b);background:#ffffff08;border-radius:16px}
+nav{padding:4px;gap:2px}button{font:inherit;color:var(--s);cursor:pointer;min-height:42px;padding:7px 15px;font-weight:550}button:hover{background:#ffffff14}button:disabled{opacity:.36;cursor:default}nav button{background:none;border:0;min-height:36px;border-radius:12px}.selected{background:#ffffff18;color:white;box-shadow:0 2px 7px #0002}
+.rail{margin:25px 0 18px}.chips{overflow:auto;scrollbar-width:none}.chips button{white-space:nowrap;font-size:14px}.chips .selected{border-color:#65efc170;background:#42efba13}.today{color:var(--m)}.arrow{font-size:21px;padding:0;width:42px;flex:none}.end{margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}.metrics{grid-template-columns:1.25fr repeat(5,minmax(0,1fr))}
+section{padding:22px;border-radius:24px;background:linear-gradient(130deg,#d0eeff0e,#ffffff04),#0f1922bb;backdrop-filter:blur(22px);box-shadow:0 12px 36px #0002,inset 0 1px #ffffff05;min-width:0;margin-bottom:16px}.grid section{margin:0}
+h1,h2,h3{letter-spacing:-.55px;margin:0 0 16px;font-size:19px;font-weight:600}h1{font-size:30px;letter-spacing:-1px;margin:0}small,.muted,th{font-size:13px;color:var(--s);display:block}th{display:table-cell}small{line-height:1.55}.positive{color:var(--m)}.negative{color:var(--r)}
+strong{display:block;font-size:clamp(24px,2.25vw,34px);letter-spacing:-1.2px;margin-top:9px;line-height:1.2}
+.hero{background:repeating-radial-gradient(circle at 106% 100%,transparent 0 16px,#6bffcb22 17px 18px),linear-gradient(115deg,#125447,#103638);border-color:#66efc144}.loss{background:#492632}
+.tag{display:inline-block;font-size:12px;padding:4px 9px;border-radius:10px;background:#ffffff0c;white-space:nowrap}
+.item{padding:13px 0;border-top:1px solid var(--b)}.item:last-child{padding-bottom:0}.track{height:7px;border-radius:8px;background:#ffffff0c;margin:10px 0 5px;overflow:hidden}.track div{height:100%;background:linear-gradient(90deg,#23a596,var(--m));border-radius:8px}
+.t{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}td,th{padding:12px 12px 12px 0;border-bottom:1px solid var(--b);min-width:76px}td:first-child{min-width:140px}td:last-child{padding-right:0}tr:last-child td{border:0}summary{cursor:pointer}details[open] summary{margin-bottom:22px}li{margin:10px 0}a{color:var(--m)}.intro{margin:24px 0 10px}.right{text-align:right}svg{width:100%;display:block}.legend{display:flex;gap:14px;font-size:13px}
+@media(max-width:1100px){.metrics{grid-template-columns:repeat(3,1fr)}.hero{grid-column:auto}section{padding:17px}}
+@media(max-width:740px){main{padding:calc(16px + env(safe-area-inset-top)) 15px calc(95px + env(safe-area-inset-bottom))}nav{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:8%;width:84%;z-index:10;background:#14252fe0;backdrop-filter:blur(26px);box-shadow:0 6px 30px #0007;border-radius:26px}nav button{flex:1;border-radius:24px;min-height:43px}.grid{grid-template-columns:1fr;gap:11px;margin-bottom:11px}.metrics{grid-template-columns:1fr 1fr}.hero strong{font-size:39px}strong{font-size:25px;margin-top:5px}.rail{gap:6px;margin:18px 0 12px}.chips button{padding:6px 10px}.intro{display:block;margin-top:16px}.right{text-align:left}h1{font-size:24px}.intro small{font-size:12px}.arrow{width:36px}section{border-radius:21px}body{font-size:14px}.metrics section{padding:15px 17px}}
+.manager{display:flex;padding:4px;background:#09151b;border:1px solid var(--b);border-radius:16px}
+.manager button{border:none;background:transparent;min-height:36px;border-radius:12px}
+.manager .selected{background:#62ffc6;color:#092820}
+.item b{overflow-wrap:anywhere}
+@media(max-width:740px){header .tag{display:none}.manager button{padding:6px 11px}}
+.tax{margin:12px 0 18px;font-size:13px;color:#a8c0c9}.tax small{margin-top:8px} .metrics strong{overflow-wrap:anywhere}
+.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}.intro{display:flex;align-items:baseline;flex-wrap:wrap;margin:8px 0 14px}.tax{margin:0}.tax[open]{width:100%}.compact{padding:8px 0}.compact small:last-child{white-space:nowrap}
+.grid>*{min-width:0}.matrix{scrollbar-color:#457e78 transparent;scrollbar-width:thin;overscroll-behavior-x:contain}.matrix td,.matrix th{text-align:right;padding:11px;min-width:85px;white-space:nowrap}.matrix tr>*:first-child{text-align:left;position:sticky;left:0;background:#17242d;min-width:94px;max-width:155px;white-space:normal;box-shadow:6px 0 12px #0002}.matrix .positive{background:#36e7a515}.matrix .negative{background:#ff687615}
+.event{display:flex;gap:16px;padding:0 0 18px 18px;border-left:1px solid #62ffc659;position:relative}.event:before{content:'';position:absolute;left:-4px;top:6px;width:7px;height:7px;border-radius:50%;background:var(--m)}time{color:var(--m);font-variant-numeric:tabular-nums}
+@media(max-width:740px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.metrics section{padding:10px 13px}.metrics strong{font-size:23px}.metrics small,.compact small{font-size:11px}.compact{padding:6px 0}.brand img{display:none}.brand small{font-size:11px}.rail{margin:12px 0}.intro h1{font-size:18px}.intro{margin:8px 0}.row b{overflow-wrap:anywhere}.matrix td,.matrix th{font-size:12px;min-width:70px;padding:9px}.matrix tr>*:first-child{min-width:80px;max-width:102px;overflow-wrap:anywhere}}
+.plot{position:relative;margin-top:12px}.plot canvas{display:block;width:100%;height:220px;touch-action:pan-y}.plot div{position:absolute;top:14px;background:#0a161df5;border:1px solid var(--b);border-radius:12px;padding:10px 14px;font-size:12px;pointer-events:none}.legend{flex-wrap:wrap;gap:6px 18px;align-items:baseline}.legend b{font-size:17px}.legend small{margin-left:auto}
+@media(max-width:740px){.plot canvas{height:180px}.legend b{font-size:15px}body{padding-bottom:calc(80px + env(safe-area-inset-bottom))}main{padding-bottom:16px}html{scroll-padding-bottom:100px}nav{bottom:0;left:0;width:100%;padding:8px 8% calc(8px + env(safe-area-inset-bottom));border-radius:0;background:#11212bee;-webkit-backdrop-filter:blur(24px)}}
+.types{width:fit-content;margin:12px auto 0}.split{height:5px;border-radius:5px;overflow:hidden;margin:6px 0;background:#ffb677}.split div{height:100%;background:#62ffc6}.metrics .parts{white-space:normal;line-height:1.4}.parts span{white-space:nowrap}
+</style>
+<main><header><div class="brand"><img alt="" src="icon-192.png"><div>Chat Radar<small><span id="fresh"></span></small></div></div>
+<div class="manager" role="group" aria-label="Gestor"><button onclick="choose(0)">Maia</button><button onclick="choose(1)">Abade</button></div><nav><button onclick="view(0)">Resumo</button><button onclick="view(1)">Completo</button></nav><span class="tag">US$ · UTMify</span></header>
+<div class="manager types" role="group" aria-label="Tipo de campanha"><button>Tudo</button><button>Venda</button><button>Aquecimento</button></div>
+<div class="rail"><button class="arrow" aria-label="Dia anterior" onclick="move(-1)">‹</button><div class="chips"></div><button class="arrow" aria-label="Próximo dia" onclick="move(1)">›</button></div>
+<div id="panel"></div>
+</main>
+<script>
+let dashboards=[{},{}]; const $=s=>document.querySelector(s)
+let days={},dates=[],i=-1,full=0,abade=false
+function choose(n){
+ const date=dates[i]
+ abade=n===1
+ days=filteredDays(dashboards[n])
+ dates=Object.keys(days)
+ i=dates.includes(date)?dates.indexOf(date):dates.length-1
+ try{localStorage.setItem('radar.manager',String(n))}catch{}
+ document.querySelectorAll('header .manager button').forEach((b,j)=>{
+  b.classList.toggle('selected',j===n)
+  b.setAttribute('aria-pressed',String(j===n))
+ })
+ $('.rail').style.display=dates.length?'':'none'
+ render()
+}
+const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo'}).format(new Date())
+const esc=s=>String(s??'—').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const fmt=n=>n==null?'—':n.toLocaleString('pt-BR',{maximumFractionDigits:2})
+const money=n=>n==null?'—':'$'+fmt(n), tone=n=>n>0?'positive':n<0?'negative':''
+const roi=n=>n==null?'—':fmt(n)+'×'
+const labels={cpa:'CPA',ticket:'Ticket médio',imposto:'Imposto',campanha:'Campanha',gasto:'Gasto',fat:'Faturamento',vendas:'Vendas',lucro:'Lucro',roi:'ROI',conta:'Conta',estrutura:'Estrutura',leva:'Leva',status:'Situação',nome:'Anúncio',resultado:'Resultado',limite:'Limite diário',moeda:'Moeda',detalhe:'Detalhe',quantidade:'Qtd.',total:'Total'}
+const val=(r,k)=>['gasto','fat','lucro','imposto','cpa','ticket'].includes(k)?money(r[k]):k==='roi'?roi(r[k]):esc(r[k])
+const box=(title,body)=>`<section><h2>${title}</h2>${body||'<small>Sem registros.</small>'}</section>`
+function table(rows,fields){
+ if(!rows.length)return ''
+ const keys=fields.split(' ').filter(k=>rows.some(r=>r[k]!=null))
+ return '<div class="t"><table><tr>'+keys.map(k=>`<th>${labels[k]}</th>`).join('')+'</tr>'+rows.map(r=>'<tr>'+keys.map(k=>`<td class="${k==='lucro'?tone(r[k]):k==='roi'?tone(r[k]-1):''}">${val(r,k)}</td>`).join('')+'</tr>').join('')+'</table></div>'
+}
+</script><script src="painel.js"></script><script>
+const short=d=>d.slice(5).split('-').reverse().join('/')
+function view(v){full=v;render();window.scrollTo(0,0)}
+function move(n){if(dates[i+n]){i+=n;render()}}
+function render(){
+ observer.disconnect()
+ plots.clear()
+ if(i<0){$('#panel').textContent='Nenhum fechamento disponível';return}
+ const date=dates[i],d=days[date],{resumo:s,campanhas:c=[],contas:a=[],anuncios:ads=[],reprovados:r=[],subidas:u=[]}=d
+ const prev=Date.parse(date)-Date.parse(dates[i-1])===86400000?days[dates[i-1]].resumo:null
+ document.querySelectorAll('nav button').forEach((b,j)=>b.classList.toggle('selected',j===full))
+ $('.chips').innerHTML=dates.map((t,j)=>`<button onclick="move(${j-i})" class="${i===j?'selected':''}"><span class="${t===today?'today':''}">${t===today?'Hoje · ':''}${short(t)}</span>　<span class="${tone(days[t].resumo.lucro)}">${money(days[t].resumo.lucro)}</span></button>`).join('')
+ $('.chips').scrollLeft=$('.chips .selected').offsetLeft-$('.chips').offsetLeft-$('.chips').clientWidth/2+$('.chips .selected').clientWidth/2
+ document.querySelectorAll('.arrow').forEach((b,j)=>b.disabled=j?i===dates.length-1:i===0)
+ const metrics=['lucro','fat','gasto','imposto','vendas','roi','cpa','ticket'].map(k=>{
+ const delta=prev?.[k]!=null&&s[k]!=null?s[k]-prev[k]:null
+ return `<section class="${k==='lucro'?'hero '+(s[k]<0?'loss':''):''}"><small>${k==='imposto'?'Imposto Meta':labels[k]}</small><strong class="${k==='lucro'?tone(s[k]):k==='roi'&&s[k]!=null?tone(s[k]-1):''}">${val(s,k)}</strong>${k==="gasto"&&tipo==="Tudo"?splitSpend(c):""}${k==='imposto'&&s.gasto&&s.imposto!=null?`<small>${fmt(100*s.imposto/s.gasto)}% do gasto</small>`:''}${delta==null?'':`<small class="${['gasto','imposto'].includes(k)?'':tone(k==='cpa'?-delta:delta)}">${delta>0?'▲':delta<0?'▼':'='} ${['imposto','cpa','ticket'].includes(k)?money(Math.abs(delta)):fmt(Math.abs(delta))} vs. ontem</small>`}</section>`
+ }).join('')
+ const byBatch=groups(c,'leva'),byType=groups(c,'estrutura')
+ const pending=u.filter(x=>x.estrutura&&!byType.some(t=>t.name===x.estrutura)).map(x=>`<div class="item row"><b>${esc(x.estrutura)}</b><small>${fmt(x.quantidade)} · Sem resultado</small></div>`).join('')
+ const accounts=[...a].sort(profitOrder),active=accounts.filter(r=>r.gasto>0),idle=accounts.filter(r=>!(r.gasto>0))
+ const accountList=fn=>fn(active)+(idle.length?`<details><summary>${idle.length} ${idle.length===1?'conta':'contas'} sem gasto</summary>${fn(idle)}</details>`:'')
+ $('#fresh').textContent=freshness()
+ const sales=' gasto imposto vendas fat lucro roi'
+ const source=abade?'Abade · US$ · UTMify':d.nota||'Maia · US$ · UTMify e Meta'
+ const rejected=r.map(x=>`<div class="item">${x.quantidade!=null?`<b class="negative">${x.quantidade}${x.total!=null?' de '+fmt(x.total):''} · </b>`:''}${esc(x.detalhe||x.nome)}</div>`).join('')
+ const summary=hourly(d.horas,date)+'<div class="grid">'+box('Levas · lucro',ranking(byBatch,true))+box('Estruturas',ranking(byType)+pending)+'</div>'+(active.length?matrix(c,byBatch,active):'')+chart()+
+ '<div class="grid">'+box('Contas · lucro',accountList(accountRows))+'<div>'+(!abade?box('Reprovados',rejected):'')+box('Anúncios vencedores',table([...ads].sort((a,b)=>b.roi-a.roi),'nome conta leva vendas roi gasto fat'))+'</div></div>'+(!abade?box('O que subiu e mudou',timeline(d.eventos,u)):'')
+ $('#panel').innerHTML=`<div class="intro row"><h1>${full?'Completo':'Resumo'} · ${short(date)}</h1><details class="tax"><summary>ⓘ Fontes</summary>
+ <small>${esc(source)}. O lucro já desconta o imposto da Meta. Faturamento e ROI usam a receita antes desse imposto. CPA = gasto por venda. Ticket = faturamento por venda. ${s.taxas?'Outras taxas de '+money(s.taxas)+' já descontadas.':''} ${abade?'':'US$ 1 = R$ '+fmt(5.5)+'. * Pausa pela regra estimada pelo gasto e pelas vendas.'}</small></details></div><div class="grid metrics">${metrics}</div>`+
+ (full?chart()+box('Campanhas',table(c.map(x=>({...x,status:situation(x)})),'campanha conta leva estrutura'+sales+' resultado status'))+box('Contas',accountList(rows=>table(rows,'conta moeda limite'+sales+' status')))+box('Anúncios vencedores',table(ads,'nome conta leva'+sales))+(!abade?box('Reprovados',table(r,'nome conta leva quantidade total detalhe'))+box('Movimentações',table(u,'estrutura quantidade detalhe'))+(d.registro?'<section><details><summary>Registro original</summary>'+d.registro+'</details></section>':''):''):summary)
+ document.querySelectorAll('.plot canvas').forEach(el=>observer.observe(el))
+}
+setInterval(()=>{$('#fresh').textContent=freshness()},60000)
+let start
+document.addEventListener('touchstart',e=>start=e.target.closest('.t,.rail,nav,.plot')?null:e.touches[0],{passive:true})
+document.addEventListener('touchend',e=>{if(!start)return;const t=e.changedTouches[0],dx=t.clientX-start.clientX;if(Math.abs(dx)>65&&Math.abs(dx)>2*Math.abs(t.clientY-start.clientY))move(dx<0?1:-1)})
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)})
+let saved=0
+try{if(localStorage.getItem('radar.manager')==='1')saved=1}catch{}
+const get=p=>fetch('data/'+p+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)
+let stamp=''
+async function load(){
+ const index=await get('index.json')
+ if(!index){if(!stamp)$('#panel').textContent='Não consegui carregar os dados';return}
+ const events=await get('eventos.json')||{}
+ const out=await Promise.all(['maia','abade'].map(async g=>{
+  const days={}
+  await Promise.all((index[g]||[]).map(async date=>{
+   const [d,h]=await Promise.all([get(g+'/'+date+'.json'),get(g+'/horas/'+date+'.json')])
+   if(!d)return
+   const s=d.resumo||(d.resumo={})
+   s.cpa=s.vendas&&s.gasto!=null?s.gasto/s.vendas:null
+   s.ticket=s.vendas&&s.fat!=null?s.fat/s.vendas:null
+   d.horas=h||[]
+   if(g==='maia')d.eventos=events[date]||[]
+   days[date]=d
+  }))
+  return Object.fromEntries(Object.keys(days).sort().map(k=>[k,days[k]]))
+ }))
+ const next=JSON.stringify(out)
+ if(next===stamp)return
+ const first=!stamp
+ stamp=next;dashboards=out
+ choose(first?saved:abade?1:0)
+}
+load()
+setInterval(load,120000)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()})
+</script></html>

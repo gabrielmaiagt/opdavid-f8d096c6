@@ -1,0 +1,269 @@
+const profitOrder=(a,b)=>(b.lucro??-Infinity)-(a.lucro??-Infinity)
+function situation(r){
+ const status=r.status_utmify||r.status||''
+ if(status==='ACTIVE')return 'Ativa'
+ if(/DISAPPROVED|REJECTED/.test(status))return 'Reprovada'
+ if(/PAUSED/.test(status)){
+  const rule=!abade&&/CBO/i.test(r.campanha)&&r.leva!=='LEVA 12'&&r.gasto>25&&!r.vendas
+  return rule?'Pausada pela regra*':'Pausada'
+ }
+ return status||'Sem status'
+}
+function groups(rows,key){
+ const map=new Map()
+ for(const r of rows){const k=r[key]??'—';if(!map.has(k))map.set(k,[]);map.get(k).push(r)}
+ return [...map].map(([name,list])=>{
+  const sum=k=>list.every(r=>r[k]!=null)?list.reduce((a,r)=>a+r[k],0):null
+  const gasto=sum('gasto'),fat=sum('fat')
+  const accounts=key==='conta'?null:groups(list,'conta').sort((a,b)=>a.name.localeCompare(b.name,'pt',{numeric:true}))
+  return {name,gasto,lucro:sum('lucro'),vendas:sum('vendas'),roi:gasto&&fat!=null?fat/gasto:null,accounts,states:list.map(situation)}
+ }).sort(profitOrder)
+}
+function ranges(rows){
+ const nums=rows.filter(r=>/^LEVA \d+$/.test(r.name)).map(r=>+r.name.slice(5)).sort((a,b)=>a-b)
+ const names=rows.filter(r=>!/^LEVA \d+$/.test(r.name)).map(r=>esc(r.name))
+ for(let j=0;j<nums.length;j++){
+  const start=nums[j]
+  while(nums[j+1]===nums[j]+1)j++
+  names.push('L'+start+(nums[j]>start?'–L'+nums[j]:''))
+ }
+ return names.join(', ')
+}
+function ranking(rows,batch=false){
+ const waiting=batch?rows.filter(x=>x.gasto===0):[]
+ const row=r=>{
+  const active=r.accounts.filter(a=>a.states.includes('Ativa')).length
+  const count=r.accounts.length
+  const detail=r.accounts.map(a=>{
+   const states=[...new Set(a.states)].map(state=>{
+    const n=a.states.filter(x=>x===state).length
+    return (n>1?n+'× ':'')+esc(state)
+   }).join(' · ')
+   return `<div class="row item"><span><b>${esc(a.name)}</b> <small>${states}</small></span><b class="${tone(a.lucro)}">${money(a.lucro)}</b></div>`
+  }).join('')
+  return `<details class="item compact"><summary style="list-style:none"><div class="row"><b>▸ ${esc(r.name)}</b><b class="${tone(r.lucro)}">${money(r.lucro)}</b></div><div class="row"><small class="${tone(active)}">Ativa em ${active} de ${count} ${count===1?'conta':'contas'}</small><small>${fmt(r.vendas)} vendas · ROI ${roi(r.roi)}</small></div></summary><small>Conta · Situação · Lucro</small>${detail}</details>`
+ }
+ return rows.filter(x=>!waiting.includes(x)).map(row).join('')+(waiting.length?`<details class="item"><summary>Aguardando início (${ranges(waiting)})</summary>${waiting.map(row).join('')}</details>`:'')
+}
+function matrix(c,batches,accounts){
+ const head=accounts.map(a=>'<th>'+esc(a.conta.replace(/^GM | (BRL|USD)$/g,''))+'</th>').join('')
+ return box('Lucro por leva × conta',`<div class="t matrix"><table><tr><th>Leva</th>${head}</tr>`+batches.filter(b=>b.gasto>0).map(b=>{
+  const byAccount=new Map(groups(c.filter(x=>x.leva===b.name),'conta').map(x=>[x.name,x.lucro]))
+  return '<tr><td>'+esc(b.name)+'</td>'+accounts.map(a=>{
+   const v=byAccount.get(a.conta)
+   return `<td class="${tone(v)}">${money(v)}</td>`
+  }).join('')+'</tr>'
+ }).join('')+'</table></div>')
+}
+function accountRows(rows){
+ return rows.map(r=>{
+  const spent=r.gasto*(r.moeda==='BRL'?5.5:1)
+  const limit=r.dsl??Number(r.limite?.replace(/[^0-9,]/g,'').replace(',','.'))
+  const pct=100*spent/limit
+  const bar=limit>0&&Number.isFinite(pct)?`<div class="track"><div style="width:${Math.min(100,pct)}%;${pct>90?'background:#ff8290':''}"></div></div><small class="${pct>90?'negative':''}">${pct>90?'⚠ ':''}${fmt(pct)}% · ${r.moeda} ${fmt(spent)} de ${fmt(limit)}</small>`:''
+  return `<div class="item"><div class="row"><b>${esc(r.conta)}</b><b class="${tone(r.lucro)}">${money(r.lucro)}</b></div><small>Gasto ${money(r.gasto)} · ${fmt(r.vendas)} vendas</small>${bar}</div>`
+ }).join('')
+}
+const plots=new Map()
+function chart(){
+ const closed=dates.filter(d=>d<today)
+ const note=dates.includes(today)?'<small>'+short(today)+' · parcial, fora da curva</small>':''
+ if(!closed.length)return box('Evolução diária',note)
+ return area('daily','Evolução diária'+(note?' · '+short(today)+' parcial fora da curva':''),closed.map(d=>({...days[d].resumo,label:short(d),t:Date.parse(d)})),['gasto','fat','lucro'])
+}
+let hourDelta=false
+function hourly(points=[],date=dates[i]){
+ const current=date===today
+ const limit=current?Number(new Date().toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',hourCycle:'h23'})):23
+ const end=[]
+ for(const p of points){
+  const h=Number(p.hora.split(':')[0])
+  if(h<=limit&&(!end[h]||end[h].hora<=p.hora))end[h]=p
+ }
+ if(!end.length)return '<small>sem histórico por hora neste dia</small>'
+ const totals=Array.from({length:end.length},(_,t)=>({...end[t],t,label:t+'h'}))
+ const changes=totals.map((p,t)=>{
+  const r={t,label:p.label,hora:p.hora}
+  for(const k of ['vendas','pendentes','fat','gasto','lucro']){
+   const before=t?totals[t-1][k]:0
+   if(Number.isFinite(before)&&Number.isFinite(p[k]))r[k]=Math.round((p[k]-before)*100)/100
+  }
+  return r
+ })
+ const rebuilt=points.some(p=>p.reconstruido)
+ const salesOnly=rebuilt&&points.every(p=>p.gasto==null)
+ const badge=rebuilt?'<small style="color:#62ffc6;border:1px solid currentColor;border-radius:14px;padding:3px 9px">reconstruído</small>':''
+ const title=current?'Hoje por hora':short(date)+' por hora'
+ const buttons=['Acumulado','Por hora'].map((s,j)=>`<button class="${j===+hourDelta?'selected':''}" aria-pressed="${j===+hourDelta}" onclick="hourDelta=!!${j};render()">${s}</button>`).join('')
+ return `<div class="row" style="flex-wrap:wrap;gap:8px;margin:20px 0 12px"><h2 style="margin:0">${title}</h2>${badge}<div class="manager hourMode">${buttons}</div></div>${rebuilt?'<small>Criação do pedido em Brasília · '+(salesOnly?'Sem gasto e lucro por hora':'Lucro estimado com imposto proporcional ao gasto')+'</small>':''}<div class="grid">`+
+ area('salesHours','Vendas aprovadas por hora',changes,['vendas'])+
+ area('hours',hourDelta?'Valores por hora':'Valores acumulados',hourDelta?changes:totals,salesOnly?['fat']:['fat','gasto','lucro'])+'</div>'
+}
+function area(id,title,rows,keys){
+ if(!rows.length)return ''
+ const last=rows.at(-1),colors={vendas:'#66efc1',gasto:'#ffb677',fat:'#82aeff',lucro:'#66efc1'}
+ plots.set(id,{rows,keys,colors})
+ const legend=keys.map(k=>`<span style="color:${k==='lucro'&&last[k]<0?'#ff858f':colors[k]}">${labels[k]} <b>${k==='vendas'?last[k]??'—':money(last[k])}</b></span>`).join('')
+ return box(title,`<div class="legend">${legend}<small>${last.hora||last.label}</small></div><div class="plot"><canvas id="${id}" aria-label="${title}"></canvas><div hidden></div></div>`)
+}
+const observer=new ResizeObserver(entries=>entries.forEach(({target})=>{
+ if(target.isConnected&&target.clientWidth)drawArea(target)
+}))
+function drawArea(canvas){
+ const {rows,keys,colors}=plots.get(canvas.id)
+ const w=canvas.clientWidth,h=canvas.clientHeight,dpr=devicePixelRatio
+ canvas.width=w*dpr
+ canvas.height=h*dpr
+ const ctx=canvas.getContext('2d')
+ ctx.scale(dpr,dpr)
+ ctx.font='11px -apple-system, sans-serif'
+ const nums=rows.flatMap(r=>keys.map(k=>r[k])).filter(Number.isFinite)
+ const lo=Math.min(0,...nums),hi=Math.max(0,...nums)||(lo?0:1)
+ const top=12,bottom=h-28,right=w-30
+ const left=Math.max(46,...[lo,hi].map(v=>ctx.measureText(fmt(v)).width+14))
+ const start=rows[0].t,span=rows.at(-1).t-start
+ const bars=canvas.id==='salesHours',step=(right-left)/rows.length
+ const x=r=>canvas.id!=='daily'?left+step*(r.t+.5):left+(right-left)*(span?(r.t-start)/span:.5)
+ const y=v=>top+(bottom-top)*(hi-v)/(hi-lo),zero=y(0)
+ ctx.fillStyle='#a7bac5'
+ ctx.textAlign='right'
+ for(const v of [0,hi,hi/2,lo,lo/2].filter(v=>!bars||Number.isInteger(v)).filter((v,j,a)=>a.slice(0,j).every(u=>Math.abs(y(v)-y(u))>18))){
+  ctx.fillText(fmt(v),left-9,y(v)+4)
+  ctx.fillStyle=v===0?'#ffffff44':'#ffffff13'
+  ctx.fillRect(left,y(v),right-left,1)
+  ctx.fillStyle='#a7bac5'
+ }
+ ctx.textAlign='center'
+ let prev=-Infinity
+ rows.forEach((r,j)=>{
+  if(j===rows.length-1||(x(r)-prev>=70&&right-x(r)>=70)){
+   ctx.fillText(r.label,x(r),h-6)
+   prev=x(r)
+  }
+ })
+ for(const k of keys){
+  if(bars){
+   ctx.fillStyle=colors[k]
+   const width=Math.min(step*.65,52)
+   for(const r of rows)if(Number.isFinite(r[k])){
+    ctx.fillRect(x(r)-width/2,zero,width,y(r[k])-zero||-2)
+    if(step>24)ctx.fillText(r[k],x(r),Math.max(10,y(r[k])-6))
+   }
+   continue
+  }
+  const path=new Path2D(),fill=new Path2D()
+  let first,p
+  function close(){
+   if(!p)return
+   if(first===p&&canvas.id==='hours'){
+    const dx=step*.35
+    fill.lineTo(x(p)-dx,y(p[k]))
+    fill.lineTo(x(p)-dx,zero)
+    fill.lineTo(x(p)+dx,zero)
+    fill.lineTo(x(p)+dx,y(p[k]))
+    fill.lineTo(x(p),y(p[k]))
+    path.moveTo(x(p)-dx,y(p[k]))
+    path.lineTo(x(p)+dx,y(p[k]))
+   }else if(first===p){path.moveTo(x(p)-3,y(p[k]));path.lineTo(x(p)+3,y(p[k]))}
+   fill.lineTo(x(p),zero)
+   fill.closePath()
+   p=null
+  }
+  for(const r of rows){
+   if(!Number.isFinite(r[k])){close();continue}
+   if(!p){
+    first=r
+    path.moveTo(x(r),y(r[k]))
+    fill.moveTo(x(r),zero)
+    fill.lineTo(x(r),y(r[k]))
+   }else{
+    const mid=(x(p)+x(r))/2
+    for(const line of [path,fill])line.bezierCurveTo(mid,y(p[k]),mid,y(r[k]),x(r),y(r[k]))
+   }
+   p=r
+  }
+  close()
+  for(const negative of [false,true]){
+   if(negative&&lo===0)continue
+   const color=negative&&k==='lucro'?'#ff858f':colors[k]
+   ctx.save()
+   ctx.beginPath()
+   ctx.rect(0,negative?zero:0,w,negative?h-zero:zero+(lo===0?2:0))
+   ctx.clip()
+   const gradient=ctx.createLinearGradient(0,negative?bottom:top,0,zero)
+   gradient.addColorStop(0,color+'47')
+   gradient.addColorStop(1,color+'00')
+   ctx.fillStyle=gradient
+   ctx.fill(fill)
+   ctx.strokeStyle=color
+   ctx.lineWidth=2
+   ctx.lineCap='round'
+   ctx.stroke(path)
+   ctx.restore()
+  }
+ }
+ const tip=canvas.nextElementSibling
+ tip.hidden=true
+ canvas.onpointermove=canvas.onpointerdown=e=>{
+  const pos=e.clientX-canvas.getBoundingClientRect().left
+  const r=rows.reduce((a,b)=>Math.abs(x(a)-pos)<Math.abs(x(b)-pos)?a:b)
+  tip.innerHTML=canvas.id!=='daily'?
+   '<b>'+r.label+' · '+(r.hora||'sem amostra')+'</b><br>Vendas '+(r.vendas??'—')+' · Pendentes '+(r.pendentes??'—')+
+   ['fat','gasto','lucro'].map(k=>'<br>'+labels[k]+' '+money(r[k])).join(''):
+   '<b>'+esc(r.label)+'</b>'+keys.map(k=>'<br>'+labels[k]+' '+money(r[k])).join('')
+  tip.hidden=false
+  tip.style.left=Math.max(0,Math.min(w-tip.offsetWidth,x(r)+(x(r)>w/2?-tip.offsetWidth-8:8)))+'px'
+ }
+ canvas.onpointerleave=e=>{if(e.pointerType!=='touch')tip.hidden=true}
+}
+document.addEventListener('pointerdown',e=>document.querySelectorAll('.plot div').forEach(t=>t.hidden=true),true)
+function timeline(events,rows){
+ return (events||[]).map(([time,event])=>`<div class="event"><time>${time}</time><div>${esc(event)}</div></div>`).join('')+(rows.length?`<details><summary>Movimentações do fechamento</summary>${rows.map(r=>'<div class="item">'+esc(r.detalhe)+'</div>').join('')}</details>`:'')
+}
+function freshness(){
+ const stamp=days[dates[i]]?.atualizado_em
+ if(!stamp)return 'Fechamento diário'
+ const minutes=Math.max(0,Math.floor((Date.now()-Date.parse(stamp))/60000))
+ return minutes<1440?'Atualizado há '+minutes+' min':'Atualizado em '+short(dates[i])
+}
+
+const types=[...document.querySelectorAll('.types button')]
+let tipo='Tudo'
+try{tipo=types.find(b=>b.textContent===localStorage.getItem('radar.tipo'))?.textContent||tipo}catch{}
+for(const b of types)b.onclick=()=>{
+ tipo=b.textContent
+ try{localStorage.setItem('radar.tipo',tipo)}catch{}
+ choose(Number(abade))
+}
+
+function totals(rows){
+ const sum=k=>rows.reduce((s,r)=>s+Math.round((r[k]??0)*100),0)/100
+ const gasto=sum('gasto'),fat=sum('fat'),vendas=sum('vendas')
+ return {gasto,fat,vendas,imposto:sum('imposto'),lucro:sum('lucro'),taxas:sum('taxas'),
+  roi:gasto?fat/gasto:null,cpa:vendas?gasto/vendas:null,ticket:vendas?fat/vendas:null}
+}
+function filteredDays(source){
+ for(const b of types){
+  const selected=b.textContent===tipo
+  b.classList.toggle('selected',selected)
+  b.setAttribute('aria-pressed',String(selected))
+ }
+ if(tipo==='Tudo')return source
+ const matches=x=>x.tipo===tipo
+ return Object.fromEntries(Object.entries(source).map(([date,d])=>{
+  const campanhas=(d.campanhas||[]).filter(matches)
+  const contas=(d.contas||[]).flatMap(a=>{
+   const rows=campanhas.filter(c=>c.conta===a.conta)
+   return rows.length?[{...a,...totals(rows)}]:[]
+  })
+  const horas=d.horas.filter(p=>p.porTipo?.[tipo]).map(p=>({hora:p.hora,reconstruido:p.reconstruido,...p.porTipo[tipo]}))
+  return [date,{...d,campanhas,contas,horas,resumo:totals(campanhas),
+   anuncios:(d.anuncios||[]).filter(matches),subidas:[],reprovados:(d.reprovados||[]).filter(matches)}]
+ }))
+}
+function splitSpend(rows){
+ const sale=totals(rows.filter(c=>c.tipo==='Venda')).gasto
+ const warm=totals(rows.filter(c=>c.tipo==='Aquecimento')).gasto
+ const bar=sale+warm?`<div class="split"><div style="width:${100*sale/(sale+warm)}%"></div></div>`:''
+ return bar+`<small class="parts"><span style="color:#62ffc6">Venda ${money(sale)}</span> · <span style="color:#ffb677">Aquecimento ${money(warm)}</span></small>`
+}
