@@ -96,7 +96,7 @@ const esc=s=>String(s??'—').replaceAll('&','&amp;').replaceAll('<','&lt;').rep
 const fmt=n=>n==null?'—':n.toLocaleString('pt-BR',{maximumFractionDigits:2})
 const money=n=>n==null?'—':'$'+fmt(n), tone=n=>n>0?'positive':n<0?'negative':''
 const roi=n=>n==null?'—':fmt(n)+'×'
-const labels={cpa:'CPA',ticket:'Ticket médio',imposto:'Imposto',campanha:'Campanha',gasto:'Gasto',fat:'Faturamento',vendas:'Vendas',lucro:'Lucro',roi:'ROI',conta:'Conta',estrutura:'Estrutura',leva:'Leva',status:'Situação',nome:'Anúncio',resultado:'Resultado',limite:'Limite diário',moeda:'Moeda',detalhe:'Detalhe',quantidade:'Qtd.',total:'Total'}
+const labels={vendas_base:'Venda principal',up_v:'Upsell',cpa:'CPA',ticket:'Ticket médio',imposto:'Imposto',campanha:'Campanha',gasto:'Gasto',fat:'Faturamento',vendas:'Vendas',lucro:'Lucro',roi:'ROI',conta:'Conta',estrutura:'Estrutura',leva:'Leva',status:'Situação',nome:'Anúncio',resultado:'Resultado',limite:'Limite diário',moeda:'Moeda',detalhe:'Detalhe',quantidade:'Qtd.',total:'Total'}
 const val=(r,k)=>['gasto','fat','lucro','imposto','cpa','ticket'].includes(k)?money(r[k]):k==='roi'?roi(r[k]):esc(r[k])
 const box=(title,body)=>`<section><h2>${title}</h2>${body||'<small>Sem registros.</small>'}</section>`
 function table(rows,fields){
@@ -282,11 +282,11 @@ function render(){
  const spanDates=bag.map(x=>x.date)
  const metrics=['lucro','fat','gasto','imposto','vendas','roi','cpa','ticket'].map(k=>{
  const delta=prev?.[k]!=null&&s[k]!=null?s[k]-prev[k]:null
- return `<section class="${k==='lucro'?'hero '+(s[k]<0?'loss':''):''}"><small>${k==='imposto'?'Imposto Meta':labels[k]}</small><strong class="${k==='lucro'?tone(s[k]):k==='roi'&&s[k]!=null?tone(s[k]-1):''}">${val(s,k)}</strong>${k==="gasto"&&tipo==="Tudo"?splitSpend(campRaw):""}${k==='fat'&&s.up_f?`<small class="up">inclui upsell recuperado ${money(s.up_f)} (${fmt(s.up_v)})</small>`:''}${k==='vendas'&&s.up_v?`<small class="up">+ ${fmt(s.up_v)} upsell recuperado</small>`:''}${k==='imposto'&&s.gasto&&s.imposto!=null?`<small>${fmt(100*s.imposto/s.gasto)}% do gasto</small>`:''}${delta==null?'':`<small class="${['gasto','imposto'].includes(k)?'':tone(k==='cpa'?-delta:delta)}" title="${vsHint}">${delta>0?'▲':delta<0?'▼':'='} ${['imposto','cpa','ticket'].includes(k)?money(Math.abs(delta)):fmt(Math.abs(delta))} ${vsLabel}</small>`}</section>`
+ return `<section class="${k==='lucro'?'hero '+(s[k]<0?'loss':''):''}"><small>${k==='imposto'?'Imposto Meta':labels[k]}</small><strong class="${k==='lucro'?tone(s[k]):k==='roi'&&s[k]!=null?tone(s[k]-1):''}">${val(s,k)}</strong>${k==="gasto"&&tipo==="Tudo"?splitSpend(campRaw):""}${k==='fat'&&s.up_f?`<small class="up">inclui upsell recuperado ${money(s.up_f)} (${fmt(s.up_v)})</small>`:''}${k==='vendas'&&s.up_v?`<small class="up">${vup(s)} · inclui ${fmt(s.up_v)} upsell recuperado</small>`:''}${k==='imposto'&&s.gasto&&s.imposto!=null?`<small>${fmt(100*s.imposto/s.gasto)}% do gasto</small>`:''}${delta==null?'':`<small class="${['gasto','imposto'].includes(k)?'':tone(k==='cpa'?-delta:delta)}" title="${vsHint}">${delta>0?'▲':delta<0?'▼':'='} ${['imposto','cpa','ticket'].includes(k)?money(Math.abs(delta)):fmt(Math.abs(delta))} ${vsLabel}</small>`}</section>`
  }).join('')
  const byBatch=groups(c,'leva'),byType=groups(c,'estrutura')
  const pending=u.filter(x=>x.estrutura&&!byType.some(t=>t.name===x.estrutura)).map(x=>`<div class="item row"><b>${esc(x.estrutura)}</b><small>${fmt(x.quantidade)} · Sem resultado</small></div>`).join('')
- const accounts=[...a].sort(profitOrder),shown=accounts.filter(bmFilter),active=shown.filter(r=>r.gasto>0),idle=shown.filter(r=>!(r.gasto>0))
+ const accounts=[...a].sort(profitOrder),shown=accounts.filter(bmFilter),active=shown.filter(r=>r.gasto>0||r.vendas>0||r.up_f>0),idle=shown.filter(r=>!active.includes(r))
  const accountList=fn=>fn(active)+(idle.length?`<details><summary>${idle.length} ${idle.length===1?'conta':'contas'} sem gasto</summary>${fn(idle)}</details>`:'')
  $('#fresh').textContent=freshness()
  const sales=' gasto imposto vendas fat lucro roi'

@@ -1,3 +1,48 @@
+// Modelo único do painel (browser + teste node). Ver README "Upsell recuperado".
+// No JSON, fat/lucro de cada linha JÁ incluem upsell.fat e vendas NÃO incluem upsell.vendas.
+// Aqui cada linha vira: base {vendas,fat,gasto,lucro} + upsell {up_v,up_f}.
+//   com upsell: vendas=base+up_v, fat=base+up_f, lucro=base+up_f   · sem upsell: só a base (up_v=up_f=0)
+// ROI/CPA/ticket sempre saem de totals() depois da soma.
+const r2=n=>Math.round(n*100)/100
+function totals(rows){
+ const sum=k=>rows.reduce((s,r)=>s+Math.round((r[k]??0)*100),0)/100
+ const gasto=sum('gasto'),fat=sum('fat'),vendas=sum('vendas')
+ return {gasto,fat,vendas,imposto:sum('imposto'),lucro:sum('lucro'),taxas:sum('taxas'),pendentes:sum('pendentes'),up_v:sum('up_v'),up_f:sum('up_f'),
+  roi:gasto?fat/gasto:null,cpa:vendas?gasto/vendas:null,ticket:vendas?fat/vendas:null}
+}
+function upRow(x,on){
+ if(!x)return x
+ const v=x.upsell?.vendas||0,f=x.upsell?.fat||0
+ const fat=x.fat!=null?r2(x.fat-f):x.fat,lucro=x.lucro!=null?r2(x.lucro-f):x.lucro,vendas=x.vendas??0
+ const o={...x,vendas_base:vendas,up_v:on?v:0,up_f:on?f:0,
+  vendas:on?vendas+v:vendas,fat:fat!=null&&on?r2(fat+f):fat,lucro:lucro!=null&&on?r2(lucro+f):lucro}
+ o.roi=o.gasto?o.fat/o.gasto:(x.gasto===0?null:x.roi)
+ o.cpa=o.vendas&&o.gasto!=null?o.gasto/o.vendas:null
+ o.ticket=o.vendas&&o.fat!=null?o.fat/o.vendas:null
+ return o
+}
+// Dia inteiro com/sem upsell: resumo, campanhas, contas, anúncios e horas.
+function upDay(d,on){
+ const list=a=>(a||[]).filter(x=>on||!x.so_upsell).map(x=>upRow(x,on))
+ return {...d,resumo:upRow(d.resumo,on),campanhas:list(d.campanhas),contas:list(d.contas),anuncios:list(d.anuncios),horas:upHours(d.horas||[],on?d.upsell_horas:null)}
+}
+// Amostras por hora (sem upsell) + upsell acumulado até a hora do pedido de upsell.
+function upHours(points,uh){
+ const hs=Object.keys(uh||{}).map(Number)
+ const cum=h=>hs.filter(x=>x<=h).reduce((a,x)=>({vendas:a.vendas+uh[String(x).padStart(2,'0')].vendas,fat:r2(a.fat+uh[String(x).padStart(2,'0')].fat)}),{vendas:0,fat:0})
+ return points.map(p=>{
+  const c=cum(Number(String(p.hora).split(':')[0]))
+  const add=q=>q&&{...q,vendas_base:q.vendas??0,up_v:c.vendas,up_f:c.fat,vendas:q.vendas!=null?q.vendas+c.vendas:q.vendas,fat:q.fat!=null?r2(q.fat+c.fat):q.fat,lucro:q.lucro!=null?r2(q.lucro+c.fat):q.lucro}
+  const o=add(p)
+  if(p.porTipo)o.porTipo={...p.porTipo,...(p.porTipo.Venda?{Venda:add(p.porTipo.Venda)}:{})}
+  return o
+ })
+}
+// Upsell por hora (não acumulado), pra barras.
+function upPerHour(uh,h){const u=uh?.[String(h).padStart(2,'0')];return u?u.vendas:0}
+const bmKey=(bms,conta)=>{const n=String(conta).match(/CA(\d+)/)?.[1];return bms.find(b=>b.ca==='CA'+n)?.bm||'Outras'}
+if(typeof module!=='undefined')module.exports={totals,upRow,upDay,upHours,upPerHour,bmKey,r2}
+
 const profitOrder=(a,b)=>(b.lucro??-Infinity)-(a.lucro??-Infinity)
 function situation(r){
  const status=r.status_utmify||r.status||''
@@ -16,7 +61,7 @@ function groups(rows,key){
   const sum=k=>list.every(r=>r[k]!=null)?list.reduce((a,r)=>a+r[k],0):null
   const gasto=sum('gasto'),fat=sum('fat')
   const accounts=key==='conta'?null:groups(list,'conta').sort((a,b)=>a.name.localeCompare(b.name,'pt',{numeric:true}))
-  return {name,gasto,lucro:sum('lucro'),vendas:sum('vendas'),up_f:list.reduce((a,r)=>a+(r.up_f||0),0),roi:gasto&&fat!=null?fat/gasto:null,accounts,states:list.map(situation)}
+  return {name,gasto,lucro:sum('lucro'),vendas:sum('vendas'),up_f:list.reduce((a,r)=>a+(r.up_f||0),0),up_v:list.reduce((a,r)=>a+(r.up_v||0),0),roi:gasto&&fat!=null?fat/gasto:null,accounts,states:list.map(situation)}
  }).sort(profitOrder)
 }
 function ranges(rows){
@@ -41,7 +86,7 @@ function ranking(rows,batch=false){
    }).join(' · ')
    return `<div class="row item"><span><b>${esc(a.name)}</b> <small>${states}</small></span><b class="${tone(a.lucro)}">${money(a.lucro)}</b></div>`
   }).join('')
-  return `<details class="item compact"><summary style="list-style:none"><div class="row"><b>▸ ${esc(r.name)}${r.up_f?`<span class="uptag">+upsell ${money(r.up_f)}</span>`:''}</b><b class="${tone(r.lucro)}">${money(r.lucro)}</b></div><div class="row"><small class="${tone(active)}">Ativa em ${active} de ${count} ${count===1?'conta':'contas'}</small><small>${fmt(r.vendas)} vendas · ROI ${roi(r.roi)}</small></div></summary><small>Conta · Situação · Lucro</small>${detail}</details>`
+  return `<details class="item compact"><summary style="list-style:none"><div class="row"><b>▸ ${esc(r.name)}${r.up_f?`<span class="uptag">+upsell ${money(r.up_f)}</span>`:''}</b><b class="${tone(r.lucro)}">${money(r.lucro)}</b></div><div class="row"><small class="${tone(active)}">Ativa em ${active} de ${count} ${count===1?'conta':'contas'}</small><small>${vup(r)} vendas · ROI ${roi(r.roi)}</small></div></summary><small>Conta · Situação · Lucro</small>${detail}</details>`
  }
  return rows.filter(x=>!waiting.includes(x)).map(row).join('')+(waiting.length?`<details class="item"><summary>Aguardando início (${ranges(waiting)})</summary>${waiting.map(row).join('')}</details>`:'')
 }
@@ -72,14 +117,15 @@ function matrix(c,accounts){
  const all=[...accounts].sort((a,b)=>String(a.conta).localeCompare(String(b.conta),'pt',{numeric:true}))
  const nBM=new Set(all.map(a=>bmOf(a.conta).bm)).size
  let cols=all.filter(bmFilter)
- if(mxSpend())cols=cols.filter(a=>c.some(x=>x.conta===a.conta&&x.gasto>0))
+ const live=x=>x.gasto>0||x.vendas>0||x.up_f>0 // upsell sem gasto também conta
+ if(mxSpend())cols=cols.filter(a=>c.some(x=>x.conta===a.conta&&live(x)))
  const warm=c.filter(x=>x.tipo==='Aquecimento'||x.leva==='Aquecimento')
  const sale=c.filter(x=>!warm.includes(x))
  let rows=groups(sale,'leva').map(g=>({name:g.name,list:sale.filter(x=>(x.leva??'—')===g.name)}))
  if(warm.length)rows.push({name:'Aquecimento',list:warm,warm:true})
  const inCols=x=>cols.some(a=>a.conta===x.conta)
  rows=rows.map(r=>({...r,list:r.list.filter(inCols)}))
- if(mxSpend())rows=rows.filter(r=>r.list.some(x=>x.gasto>0))
+ if(mxSpend())rows=rows.filter(r=>r.list.some(live))
  rows.forEach(r=>{r.tot=cellOf(r.list);r.cells=cols.map(a=>cellOf(r.list.filter(x=>x.conta===a.conta)))})
  rows=[...rows.filter(r=>!r.warm).sort((a,b)=>(b.tot?.lucro??-1e9)-(a.tot?.lucro??-1e9)),...rows.filter(r=>r.warm)]
  const used=rows.flatMap(r=>r.list)
@@ -91,8 +137,8 @@ function matrix(c,accounts){
   const a=Math.round(18+60*Math.min(1,Math.abs(v.lucro)/max)).toString(16).padStart(2,'0')
   return `background:${v.lucro>0?'#36e7a5':'#ff6876'}${a}`
  }
- const tip=(name,v)=>v?esc(name)+'\nGasto '+money(v.gasto)+'\nFat '+money(v.fat)+'\nVendas '+fmt(v.vendas)+'\nROI '+roi(v.roi)+'\nLucro '+money(v.lucro)+(v.states?.length?'\n'+v.states.join(' · '):''):''
- const cell=(v,name,cls='')=>v?`<td class="${cls} ${tone(v.lucro)}" style="${cls?'':heat(v)}" title="${tip(name,v)}"><b>${money(v.lucro)}</b><small>${fmt(v.vendas)} v</small></td>`:`<td class="${cls} empty">·</td>`
+ const tip=(name,v)=>v?esc(name)+'\nGasto '+money(v.gasto)+'\nFat '+money(v.fat)+'\nVendas '+vup(v)+(v.up_f?' (upsell '+money(v.up_f)+')':'')+'\nROI '+roi(v.roi)+'\nLucro '+money(v.lucro)+(v.states?.length?'\n'+v.states.join(' · '):''):''
+ const cell=(v,name,cls='')=>v?`<td class="${cls} ${tone(v.lucro)}" style="${cls?'':heat(v)}" title="${tip(name,v)}"><b>${money(v.lucro)}</b><small>${vup(v)} v</small></td>`:`<td class="${cls} empty">·</td>`
  const label=a=>abade?esc(a.conta):esc(String(a.conta).replace(/^GM /,'').replace(/^CA\d+(-\d)/,'$1'))
  const bmBlocks=[]
  for(const a of cols){const b=bmOf(a.conta);const last=bmBlocks.at(-1);if(last?.b.bm===b.bm)last.n++;else bmBlocks.push({b,n:1})}
@@ -101,18 +147,18 @@ function matrix(c,accounts){
  const ctl='<div class="mxctl">'+(abade?'':`<div class="chips">${['Todas',...BMS.map(b=>b.bm)].map(v=>chip('bm',v)).join('')}</div><div class="manager">${['Todas','BRL','USD'].map(v=>chip('moeda',v,v==='Todas'?'R$+US$':v)).join('')}</div>`)+
   `<label class="tgl"><input type="checkbox" ${mxSpend()?'checked':''} onchange="mxSet('spend',this.checked)"> Só com gasto</label>`+
   `<div class="manager">${['table','cards'].map(v=>chip('mode',v,v==='table'?'Tabela':'Cartões')).join('')}</div></div>`
- const count=`<small>${all.length} contas${abade?'':' · '+nBM+' BMs'}${cols.length!==all.length?' · mostrando '+cols.length:''} · Total ${money(grand?.lucro)} · ${fmt(grand?.vendas)} vendas</small>`
+ const count=`<small>${all.length} contas${abade?'':' · '+nBM+' BMs'}${cols.length!==all.length?' · mostrando '+cols.length:''} · Total ${money(grand?.lucro)} · ${vup(grand)} vendas</small>`
  let body
  if(!cols.length||!rows.length)body='<small>Nada com esse filtro.</small>'
  else if(mxMode()==='cards'){
   const groupsBM=abade?[{b:{bm:'Contas',nome:''},list:cols}]:bmBlocks.map(({b})=>({b,list:cols.filter(a=>bmOf(a.conta).bm===b.bm)}))
   body='<div class="mxcards">'+groupsBM.map(({b,list})=>{
    const t=cellOf(used.filter(x=>list.some(a=>a.conta===x.conta)))
-   return `<div class="mxbm"><div class="row"><b>${esc(b.bm)}${b.nome?' · '+esc(b.nome):''}</b><b class="${tone(t?.lucro)}">${money(t?.lucro)}</b></div><small>${fmt(t?.vendas)} vendas · gasto ${money(t?.gasto)} · ROI ${roi(t?.roi)}</small>`+list.map(a=>{
+   return `<div class="mxbm"><div class="row"><b>${esc(b.bm)}${b.nome?' · '+esc(b.nome):''}</b><b class="${tone(t?.lucro)}">${money(t?.lucro)}</b></div><small>${vup(t)} vendas · gasto ${money(t?.gasto)} · ROI ${roi(t?.roi)}</small>`+list.map(a=>{
     const j=cols.indexOf(a),ct=colTot[j]
     const lv=rows.map(r=>[r,r.cells[j]]).filter(([r,v])=>v&&(v.gasto>0||v.vendas>0||!mxSpend()))
-    return `<details class="item compact"><summary style="list-style:none"><div class="row"><span>▸ <b>${esc(String(a.conta).replace(/^GM /,''))}</b></span><b class="${tone(ct?.lucro)}">${money(ct?.lucro)}</b></div><small>${fmt(ct?.vendas)} vendas · gasto ${money(ct?.gasto)}</small></summary>`+
-     (lv.length?lv.map(([r,v])=>`<div class="row item" title="${tip(r.name,v)}"><span>${esc(r.name)} <small>${fmt(v.vendas)} v · ${v.states.join(' · ')}</small></span><b class="${tone(v.lucro)}">${money(v.lucro)}</b></div>`).join(''):'<small>Sem levas.</small>')+'</details>'
+    return `<details class="item compact"><summary style="list-style:none"><div class="row"><span>▸ <b>${esc(String(a.conta).replace(/^GM /,''))}</b></span><b class="${tone(ct?.lucro)}">${money(ct?.lucro)}</b></div><small>${vup(ct)} vendas · gasto ${money(ct?.gasto)}</small></summary>`+
+     (lv.length?lv.map(([r,v])=>`<div class="row item" title="${tip(r.name,v)}"><span>${esc(r.name)} <small>${vup(v)} v · ${v.states.join(' · ')}</small></span><b class="${tone(v.lucro)}">${money(v.lucro)}</b></div>`).join(''):'<small>Sem levas.</small>')+'</details>'
    }).join('')+'</div>'
   }).join('')+'</div>'
  }else{
@@ -131,7 +177,7 @@ function accountRows(rows){
   const limit=r.dsl??Number(r.limite?.replace(/[^0-9,]/g,'').replace(',','.'))
   const pct=100*spent/limit
   const bar=viewSingle&&limit>0&&Number.isFinite(pct)?`<div class="track"><div style="width:${Math.min(100,pct)}%;${pct>90?'background:#ff8290':''}"></div></div><small class="${pct>90?'negative':''}">${pct>90?'⚠ ':''}${fmt(pct)}% · ${r.moeda} ${fmt(spent)} de ${fmt(limit)}</small>`:''
-  return `<div class="item"><div class="row"><b>${esc(r.conta)}</b><b class="${tone(r.lucro)}">${money(r.lucro)}</b></div><small>Gasto ${money(r.gasto)} · ${fmt(r.vendas)} vendas</small>${bar}</div>`
+  return `<div class="item"><div class="row"><b>${esc(r.conta)}</b><b class="${tone(r.lucro)}">${money(r.lucro)}</b></div><small>Gasto ${money(r.gasto)} · ${vup(r)} vendas</small>${bar}</div>`
  }).join('')
 }
 const plots=new Map()
@@ -159,11 +205,12 @@ function hourly(points=[],date=dates[i]){
   if(h<=limit&&(!end[h]||end[h].hora<=p.hora))end[h]=p
  }
  if(!end.length)return '<small>sem histórico por hora neste dia</small>'
- const totals=Array.from({length:end.length},(_,t)=>({...end[t],t,label:t+'h'}))
+ const totals=Array.from({length:end.length},(_,t)=>end[t]?{...end[t],vendas_base:end[t].vendas!=null?r2(end[t].vendas-(end[t].up_v||0)):null,up_v:end[t].up_v||0,t,label:t+'h'}:{t,label:t+'h'})
  const changes=totals.map((p,t)=>{
   const r={t,label:p.label,hora:p.hora}
-  for(const k of ['vendas','pendentes','fat','gasto','lucro']){
-   const before=t?totals[t-1][k]:0
+  for(const k of ['vendas','vendas_base','up_v','pendentes','fat','gasto','lucro']){
+   let q=t-1;while(q>=0&&!Number.isFinite(totals[q][k]))q--
+   const before=q>=0?totals[q][k]:0
    if(Number.isFinite(before)&&Number.isFinite(p[k]))r[k]=Math.round((p[k]-before)*100)/100
   }
   return r
@@ -174,15 +221,15 @@ function hourly(points=[],date=dates[i]){
  const title=current?'Hoje por hora':short(date)+' por hora'
  const buttons=['Acumulado','Por hora'].map((s,j)=>`<button class="${j===+hourDelta?'selected':''}" aria-pressed="${j===+hourDelta}" onclick="hourDelta=!!${j};render()">${s}</button>`).join('')
  return `<div class="row" style="flex-wrap:wrap;gap:8px;margin:20px 0 12px"><h2 style="margin:0">${title}</h2>${badge}<div class="manager hourMode">${buttons}</div></div>${rebuilt?'<small>Criação do pedido em Brasília · '+(salesOnly?'Sem gasto e lucro por hora':'Lucro estimado com imposto proporcional ao gasto')+'</small>':''}<div class="grid">`+
- area('salesHours','Vendas aprovadas por hora',changes,['vendas'])+
+ area('salesHours','Vendas aprovadas por hora',changes,totals.some(r=>r.up_v)?['vendas_base','up_v']:['vendas'])+
  area('hours',hourDelta?'Valores por hora':'Valores acumulados',hourDelta?changes:totals,salesOnly?['fat']:['fat','gasto','lucro'])+'</div>'
 }
 function area(id,title,rows,keys,legendRow){
  if(!rows.length)return ''
- const shown=legendRow||rows.at(-1),colors={vendas:'#66efc1',gasto:'#ffb677',fat:'#82aeff',lucro:'#66efc1'}
+ const shown=legendRow||rows.at(-1),colors={vendas:'#66efc1',vendas_base:'#66efc1',up_v:'#c59bff',gasto:'#ffb677',fat:'#82aeff',lucro:'#66efc1'}
  const stamp=legendRow?legendRow.label||'':(rows.at(-1).hora||rows.at(-1).label)
  plots.set(id,{rows,keys,colors})
- const legend=keys.map(k=>`<span style="color:${k==='lucro'&&shown[k]<0?'#ff858f':colors[k]}">${labels[k]} <b>${k==='vendas'?shown[k]??'—':money(shown[k])}</b></span>`).join('')
+ const legend=keys.map(k=>`<span style="color:${k==='lucro'&&shown[k]<0?'#ff858f':colors[k]}">${labels[k]} <b>${['vendas','vendas_base','up_v'].includes(k)?shown[k]??'—':money(shown[k])}</b></span>`).join('')
  return box(title,`<div class="legend">${legend}<small>${esc(stamp)}</small></div><div class="plot"><canvas id="${id}" aria-label="${title}"></canvas><div hidden></div></div>`)
 }
 const observer=new ResizeObserver(entries=>entries.forEach(({target})=>{
@@ -196,7 +243,7 @@ function drawArea(canvas){
  const ctx=canvas.getContext('2d')
  ctx.scale(dpr,dpr)
  ctx.font='11px -apple-system, sans-serif'
- const nums=rows.flatMap(r=>keys.map(k=>r[k])).filter(Number.isFinite)
+ const nums=rows.flatMap(r=>canvas.id==='salesHours'?[keys.reduce((a,k)=>a+(Number.isFinite(r[k])?r[k]:0),0)]:keys.map(k=>r[k])).filter(Number.isFinite)
  const lo=Math.min(0,...nums),hi=Math.max(0,...nums)||(lo?0:1)
  const top=12,bottom=h-28,right=w-30
  const left=Math.max(46,...[lo,hi].map(v=>ctx.measureText(fmt(v)).width+14))
@@ -222,11 +269,13 @@ function drawArea(canvas){
  })
  for(const k of keys){
   if(bars){
+   // empilhado: venda principal embaixo, upsell em cima (cor própria)
    ctx.fillStyle=colors[k]
-   const width=Math.min(step*.65,52)
-   for(const r of rows)if(Number.isFinite(r[k])){
-    ctx.fillRect(x(r)-width/2,zero,width,y(r[k])-zero||-2)
-    if(step>24)ctx.fillText(r[k],x(r),Math.max(10,y(r[k])-6))
+   const width=Math.min(step*.65,52),j=keys.indexOf(k)
+   for(const r of rows)if(Number.isFinite(r[k])&&(r[k]||j===0)){
+    const below=keys.slice(0,j).reduce((a,q)=>a+(Number.isFinite(r[q])?r[q]:0),0)
+    ctx.fillRect(x(r)-width/2,y(below),width,y(below+r[k])-y(below)||-2)
+    if(j===keys.length-1&&step>24){const tot=below+r[k];ctx.fillStyle='#a7bac5';ctx.fillText(tot,x(r),Math.max(10,y(tot)-6));ctx.fillStyle=colors[k]}
    }
    continue
   }
@@ -287,7 +336,7 @@ function drawArea(canvas){
   const pos=e.clientX-canvas.getBoundingClientRect().left
   const r=rows.reduce((a,b)=>Math.abs(x(a)-pos)<Math.abs(x(b)-pos)?a:b)
   tip.innerHTML=canvas.id!=='daily'?
-   '<b>'+r.label+' · '+(r.hora||'sem amostra')+'</b><br>Vendas '+(r.vendas??'—')+' · Pendentes '+(r.pendentes??'—')+
+   '<b>'+r.label+' · '+(r.hora||'sem amostra')+'</b><br>Vendas '+(r.up_v?(r.vendas_base??'—')+' + '+r.up_v+' upsell':(r.vendas??'—'))+' · Pendentes '+(r.pendentes??'—')+
    ['fat','gasto','lucro'].map(k=>'<br>'+labels[k]+' '+money(r[k])).join(''):
    '<b>'+esc(r.label)+'</b>'+keys.map(k=>'<br>'+labels[k]+' '+money(r[k])).join('')
   tip.hidden=false
@@ -323,18 +372,12 @@ for(const b of upsBtns)b.onclick=()=>{
  try{localStorage.setItem('radar.upsell',upsell)}catch{}
  choose(Number(abade))
 }
-function upRow(x){
- if(!x)return x
- const v=x.upsell?.vendas||0,f=x.upsell?.fat||0
- if(upsell==='Com upsell')return {...x,up_v:v,up_f:f}
- const fat=x.fat!=null?Math.round((x.fat-f)*100)/100:x.fat
- return {...x,up_v:0,up_f:0,fat,lucro:x.lucro!=null?Math.round((x.lucro-f)*100)/100:x.lucro,roi:x.gasto?fat/x.gasto:x.roi}
-}
+// "2+1 up" quando há upsell na linha (vendas já incluem o upsell no modo Com).
+function vup(x){if(!x||x.vendas==null)return '—';return x.up_v?fmt(r2(x.vendas-x.up_v))+'+'+fmt(x.up_v)+' up':fmt(x.vendas)}
 function upDays(source){
  for(const b of upsBtns){b.classList.toggle('selected',b.textContent===upsell);b.setAttribute('aria-pressed',String(b.textContent===upsell))}
- const off=upsell!=='Com upsell'
- const list=a=>(a||[]).filter(x=>!(off&&x.so_upsell)).map(upRow)
- return Object.fromEntries(Object.entries(source).map(([date,d])=>[date,{...d,resumo:upRow(d.resumo),campanhas:list(d.campanhas),contas:list(d.contas),anuncios:list(d.anuncios)}]))
+ const on=upsell==='Com upsell'
+ return Object.fromEntries(Object.entries(source).map(([date,d])=>[date,upDay(d,on)]))
 }
 function upTag(x,key='nome'){return x.up_f?{...x,[key]:x[key]+' · +upsell '+money(x.up_f)}:x}
 let tipo='Tudo'
@@ -345,12 +388,6 @@ for(const b of types)b.onclick=()=>{
  choose(Number(abade))
 }
 
-function totals(rows){
- const sum=k=>rows.reduce((s,r)=>s+Math.round((r[k]??0)*100),0)/100
- const gasto=sum('gasto'),fat=sum('fat'),vendas=sum('vendas')
- return {gasto,fat,vendas,imposto:sum('imposto'),lucro:sum('lucro'),taxas:sum('taxas'),up_v:sum('up_v'),up_f:sum('up_f'),
-  roi:gasto?fat/gasto:null,cpa:vendas?gasto/vendas:null,ticket:vendas?fat/vendas:null}
-}
 function filteredDays(source){
  source=upDays(source)
  for(const b of types){
