@@ -5,16 +5,26 @@
     },
     {
       "detalhe": "00h04 · Reativada CA7 L11 após pausa pela regra apesar de venda."
+    },
+    {
+      "detalhe": "12h23 · L10 clonada em CA5-2 e CA5-3 USD com 8 criativos cada, US$ 40/dia.",
+      "quantidade": 2,
+      "estrutura": "CBO 1-1-X"
+    },
+    {
+      "detalhe": "12h40–13h13 · 15 BIDCAP L13–17 pausadas em CA1, CA4 e CA7 BRL. Criadas 15 CBO para 20/12 à meia-noite, R$ 220/dia.",
+      "estrutura": "CBO 1-1-X",
+      "quantidade": 15
     }
   ],
   "resumo": {
-    "gasto": 544.51,
+    "gasto": 544.52,
     "vendas": 9,
     "imposto": 55.69,
     "taxas": 0,
     "pendentes": 20,
     "fat": 821.67,
-    "lucro": 221.45,
+    "lucro": 221.44,
     "roi": 1.51,
     "upsell": {
       "vendas": 9,
@@ -187,13 +197,13 @@
       "dsl": 5786.14,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 10.52,
+      "gasto": 10.53,
       "vendas": 0,
       "imposto": 1.28,
       "taxas": 0,
       "pendentes": 1,
       "fat": 0,
-      "lucro": -11.8,
+      "lucro": -11.81,
       "roi": 0
     },
     {
@@ -1132,13 +1142,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 5.37,
+      "gasto": 5.38,
       "vendas": 0,
       "imposto": 0.65,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -6.02,
+      "lucro": -6.03,
       "roi": 0
     },
     {
@@ -2142,7 +2152,7 @@
     {
       "fonte": "meta",
       "tipo": "Venda",
-      "detalhe": "LEVA 11 · CBO 1-1-X",
+      "detalhe": "LEVA 11 · CBO 1-1-X · motivo atual não confirmado",
       "leva": "LEVA 11",
       "quantidade": 14,
       "total": 75
@@ -2150,7 +2160,7 @@
     {
       "fonte": "meta",
       "tipo": "Venda",
-      "detalhe": "LEVA 13 · BIDCAP 1-1-X",
+      "detalhe": "LEVA 13 · BIDCAP 1-1-X · motivo atual não confirmado",
       "leva": "LEVA 13",
       "quantidade": 1,
       "total": 48
@@ -2158,7 +2168,7 @@
     {
       "fonte": "meta",
       "tipo": "Venda",
-      "detalhe": "LEVA 14 · BIDCAP 1-1-X",
+      "detalhe": "LEVA 14 · BIDCAP 1-1-X · motivo atual não confirmado",
       "leva": "LEVA 14",
       "quantidade": 5,
       "total": 45
@@ -2166,7 +2176,7 @@
     {
       "fonte": "meta",
       "tipo": "Venda",
-      "detalhe": "LEVA 16 · BIDCAP 1-1-X",
+      "detalhe": "LEVA 16 · BIDCAP 1-1-X · motivo atual não confirmado",
       "leva": "LEVA 16",
       "quantidade": 2,
       "total": 45
@@ -2174,7 +2184,7 @@
     {
       "fonte": "meta",
       "tipo": "Venda",
-      "detalhe": "LEVA 13 · CBO 1-1-X",
+      "detalhe": "LEVA 13 · CBO 1-1-X · motivo atual não confirmado",
       "leva": "LEVA 13",
       "quantidade": 2,
       "total": 47
@@ -2182,7 +2192,7 @@
     {
       "fonte": "meta",
       "tipo": "Venda",
-      "detalhe": "LEVA 15 · BIDCAP 1-1-X",
+      "detalhe": "LEVA 15 · BIDCAP 1-1-X · motivo atual não confirmado",
       "leva": "LEVA 15",
       "quantidade": 5,
       "total": 45
@@ -2190,7 +2200,7 @@
     {
       "fonte": "meta",
       "tipo": "Venda",
-      "detalhe": "LEVA 15 · CBO 1-1-X",
+      "detalhe": "LEVA 15 · CBO 1-1-X · motivo atual não confirmado",
       "leva": "LEVA 15",
       "quantidade": 2,
       "total": 40
@@ -2198,7 +2208,7 @@
     {
       "fonte": "meta",
       "tipo": "Venda",
-      "detalhe": "LEVA 16 · CBO 1-1-X",
+      "detalhe": "LEVA 16 · CBO 1-1-X · motivo atual não confirmado",
       "leva": "LEVA 16",
       "quantidade": 2,
       "total": 43
@@ -2206,7 +2216,7 @@
     {
       "fonte": "meta",
       "tipo": "Venda",
-      "detalhe": "LEVA 17 · BIDCAP 1-1-X",
+      "detalhe": "LEVA 17 · BIDCAP 1-1-X · motivo atual não confirmado",
       "leva": "LEVA 17",
       "quantidade": 5,
       "total": 45
@@ -2214,7 +2224,7 @@
     {
       "fonte": "meta",
       "tipo": "Venda",
-      "detalhe": "LEVA 17 · CBO 1-1-X",
+      "detalhe": "LEVA 17 · CBO 1-1-X · motivo atual não confirmado",
       "leva": "LEVA 17",
       "quantidade": 1,
       "total": 40
@@ -2306,14 +2316,14 @@
       "status": "DISAPPROVED"
     }
   ],
-  "atualizado_em": "2026-12-19T20:40:16.136Z",
+  "atualizado_em": "2026-12-19T20:42:41.761Z",
   "fontes": {
-    "campanha": "2026-12-19T20:40:16.135Z",
-    "anuncio": "2026-12-19T20:40:16.135Z",
+    "campanha": "2026-12-19T20:42:41.760Z",
+    "anuncio": "2026-12-19T20:42:41.760Z",
     "meta": "2026-12-19T20:10:46.227Z",
-    "conta": "2026-12-19T20:40:16.135Z"
+    "conta": "2026-12-19T20:42:41.760Z"
   },
-  "nota": "11h42 BRT · Maia rastreado sem upsell recuperado, 9 vendas, US$ 288,69 líquidos e resultado −US$ 75,50. Sync inclui 9 upsells sem UTM (+US$ 532,98). 12 reprovações por spam e 28 sem motivo na API.",
+  "nota": "Parcial 17h42 BRT. Maia com 9 vendas Meta rastreadas e resultado de −US$ 311,54 sem os 9 upsells recuperados (+US$ 532,98). Meta indisponível no corte. Inventário anterior com 39 reprovações, motivos atuais pendentes de confirmação.",
   "upsell_pendente": {
     "vendas": 6,
     "fat": 346.56
