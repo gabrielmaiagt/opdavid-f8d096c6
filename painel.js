@@ -16,7 +16,7 @@ function groups(rows,key){
   const sum=k=>list.every(r=>r[k]!=null)?list.reduce((a,r)=>a+r[k],0):null
   const gasto=sum('gasto'),fat=sum('fat')
   const accounts=key==='conta'?null:groups(list,'conta').sort((a,b)=>a.name.localeCompare(b.name,'pt',{numeric:true}))
-  return {name,gasto,lucro:sum('lucro'),vendas:sum('vendas'),roi:gasto&&fat!=null?fat/gasto:null,accounts,states:list.map(situation)}
+  return {name,gasto,lucro:sum('lucro'),vendas:sum('vendas'),up_f:list.reduce((a,r)=>a+(r.up_f||0),0),roi:gasto&&fat!=null?fat/gasto:null,accounts,states:list.map(situation)}
  }).sort(profitOrder)
 }
 function ranges(rows){
@@ -41,7 +41,7 @@ function ranking(rows,batch=false){
    }).join(' · ')
    return `<div class="row item"><span><b>${esc(a.name)}</b> <small>${states}</small></span><b class="${tone(a.lucro)}">${money(a.lucro)}</b></div>`
   }).join('')
-  return `<details class="item compact"><summary style="list-style:none"><div class="row"><b>▸ ${esc(r.name)}</b><b class="${tone(r.lucro)}">${money(r.lucro)}</b></div><div class="row"><small class="${tone(active)}">Ativa em ${active} de ${count} ${count===1?'conta':'contas'}</small><small>${fmt(r.vendas)} vendas · ROI ${roi(r.roi)}</small></div></summary><small>Conta · Situação · Lucro</small>${detail}</details>`
+  return `<details class="item compact"><summary style="list-style:none"><div class="row"><b>▸ ${esc(r.name)}${r.up_f?`<span class="uptag">+upsell ${money(r.up_f)}</span>`:''}</b><b class="${tone(r.lucro)}">${money(r.lucro)}</b></div><div class="row"><small class="${tone(active)}">Ativa em ${active} de ${count} ${count===1?'conta':'contas'}</small><small>${fmt(r.vendas)} vendas · ROI ${roi(r.roi)}</small></div></summary><small>Conta · Situação · Lucro</small>${detail}</details>`
  }
  return rows.filter(x=>!waiting.includes(x)).map(row).join('')+(waiting.length?`<details class="item"><summary>Aguardando início (${ranges(waiting)})</summary>${waiting.map(row).join('')}</details>`:'')
 }
@@ -313,6 +313,30 @@ function freshness(){
 }
 
 const types=[...document.querySelectorAll('.types button')]
+// Upsell recuperado (README): resumo/campanhas/contas/anúncios trazem upsell {vendas,fat} já somado em fat/lucro.
+// Achata em up_v/up_f (somáveis); "Sem upsell" subtrai e some com as linhas que só existiam pelo upsell.
+const upsBtns=[...document.querySelectorAll('.ups button')]
+let upsell='Com upsell'
+try{upsell=upsBtns.find(b=>b.textContent===localStorage.getItem('radar.upsell'))?.textContent||upsell}catch{}
+for(const b of upsBtns)b.onclick=()=>{
+ upsell=b.textContent
+ try{localStorage.setItem('radar.upsell',upsell)}catch{}
+ choose(Number(abade))
+}
+function upRow(x){
+ if(!x)return x
+ const v=x.upsell?.vendas||0,f=x.upsell?.fat||0
+ if(upsell==='Com upsell')return {...x,up_v:v,up_f:f}
+ const fat=x.fat!=null?Math.round((x.fat-f)*100)/100:x.fat
+ return {...x,up_v:0,up_f:0,fat,lucro:x.lucro!=null?Math.round((x.lucro-f)*100)/100:x.lucro,roi:x.gasto?fat/x.gasto:x.roi}
+}
+function upDays(source){
+ for(const b of upsBtns){b.classList.toggle('selected',b.textContent===upsell);b.setAttribute('aria-pressed',String(b.textContent===upsell))}
+ const off=upsell!=='Com upsell'
+ const list=a=>(a||[]).filter(x=>!(off&&x.so_upsell)).map(upRow)
+ return Object.fromEntries(Object.entries(source).map(([date,d])=>[date,{...d,resumo:upRow(d.resumo),campanhas:list(d.campanhas),contas:list(d.contas),anuncios:list(d.anuncios)}]))
+}
+function upTag(x,key='nome'){return x.up_f?{...x,[key]:x[key]+' · +upsell '+money(x.up_f)}:x}
 let tipo='Tudo'
 try{tipo=types.find(b=>b.textContent===localStorage.getItem('radar.tipo'))?.textContent||tipo}catch{}
 for(const b of types)b.onclick=()=>{
@@ -324,10 +348,11 @@ for(const b of types)b.onclick=()=>{
 function totals(rows){
  const sum=k=>rows.reduce((s,r)=>s+Math.round((r[k]??0)*100),0)/100
  const gasto=sum('gasto'),fat=sum('fat'),vendas=sum('vendas')
- return {gasto,fat,vendas,imposto:sum('imposto'),lucro:sum('lucro'),taxas:sum('taxas'),
+ return {gasto,fat,vendas,imposto:sum('imposto'),lucro:sum('lucro'),taxas:sum('taxas'),up_v:sum('up_v'),up_f:sum('up_f'),
   roi:gasto?fat/gasto:null,cpa:vendas?gasto/vendas:null,ticket:vendas?fat/vendas:null}
 }
 function filteredDays(source){
+ source=upDays(source)
  for(const b of types){
   const selected=b.textContent===tipo
   b.classList.toggle('selected',selected)
