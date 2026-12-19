@@ -2154,74 +2154,21 @@
       "campanha_id": "120252568032650183",
       "id": "120252568033070183",
       "status": "ACTIVE",
-      "gasto": 13.15,
+      "gasto": 14,
       "vendas": 1,
-      "imposto": 1.6,
+      "imposto": 1.7,
       "taxas": 0,
       "pendentes": 2,
       "fat": 33.95,
-      "lucro": 19.21,
-      "roi": 2.58
+      "lucro": 18.26,
+      "roi": 2.43
     }
   ],
-  "reprovados": [
-    {
-      "fonte": "meta",
-      "tipo": "Venda",
-      "detalhe": "LEVA 11 · CBO 1-1-X",
-      "leva": "LEVA 11",
-      "quantidade": 20,
-      "total": 105
-    },
-    {
-      "fonte": "meta",
-      "tipo": "Venda",
-      "detalhe": "LEVA 13 · BIDCAP 1-1-X",
-      "leva": "LEVA 13",
-      "quantidade": 1,
-      "total": 48
-    },
-    {
-      "fonte": "meta",
-      "tipo": "Venda",
-      "detalhe": "LEVA 14 · BIDCAP 1-1-X",
-      "leva": "LEVA 14",
-      "quantidade": 5,
-      "total": 45
-    },
-    {
-      "fonte": "meta",
-      "tipo": "Venda",
-      "detalhe": "LEVA 16 · BIDCAP 1-1-X",
-      "leva": "LEVA 16",
-      "quantidade": 2,
-      "total": 45
-    },
-    {
-      "fonte": "meta",
-      "tipo": "Venda",
-      "detalhe": "LEVA 12 · CBO 1-1-X",
-      "leva": "LEVA 12",
-      "quantidade": 2,
-      "total": 133
-    },
-    {
-      "fonte": "meta",
-      "tipo": "Venda",
-      "detalhe": "LEVA 15 · BIDCAP 1-1-X",
-      "leva": "LEVA 15",
-      "quantidade": 5,
-      "total": 45
-    },
-    {
-      "fonte": "meta",
-      "tipo": "Venda",
-      "detalhe": "LEVA 17 · BIDCAP 1-1-X",
-      "leva": "LEVA 17",
-      "quantidade": 5,
-      "total": 45
-    }
-  ],
+  "reprovados": [],
   "reprovados_utmify": [],
-  "atualizado_em": "2026-12-19T05:20:21.897Z"
+  "atualizado_em": "2026-12-19T05:20:21.897Z",
+  "niveis_pendentes": [
+    "campaign",
+    "account"
+  ]
 }
