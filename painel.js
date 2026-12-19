@@ -45,15 +45,84 @@ function ranking(rows,batch=false){
  }
  return rows.filter(x=>!waiting.includes(x)).map(row).join('')+(waiting.length?`<details class="item"><summary>Aguardando início (${ranges(waiting)})</summary>${waiting.map(row).join('')}</details>`:'')
 }
-function matrix(c,batches,accounts){
- const head=accounts.map(a=>'<th>'+esc(a.conta.replace(/^GM | (BRL|USD)$/g,''))+'</th>').join('')
- return box('Lucro por leva × conta',`<div class="t matrix"><table><tr><th>Leva</th>${head}</tr>`+batches.filter(b=>b.gasto>0).map(b=>{
-  const byAccount=new Map(groups(c.filter(x=>x.leva===b.name),'conta').map(x=>[x.name,x.lucro]))
-  return '<tr><td>'+esc(b.name)+'</td>'+accounts.map(a=>{
-   const v=byAccount.get(a.conta)
-   return `<td class="${tone(v)}">${money(v)}</td>`
-  }).join('')+'</tr>'
- }).join('')+'</table></div>')
+const BMS=[{"bm": "BM1", "nome": "2X", "ca": "CA1"}, {"bm": "BM2", "nome": "Casa Dos Químicos", "ca": "CA2"}, {"bm": "BM3", "nome": "Alexsandro", "ca": "CA3"}, {"bm": "BM4", "nome": "A C da Silva", "ca": "CA4"}, {"bm": "BM5", "nome": "Marcos Venancio", "ca": "CA5"}, {"bm": "BM6", "nome": "Giovanni Pacini", "ca": "CA6"}, {"bm": "BM7", "nome": "Vanessa", "ca": "CA7"}]
+const mobile=()=>matchMedia('(max-width:740px)').matches
+let mx={bm:'Todas',moeda:'Todas',spend:null,mode:null}
+try{Object.assign(mx,JSON.parse(localStorage.getItem('radar.mx')||'{}'))}catch{}
+function mxSet(k,v){mx[k]=v;try{localStorage.setItem('radar.mx',JSON.stringify(mx))}catch{};render()}
+const mxSpend=()=>mx.spend??mobile(),mxMode=()=>mx.mode??(mobile()?'cards':'table')
+function bmOf(conta){
+ const n=String(conta).match(/CA(\d+)/)?.[1]
+ return BMS.find(b=>b.ca==='CA'+n)||{bm:'Outras',nome:'',ca:''}
+}
+const curOf=a=>a.moeda||String(a.conta).match(/(BRL|USD)$/)?.[1]||''
+// filtro BM/moeda (só Maia); usado também na seção Contas
+function bmFilter(a){
+ if(abade)return true
+ return (mx.bm==='Todas'||bmOf(a.conta).bm===mx.bm)&&(mx.moeda==='Todas'||curOf(a)===mx.moeda)
+}
+function cellOf(list){
+ if(!list.length)return null
+ const t=totals(list)
+ t.states=[...new Set(list.map(situation))]
+ return t
+}
+function matrix(c,accounts){
+ const all=[...accounts].sort((a,b)=>String(a.conta).localeCompare(String(b.conta),'pt',{numeric:true}))
+ const nBM=new Set(all.map(a=>bmOf(a.conta).bm)).size
+ let cols=all.filter(bmFilter)
+ if(mxSpend())cols=cols.filter(a=>c.some(x=>x.conta===a.conta&&x.gasto>0))
+ const warm=c.filter(x=>x.tipo==='Aquecimento'||x.leva==='Aquecimento')
+ const sale=c.filter(x=>!warm.includes(x))
+ let rows=groups(sale,'leva').map(g=>({name:g.name,list:sale.filter(x=>(x.leva??'—')===g.name)}))
+ if(warm.length)rows.push({name:'Aquecimento',list:warm,warm:true})
+ const inCols=x=>cols.some(a=>a.conta===x.conta)
+ rows=rows.map(r=>({...r,list:r.list.filter(inCols)}))
+ if(mxSpend())rows=rows.filter(r=>r.list.some(x=>x.gasto>0))
+ rows.forEach(r=>{r.tot=cellOf(r.list);r.cells=cols.map(a=>cellOf(r.list.filter(x=>x.conta===a.conta)))})
+ rows=[...rows.filter(r=>!r.warm).sort((a,b)=>(b.tot?.lucro??-1e9)-(a.tot?.lucro??-1e9)),...rows.filter(r=>r.warm)]
+ const used=rows.flatMap(r=>r.list)
+ const colTot=cols.map(a=>cellOf(used.filter(x=>x.conta===a.conta)))
+ const grand=cellOf(used)
+ const max=Math.max(1,...rows.flatMap(r=>r.cells).map(v=>Math.abs(v?.lucro||0)))
+ const heat=v=>{
+  if(!v||!v.lucro)return ''
+  const a=Math.round(18+60*Math.min(1,Math.abs(v.lucro)/max)).toString(16).padStart(2,'0')
+  return `background:${v.lucro>0?'#36e7a5':'#ff6876'}${a}`
+ }
+ const tip=(name,v)=>v?esc(name)+'\nGasto '+money(v.gasto)+'\nFat '+money(v.fat)+'\nVendas '+fmt(v.vendas)+'\nROI '+roi(v.roi)+'\nLucro '+money(v.lucro)+(v.states?.length?'\n'+v.states.join(' · '):''):''
+ const cell=(v,name,cls='')=>v?`<td class="${cls} ${tone(v.lucro)}" style="${cls?'':heat(v)}" title="${tip(name,v)}"><b>${money(v.lucro)}</b><small>${fmt(v.vendas)} v</small></td>`:`<td class="${cls} empty">·</td>`
+ const label=a=>abade?esc(a.conta):esc(String(a.conta).replace(/^GM /,'').replace(/^CA\d+(-\d)/,'$1'))
+ const bmBlocks=[]
+ for(const a of cols){const b=bmOf(a.conta);const last=bmBlocks.at(-1);if(last?.b.bm===b.bm)last.n++;else bmBlocks.push({b,n:1})}
+ // controles
+ const chip=(k,v,txt=v)=>`<button class="${mx[k]===v?'selected':''}" aria-pressed="${mx[k]===v}" onclick="mxSet('${k}','${v}')">${txt}</button>`
+ const ctl='<div class="mxctl">'+(abade?'':`<div class="chips">${['Todas',...BMS.map(b=>b.bm)].map(v=>chip('bm',v)).join('')}</div><div class="manager">${['Todas','BRL','USD'].map(v=>chip('moeda',v,v==='Todas'?'R$+US$':v)).join('')}</div>`)+
+  `<label class="tgl"><input type="checkbox" ${mxSpend()?'checked':''} onchange="mxSet('spend',this.checked)"> Só com gasto</label>`+
+  `<div class="manager">${['table','cards'].map(v=>chip('mode',v,v==='table'?'Tabela':'Cartões')).join('')}</div></div>`
+ const count=`<small>${all.length} contas${abade?'':' · '+nBM+' BMs'}${cols.length!==all.length?' · mostrando '+cols.length:''} · Total ${money(grand?.lucro)} · ${fmt(grand?.vendas)} vendas</small>`
+ let body
+ if(!cols.length||!rows.length)body='<small>Nada com esse filtro.</small>'
+ else if(mxMode()==='cards'){
+  const groupsBM=abade?[{b:{bm:'Contas',nome:''},list:cols}]:bmBlocks.map(({b})=>({b,list:cols.filter(a=>bmOf(a.conta).bm===b.bm)}))
+  body='<div class="mxcards">'+groupsBM.map(({b,list})=>{
+   const t=cellOf(used.filter(x=>list.some(a=>a.conta===x.conta)))
+   return `<div class="mxbm"><div class="row"><b>${esc(b.bm)}${b.nome?' · '+esc(b.nome):''}</b><b class="${tone(t?.lucro)}">${money(t?.lucro)}</b></div><small>${fmt(t?.vendas)} vendas · gasto ${money(t?.gasto)} · ROI ${roi(t?.roi)}</small>`+list.map(a=>{
+    const j=cols.indexOf(a),ct=colTot[j]
+    const lv=rows.map(r=>[r,r.cells[j]]).filter(([r,v])=>v&&(v.gasto>0||v.vendas>0||!mxSpend()))
+    return `<details class="item compact"><summary style="list-style:none"><div class="row"><span>▸ <b>${esc(String(a.conta).replace(/^GM /,''))}</b></span><b class="${tone(ct?.lucro)}">${money(ct?.lucro)}</b></div><small>${fmt(ct?.vendas)} vendas · gasto ${money(ct?.gasto)}</small></summary>`+
+     (lv.length?lv.map(([r,v])=>`<div class="row item" title="${tip(r.name,v)}"><span>${esc(r.name)} <small>${fmt(v.vendas)} v · ${v.states.join(' · ')}</small></span><b class="${tone(v.lucro)}">${money(v.lucro)}</b></div>`).join(''):'<small>Sem levas.</small>')+'</details>'
+   }).join('')+'</div>'
+  }).join('')+'</div>'
+ }else{
+  const two=!abade
+  const head=two?`<tr><th rowspan="2">Leva</th>${bmBlocks.map(({b,n})=>`<th colspan="${n}" class="bmh" title="${esc(b.nome)}">${esc(b.bm)}<small>${esc(b.nome)}</small></th>`).join('')}<th rowspan="2" class="tot">Total</th></tr><tr class="h2">${cols.map(a=>`<th class="${bmBlocks.some(x=>x.b.bm===bmOf(a.conta).bm&&cols.find(y=>bmOf(y.conta).bm===x.b.bm)===a)?'bmstart':''}">${label(a)}</th>`).join('')}</tr>`
+   :`<tr><th>Leva</th>${cols.map(a=>`<th>${label(a)}</th>`).join('')}<th class="tot">Total</th></tr>`
+  const start=a=>!abade&&cols.find(y=>bmOf(y.conta).bm===bmOf(a.conta).bm)===a?' bmstart':''
+  body=`<div class="t matrix"><table><thead>${head}</thead><tbody>`+rows.map(r=>`<tr class="${r.warm?'warm':''}"><td>${esc(r.name)}</td>${r.cells.map((v,j)=>cell(v,r.name+' · '+cols[j].conta).replace('<td class="','<td class="'+start(cols[j])+' ')).join('')}${cell(r.tot,r.name+' · total','tot')}</tr>`).join('')+
+   `</tbody><tfoot><tr><td>Total</td>${colTot.map((v,j)=>cell(v,cols[j].conta+' · total','tot').replace('<td class="','<td class="'+start(cols[j])+' ')).join('')}${cell(grand,'Total geral','tot')}</tr></tfoot></table></div>`
+ }
+ return box('Lucro por leva × conta',count+ctl+body)
 }
 function accountRows(rows){
  return rows.map(r=>{
