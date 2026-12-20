@@ -5,12 +5,12 @@
     "imposto": 0,
     "taxas": 0,
     "pendentes": 53,
-    "fat": 3627.12,
-    "lucro": 2067.64,
+    "fat": 3679.9,
+    "lucro": 2120.42,
     "roi": null,
     "upsell": {
-      "vendas": 35,
-      "fat": 2067.64
+      "vendas": 36,
+      "fat": 2120.42
     }
   },
   "contas": [
@@ -59,16 +59,16 @@
       "status": "Conta do David",
       "status_utmify": null,
       "gasto": 0,
-      "vendas": 18,
+      "vendas": 19,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 24,
-      "fat": 1306.97,
-      "lucro": 712.36,
+      "fat": 1393.72,
+      "lucro": 765.14,
       "roi": null,
       "upsell": {
-        "vendas": 12,
-        "fat": 712.36
+        "vendas": 13,
+        "fat": 765.14
       }
     },
     {
@@ -78,11 +78,11 @@
       "status": "Conta do David",
       "status_utmify": null,
       "gasto": 0,
-      "vendas": 15,
+      "vendas": 14,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 14,
-      "fat": 739.64,
+      "fat": 705.67,
       "lucro": 263.91,
       "roi": null,
       "upsell": {
@@ -431,16 +431,16 @@
       "resultado": null,
       "quantidade": 1,
       "gasto": 0,
-      "vendas": 2,
+      "vendas": 3,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
-      "fat": 120.73,
-      "lucro": 52.78,
+      "fat": 207.48,
+      "lucro": 105.56,
       "roi": null,
       "upsell": {
-        "vendas": 1,
-        "fat": 52.78
+        "vendas": 2,
+        "fat": 105.56
       }
     },
     {
@@ -502,11 +502,11 @@
       "resultado": null,
       "quantidade": 1,
       "gasto": 0,
-      "vendas": 3,
+      "vendas": 2,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
-      "fat": 154.69,
+      "fat": 120.72,
       "lucro": 52.78,
       "roi": null,
       "upsell": {
@@ -769,13 +769,17 @@
       "id": "David - CA3 - LEVA 12 - CBO Worldwide - 17/12/2026|CTV10 - 16/12/2026 — Cópia",
       "status": null,
       "gasto": 0,
-      "vendas": 1,
+      "vendas": 2,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
-      "fat": 33.98,
-      "lucro": 0,
-      "roi": null
+      "fat": 120.73,
+      "lucro": 52.78,
+      "roi": null,
+      "upsell": {
+        "vendas": 1,
+        "fat": 52.78
+      }
     },
     {
       "nome": "CTV10 - 16/12/2026 — Cópia",
@@ -1017,11 +1021,11 @@
       "id": "David - Teste 01 - 1 - LEVA 11 - CBO Worldwide - 17/12/2026|CTV12 - 16/12/2026 — Cópia",
       "status": null,
       "gasto": 0,
-      "vendas": 2,
+      "vendas": 1,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
-      "fat": 67.94,
+      "fat": 33.97,
       "lucro": 0,
       "roi": null
     },
@@ -1147,8 +1151,8 @@
       "fat": 52.79
     },
     "15": {
-      "vendas": 2,
-      "fat": 114.97
+      "vendas": 3,
+      "fat": 167.75
     },
     "09": {
       "vendas": 1,
@@ -1187,10 +1191,10 @@
       "fat": 167.74
     }
   },
-  "atualizado_em": "2026-12-20T18:40:25.191Z",
+  "atualizado_em": "2026-12-20T18:50:27.352Z",
   "fontes": {
-    "conta": "2026-12-20T18:40:25.191Z",
-    "campanha": "2026-12-20T18:40:25.191Z",
-    "anuncio": "2026-12-20T18:40:25.191Z"
+    "conta": "2026-12-20T18:50:27.352Z",
+    "campanha": "2026-12-20T18:50:27.352Z",
+    "anuncio": "2026-12-20T18:50:27.352Z"
   }
 }
