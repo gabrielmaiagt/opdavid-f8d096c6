@@ -65,7 +65,7 @@ body.sheet{overflow:hidden}
 @keyframes rise{from{transform:translateY(110%)}to{transform:translateY(0)}}
 </style>
 <main><header><div class="brand"><img alt="" src="icon-192.png"><div>Chat Radar<small><span id="fresh"></span></small></div></div>
-<div class="manager" role="group" aria-label="Gestor"><button onclick="choose(0)">Maia</button><button onclick="choose(1)">Abade</button></div><nav><button onclick="view(0)">Resumo</button><button onclick="view(1)">Completo</button></nav><span class="tag">US$ · UTMify</span></header>
+<div class="manager" role="group" aria-label="Gestor"><button onclick="choose(0)">Maia</button><button onclick="choose(1)">Abade</button><button onclick="choose(2)">David</button></div><nav><button onclick="view(0)">Resumo</button><button onclick="view(1)">Completo</button></nav><span class="tag">US$ · UTMify</span></header>
 <div class="manager types" role="group" aria-label="Tipo de campanha"><button>Tudo</button><button>Venda</button><button>Aquecimento</button></div>
 <div class="manager ups" role="group" aria-label="Upsell recuperado"><button>Com upsell</button><button>Sem upsell</button></div>
 <div class="periods" role="tablist" aria-label="Período"><button type="button" role="tab" data-act="kind" data-k="hoje">Hoje</button><button type="button" role="tab" data-act="kind" data-k="ontem">Ontem</button><button type="button" role="tab" data-act="kind" data-k="7">7 dias</button><button type="button" role="tab" data-act="kind" data-k="30">30 dias</button><button type="button" role="tab" data-act="kind" data-k="mes">Mês</button></div>
@@ -74,10 +74,10 @@ body.sheet{overflow:hidden}
 <div id="panel"></div>
 </main>
 <script>
-let dashboards=[{},{}]; const $=s=>document.querySelector(s)
-let days={},dates=[],i=-1,full=0,abade=false
+let dashboards=[{},{},{}]; const $=s=>document.querySelector(s)
+let days={},dates=[],i=-1,full=0,abade=false,david=false,gestor=0
 function choose(n){
- abade=n===1
+ gestor=n;abade=n!==0;david=n===2
  days=filteredDays(dashboards[n])
  dates=Object.keys(days)
  if(nav.kind==='day'&&nav.date&&!dates.includes(nav.date))nav.date=dates.at(-1)||null
@@ -96,7 +96,7 @@ const esc=s=>String(s??'—').replaceAll('&','&amp;').replaceAll('<','&lt;').rep
 const fmt=n=>n==null?'—':n.toLocaleString('pt-BR',{maximumFractionDigits:2})
 const money=n=>n==null?'—':'$'+fmt(n), tone=n=>n>0?'positive':n<0?'negative':''
 const roi=n=>n==null?'—':fmt(n)+'×'
-const labels={vendas_base:'Venda principal',up_v:'Upsell',cpa:'CPA',ticket:'Ticket médio',imposto:'Imposto',campanha:'Campanha',gasto:'Gasto',fat:'Faturamento',vendas:'Vendas',lucro:'Lucro',roi:'ROI',conta:'Conta',estrutura:'Estrutura',leva:'Leva',status:'Situação',nome:'Anúncio',resultado:'Resultado',limite:'Limite diário',moeda:'Moeda',detalhe:'Detalhe',quantidade:'Qtd.',total:'Total'}
+const labels={vendas_base:'Venda principal',up_v:'Upsell',cpa:'CPA',ticket:'Ticket médio',imposto:'Imposto',campanha:'Campanha',gasto:'Gasto',fat:'Faturamento',vendas:'Vendas',lucro:'Lucro',pendentes:'Pendentes',roi:'ROI',conta:'Conta',estrutura:'Estrutura',leva:'Leva',status:'Situação',nome:'Anúncio',resultado:'Resultado',limite:'Limite diário',moeda:'Moeda',detalhe:'Detalhe',quantidade:'Qtd.',total:'Total'}
 const val=(r,k)=>['gasto','fat','lucro','imposto','cpa','ticket'].includes(k)?money(r[k]):k==='roi'?roi(r[k]):esc(r[k])
 const box=(title,body)=>`<section><h2>${title}</h2>${body||'<small>Sem registros.</small>'}</section>`
 function table(rows,fields){
@@ -209,12 +209,12 @@ function calendarHTML(picked){
  const count=new Date(Date.UTC(y,m,0)).getUTCDate()
  for(let n=1;n<=count;n++)cells.push(calMonth+'-'+String(n).padStart(2,'0'))
  while(cells.length%7)cells.push(addDays(cells.at(-1),1))
- const vals=cells.map(d=>days[d]?.resumo?.lucro).filter(n=>typeof n==='number'&&n)
+ const vals=cells.map(d=>days[d]?.resumo?.[david?'fat':'lucro']).filter(n=>typeof n==='number'&&n)
  const max=Math.max(1,...vals.map(n=>Math.abs(n)))
  const dow='seg ter qua qui sex sáb dom'.split(' ').map(x=>`<div class="dow">${x}</div>`).join('')
  const meses=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro']
  const btns=cells.map(d=>{
-  const inMonth=d.slice(0,7)===calMonth, lucro=days[d]?.resumo?.lucro
+  const inMonth=d.slice(0,7)===calMonth, lucro=days[d]?.resumo?.[david?'fat':'lucro']
   const cls=[inMonth?'':'out',lucro>0?'pos':'',lucro<0?'neg':'',d===picked?'picked':'',d===today?'is-today':'',!single&&inMonth&&d>=start&&d<=end?'in':''].filter(Boolean).join(' ')
   let style=''
   if(inMonth&&lucro){
@@ -232,7 +232,7 @@ function paintNav(bounds){
   b.classList.toggle('selected',on); b.setAttribute('aria-selected',on?'true':'false')
  })
  $('.chips').innerHTML=stripDays().map(t=>{
-  const lucro=days[t]?.resumo?.lucro, on=single&&t===start, inside=!single&&t>=start&&t<=end
+  const lucro=days[t]?.resumo?.[david?'fat':'lucro'], on=single&&t===start, inside=!single&&t>=start&&t<=end
   return `<button type="button" data-act="day" data-d="${t}" class="${on?'selected':''}${inside?' in':''}" aria-pressed="${on}" aria-label="${t===today?'Hoje, ':''}${short(t)}, lucro ${lucro==null?'sem dados':tiny(lucro)}"><span class="${t===today?'today':''}">${t===today?'Hoje':short(t)}</span><span class="${lucro==null?'':tone(lucro)}">${lucro==null?'—':tiny(lucro)}</span></button>`
  }).join('')
  const sel=$('.chips .selected')||$('.chips button:last-child')
@@ -280,9 +280,9 @@ function render(){
  const date=single?start:last.date
  const {resumo:s,campanhas:c,contas:a,anuncios:ads,reprovados:r,subidas:u}=d
  const spanDates=bag.map(x=>x.date)
- const metrics=['lucro','fat','gasto','imposto','vendas','roi','cpa','ticket'].map(k=>{
+ const metrics=(david?['vendas','pendentes','fat','ticket','up_f']:['lucro','fat','gasto','imposto','vendas','roi','cpa','ticket']).map(k=>{
  const delta=prev?.[k]!=null&&s[k]!=null?s[k]-prev[k]:null
- return `<section class="${k==='lucro'?'hero '+(s[k]<0?'loss':''):''}"><small>${k==='imposto'?'Imposto Meta':labels[k]}</small><strong class="${k==='lucro'?tone(s[k]):k==='roi'&&s[k]!=null?tone(s[k]-1):''}">${val(s,k)}</strong>${k==="gasto"&&tipo==="Tudo"?splitSpend(campRaw):""}${k==='fat'&&s.up_f?`<small class="up">inclui upsell recuperado ${money(s.up_f)} (${fmt(s.up_v)})</small>`:''}${k==='vendas'&&s.up_v?`<small class="up">${vup(s)} · inclui ${fmt(s.up_v)} upsell recuperado</small>`:''}${k==='imposto'&&s.gasto&&s.imposto!=null?`<small>${fmt(100*s.imposto/s.gasto)}% do gasto</small>`:''}${delta==null?'':`<small class="${['gasto','imposto'].includes(k)?'':tone(k==='cpa'?-delta:delta)}" title="${vsHint}">${delta>0?'▲':delta<0?'▼':'='} ${['imposto','cpa','ticket'].includes(k)?money(Math.abs(delta)):fmt(Math.abs(delta))} ${vsLabel}</small>`}</section>`
+ return `<section class="${k==='lucro'||(david&&k==='vendas')?'hero':''}"><small>${k==='imposto'?'Imposto Meta':k==='up_f'?'Upsell recuperado':labels[k]}</small><strong class="${k==='lucro'?tone(s[k]):k==='roi'&&s[k]!=null?tone(s[k]-1):''}">${k==='up_f'?money(s.up_f)+' <small>('+fmt(s.up_v)+')</small>':k==='pendentes'?fmt(s.pendentes):val(s,k)}</strong>${!david&&k==="gasto"&&tipo==="Tudo"?splitSpend(campRaw):""}${k==='fat'&&s.up_f?`<small class="up">inclui upsell recuperado ${money(s.up_f)} (${fmt(s.up_v)})</small>`:''}${k==='vendas'&&s.up_v?`<small class="up">${vup(s)} · inclui ${fmt(s.up_v)} upsell recuperado</small>`:''}${k==='imposto'&&s.gasto&&s.imposto!=null?`<small>${fmt(100*s.imposto/s.gasto)}% do gasto</small>`:''}${delta==null?'':`<small class="${['gasto','imposto'].includes(k)?'':tone(k==='cpa'?-delta:delta)}" title="${vsHint}">${delta>0?'▲':delta<0?'▼':'='} ${['imposto','cpa','ticket','fat','up_f'].includes(k)?money(Math.abs(delta)):fmt(Math.abs(delta))} ${vsLabel}</small>`}</section>`
  }).join('')
  const byBatch=groups(c,'leva'),byType=groups(c,'estrutura')
  const pending=u.filter(x=>x.estrutura&&!byType.some(t=>t.name===x.estrutura)).map(x=>`<div class="item row"><b>${esc(x.estrutura)}</b><small>${fmt(x.quantidade)} · Sem resultado</small></div>`).join('')
@@ -290,15 +290,17 @@ function render(){
  const accountList=fn=>fn(active)+(idle.length?`<details><summary>${idle.length} ${idle.length===1?'conta':'contas'} sem gasto</summary>${fn(idle)}</details>`:'')
  $('#fresh').textContent=freshness()
  const sales=' gasto imposto vendas fat lucro roi'
- const source=abade?'Abade · US$ · UTMify':d.nota||'Maia · US$ · UTMify e Meta'
+ const source=david?'David · US$ · UTMify (dash Maia), só vendas com utmCampaign contendo "david". Sem gasto: as contas são dele':abade?'Abade · US$ · UTMify':d.nota||'Maia · US$ · UTMify e Meta'
  const rejected=r.map(x=>`<div class="item">${x.quantidade!=null?`<b class="negative">${x.quantidade}${x.total!=null?' de '+fmt(x.total):''} · </b>`:''}${esc(x.detalhe||x.nome)}</div>`).join('')
  const curve=chart(single?null:spanDates)
  const summary=(single?hourly(d.horas,date):'')+'<div class="grid">'+box('Levas · lucro',ranking(byBatch,true))+box('Estruturas',ranking(byType)+pending)+'</div>'+matrix(c,accounts)+curve+
  '<div class="grid">'+box('Contas · lucro'+(!abade&&(mx.bm!=='Todas'||mx.moeda!=='Todas')?' · '+mx.bm+(mx.moeda!=='Todas'?' '+mx.moeda:''):''),accountList(accountRows))+'<div>'+(!abade?box('Reprovados',rejected):'')+box('Anúncios vencedores',table([...ads].sort((a,b)=>b.roi-a.roi).map(upTag),'nome conta leva vendas roi gasto fat'))+'</div></div>'+(!abade?box('O que subiu e mudou',timeline(d.eventos,u)):'')
+ const dsales=' vendas pendentes fat ticket'
+ const dview=()=>(single?hourly(d.horas,date):curve)+'<div class="grid">'+box('Levas · vendas',table(byBatch.map(g=>({...totals(c.filter(x=>(x.leva??'—')===g.name)),leva:g.name})).sort((a,b)=>b.fat-a.fat),'leva'+dsales))+box('Contas · vendas',table([...a].sort((x,y)=>y.fat-x.fat),'conta'+dsales))+'</div>'+box('Campanhas',table([...c].sort((x,y)=>y.fat-x.fat).map(x=>upTag(x,'campanha')),'campanha conta leva estrutura'+dsales))+box('Anúncios com venda',table([...ads].sort((x,y)=>y.fat-x.fat).map(upTag),'nome conta leva'+dsales))
  const cover=bag.length===len?'':`<small style="font-size:13px;font-weight:450">${bag.length} de ${len} dias</small>`
  $('#panel').innerHTML=`<div class="intro row"><h1>${full?'Completo':'Resumo'} · ${rangeTitle(start,end)}${cover}</h1><details class="tax"><summary>ⓘ Fontes</summary>
- <small>${esc(source)}. O lucro já desconta o imposto da Meta. Faturamento e ROI usam a receita antes desse imposto. CPA = gasto por venda. Ticket = faturamento por venda. ${s.taxas?'Outras taxas de '+money(s.taxas)+' já descontadas.':''} ${abade?'':'US$ 1 = R$ '+fmt(5.5)+'. * Pausa pela regra estimada pelo gasto e pelas vendas.'}${single?'':' Totais do período: ROI e CPA saem da soma.'}</small></details></div><div class="grid metrics">${metrics}</div>`+
- (full?curve+box('Campanhas',table(c.map(x=>upTag({...x,status:situation(x)},'campanha')),'campanha conta leva estrutura'+sales+' resultado status'))+box('Contas',accountList(rows=>table(rows,'conta moeda limite'+sales+' status')))+box('Anúncios vencedores',table(ads.map(upTag),'nome conta leva'+sales))+(!abade?box('Reprovados',table(r,'nome conta leva quantidade total detalhe'))+box('Movimentações',table(u,'estrutura quantidade detalhe'))+(d.registro?'<section><details><summary>Registro original</summary>'+d.registro+'</details></section>':''):''):summary)
+ <small>${esc(source)}. ${david?'Ticket = faturamento por venda. Pendentes = pedidos aguardando pagamento.':'O lucro já desconta o imposto da Meta. Faturamento e ROI usam a receita antes desse imposto. CPA = gasto por venda. Ticket = faturamento por venda.'} ${s.taxas?'Outras taxas de '+money(s.taxas)+' já descontadas.':''} ${abade?'':'US$ 1 = R$ '+fmt(5.5)+'. * Pausa pela regra estimada pelo gasto e pelas vendas.'}${single||david?'':' Totais do período: ROI e CPA saem da soma.'}</small></details></div><div class="grid metrics">${metrics}</div>`+
+ (david?dview():full?curve+box('Campanhas',table(c.map(x=>upTag({...x,status:situation(x)},'campanha')),'campanha conta leva estrutura'+sales+' resultado status'))+box('Contas',accountList(rows=>table(rows,'conta moeda limite'+sales+' status')))+box('Anúncios vencedores',table(ads.map(upTag),'nome conta leva'+sales))+(!abade?box('Reprovados',table(r,'nome conta leva quantidade total detalhe'))+box('Movimentações',table(u,'estrutura quantidade detalhe'))+(d.registro?'<section><details><summary>Registro original</summary>'+d.registro+'</details></section>':''):''):summary)
  document.querySelectorAll('.plot canvas').forEach(el=>observer.observe(el))
 }
 setInterval(()=>{$('#fresh').textContent=freshness()},60000)
@@ -347,14 +349,14 @@ document.addEventListener('keydown',e=>{
  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault(); move(e.key==='ArrowLeft'?-1:1)}
 })
 let saved=0
-try{if(localStorage.getItem('radar.manager')==='1')saved=1}catch{}
+try{saved=[0,1,2].find(n=>localStorage.getItem('radar.manager')===String(n))??0}catch{}
 const get=p=>fetch('data/'+p+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)
 let stamp=''
 async function load(){
  const index=await get('index.json')
  if(!index){if(!stamp)$('#panel').textContent='Não consegui carregar os dados';return}
  const events=await get('eventos.json')||{}
- const out=await Promise.all(['maia','abade'].map(async g=>{
+ const out=await Promise.all(['maia','abade','david'].map(async g=>{
   const days={}
   await Promise.all((index[g]||[]).map(async date=>{
    const [d,h]=await Promise.all([get(g+'/'+date+'.json'),get(g+'/horas/'+date+'.json')])
@@ -372,7 +374,7 @@ async function load(){
  if(next===stamp)return
  const first=!stamp
  stamp=next;dashboards=out
- choose(first?saved:abade?1:0)
+ choose(first?saved:gestor)
 }
 load()
 setInterval(load,120000)
