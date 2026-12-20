@@ -421,8 +421,9 @@ function splitSpend(rows){
 function mostrarPadroes(a){
  const root=document.getElementById('padroes')
  if(!root||!a.dias.length)return
+ window.historyHours=a
  const options=[...Object.keys(a.gestores),...a.cortes.map(x=>[x.gestor,x.tipo,x.nome].join(' · '))]
- const old=root.querySelector('select')?.value
+ const old=root.dataset.owner==gestor?root.querySelector('select')?.value:['Maia','Abade','David'][gestor];root.dataset.owner=gestor
  root.innerHTML=`<style>
  #padroes{margin:24px 0 80px;padding:16px;background:#101f30;border-radius:16px;font-size:14px}
  #padroes select{max-width:100%;background:#172e43;color:white;border-radius:8px;padding:9px}
@@ -431,11 +432,11 @@ function mostrarPadroes(a){
  #padroes table{width:100%;font-variant-numeric:tabular-nums}
  </style><h2>Análise de horários e padrões</h2>
  <p>SPY · Histórico completo em Brasília · ${a.dias.length} dias desde ${a.dias[0]} · Hoje parcial</p>
- <strong style="color:#62ffc6">${a.resumo}</strong>
- <p>Maior ROI em 3 horas consecutivas com pelo menos 5 fronts. Gasto estimado pela variação dos acumulados, incluindo aquecimento. ROI e CPA usam só períodos com gasto informado de Maia e Abade. David entra no volume.</p>
- <select aria-label="Gestor ou corte histórico"></select><div class="serie"></div>
+ <div id="nowHours"></div><details><summary>Panorama geral · todos</summary><strong style="color:#62ffc6">${a.resumo}</strong>
+ <p>Maior ROI em 3 horas consecutivas com pelo menos 5 fronts. Gasto estimado pela variação dos acumulados, incluindo aquecimento. ROI e CPA usam só períodos com gasto informado de Maia e Abade. David entra no volume.</p></details>
+ <select aria-label="Gestor ou corte histórico"></select><details><summary>Ver 24 horas</summary><div class="serie"></div>
  <p>Média diária e participação em fronts. Taxa = upsells por 100 fronts. Ticket = receita líquida por front, incluindo upsells. Cada pedido conta na hora do pedido pago. Valores em US$.</p>
- <h3>Fronts por dia da semana e hora · Total</h3><div class="mapa" style="overflow:auto"></div>${leituraHoraria(a)}`
+ </details><details class="week"><summary>Fronts por dia e hora · Total</summary><div class="mapa" style="overflow:auto"></div></details><details><summary>Plano e metodologia · todos</summary>${leituraHoraria(a)}</details>`
  const sel=root.querySelector('select')
  options.forEach(label=>sel.add(new Option(label,label)))
  if(options.includes(old))sel.value=old
@@ -443,6 +444,14 @@ function mostrarPadroes(a){
  const fmt=x=>x==null?'—':x.toLocaleString('pt-BR',{maximumFractionDigits:2})
  sel.onchange=()=>{
   const series=a.gestores[sel.value]||a.cortes[sel.selectedIndex-4].horas
+  const h=Number(new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',hourCycle:'h23'}).format(new Date()))
+  const hours=[h,(h+1)%24,(h+2)%24]
+  const tip=x=>x.roi==null||x.frontCoberto<5?'Segurar':x.roi>=2?'Escalar':x.roi<1?'Cortar':'Segurar'
+  root.querySelector('.week').hidden=a.dias.length<7||!a.semana.flat().some(Boolean)
+  $('#nowHours').innerHTML='<h3>Agora e próximas horas · BRT</h3><div style="overflow:auto">'+table(['Histórico',...hours.map(n=>n+'h')],[sel.value,...['Maia','Abade','David'].filter(n=>n!==sel.value)].map(n=>'<tr><th>'+esc(n)+'</th>'+hours.map(i=>{
+    const x=(n===sel.value?series:a.gestores[n])[i]
+    return '<td class="'+heatROI(x.roi)+'">'+tip(x)+'<br>'+roi(x.roi)+' · '+x.front+' vendas</td>'
+  }).join('')+'</tr>'))+'</div><small>Primeira linha = seleção. Segurar sem gasto ou com menos de 5 vendas cobertas. Cortar abaixo de 1×, testar escala a partir de 2×. Confirme o resultado atual.</small>'
   const paid=series.some(x=>x.gasto!=null)
   const headers=['Hora','Front','Upsell','Taxa %','Ticket','Média','% do dia','Receita']
   if(paid)headers.push('Gasto','ROI ×','CPA')
@@ -508,4 +517,100 @@ function leituraHoraria(a){
  <p>Como referência pra teste, segure com menos de cinco fronts com gasto na hora. A partir daí, compare o retorno com a meta e confirme o padrão em dias completos antes de mexer. Cada linha cobre até a próxima hora.</p>
  ${t.map(r=>`<p><b>${hora(r.hora)} · ${acao(r)}</b><br>${nomes.map(g=>g+' '+a.gestores[g][r.hora].front).join(', ')} (fronts). Retorno de mídia — ${roi(r)} com ${r.frontCoberto||0} fronts cobertos. Na oferta toda, ${venda(r)}.</p>`).join('')}
  </article>`
+}
+
+const heatROI=v=>v==null?'':v>=2?'positive':v>=1.5?'amber':'negative'
+let billingRows=[]
+function paintBilling(){
+ const el=document.getElementById('billing')
+ if(!el)return
+ const bad=billingRows.filter(x=>x.status!==1)
+ el.innerHTML=!billingRows.length?'Vigia sem leitura':!bad.length?'Todos os cartões sem alerta de cobrança no vigia':bad.map(x=>'<div class="item"><a target="_blank" rel="noopener" href="https://business.facebook.com/billing_hub/payment_activity?asset_id='+encodeURIComponent(x.id)+'">'+esc(x.name||x.id)+' · '+({2:'Desativada',3:'Pagamento pendente'}[x.status]||'Conferir status')+' ↗</a></div>').join('')
+}
+const choices={}
+function explorer(el,rows,ad,isToday){
+ const key=ad?'nome':'campanha', pref=choices[gestor+key]??={}
+ const tools=document.createElement('div'),body=document.createElement('div')
+ tools.className='tools'
+ el.append(tools,body)
+ function select(k,opts){
+  const s=document.createElement('select')
+  s.ariaLabel=labels[k]||k
+  for(const [value,label] of opts)s.add(new Option(label,value))
+  if(opts.some(o=>o[0]===pref[k]))s.value=pref[k]
+  pref[k]=s.value
+  s.onchange=()=>{pref[k]=s.value;draw()}
+  tools.append(s)
+ }
+ select('Ordenar',(david?['vendas','fat']:['lucro','roi','vendas','fat','gasto']).map(k=>[k,labels[k]]))
+ select('Ordem',[['desc','Maior ↓'],['asc','Menor ↑']])
+ const filters=ad?['conta','leva']:['conta','leva','estrutura','status']
+ const list=rows.map(r=>({...r,status:situation(r).replace(/ pela regra.*/,'')}))
+ for(const k of filters)select(k,[['',labels[k]],...[...new Set(list.map(r=>r[k]).filter(Boolean))].sort().map(v=>[String(v),v])])
+ function draw(){
+  const k=pref.Ordenar
+  const selected=list.filter(r=>filters.every(f=>!pref[f]||String(r[f])===pref[f])).sort((a,b)=>(pref.Ordem==='desc'?1:-1)*(b[k]-a[k]))
+  const warm=r=>!ad&&(r.tipo==='Aquecimento'||/engajamento|aquecimento/i.test(r.campanha))
+  const main=selected.filter(r=>!warm(r))
+  const grid=rs=>table(rs.map(x=>upTag(x,key)),key+(david?' vendas fat ticket pendentes':' roi vendas lucro gasto fat conta leva estrutura status imposto resultado'))
+  const lost=main.filter(r=>r.status==='Ativa'&&r.gasto>0&&r.vendas===0)
+  body.innerHTML=(!ad&&isToday&&!david?'<details><summary class="negative">Ativas sem vender · '+lost.length+' · '+money(lost.reduce((a,x)=>a+x.gasto,0))+'</summary>'+grid(lost)+'</details>':'')+grid(main)+(!selected.length?'<small>Sem resultados</small>':'')
+  for(const [name,rs] of Map.groupBy(selected.filter(warm),x=>x.conta))
+   body.insertAdjacentHTML('beforeend','<details><summary>Aquecimento · '+esc(name)+' · '+rs.length+' · '+money(rs.reduce((a,x)=>a+x.gasto,0))+'</summary>'+grid(rs)+'</details>')
+  if(!abade){
+   const traffic=main.flatMap(r=>{
+    if(!r.insights?.length||r.insights.some(x=>!x)||new Set(r.insights.map(x=>x.currency)).size!==1)return []
+    const sum=k=>r.insights.reduce((n,x)=>n+x[k],0),cost=sum('cost'),im=sum('im'),click=sum('click'),ic=sum('ic')
+    return [{[key]:r[key],moeda:r.insights[0].currency,cpm:im?fmt(cost*1000/im):'—',cpc:click?fmt(cost/click):'—',ctr:im?fmt(click*100/im)+'%':'—',ic,cpi:ic?fmt(cost/ic):'—'}]
+   })
+   Object.assign(labels,{cpm:'CPM',cpc:'CPC',ctr:'CTR',ic:'IC',cpi:'Custo/IC'})
+   body.insertAdjacentHTML('beforeend','<details><summary>Meta · Tráfego de link e checkout · '+traffic.length+'/'+main.length+'</summary><small>Dia da conta · moeda original · apenas linhas com cobertura</small>'+table(traffic,key+' moeda cpm cpc ctr ic cpi')+'</details>')
+  }
+ }
+ draw()
+}
+function organize(d,isToday){
+ const panel=$('#panel'),top=panel.querySelector('.metrics')
+ $('#filters summary').textContent=[['Maia','Abade','David'][gestor],tipo,upsell,full?'Completo':'Resumo'].filter(Boolean).join(' · ')+' ▾'
+ if(window.historyHours)mostrarPadroes(window.historyHours)
+ const links=[]
+ function area(id,title,match){
+  let el=[...panel.querySelectorAll('section')].find(s=>match.test(s.querySelector('h2')?.textContent||''))
+  if(!el){el=document.createElement('section');top.after(el);el.innerHTML='<h2>'+title+'</h2>'}
+  el.id=id;el.classList.add('inspect')
+  links.push([id,title])
+  return el
+ }
+ for(const ad of [false,true]){
+  const el=area(ad?'ads':'camps',ad?'Anúncios':'Campanhas',ad?/^Anúncios (vencedores|com venda)/:/^Campanhas$/)
+  el.replaceChildren(el.querySelector('h2'))
+  if(ad&&el.parentElement===panel)$('#camps').after(el)
+  explorer(el,ad?d.anuncios:d.campanhas,ad,isToday)
+ }
+ const acc=area('accounts','Contas',/^Contas/)
+ if(!abade){acc.querySelector('h2').insertAdjacentHTML('afterend','<div id="billing"></div>');paintBilling()}
+ if(!panel.querySelector('h2')||![...panel.querySelectorAll('h2')].some(x=>/^Levas/.test(x.textContent)))panel.insertAdjacentHTML('beforeend',box('Levas',ranking(groups(d.campanhas,'leva'),true)))
+ area('batches','Levas',/^Levas/)
+ if(!david)area('spend','Gasto',/^Gasto$/).insertAdjacentHTML('beforeend',splitSpend(d.campanhas)+table(d.contas,'conta gasto imposto'))
+ if(!abade){
+  const log=area('changes','Otimizações',/^O que subiu/)
+  log.innerHTML='<h2>O que subiu e mudou</h2>'+actionLog(d.eventos)+'<details><summary>Subidas do dia · '+d.subidas.length+'</summary>'+table(d.subidas,'estrutura quantidade detalhe')+'</details>'
+  if(full)log.insertAdjacentHTML('beforeend','<details><summary>O que aprendemos</summary>'+renderLessons(lessons)+'</details>')
+ }
+ links.push(['padroes','Horários'])
+ top.after(Object.assign(document.createElement('div'),{className:'jump',innerHTML:links.map(([id,t])=>'<a href="#'+id+'">'+t+'</a>').join('')}))
+}
+function actionLog(events){
+ const results=events.filter(x=>/^Otimização \(resultado\)/i.test(x[1]))
+ const score=xs=>'<b class="positive">'+xs.filter(x=>x[2]==='ajudou').length+' ajudaram</b> · <b class="negative">'+xs.filter(x=>x[2]==='piorou').length+' pioraram</b>'
+ const line=([t,e,s])=>{
+  const [what,why]=e.split('|')[0].split(/por quê:/i)
+  return '<details class="log"><summary><b class="'+(s==='ajudou'?'positive':s==='piorou'?'negative':'amber')+'">'+esc(s||t)+'</b> · '+esc(what.slice(0,84))+(why?' · '+esc(why.slice(0,55)):'')+'</summary>'+esc(t+' '+e.replace(/campanha antes:/ig,'Campanha no dia até a ação:').replace(/ROI geral do dia antes:/ig,'ROI de todas as campanhas no mesmo dia até a ação:'))+'</details>'
+ }
+ const scale=events.filter(([,e])=>/^Otimização:/i.test(e)&&(/escala|duplic/i.test(e.split('|')[0])||((m)=>m&&+m[2]>+m[1])(e.match(/US\$ (\d+) → US\$ (\d+)/))))
+ let html=score(results)+'<details class="log"><summary>Experimentos de escala · '+scale.length+'</summary>'
+ for(const [k,xs] of Map.groupBy(scale,x=>/duplic/i.test(x[1].split('|')[0])?'Duplicação':'Orçamento'))html+=k+' · '+score(xs)+xs.map(line).join('')
+ html+='</details>'
+ for(const [t,xs] of Map.groupBy([...events].reverse(),x=>x[0].slice(0,-3)))html+='<details class="log"><summary>'+esc(t)+'h · '+xs.length+' registros</summary>'+xs.map(line).join('')+'</details>'
+ return html
 }
