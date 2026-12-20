@@ -75,6 +75,43 @@ body.sheet{overflow:hidden}
 <div class="periods" role="tablist" aria-label="Período"><button type="button" role="tab" data-act="kind" data-k="hoje">Hoje</button><button type="button" role="tab" data-act="kind" data-k="ontem">Ontem</button><button type="button" role="tab" data-act="kind" data-k="7">7 dias</button><button type="button" role="tab" data-act="kind" data-k="30">30 dias</button><button type="button" role="tab" data-act="kind" data-k="mes">Mês</button></div>
 <div class="navdays"><div class="rail"><button type="button" class="arrow" data-act="move" data-n="-1" aria-label="Dia anterior">‹</button><div class="chips"></div><button type="button" class="arrow" data-act="move" data-n="1" aria-label="Próximo dia">›</button><button type="button" class="arrow calbtn" data-act="cal" aria-label="Calendário" aria-expanded="false">📅</button></div>
 <div class="calback" data-act="back" hidden></div><div class="calpop" role="dialog" aria-modal="true" aria-label="Calendário" hidden></div></div>
+<section style="margin:12px 0">
+<button id="notifyOn">Ativar notificações</button>
+<span id="notifyInfo" role="status"></span>
+<div id="notifyPair" hidden>Copie a inscrição privada e transfira pro Mac por área de transferência universal. Não compartilhe.
+<textarea readonly style="width:100%" aria-label="Inscrição privada"></textarea>
+<button>Copiar inscrição</button></div>
+</section>
+<script>
+(()=>{
+ const on=document.querySelector('#notifyOn'), info=document.querySelector('#notifyInfo'),
+ pair=document.querySelector('#notifyPair'), field=pair.querySelector('textarea')
+ if(!('serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window)){
+  on.disabled=true
+  info.textContent='No iPhone, abra pela Tela de Início (iOS 16.4+).'
+  return
+ }
+ navigator.serviceWorker.register('./sw.js').catch(()=>info.textContent='Falha ao registrar. Reabra o painel.')
+ on.onclick=async()=>{
+  try{
+   if(await Notification.requestPermission()!=='granted'){
+    info.textContent='Libere as notificações nos ajustes do aparelho.'
+    return
+   }
+   const pm=(await navigator.serviceWorker.ready).pushManager
+   const sub=await pm.getSubscription()||await pm.subscribe({userVisibleOnly:true,applicationServerKey:'BHFK5wWLGPxxjsNoQW-8CP2IMQwFEEkw2RfTrlODM0-j7vussSiOosP4WV4yXdA80D0DxkeDSz6LIab3ArkrpVU'})
+   field.value=JSON.stringify(sub)
+   pair.hidden=false
+   info.textContent='Falta vincular ao Mac.'
+  }catch{info.textContent='Falha na ativação. Confira as permissões e reabra o app.'}
+ }
+ pair.querySelector('button').onclick=async()=>{
+  field.select()
+  try{await navigator.clipboard.writeText(field.value);info.textContent='Copiado. Conclua no Mac.'}
+  catch{info.textContent='Selecione e copie manualmente.'}
+ }
+})()
+</script>
 <div id="panel"></div>
 <section id="padroes"></section>
 </main>
