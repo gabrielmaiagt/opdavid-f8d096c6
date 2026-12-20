@@ -72,6 +72,7 @@ body.sheet{overflow:hidden}
 <div class="navdays"><div class="rail"><button type="button" class="arrow" data-act="move" data-n="-1" aria-label="Dia anterior">‹</button><div class="chips"></div><button type="button" class="arrow" data-act="move" data-n="1" aria-label="Próximo dia">›</button><button type="button" class="arrow calbtn" data-act="cal" aria-label="Calendário" aria-expanded="false">📅</button></div>
 <div class="calback" data-act="back" hidden></div><div class="calpop" role="dialog" aria-modal="true" aria-label="Calendário" hidden></div></div>
 <div id="panel"></div>
+<section id="padroes"></section>
 </main>
 <script>
 let dashboards=[{},{},{}]; const $=s=>document.querySelector(s)
@@ -353,6 +354,7 @@ try{saved=[0,1,2].find(n=>localStorage.getItem('radar.manager')===String(n))??0}
 const get=p=>fetch('data/'+p+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)
 let stamp=''
 async function load(){
+ get("analise-horarios.json").then(a=>a&&mostrarPadroes(a))
  const index=await get('index.json')
  if(!index){if(!stamp)$('#panel').textContent='Não consegui carregar os dados';return}
  const events=await get('eventos.json')||{}

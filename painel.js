@@ -414,3 +414,42 @@ function splitSpend(rows){
  const bar=sale+warm?`<div class="split"><div style="width:${100*sale/(sale+warm)}%"></div></div>`:''
  return bar+`<small class="parts"><span style="color:#62ffc6">Venda ${money(sale)}</span> · <span style="color:#ffb677">Aquecimento ${money(warm)}</span></small>`
 }
+
+function mostrarPadroes(a){
+ const root=document.getElementById('padroes')
+ if(!root||!a.dias.length)return
+ const options=[...Object.keys(a.gestores),...a.cortes.map(x=>[x.gestor,x.tipo,x.nome].join(' · '))]
+ const old=root.querySelector('select')?.value
+ root.innerHTML=`<style>
+ #padroes{margin:24px 0 80px;padding:16px;background:#101f30;border-radius:16px;font-size:14px}
+ #padroes select{max-width:100%;background:#172e43;color:white;border-radius:8px;padding:9px}
+ #padroes p{line-height:1.5;color:#bacada}
+ #padroes td,#padroes th{padding:8px;white-space:nowrap;text-align:right}
+ #padroes table{width:100%;font-variant-numeric:tabular-nums}
+ </style><h2>Análise de horários e padrões</h2>
+ <p>SPY · Histórico completo em Brasília · ${a.dias.length} dias desde ${a.dias[0]} · Hoje parcial</p>
+ <strong style="color:#62ffc6">${a.resumo}</strong>
+ <p>Maior ROI em 3 horas consecutivas com pelo menos 5 fronts. Gasto estimado pela variação dos acumulados, incluindo aquecimento. ROI e CPA usam só períodos com gasto informado de Maia e Abade. David entra no volume.</p>
+ <select aria-label="Gestor ou corte histórico"></select><div class="serie"></div>
+ <p>Média diária e participação em fronts. Taxa = upsells por 100 fronts. Ticket = receita líquida por front, incluindo upsells. Cada pedido conta na hora do pagamento. Valores em R$.</p>
+ <h3>Fronts por dia da semana e hora · Total</h3><div class="mapa" style="overflow:auto"></div>`
+ const sel=root.querySelector('select')
+ options.forEach(label=>sel.add(new Option(label,label)))
+ if(options.includes(old))sel.value=old
+ const table=(headers,rows)=>'<table><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table>'
+ const fmt=x=>x==null?'—':x.toLocaleString('pt-BR',{maximumFractionDigits:2})
+ sel.onchange=()=>{
+  const series=a.gestores[sel.value]||a.cortes[sel.selectedIndex-4].horas
+  const paid=series.some(x=>x.gasto!=null)
+  const headers=['Hora','Front','Upsell','Taxa %','Ticket','Média','% do dia','Receita']
+  if(paid)headers.push('Gasto','ROI ×','CPA')
+  root.querySelector('.serie').innerHTML='<div style="overflow:auto;margin-top:12px">'+table(headers,series.map(x=>{
+   const row=[x.front,x.upsell,x.taxa,x.ticket,x.media,x.percentual,x.receita]
+   if(paid)row.push(x.gasto,x.roi,x.cpa)
+   return `<tr><th style="color:${x.sinal==='Pico'?'#62ffc6':x.sinal?'#ffb677':'inherit'}">${x.hora}h ${x.sinal||''}</th>${row.map(v=>'<td>'+fmt(v)+'</td>').join('')}</tr>`
+  }))+'</div>'
+ }
+ sel.onchange()
+ const max=Math.max(1,...a.semana.flat())
+ root.querySelector('.mapa').innerHTML=a.dias.length<7?'Disponível a partir de 7 dias.':table(['BRT',...a.gestores.Total.map(x=>x.hora+'h')],a.semana.map((row,i)=>'<tr><th>'+['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'][i]+'</th>'+row.map(n=>`<td style="background:rgba(24,186,144,${n/max})">${n}</td>`).join('')+'</tr>'))
+}
