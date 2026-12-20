@@ -68,19 +68,11 @@ body.sheet{overflow:hidden}
 .event:is(.ajudou,.piorou,.neutro,.aguardando):before{display:none}
 .event time{color:var(--tone,var(--m))}.lessonBadge{display:inline-block;border:1px solid currentColor;border-radius:20px;padding:2px 8px;color:var(--tone,var(--m));font-size:12px}
 </style>
-<style>
-#filters summary,.jump a,.tools select{border-radius:12px;padding:9px 12px;color:#62ffc6;background:#102a30;border:1px solid var(--b);white-space:nowrap;font:inherit;cursor:pointer;text-decoration:none}
-header{flex-wrap:wrap}#filters summary{font-size:12px;white-space:normal}#filters[open]{width:100%}.controls,.tools,.jump{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:10px 0}.controls>*{margin:0!important;max-width:100%;overflow:auto}.jump{position:sticky;top:0;z-index:5;background:#09151b;flex-wrap:nowrap;overflow:auto;padding:7px 0;font-size:13px}.tools select{max-width:100%;font-size:13px}
-#panel section[id],#padroes{scroll-margin-top:70px;border-top:2px solid #387075}#panel section[id]>h2{font-size:20px}.inspect details,#panel .log{padding:10px 0;border-bottom:1px solid var(--b);overflow-wrap:anywhere}.inspect summary,.log summary{cursor:pointer}.amber{color:#ffbf65!important}.inspect:not(#camps) .t{max-height:420px}#camps .warmBox{margin:20px 0 12px;padding:14px;background:#09151b;border:1px solid #387075;border-radius:16px;min-width:0}#camps .warmBox h3{margin:0 0 8px;font-size:16px;color:#62ffc6}#camps .warmBox details:last-child{border:0}.jump a{flex:none}.inspect a{color:#62ffc6}
-</style><main><header><div class="brand"><img alt="" src="icon-192.png"><div><small><span id="fresh"></span><button id="bell" aria-label="Notificações" aria-haspopup="dialog">
+<main><header><div class="brand"><img alt="" src="icon-192.png"><div>Chat Radar<small><span id="fresh"></span><button id="bell" aria-label="Notificações" aria-haspopup="dialog">
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 6-3 6-3 8h18c0-2-3-2-3-8M10 21h4M12 3V2"/></svg>
 </button>
 </small></div></div>
-<details id="filters"><summary>Filtros</summary><div class="controls"><div class="manager" role="group" aria-label="Gestor"><button onclick="choose(0)">Maia</button><button onclick="choose(1)">Abade</button><button onclick="choose(2)">David</button></div><nav><button onclick="view(0)">Resumo</button><button onclick="view(1)">Completo</button></nav>
-<div class="manager types" role="group" aria-label="Tipo de campanha"><button>Tudo</button><button>Venda</button><button>Aquecimento</button></div>
-<div class="manager ups" role="group" aria-label="Upsell recuperado"><button>Com upsell</button><button>Sem upsell</button></div>
-<div class="periods" role="tablist" aria-label="Período"><button type="button" role="tab" data-act="kind" data-k="hoje">Hoje</button><button type="button" role="tab" data-act="kind" data-k="ontem">Ontem</button><button type="button" role="tab" data-act="kind" data-k="7">7 dias</button><button type="button" role="tab" data-act="kind" data-k="30">30 dias</button><button type="button" role="tab" data-act="kind" data-k="mes">Mês</button></div>
-</div></details></header>
+<div class="manager" role="group" aria-label="Gestor"><button onclick="choose(0)">Maia</button><button onclick="choose(1)">Abade</button><button onclick="choose(2)">David</button></div><nav><button onclick="view(0)">Resumo</button><button onclick="view(1)">Completo</button></nav><span class="tag">US$ · UTMify</span></header>
 <style>
 #bell{position:relative;border:0;background:none;color:var(--m);vertical-align:middle;padding:0;width:24px;min-height:20px;line-height:0}
 #bell::before{content:"";position:absolute;inset:-8px -3px}
@@ -161,6 +153,10 @@ header{flex-wrap:wrap}#filters summary{font-size:12px;white-space:normal}#filter
  }
 })()
 </script>
+
+<div class="manager types" role="group" aria-label="Tipo de campanha"><button>Tudo</button><button>Venda</button><button>Aquecimento</button></div>
+<div class="manager ups" role="group" aria-label="Upsell recuperado"><button>Com upsell</button><button>Sem upsell</button></div>
+<div class="periods" role="tablist" aria-label="Período"><button type="button" role="tab" data-act="kind" data-k="hoje">Hoje</button><button type="button" role="tab" data-act="kind" data-k="ontem">Ontem</button><button type="button" role="tab" data-act="kind" data-k="7">7 dias</button><button type="button" role="tab" data-act="kind" data-k="30">30 dias</button><button type="button" role="tab" data-act="kind" data-k="mes">Mês</button></div>
 <div class="navdays"><div class="rail"><button type="button" class="arrow" data-act="move" data-n="-1" aria-label="Dia anterior">‹</button><div class="chips"></div><button type="button" class="arrow" data-act="move" data-n="1" aria-label="Próximo dia">›</button><button type="button" class="arrow calbtn" data-act="cal" aria-label="Calendário" aria-expanded="false">📅</button></div>
 <div class="calback" data-act="back" hidden></div><div class="calpop" role="dialog" aria-modal="true" aria-label="Calendário" hidden></div></div>
 <div id="panel"></div>
@@ -175,7 +171,7 @@ function choose(n){
  dates=Object.keys(days)
  if(nav.kind==='day'&&nav.date&&!dates.includes(nav.date))nav.date=dates.at(-1)||null
  try{localStorage.setItem('radar.manager',String(n))}catch{}
- document.querySelectorAll('header .manager[aria-label=Gestor] button').forEach((b,j)=>{
+ document.querySelectorAll('header .manager button').forEach((b,j)=>{
   b.classList.toggle('selected',j===n)
   b.setAttribute('aria-pressed',String(j===n))
  })
@@ -195,9 +191,9 @@ const box=(title,body)=>`<section><h2>${title}</h2>${body||'<small>Sem registros
 function table(rows,fields){
  if(!rows.length)return ''
  const keys=fields.split(' ').filter(k=>rows.some(r=>r[k]!=null))
- return '<div class="t"><table><tr>'+keys.map(k=>`<th>${labels[k]}</th>`).join('')+'</tr>'+rows.map(r=>'<tr>'+keys.map(k=>`<td class="${k==='lucro'?tone(r[k]):k==='roi'?heatROI(r[k]):''}">${val(r,k)}</td>`).join('')+'</tr>').join('')+'</table></div>'
+ return '<div class="t"><table><tr>'+keys.map(k=>`<th>${labels[k]}</th>`).join('')+'</tr>'+rows.map(r=>'<tr>'+keys.map(k=>`<td class="${k==='lucro'?tone(r[k]):k==='roi'?tone(r[k]-1):''}">${val(r,k)}</td>`).join('')+'</tr>').join('')+'</table></div>'
 }
-</script><script src="painel.js?v=camadas4"></script><script>
+</script><script src="painel.js?v=aprendizados1"></script><script>
 const short=d=>d.slice(5).split('-').reverse().join('/')
 const METRIC=['gasto','fat','lucro','vendas','imposto','taxas','pendentes','up_v','up_f']
 let nav={kind:'hoje',date:null},calOpen=false,calMonth=today.slice(0,7),campRaw=[]
@@ -254,8 +250,7 @@ function mergeRows(rows,keyFn){
  for(const r of rows){
   const k=keyFn(r)
   let a=map.get(k)
-  if(!a){a={...r,insights:[]}; for(const f of METRIC)a[f]=0; map.set(k,a)}
-  a.insights.push(r.insight)
+  if(!a){a={...r}; for(const f of METRIC)a[f]=0; map.set(k,a)}
   for(const f of METRIC)a[f]=Math.round((a[f]+Number(r[f]||0))*100)/100
   for(const f of ['status','status_utmify','status_meta','resultado','limite','moeda','dsl','tipo','estrutura','leva','conta','campanha','nome'])
    if(r[f]!=null)a[f]=r[f]
@@ -376,7 +371,7 @@ function render(){
  const spanDates=bag.map(x=>x.date)
  const metrics=(david?['vendas','pendentes','fat','ticket','up_f']:['lucro','fat','gasto','imposto','vendas','roi','cpa','ticket']).map(k=>{
  const delta=prev?.[k]!=null&&s[k]!=null?s[k]-prev[k]:null
- return `<section class="${k==='lucro'||(david&&k==='vendas')?'hero':''}"><small>${k==='imposto'?'Imposto Meta':k==='up_f'?'Upsell recuperado':labels[k]}</small><strong class="${k==='lucro'?tone(s[k]):k==='roi'&&s[k]!=null?heatROI(s[k]):''}">${k==='up_f'?money(s.up_f)+' <small>('+fmt(s.up_v)+')</small>':k==='pendentes'?fmt(s.pendentes):val(s,k)}</strong>${!david&&k==="gasto"&&tipo==="Tudo"?splitSpend(campRaw):""}${k==='fat'&&s.up_f?`<small class="up">inclui upsell recuperado ${money(s.up_f)} (${fmt(s.up_v)})</small>`:''}${k==='vendas'&&s.up_v?`<small class="up">${vup(s)} · inclui ${fmt(s.up_v)} upsell recuperado</small>`:''}${k==='imposto'&&s.gasto&&s.imposto!=null?`<small>${fmt(100*s.imposto/s.gasto)}% do gasto</small>`:''}${delta==null?'':`<small class="${['gasto','imposto'].includes(k)?'':tone(k==='cpa'?-delta:delta)}" title="${vsHint}">${delta>0?'▲':delta<0?'▼':'='} ${['imposto','cpa','ticket','fat','up_f'].includes(k)?money(Math.abs(delta)):fmt(Math.abs(delta))} ${vsLabel}</small>`}</section>`
+ return `<section class="${k==='lucro'||(david&&k==='vendas')?'hero':''}"><small>${k==='imposto'?'Imposto Meta':k==='up_f'?'Upsell recuperado':labels[k]}</small><strong class="${k==='lucro'?tone(s[k]):k==='roi'&&s[k]!=null?tone(s[k]-1):''}">${k==='up_f'?money(s.up_f)+' <small>('+fmt(s.up_v)+')</small>':k==='pendentes'?fmt(s.pendentes):val(s,k)}</strong>${!david&&k==="gasto"&&tipo==="Tudo"?splitSpend(campRaw):""}${k==='fat'&&s.up_f?`<small class="up">inclui upsell recuperado ${money(s.up_f)} (${fmt(s.up_v)})</small>`:''}${k==='vendas'&&s.up_v?`<small class="up">${vup(s)} · inclui ${fmt(s.up_v)} upsell recuperado</small>`:''}${k==='imposto'&&s.gasto&&s.imposto!=null?`<small>${fmt(100*s.imposto/s.gasto)}% do gasto</small>`:''}${delta==null?'':`<small class="${['gasto','imposto'].includes(k)?'':tone(k==='cpa'?-delta:delta)}" title="${vsHint}">${delta>0?'▲':delta<0?'▼':'='} ${['imposto','cpa','ticket','fat','up_f'].includes(k)?money(Math.abs(delta)):fmt(Math.abs(delta))} ${vsLabel}</small>`}</section>`
  }).join('')
  const byBatch=groups(c,'leva'),byType=groups(c,'estrutura')
  const pending=u.filter(x=>x.estrutura&&!byType.some(t=>t.name===x.estrutura)).map(x=>`<div class="item row"><b>${esc(x.estrutura)}</b><small>${fmt(x.quantidade)} · Sem resultado</small></div>`).join('')
@@ -388,14 +383,13 @@ function render(){
  const rejected=r.map(x=>`<div class="item">${x.quantidade!=null?`<b class="negative">${x.quantidade}${x.total!=null?' de '+fmt(x.total):''} · </b>`:''}${esc(x.detalhe||x.nome)}</div>`).join('')
  const curve=chart(single?null:spanDates)
  const summary=(single?hourly(d.horas,date):'')+'<div class="grid">'+box('Levas · lucro',ranking(byBatch,true))+box('Estruturas',ranking(byType)+pending)+'</div>'+matrix(c,accounts)+curve+
- '<div class="grid">'+box('Contas · lucro'+(!abade&&(mx.bm!=='Todas'||mx.moeda!=='Todas')?' · '+mx.bm+(mx.moeda!=='Todas'?' '+mx.moeda:''):''),accountList(accountRows))+'<div>'+(!abade?box('Reprovados',rejected):'')+box('Anúncios vencedores',table([...ads].sort((a,b)=>b.roi-a.roi).map(upTag),'nome conta leva vendas roi gasto fat'))+'</div></div>'+(!abade?box('O que subiu e mudou',timeline(d.eventos,u))+'<section><details><summary>O que aprendemos com a oferta</summary>'+renderLessons(lessons)+'</details></section>':'')
+ '<div class="grid">'+box('Contas · lucro'+(!abade&&(mx.bm!=='Todas'||mx.moeda!=='Todas')?' · '+mx.bm+(mx.moeda!=='Todas'?' '+mx.moeda:''):''),accountList(accountRows))+'<div>'+(!abade?box('Reprovados',rejected):'')+box('Anúncios vencedores',table([...ads].sort((a,b)=>b.roi-a.roi).map(upTag),'nome conta leva vendas roi gasto fat'))+'</div></div>'+(!abade?box('O que subiu e mudou',timeline(d.eventos,u))+box('O que aprendemos com a oferta',renderLessons(lessons)):'')
  const dsales=' vendas pendentes fat ticket'
  const dview=()=>(single?hourly(d.horas,date):curve)+'<div class="grid">'+box('Levas · vendas',table(byBatch.map(g=>({...totals(c.filter(x=>(x.leva??'—')===g.name)),leva:g.name})).sort((a,b)=>b.fat-a.fat),'leva'+dsales))+box('Contas · vendas',table([...a].sort((x,y)=>y.fat-x.fat),'conta'+dsales))+'</div>'+box('Campanhas',table([...c].sort((x,y)=>y.fat-x.fat).map(x=>upTag(x,'campanha')),'campanha conta leva estrutura'+dsales))+box('Anúncios com venda',table([...ads].sort((x,y)=>y.fat-x.fat).map(upTag),'nome conta leva'+dsales))
  const cover=bag.length===len?'':`<small style="font-size:13px;font-weight:450">${bag.length} de ${len} dias</small>`
  $('#panel').innerHTML=`${bag.some(x=>x.aviso_gasto)?'<p role="alert">gasto LA pode estar incompleto</p>':''}<div class="intro row"><h1>${full?'Completo':'Resumo'} · ${rangeTitle(start,end)}${cover}</h1><details class="tax"><summary>ⓘ Fontes</summary>
  <small>${esc(source)}. ${david?'Ticket = faturamento por venda. Pendentes = pedidos aguardando pagamento.':'O lucro já desconta o imposto da Meta. Faturamento e ROI usam a receita antes desse imposto. CPA = gasto por venda. Ticket = faturamento por venda.'} ${s.taxas?'Outras taxas de '+money(s.taxas)+' já descontadas.':''} ${abade?'':'US$ 1 = R$ '+fmt(5.5)+'. * Pausa pela regra estimada pelo gasto e pelas vendas.'}${single||david?'':' Totais do período: ROI e CPA saem da soma.'}</small></details></div><div class="grid metrics">${metrics}</div>`+
- (david?dview():full?curve+box('Campanhas',table(c.map(x=>upTag({...x,status:situation(x)},'campanha')),'campanha conta leva estrutura'+sales+' resultado status'))+box('Contas',accountList(rows=>table(rows,'conta moeda limite'+sales+' status')))+box('Anúncios vencedores',table(ads.map(upTag),'nome conta leva'+sales))+(!abade?box('Reprovados',table(r,'nome conta leva quantidade total detalhe'))+''+(d.registro?'<section><details><summary>Registro original</summary>'+d.registro+'</details></section>':''):''):summary)
- organize(d,single&&start===today)
+ (david?dview():full?curve+box('Campanhas',table(c.map(x=>upTag({...x,status:situation(x)},'campanha')),'campanha conta leva estrutura'+sales+' resultado status'))+box('Contas',accountList(rows=>table(rows,'conta moeda limite'+sales+' status')))+box('Anúncios vencedores',table(ads.map(upTag),'nome conta leva'+sales))+(!abade?box('Reprovados',table(r,'nome conta leva quantidade total detalhe'))+box('Movimentações',table(u,'estrutura quantidade detalhe'))+(d.registro?'<section><details><summary>Registro original</summary>'+d.registro+'</details></section>':''):''):summary)
  document.querySelectorAll('.plot canvas').forEach(el=>observer.observe(el))
 }
 setInterval(()=>{$('#fresh').textContent=freshness()},60000)
@@ -448,7 +442,6 @@ try{saved=[0,1,2].find(n=>localStorage.getItem('radar.manager')===String(n))??0}
 const get=p=>fetch('data/'+p+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)
 let stamp='',lessons=[]
 async function load(){
- get("cobranca.json").then(rows=>{billingRows=rows||[];paintBilling()})
  get("analise-horarios.json").then(a=>a&&mostrarPadroes(a))
  const index=await get('index.json')
  if(!index){if(!stamp)$('#panel').textContent='Não consegui carregar os dados';return}
