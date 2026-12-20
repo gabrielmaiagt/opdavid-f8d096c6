@@ -4,7 +4,7 @@
     "vendas": 18,
     "imposto": 0,
     "taxas": 0,
-    "pendentes": 29,
+    "pendentes": 32,
     "fat": 1335.29,
     "lucro": 774.53,
     "roi": null,
@@ -62,7 +62,7 @@
       "vendas": 9,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 13,
+      "pendentes": 14,
       "fat": 499.97,
       "lucro": 211.13,
       "roi": null,
@@ -81,7 +81,7 @@
       "vendas": 4,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 5,
+      "pendentes": 7,
       "fat": 102.06,
       "lucro": 0,
       "roi": null
@@ -276,6 +276,27 @@
       "tipo": "Venda",
       "objetivo": null,
       "conta": "CA3",
+      "leva": "LEVA 10",
+      "estrutura": "CBO",
+      "campanha": "David - CA3 - LEVA 10 - CBO Worldwide - 17/12/2026",
+      "campanha_id": "David - CA3 - LEVA 10 - CBO Worldwide - 17/12/2026",
+      "status": "Com pedido",
+      "status_utmify": null,
+      "resultado": null,
+      "quantidade": 1,
+      "gasto": 0,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 1,
+      "fat": 0,
+      "lucro": 0,
+      "roi": null
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "CA3",
       "leva": "LEVA 12",
       "estrutura": "CBO",
       "campanha": "David - CA3 - LEVA 12 - CBO EUA - 16/12/2026",
@@ -376,7 +397,7 @@
       "vendas": 1,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 0,
+      "pendentes": 2,
       "fat": 17.06,
       "lucro": 0,
       "roi": null
@@ -611,7 +632,7 @@
       "vendas": 1,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 0,
+      "pendentes": 2,
       "fat": 17.06,
       "lucro": 0,
       "roi": null
@@ -690,10 +711,10 @@
       "fat": 167.74
     }
   },
-  "atualizado_em": "2026-12-20T07:30:17.196Z",
+  "atualizado_em": "2026-12-20T07:40:19.578Z",
   "fontes": {
-    "conta": "2026-12-20T07:30:17.196Z",
-    "campanha": "2026-12-20T07:30:17.196Z",
-    "anuncio": "2026-12-20T07:30:17.196Z"
+    "conta": "2026-12-20T07:40:19.578Z",
+    "campanha": "2026-12-20T07:40:19.578Z",
+    "anuncio": "2026-12-20T07:40:19.578Z"
   }
 }
