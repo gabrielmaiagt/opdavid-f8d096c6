@@ -1,11 +1,11 @@
 {
   "resumo": {
     "gasto": 0,
-    "vendas": 13,
+    "vendas": 14,
     "imposto": 0,
     "taxas": 0,
-    "pendentes": 13,
-    "fat": 1076.77,
+    "pendentes": 18,
+    "fat": 1093.83,
     "lucro": 668.96,
     "roi": null,
     "upsell": {
@@ -78,11 +78,11 @@
       "status": "Conta do David",
       "status_utmify": null,
       "gasto": 0,
-      "vendas": 2,
+      "vendas": 3,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 0,
-      "fat": 51.03,
+      "pendentes": 5,
+      "fat": 68.09,
       "lucro": 0,
       "roi": null
     }
@@ -306,11 +306,11 @@
       "resultado": null,
       "quantidade": 1,
       "gasto": 0,
-      "vendas": 1,
+      "vendas": 2,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 0,
-      "fat": 33.97,
+      "pendentes": 5,
+      "fat": 51.03,
       "lucro": 0,
       "roi": null
     },
@@ -349,11 +349,11 @@
       "id": "David - Teste 01 - 1 - LEVA 10 - CBO Worldwide - 17/12/2026|CTV7 - 16/12/2026 — Cópia",
       "status": null,
       "gasto": 0,
-      "vendas": 1,
+      "vendas": 2,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 0,
-      "fat": 33.97,
+      "pendentes": 5,
+      "fat": 51.03,
       "lucro": 0,
       "roi": null
     },
@@ -538,8 +538,8 @@
   "reprovados_utmify": [],
   "nota": "David · US$ · só vendas pela UTM (utmCampaign com \"david\"), sem gasto",
   "upsell_pendente": {
-    "vendas": 11,
-    "fat": 657.67
+    "vendas": 25,
+    "fat": 1406.02
   },
   "upsell_horas": {
     "03": {
@@ -555,10 +555,10 @@
       "fat": 167.74
     }
   },
-  "atualizado_em": "2026-12-20T06:50:23.634Z",
+  "atualizado_em": "2026-12-20T06:58:15.064Z",
   "fontes": {
-    "conta": "2026-12-20T06:50:23.634Z",
-    "campanha": "2026-12-20T06:50:23.634Z",
-    "anuncio": "2026-12-20T06:50:23.634Z"
+    "conta": "2026-12-20T06:58:15.064Z",
+    "campanha": "2026-12-20T06:58:15.064Z",
+    "anuncio": "2026-12-20T06:58:15.064Z"
   }
 }
