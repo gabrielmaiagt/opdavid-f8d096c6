@@ -1,16 +1,16 @@
 {
   "resumo": {
     "gasto": 0,
-    "vendas": 53,
+    "vendas": 55,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 56,
-    "fat": 4215.4,
-    "lucro": 2486.03,
+    "fat": 4451.1,
+    "lucro": 2653.78,
     "roi": null,
     "upsell": {
-      "vendas": 42,
-      "fat": 2486.03
+      "vendas": 45,
+      "fat": 2653.78
     }
   },
   "contas": [
@@ -24,7 +24,7 @@
       "vendas": 9,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 9,
+      "pendentes": 5,
       "fat": 913.05,
       "lucro": 610.83,
       "roi": null,
@@ -78,16 +78,16 @@
       "status": "Conta do David",
       "status_utmify": null,
       "gasto": 0,
-      "vendas": 16,
+      "vendas": 18,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 14,
-      "fat": 1086.44,
-      "lucro": 576.73,
+      "pendentes": 18,
+      "fat": 1322.14,
+      "lucro": 744.48,
       "roi": null,
       "upsell": {
-        "vendas": 10,
-        "fat": 576.73
+        "vendas": 13,
+        "fat": 744.48
       }
     }
   ],
@@ -179,7 +179,7 @@
       "vendas": 3,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 7,
+      "pendentes": 3,
       "fat": 150.43,
       "lucro": 50.98,
       "roi": null,
@@ -527,16 +527,16 @@
       "resultado": null,
       "quantidade": 1,
       "gasto": 0,
-      "vendas": 2,
+      "vendas": 3,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 0,
-      "fat": 120.72,
-      "lucro": 52.78,
+      "pendentes": 1,
+      "fat": 269.66,
+      "lucro": 167.74,
       "roi": null,
       "upsell": {
-        "vendas": 1,
-        "fat": 52.78
+        "vendas": 3,
+        "fat": 167.74
       }
     },
     {
@@ -552,16 +552,16 @@
       "resultado": null,
       "quantidade": 1,
       "gasto": 0,
-      "vendas": 3,
+      "vendas": 4,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 3,
-      "fat": 352.53,
-      "lucro": 250.62,
+      "pendentes": 6,
+      "fat": 439.29,
+      "lucro": 303.41,
       "roi": null,
       "upsell": {
-        "vendas": 4,
-        "fat": 250.62
+        "vendas": 5,
+        "fat": 303.41
       }
     }
   ],
@@ -846,16 +846,16 @@
       "id": "David - Teste 01 - 1 - LEVA 12 - CBO Worldwide - 17/12/2026|CTV10 - 16/12/2026 — Cópia",
       "status": null,
       "gasto": 0,
-      "vendas": 1,
+      "vendas": 2,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 2,
-      "fat": 86.75,
-      "lucro": 52.78,
+      "pendentes": 5,
+      "fat": 173.51,
+      "lucro": 105.57,
       "roi": null,
       "upsell": {
-        "vendas": 1,
-        "fat": 52.78
+        "vendas": 2,
+        "fat": 105.57
       }
     },
     {
@@ -1029,7 +1029,7 @@
       "vendas": 3,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 7,
+      "pendentes": 3,
       "fat": 150.43,
       "lucro": 50.98,
       "roi": null,
@@ -1094,13 +1094,17 @@
       "id": "David - Teste 01 - 1 - LEVA 11 - CBO Worldwide - 17/12/2026|CTV12 - 16/12/2026 — Cópia",
       "status": null,
       "gasto": 0,
-      "vendas": 1,
+      "vendas": 2,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 0,
-      "fat": 33.97,
-      "lucro": 0,
-      "roi": null
+      "pendentes": 1,
+      "fat": 182.91,
+      "lucro": 114.96,
+      "roi": null,
+      "upsell": {
+        "vendas": 2,
+        "fat": 114.96
+      }
     },
     {
       "nome": "CTV12 - 16/12/2026",
@@ -1203,8 +1207,8 @@
   "reprovados_utmify": [],
   "nota": "David · US$ · só vendas pela UTM (utmCampaign com \"david\"), sem gasto",
   "upsell_pendente": {
-    "vendas": 56,
-    "fat": 3087.66
+    "vendas": 57,
+    "fat": 3170.53
   },
   "upsell_horas": {
     "10": {
@@ -1232,8 +1236,8 @@
       "fat": 167.77
     },
     "17": {
-      "vendas": 3,
-      "fat": 197.84
+      "vendas": 6,
+      "fat": 365.59
     },
     "09": {
       "vendas": 1,
@@ -1272,10 +1276,10 @@
       "fat": 167.74
     }
   },
-  "atualizado_em": "2026-12-20T20:30:27.110Z",
+  "atualizado_em": "2026-12-20T20:40:26.784Z",
   "fontes": {
-    "conta": "2026-12-20T20:30:27.110Z",
-    "campanha": "2026-12-20T20:30:27.110Z",
-    "anuncio": "2026-12-20T20:30:27.110Z"
+    "conta": "2026-12-20T20:40:26.784Z",
+    "campanha": "2026-12-20T20:40:26.784Z",
+    "anuncio": "2026-12-20T20:40:26.784Z"
   }
 }
