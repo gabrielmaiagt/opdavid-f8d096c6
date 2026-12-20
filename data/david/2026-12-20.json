@@ -1,11 +1,11 @@
 {
   "resumo": {
     "gasto": 0,
-    "vendas": 34,
+    "vendas": 35,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 45,
-    "fat": 2879.43,
+    "fat": 2913.4,
     "lucro": 1794.31,
     "roi": null,
     "upsell": {
@@ -59,11 +59,11 @@
       "status": "Conta do David",
       "status_utmify": null,
       "gasto": 0,
-      "vendas": 15,
+      "vendas": 16,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 22,
-      "fat": 1152.27,
+      "fat": 1186.24,
       "lucro": 659.57,
       "roi": null,
       "upsell": {
@@ -360,11 +360,11 @@
       "resultado": null,
       "quantidade": 1,
       "gasto": 0,
-      "vendas": 11,
+      "vendas": 12,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 19,
-      "fat": 963.6,
+      "fat": 997.57,
       "lucro": 606.79,
       "roi": null,
       "upsell": {
@@ -873,6 +873,26 @@
       }
     },
     {
+      "nome": "CTV11 - 16/12/2026",
+      "conta": "CA3",
+      "tipo": "Venda",
+      "objetivo": null,
+      "leva": "LEVA 12",
+      "estrutura": "CBO",
+      "campanha": "David - CA3 - LEVA 12 - CBO EUA - 16/12/2026",
+      "campanha_id": "David - CA3 - LEVA 12 - CBO EUA - 16/12/2026",
+      "id": "David - CA3 - LEVA 12 - CBO EUA - 16/12/2026|CTV11 - 16/12/2026",
+      "status": null,
+      "gasto": 0,
+      "vendas": 1,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 33.97,
+      "lucro": 0,
+      "roi": null
+    },
+    {
       "nome": "CTV12 - 16/12/2026 — Cópia",
       "conta": "Sem conta",
       "tipo": "Venda",
@@ -989,8 +1009,8 @@
   "reprovados_utmify": [],
   "nota": "David · US$ · só vendas pela UTM (utmCampaign com \"david\"), sem gasto",
   "upsell_pendente": {
-    "vendas": 40,
-    "fat": 2197.75
+    "vendas": 41,
+    "fat": 2250.54
   },
   "upsell_horas": {
     "10": {
@@ -1034,10 +1054,10 @@
       "fat": 167.74
     }
   },
-  "atualizado_em": "2026-12-20T13:31:01.209Z",
+  "atualizado_em": "2026-12-20T13:40:03.897Z",
   "fontes": {
-    "conta": "2026-12-20T13:31:01.209Z",
-    "campanha": "2026-12-20T13:31:01.209Z",
-    "anuncio": "2026-12-20T13:31:01.209Z"
+    "conta": "2026-12-20T13:40:03.897Z",
+    "campanha": "2026-12-20T13:40:03.897Z",
+    "anuncio": "2026-12-20T13:40:03.897Z"
   }
 }
