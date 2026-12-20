@@ -4,13 +4,13 @@
     "vendas": 58,
     "imposto": 0,
     "taxas": 0,
-    "pendentes": 56,
-    "fat": 4831.17,
-    "lucro": 2932.98,
+    "pendentes": 63,
+    "fat": 4976.23,
+    "lucro": 3078.04,
     "roi": null,
     "upsell": {
-      "vendas": 50,
-      "fat": 2932.98
+      "vendas": 52,
+      "fat": 3078.04
     }
   },
   "contas": [
@@ -24,7 +24,7 @@
       "vendas": 10,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 5,
+      "pendentes": 9,
       "fat": 1057.39,
       "lucro": 722.26,
       "roi": null,
@@ -62,13 +62,13 @@
       "vendas": 20,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 25,
-      "fat": 1480.49,
-      "lucro": 817.93,
+      "pendentes": 28,
+      "fat": 1625.55,
+      "lucro": 962.99,
       "roi": null,
       "upsell": {
-        "vendas": 14,
-        "fat": 817.93
+        "vendas": 16,
+        "fat": 962.99
       }
     },
     {
@@ -179,7 +179,7 @@
       "vendas": 3,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 3,
+      "pendentes": 7,
       "fat": 150.43,
       "lucro": 50.98,
       "roi": null,
@@ -438,13 +438,13 @@
       "vendas": 15,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 20,
-      "fat": 1205.07,
-      "lucro": 712.37,
+      "pendentes": 23,
+      "fat": 1350.13,
+      "lucro": 857.43,
       "roi": null,
       "upsell": {
-        "vendas": 12,
-        "fat": 712.37
+        "vendas": 14,
+        "fat": 857.43
       }
     },
     {
@@ -986,13 +986,13 @@
       "vendas": 14,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 14,
-      "fat": 1171.1,
-      "lucro": 712.37,
+      "pendentes": 17,
+      "fat": 1316.16,
+      "lucro": 857.43,
       "roi": null,
       "upsell": {
-        "vendas": 12,
-        "fat": 712.37
+        "vendas": 14,
+        "fat": 857.43
       }
     },
     {
@@ -1078,7 +1078,7 @@
       "vendas": 3,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 3,
+      "pendentes": 7,
       "fat": 150.43,
       "lucro": 50.98,
       "roi": null,
@@ -1258,10 +1258,10 @@
   "paises": {
     "US": {
       "f": 48,
-      "u": 39,
-      "a": 34,
-      "b": 5,
-      "cents": 385860
+      "u": 41,
+      "a": 35,
+      "b": 6,
+      "cents": 400366
     },
     "SI": {
       "f": 1,
@@ -1349,8 +1349,8 @@
     }
   },
   "upsell_pendente": {
-    "vendas": 57,
-    "fat": 3170.53
+    "vendas": 64,
+    "fat": 3614.54
   },
   "upsell_horas": {
     "10": {
@@ -1380,6 +1380,10 @@
     "17": {
       "vendas": 11,
       "fat": 644.79
+    },
+    "18": {
+      "vendas": 2,
+      "fat": 145.06
     },
     "09": {
       "vendas": 1,
@@ -1418,10 +1422,10 @@
       "fat": 167.74
     }
   },
-  "atualizado_em": "2026-12-20T21:00:48.732Z",
+  "atualizado_em": "2026-12-20T21:07:45.000Z",
   "fontes": {
-    "conta": "2026-12-20T21:00:48.732Z",
-    "campanha": "2026-12-20T21:00:48.732Z",
-    "anuncio": "2026-12-20T21:00:48.732Z"
+    "conta": "2026-12-20T21:07:45.000Z",
+    "campanha": "2026-12-20T21:07:45.000Z",
+    "anuncio": "2026-12-20T21:07:45.000Z"
   }
 }
