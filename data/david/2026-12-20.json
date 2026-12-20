@@ -5,12 +5,12 @@
     "imposto": 0,
     "taxas": 0,
     "pendentes": 0,
-    "fat": 269.65,
-    "lucro": 167.74,
+    "fat": 352.52,
+    "lucro": 250.61,
     "roi": null,
     "upsell": {
-      "vendas": 3,
-      "fat": 167.74
+      "vendas": 4,
+      "fat": 250.61
     }
   },
   "contas": [
@@ -25,12 +25,12 @@
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
-      "fat": 148.93,
-      "lucro": 114.96,
+      "fat": 231.8,
+      "lucro": 197.83,
       "roi": null,
       "upsell": {
-        "vendas": 2,
-        "fat": 114.96
+        "vendas": 3,
+        "fat": 197.83
       }
     },
     {
@@ -71,12 +71,12 @@
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
-      "fat": 148.93,
-      "lucro": 114.96,
+      "fat": 231.8,
+      "lucro": 197.83,
       "roi": null,
       "upsell": {
-        "vendas": 2,
-        "fat": 114.96
+        "vendas": 3,
+        "fat": 197.83
       }
     },
     {
@@ -122,12 +122,12 @@
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
-      "fat": 148.93,
-      "lucro": 114.96,
+      "fat": 231.8,
+      "lucro": 197.83,
       "roi": null,
       "upsell": {
-        "vendas": 2,
-        "fat": 114.96
+        "vendas": 3,
+        "fat": 197.83
       }
     },
     {
@@ -163,15 +163,19 @@
     "fat": 446.55
   },
   "upsell_horas": {
+    "01": {
+      "vendas": 1,
+      "fat": 82.87
+    },
     "00": {
       "vendas": 3,
       "fat": 167.74
     }
   },
-  "atualizado_em": "2026-12-20T04:00:19.990Z",
+  "atualizado_em": "2026-12-20T04:10:17.452Z",
   "fontes": {
-    "conta": "2026-12-20T04:00:19.990Z",
-    "campanha": "2026-12-20T04:00:19.990Z",
-    "anuncio": "2026-12-20T04:00:19.990Z"
+    "conta": "2026-12-20T04:10:17.452Z",
+    "campanha": "2026-12-20T04:10:17.452Z",
+    "anuncio": "2026-12-20T04:10:17.452Z"
   }
 }
