@@ -1,16 +1,16 @@
 {
   "resumo": {
     "gasto": 0,
-    "vendas": 8,
+    "vendas": 9,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 13,
-    "fat": 558.24,
-    "lucro": 303.39,
+    "fat": 644.99,
+    "lucro": 356.17,
     "roi": null,
     "upsell": {
-      "vendas": 5,
-      "fat": 303.39
+      "vendas": 6,
+      "fat": 356.17
     }
   },
   "contas": [
@@ -36,16 +36,16 @@
       "status": "Conta do David",
       "status_utmify": null,
       "gasto": 0,
-      "vendas": 2,
+      "vendas": 3,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 5,
-      "fat": 265.77,
-      "lucro": 197.83,
+      "fat": 352.52,
+      "lucro": 250.61,
       "roi": null,
       "upsell": {
-        "vendas": 3,
-        "fat": 197.83
+        "vendas": 4,
+        "fat": 250.61
       }
     },
     {
@@ -125,6 +125,31 @@
       "fat": 33.97,
       "lucro": 0,
       "roi": null
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "CA2",
+      "leva": "LEVA 11",
+      "estrutura": "CBO",
+      "campanha": "David - CA2 - LEVA 11 - CBO Worldwide - 17/12/2026",
+      "campanha_id": "David - CA2 - LEVA 11 - CBO Worldwide - 17/12/2026",
+      "status": "Com pedido",
+      "status_utmify": null,
+      "resultado": null,
+      "quantidade": 1,
+      "gasto": 0,
+      "vendas": 1,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 86.75,
+      "lucro": 52.78,
+      "roi": null,
+      "upsell": {
+        "vendas": 1,
+        "fat": 52.78
+      }
     },
     {
       "tipo": "Venda",
@@ -348,6 +373,30 @@
       "fat": 17.06,
       "lucro": 0,
       "roi": null
+    },
+    {
+      "nome": "CTV12 - 17/12/2026",
+      "conta": "CA2",
+      "tipo": "Venda",
+      "objetivo": null,
+      "leva": "LEVA 11",
+      "estrutura": "CBO",
+      "campanha": "David - CA2 - LEVA 11 - CBO Worldwide - 17/12/2026",
+      "campanha_id": "David - CA2 - LEVA 11 - CBO Worldwide - 17/12/2026",
+      "id": "David - CA2 - LEVA 11 - CBO Worldwide - 17/12/2026|CTV12 - 17/12/2026",
+      "status": null,
+      "gasto": 0,
+      "vendas": 1,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 86.75,
+      "lucro": 52.78,
+      "roi": null,
+      "upsell": {
+        "vendas": 1,
+        "fat": 52.78
+      }
     }
   ],
   "reprovados": [],
@@ -358,6 +407,10 @@
     "fat": 574.82
   },
   "upsell_horas": {
+    "03": {
+      "vendas": 1,
+      "fat": 52.78
+    },
     "01": {
       "vendas": 2,
       "fat": 135.65
@@ -367,10 +420,10 @@
       "fat": 167.74
     }
   },
-  "atualizado_em": "2026-12-20T06:22:34.690Z",
+  "atualizado_em": "2026-12-20T06:24:06.782Z",
   "fontes": {
-    "conta": "2026-12-20T06:22:34.690Z",
-    "campanha": "2026-12-20T06:22:34.690Z",
-    "anuncio": "2026-12-20T06:22:34.690Z"
+    "conta": "2026-12-20T06:24:06.782Z",
+    "campanha": "2026-12-20T06:24:06.782Z",
+    "anuncio": "2026-12-20T06:24:06.782Z"
   }
 }
