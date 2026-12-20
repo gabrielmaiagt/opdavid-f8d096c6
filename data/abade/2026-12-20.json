@@ -1,13 +1,13 @@
 {
   "resumo": {
-    "gasto": 0,
+    "gasto": 0.47,
     "vendas": 0,
-    "imposto": 0,
+    "imposto": 0.06,
     "taxas": 0,
     "pendentes": 0,
     "fat": 0,
-    "lucro": 0,
-    "roi": null
+    "lucro": -0.53,
+    "roi": 0
   },
   "contas": [
     {
@@ -46,14 +46,14 @@
       "limite": null,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 0,
+      "gasto": 0.13,
       "vendas": 0,
-      "imposto": 0,
+      "imposto": 0.02,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": 0,
-      "roi": null
+      "lucro": -0.15,
+      "roi": 0
     },
     {
       "conta": "CA4",
@@ -61,14 +61,14 @@
       "limite": null,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 0,
+      "gasto": 0.11,
       "vendas": 0,
-      "imposto": 0,
+      "imposto": 0.01,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": 0,
-      "roi": null
+      "lucro": -0.12,
+      "roi": 0
     },
     {
       "conta": "CA5",
@@ -76,14 +76,14 @@
       "limite": null,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 0,
+      "gasto": 0.16,
       "vendas": 0,
-      "imposto": 0,
+      "imposto": 0.02,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": 0,
-      "roi": null
+      "lucro": -0.18,
+      "roi": 0
     },
     {
       "conta": "CA6",
@@ -106,14 +106,14 @@
       "limite": null,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 0,
+      "gasto": 0.07,
       "vendas": 0,
-      "imposto": 0,
+      "imposto": 0.01,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": 0,
-      "roi": null
+      "lucro": -0.08,
+      "roi": 0
     },
     {
       "conta": "Emanuele Oliveira",
@@ -131,12 +131,93 @@
       "roi": null
     }
   ],
-  "campanhas": [],
+  "campanhas": [
+    {
+      "tipo": "Aquecimento",
+      "conta": "CA3",
+      "leva": "Aquecimento",
+      "estrutura": "Aquecimento",
+      "campanha": "New Engagement Campaign",
+      "campanha_id": "120249661817110125",
+      "status": "ACTIVE",
+      "status_utmify": "ACTIVE",
+      "resultado": null,
+      "quantidade": 1,
+      "gasto": 0.13,
+      "vendas": 0,
+      "imposto": 0.02,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -0.15,
+      "roi": 0
+    },
+    {
+      "tipo": "Aquecimento",
+      "conta": "CA4",
+      "leva": "Aquecimento",
+      "estrutura": "Aquecimento",
+      "campanha": "New Engagement Campaign",
+      "campanha_id": "120249820481020574",
+      "status": "ACTIVE",
+      "status_utmify": "ACTIVE",
+      "resultado": null,
+      "quantidade": 1,
+      "gasto": 0.11,
+      "vendas": 0,
+      "imposto": 0.01,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -0.12,
+      "roi": 0
+    },
+    {
+      "tipo": "Aquecimento",
+      "conta": "CA5",
+      "leva": "Aquecimento",
+      "estrutura": "Aquecimento",
+      "campanha": "New Engagement Campaign",
+      "campanha_id": "120249407424440384",
+      "status": "ACTIVE",
+      "status_utmify": "ACTIVE",
+      "resultado": null,
+      "quantidade": 1,
+      "gasto": 0.16,
+      "vendas": 0,
+      "imposto": 0.02,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -0.18,
+      "roi": 0
+    },
+    {
+      "tipo": "Aquecimento",
+      "conta": "CA7",
+      "leva": "Aquecimento",
+      "estrutura": "Aquecimento",
+      "campanha": "New Engagement Campaign",
+      "campanha_id": "120254810639500209",
+      "status": "ACTIVE",
+      "status_utmify": "ACTIVE",
+      "resultado": null,
+      "quantidade": 1,
+      "gasto": 0.07,
+      "vendas": 0,
+      "imposto": 0.01,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -0.08,
+      "roi": 0
+    }
+  ],
   "anuncios": [],
   "fontes": {
-    "campanha": "2026-12-20T03:10:21.723Z",
-    "anuncio": "2026-12-20T03:10:21.723Z",
-    "conta": "2026-12-20T03:10:21.723Z"
+    "campanha": "2026-12-20T03:20:22.323Z",
+    "anuncio": "2026-12-20T03:20:22.323Z",
+    "conta": "2026-12-20T03:20:22.323Z"
   },
-  "atualizado_em": "2026-12-20T03:10:21.724Z"
+  "atualizado_em": "2026-12-20T03:20:22.324Z"
 }
