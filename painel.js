@@ -509,3 +509,42 @@ function leituraHoraria(a){
  ${t.map(r=>`<p><b>${hora(r.hora)} · ${acao(r)}</b><br>${nomes.map(g=>g+' '+a.gestores[g][r.hora].front).join(', ')} (fronts). Retorno de mídia — ${roi(r)} com ${r.frontCoberto||0} fronts cobertos. Na oferta toda, ${venda(r)}.</p>`).join('')}
  </article>`
 }
+
+// Pedidos pagos, incluindo upsells, independentemente da visualização dos KPIs.
+function countrySection(bag,end){
+ const names=new Intl.DisplayNames('pt-BR',{type:'region'})
+ const name=k=>({US:'EUA',GB:'Reino Unido',ZZ:'Sem país'}[k]||names.of(k))
+ const sum=rows=>rows.reduce((s,r)=>{
+  for(const k of ['f','u','a','b','cents'])s[k]+=r[k]
+  return s
+ },{f:0,u:0,a:0,b:0,cents:0})
+ function group(list){
+  const by={}
+  for(const day of list)for(const [k,r] of Object.entries(day.paises||{})){
+   by[k]=sum([by[k]||sum([]),r])
+  }
+  return Object.entries(by).map(([k,r])=>({...r,label:name(k)})).sort((a,b)=>b.f-a.f||b.cents-a.cents)
+ }
+ const rows=group(bag),total=sum(rows).f
+ const pct=(r,n)=>n?Math.round(100*r.f/n)+'%':'—'
+ const ratio=r=>r.f?(r.u/r.f).toFixed(2).replace('.',','):'—'
+ function grid(list,fold){
+  const labels=['País','Fronts','% das fronts','Upsells','Upsell por front','Action Plan / Blueprint','Fat. (US$)','Fat. por front']
+  const head=labels.map((v,i)=>`<th data-order="p${i}" tabindex="0" aria-sort="${i===1?'descending':'none'}">${v}</th>`).join('')
+  function line(r,other=false){
+   const values=[r.label,r.f,pct(r,total),r.u,ratio(r),r.a+' / '+r.b,money(r.cents/100),r.f?money(r.cents/100/r.f):'—']
+   const attrs=[r.label,r.f,r.f,r.u,r.f?r.u/r.f:'',r.a*1e6+r.b,r.cents,r.f?r.cents/r.f:''].map((v,i)=>`data-p${i}="${esc(String(v))}"`).join(' ')
+   return `<tr ${attrs}>${values.map((v,i)=>'<td>'+(i===0&&other?'<details class="warm"><summary>'+esc(v)+'</summary></details>':esc(String(v)))+'</td>').join('')}</tr>`
+  }
+  const rest=fold?list.slice(6):[]
+  const foot=rest.length?`<tfoot>${line({...sum(rest),label:'Outros ('+rest.length+(rest.length===1?' país':' países')+')'},true)}</tfoot>`:''
+  return '<div class="t"><table><thead><tr>'+head+'</tr></thead><tbody>'+list.slice(0,list.length-rest.length).map(r=>line(r)).join('')+'</tbody>'+foot+'</table></div>'+(rest.length?'<div hidden>'+grid(rest,false)+'</div>':'')
+ }
+ const week=group(dates.filter(d=>d>=addDays(end,-6)&&d<=end).map(d=>days[d]))
+ const n=sum(week).f
+ const note=week.filter(r=>r.f).slice(0,3).map(r=>esc(r.label)+' '+pct(r,n)+' das fronts, upsell por front '+ratio(r)).join(' · ')
+ return box('Países','<div class="countries">'+(rows.length?grid(rows,true):'<small>Sem registros.</small>')+(note?'<small>Últimos 7 dias: '+note+'</small>':'')+'</div>')
+}
+document.addEventListener('toggle',e=>{
+ if(e.target.matches('.countries details'))e.target.closest('.t').nextElementSibling.hidden=!e.target.open
+},true)

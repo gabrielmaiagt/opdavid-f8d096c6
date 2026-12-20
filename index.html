@@ -74,6 +74,7 @@ th[data-order]::after{content:' ↕';opacity:.65}
 th[aria-sort=ascending]::after{content:' ↑';color:#62ffc6;opacity:1}
 th[aria-sort=descending]::after{content:' ↓';color:#62ffc6;opacity:1}
 .warm summary{cursor:pointer;white-space:normal;max-width:min(100%,84vw);font-size:13px}
+.countries small{display:block;margin-top:12px;line-height:1.5}.countries td:first-child,.countries th:first-child{min-width:116px;position:sticky;left:0;background:var(--card,#101a21)}
 </style>
 <main><header><div class="brand"><img alt="" src="icon-192.png"><div>Chat Radar<small><span id="fresh"></span><button id="bell" aria-label="Notificações" aria-haspopup="dialog">
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 6-3 6-3 8h18c0-2-3-2-3-8M10 21h4M12 3V2"/></svg>
@@ -233,13 +234,14 @@ function orderColumn(e){
  const rows=[...body.rows].sort((a,b)=>{
   const x=a.dataset[key],y=b.dataset[key]
   if(x===''||y==='')return Number(x==='')-Number(y==='')
+  if(key==='p0')return (desc?-1:1)*x.localeCompare(y,'pt-BR')
   return desc?y-x:x-y
  })
  body.append(...rows)
 }
 document.addEventListener('click',orderColumn)
 document.addEventListener('keydown',orderColumn)
-</script><script src="painel.js?v=aprendizados1"></script><script>
+</script><script src="painel.js?v=paises1"></script><script>
 const short=d=>d.slice(5).split('-').reverse().join('/')
 const METRIC=['gasto','fat','lucro','vendas','imposto','taxas','pendentes','up_v','up_f']
 let nav={kind:'hoje',date:null},calOpen=false,calMonth=today.slice(0,7),campRaw=[]
@@ -428,14 +430,15 @@ function render(){
  const source=david?'David · US$ · UTMify (dash Maia), só vendas com utmCampaign contendo "david". Sem gasto: as contas são dele':abade?'Abade · US$ · UTMify':d.nota||'Maia · US$ · UTMify e Meta'
  const rejected=r.map(x=>`<div class="item">${x.quantidade!=null?`<b class="negative">${x.quantidade}${x.total!=null?' de '+fmt(x.total):''} · </b>`:''}${esc(x.detalhe||x.nome)}</div>`).join('')
  const curve=chart(single?null:spanDates)
- const summary=(single?hourly(d.horas,date):'')+'<div class="grid">'+box('Levas · lucro',ranking(byBatch,true))+box('Estruturas',ranking(byType)+pending)+'</div>'+matrix(c,accounts)+curve+
+ const countries=countrySection(bag,end)
+ const summary=(single?hourly(d.horas,date):'')+'<div class="grid">'+box('Levas · lucro',ranking(byBatch,true))+box('Estruturas',ranking(byType)+pending)+'</div>'+matrix(c,accounts)+countries+curve+
  '<div class="grid">'+box('Contas · lucro'+(!abade&&(mx.bm!=='Todas'||mx.moeda!=='Todas')?' · '+mx.bm+(mx.moeda!=='Todas'?' '+mx.moeda:''):''),accountList(accountRows))+'<div>'+(!abade?box('Reprovados',rejected):'')+box('Anúncios vencedores',table([...ads].sort((a,b)=>b.roi-a.roi).map(upTag),'nome conta leva vendas roi gasto fat lucro'))+'</div></div>'+(!abade?box('O que subiu e mudou',timeline(d.eventos,u))+box('O que aprendemos com a oferta',renderLessons(lessons)):'')
  const dsales=' vendas pendentes fat ticket'
- const dview=()=>(single?hourly(d.horas,date):curve)+'<div class="grid">'+box('Levas · vendas',table(byBatch.map(g=>({...totals(c.filter(x=>(x.leva??'—')===g.name)),leva:g.name})).sort((a,b)=>b.fat-a.fat),'leva'+dsales))+box('Contas · vendas',table([...a].sort((x,y)=>y.fat-x.fat),'conta'+dsales))+'</div>'+box('Campanhas',table([...c].sort((x,y)=>y.fat-x.fat).map(x=>upTag(x,'campanha')),'campanha conta leva estrutura'+dsales))+box('Anúncios com venda',table([...ads].sort((x,y)=>y.fat-x.fat).map(upTag),'nome conta leva'+dsales))
+ const dview=()=>(single?hourly(d.horas,date):curve)+'<div class="grid">'+box('Levas · vendas',table(byBatch.map(g=>({...totals(c.filter(x=>(x.leva??'—')===g.name)),leva:g.name})).sort((a,b)=>b.fat-a.fat),'leva'+dsales))+box('Contas · vendas',table([...a].sort((x,y)=>y.fat-x.fat),'conta'+dsales))+'</div>'+box('Campanhas',table([...c].sort((x,y)=>y.fat-x.fat).map(x=>upTag(x,'campanha')),'campanha conta leva estrutura'+dsales))+countries+box('Anúncios com venda',table([...ads].sort((x,y)=>y.fat-x.fat).map(upTag),'nome conta leva'+dsales))
  const cover=bag.length===len?'':`<small style="font-size:13px;font-weight:450">${bag.length} de ${len} dias</small>`
  $('#panel').innerHTML=`${bag.some(x=>x.aviso_gasto)?'<p role="alert">gasto LA pode estar incompleto</p>':''}<div class="intro row"><h1>${full?'Completo':'Resumo'} · ${rangeTitle(start,end)}${cover}</h1><details class="tax"><summary>ⓘ Fontes</summary>
  <small>${esc(source)}. ${david?'Ticket = faturamento por venda. Pendentes = pedidos aguardando pagamento.':'O lucro já desconta o imposto da Meta. Faturamento e ROI usam a receita antes desse imposto. CPA = gasto por venda. Ticket = faturamento por venda.'} ${s.taxas?'Outras taxas de '+money(s.taxas)+' já descontadas.':''} ${abade?'':'US$ 1 = R$ '+fmt(5.5)+'. * Pausa pela regra estimada pelo gasto e pelas vendas.'}${single||david?'':' Totais do período: ROI e CPA saem da soma.'}</small></details></div><div class="grid metrics">${metrics}</div>`+
- (david?dview():full?curve+box('Campanhas',table(c.map(x=>upTag({...x,status:situation(x)},'campanha')),'campanha conta leva estrutura'+sales+' resultado status'))+box('Contas',accountList(rows=>table(rows,'conta moeda limite'+sales+' status')))+box('Anúncios vencedores',table(ads.map(upTag),'nome conta leva'+sales))+(!abade?box('Reprovados',table(r,'nome conta leva quantidade total detalhe'))+box('Movimentações',table(u,'estrutura quantidade detalhe'))+(d.registro?'<section><details><summary>Registro original</summary>'+d.registro+'</details></section>':''):''):summary)
+ (david?dview():full?curve+box('Campanhas',table(c.map(x=>upTag({...x,status:situation(x)},'campanha')),'campanha conta leva estrutura'+sales+' resultado status'))+countries+box('Contas',accountList(rows=>table(rows,'conta moeda limite'+sales+' status')))+box('Anúncios vencedores',table(ads.map(upTag),'nome conta leva'+sales))+(!abade?box('Reprovados',table(r,'nome conta leva quantidade total detalhe'))+box('Movimentações',table(u,'estrutura quantidade detalhe'))+(d.registro?'<section><details><summary>Registro original</summary>'+d.registro+'</details></section>':''):''):summary)
  document.querySelectorAll('.plot canvas').forEach(el=>observer.observe(el))
 }
 setInterval(()=>{$('#fresh').textContent=freshness()},60000)
