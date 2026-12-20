@@ -16,7 +16,19 @@
       "detalhe": "05h41 · Pausa CA7 Vencedores e L14. Às 06h06 pausa CA4 L14 e às 07h40 CA7 L10 CBO 1-1-X."
     },
     {
-      "detalhe": "Pausas bloqueadas na CA4 L17 e L13 e na CA1 L13 e Vencedores. Último corte às 11h08 na CA7 L17 para R$ 226,38."
+      "detalhe": "11h08 · Corte da CA7 L17 para R$ 226,38."
+    },
+    {
+      "detalhe": "13h35 · Pausas na CA1 L13 e Vencedores e na CA4 L13 e L17. CA5-2 e CA5-3 L10 passaram de US$ 40 para US$ 60."
+    },
+    {
+      "detalhe": "15h37 · As duas L10 voltaram a US$ 42 após duas horas sem nova venda."
+    },
+    {
+      "detalhe": "16h07 · Pausas na CA7 L13 e L15 por queda de ROI."
+    },
+    {
+      "detalhe": "17h09 · Pausa da CA4 L15 bloqueada. CA4 ainda com código 3 às 17h41."
     }
   ],
   "resumo": {
@@ -3403,7 +3415,8 @@
       "detalhe": "LEVA 11 · CBO 1-1-X",
       "leva": "LEVA 11",
       "quantidade": 20,
-      "total": 105
+      "total": 105,
+      "motivo": "20 sem motivo na API"
     },
     {
       "fonte": "meta",
@@ -3411,7 +3424,8 @@
       "detalhe": "LEVA 12 · CBO 1-1-X",
       "leva": "LEVA 12",
       "quantidade": 2,
-      "total": 133
+      "total": 133,
+      "motivo": "2 sem motivo na API"
     },
     {
       "fonte": "meta",
@@ -3419,7 +3433,8 @@
       "detalhe": "LEVA 13 · BIDCAP 1-1-X",
       "leva": "LEVA 13",
       "quantidade": 1,
-      "total": 48
+      "total": 48,
+      "motivo": "1 sem motivo na API"
     },
     {
       "fonte": "meta",
@@ -3427,7 +3442,8 @@
       "detalhe": "LEVA 13 · CBO 1-1-X",
       "leva": "LEVA 13",
       "quantidade": 2,
-      "total": 47
+      "total": 47,
+      "motivo": "2 por spam"
     },
     {
       "fonte": "meta",
@@ -3435,7 +3451,8 @@
       "detalhe": "LEVA 14 · BIDCAP 1-1-X",
       "leva": "LEVA 14",
       "quantidade": 5,
-      "total": 45
+      "total": 45,
+      "motivo": "3 por spam, 2 sem motivo na API"
     },
     {
       "fonte": "meta",
@@ -3443,7 +3460,8 @@
       "detalhe": "LEVA 15 · BIDCAP 1-1-X",
       "leva": "LEVA 15",
       "quantidade": 5,
-      "total": 45
+      "total": 45,
+      "motivo": "3 por spam, 2 sem motivo na API"
     },
     {
       "fonte": "meta",
@@ -3451,7 +3469,8 @@
       "detalhe": "LEVA 15 · CBO 1-1-X",
       "leva": "LEVA 15",
       "quantidade": 3,
-      "total": 40
+      "total": 40,
+      "motivo": "3 por spam"
     },
     {
       "fonte": "meta",
@@ -3459,7 +3478,8 @@
       "detalhe": "LEVA 16 · BIDCAP 1-1-X",
       "leva": "LEVA 16",
       "quantidade": 2,
-      "total": 45
+      "total": 45,
+      "motivo": "2 por spam"
     },
     {
       "fonte": "meta",
@@ -3467,7 +3487,8 @@
       "detalhe": "LEVA 16 · CBO 1-1-X",
       "leva": "LEVA 16",
       "quantidade": 2,
-      "total": 43
+      "total": 43,
+      "motivo": "2 por spam"
     },
     {
       "fonte": "meta",
@@ -3475,7 +3496,8 @@
       "detalhe": "LEVA 17 · BIDCAP 1-1-X",
       "leva": "LEVA 17",
       "quantidade": 5,
-      "total": 45
+      "total": 45,
+      "motivo": "4 por spam, 1 sem motivo na API"
     },
     {
       "fonte": "meta",
@@ -3483,7 +3505,8 @@
       "detalhe": "LEVA 17 · CBO 1-1-X",
       "leva": "LEVA 17",
       "quantidade": 1,
-      "total": 40
+      "total": 40,
+      "motivo": "1 por spam"
     }
   ],
   "reprovados_utmify": [
@@ -3507,7 +3530,7 @@
     "anuncio": "2026-12-20T20:40:20.824Z"
   },
   "atualizado_em": "2026-12-20T20:40:26.760Z",
-  "nota": "Parcial 20/12 às 11h42 BRT · Maia teve 27 vendas Meta rastreadas e lucro de US$ 42,86 antes dos 15 upsells atribuídos por comprador em 48 h. Inventário Meta #78 com 48 reprovações acumuladas, 20 por spam e 28 sem motivo no retorno da API.",
+  "nota": "Parcial de 20/12 às 17h40 BRT. Maia teve 31 vendas Meta rastreadas e resultado de −US$ 515,63 após imposto. O sync inclui separadamente na análise 18 upsells atribuídos por comprador, que elevam o resultado a US$ 489,51. Das 48 recusas acumuladas, 20 por spam e 28 sem motivo informado na consulta das 11h42.",
   "gasto_brt": {
     "contas": [
       {
