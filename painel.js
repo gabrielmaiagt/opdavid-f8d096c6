@@ -431,7 +431,7 @@ function mostrarPadroes(a){
  <strong style="color:#62ffc6">${a.resumo}</strong>
  <p>Maior ROI em 3 horas consecutivas com pelo menos 5 fronts. Gasto estimado pela variação dos acumulados, incluindo aquecimento. ROI e CPA usam só períodos com gasto informado de Maia e Abade. David entra no volume.</p>
  <select aria-label="Gestor ou corte histórico"></select><div class="serie"></div>
- <p>Média diária e participação em fronts. Taxa = upsells por 100 fronts. Ticket = receita líquida por front, incluindo upsells. Cada pedido conta na hora do pagamento. Valores em R$.</p>
+ <p>Média diária e participação em fronts. Taxa = upsells por 100 fronts. Ticket = receita líquida por front, incluindo upsells. Cada pedido conta na hora do pedido pago. Valores em US$.</p>
  <h3>Fronts por dia da semana e hora · Total</h3><div class="mapa" style="overflow:auto"></div>`
  const sel=root.querySelector('select')
  options.forEach(label=>sel.add(new Option(label,label)))
