@@ -2,13 +2,13 @@
   "subidas": [],
   "resumo": {
     "gasto": 427.03,
-    "vendas": 21,
+    "vendas": 22,
     "imposto": 47.54,
     "taxas": 0,
-    "pendentes": 23,
-    "fat": 1560.82,
-    "lucro": 1086.25,
-    "roi": 3.66,
+    "pendentes": 22,
+    "fat": 1594.79,
+    "lucro": 1120.22,
+    "roi": 3.73,
     "upsell": {
       "vendas": 15,
       "fat": 848.4
@@ -107,9 +107,9 @@
     {
       "conta": "GM CA2-3 USD",
       "moeda": "USD",
-      "limite": "US$ 241,30",
+      "limite": "US$ 105,26",
       "status_meta": 1,
-      "dsl": 241.3,
+      "dsl": 105.26,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
       "gasto": 1.18,
@@ -342,13 +342,13 @@
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
       "gasto": 57.24,
-      "vendas": 13,
+      "vendas": 14,
       "imposto": 6.96,
       "taxas": 0,
-      "pendentes": 13,
-      "fat": 817.86,
-      "lucro": 753.66,
-      "roi": 14.29,
+      "pendentes": 12,
+      "fat": 851.83,
+      "lucro": 787.63,
+      "roi": 14.88,
       "upsell": {
         "vendas": 7,
         "fat": 377.24
@@ -2407,13 +2407,13 @@
       "resultado": null,
       "quantidade": 1,
       "gasto": 6.15,
-      "vendas": 2,
+      "vendas": 3,
       "imposto": 0.75,
       "taxas": 0,
-      "pendentes": 6,
-      "fat": 67.95,
-      "lucro": 61.05,
-      "roi": 11.05
+      "pendentes": 5,
+      "fat": 101.92,
+      "lucro": 95.02,
+      "roi": 16.57
     },
     {
       "tipo": "Venda",
@@ -3096,13 +3096,13 @@
       "id": "52609335326157",
       "status": "ACTIVE",
       "gasto": 1.51,
-      "vendas": 0,
+      "vendas": 1,
       "imposto": 0.18,
       "taxas": 0,
-      "pendentes": 1,
-      "fat": 0,
-      "lucro": -1.69,
-      "roi": 0
+      "pendentes": 0,
+      "fat": 33.97,
+      "lucro": 32.28,
+      "roi": 22.5
     },
     {
       "nome": "Maia - CTV13 - 18/12/2026",
@@ -3265,15 +3265,15 @@
   ],
   "reprovados_utmify": [],
   "fontes": {
-    "conta": "2026-12-20T09:07:04.574Z",
-    "campanha": "2026-12-20T09:07:04.574Z",
-    "meta": "2026-12-20T09:07:04.574Z",
-    "anuncio": "2026-12-20T09:07:04.574Z"
+    "conta": "2026-12-20T09:10:23.264Z",
+    "campanha": "2026-12-20T09:10:23.264Z",
+    "meta": "2026-12-20T09:10:23.264Z",
+    "anuncio": "2026-12-20T09:10:23.264Z"
   },
-  "atualizado_em": "2026-12-20T09:07:04.575Z",
+  "atualizado_em": "2026-12-20T09:10:23.265Z",
   "upsell_pendente": {
-    "vendas": 27,
-    "fat": 1515.26
+    "vendas": 28,
+    "fat": 1568.04
   },
   "upsell_horas": {
     "05": {
