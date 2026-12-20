@@ -15,6 +15,23 @@
       "detalhe": "12h40–13h13 · 15 BIDCAP L13–17 pausadas em CA1, CA4 e CA7 BRL. Criadas 15 CBO para 20/12 à meia-noite, R$ 220/dia.",
       "estrutura": "CBO 1-1-X",
       "quantidade": 15
+    },
+    {
+      "detalhe": "19h40 · Aquecimento ajustado para US$ 5 ou R$ 27,50 nas 20 contas ativas."
+    },
+    {
+      "detalhe": "19h49 · Pausada CA2 L10 após US$ 38 em dois dias sem vendas nem pendências."
+    },
+    {
+      "detalhe": "20h38 · Orçamento das 15 CBO L13–17 de 20/12 elevado para R$ 440 por dia cada."
+    },
+    {
+      "detalhe": "20h57 · Vencedores em CA1 e CA7 com 7 criativos cada, R$ 660/dia, início 20/12 às 00h.",
+      "quantidade": 2,
+      "estrutura": "CBO 1-1-X"
+    },
+    {
+      "detalhe": "21h12 · Regra Maia passou a pausar CBO sem vendas acima de US$ 30 no dia, a cada 15 minutos."
     }
   ],
   "resumo": {
@@ -2241,82 +2258,90 @@
     {
       "fonte": "meta",
       "tipo": "Venda",
-      "detalhe": "LEVA 11 · CBO 1-1-X",
       "leva": "LEVA 11",
-      "quantidade": 14,
-      "total": 75
+      "total": 105,
+      "quantidade": 20,
+      "detalhe": "LEVA 11 · CBO 1-1-X · 0 spam, 20 sem motivo informado"
     },
     {
       "fonte": "meta",
       "tipo": "Venda",
-      "detalhe": "LEVA 13 · BIDCAP 1-1-X",
+      "leva": "LEVA 12",
+      "total": 133,
+      "quantidade": 2,
+      "detalhe": "LEVA 12 · CBO 1-1-X · 0 spam, 2 sem motivo informado"
+    },
+    {
+      "fonte": "meta",
+      "tipo": "Venda",
       "leva": "LEVA 13",
+      "total": 48,
       "quantidade": 1,
-      "total": 48
+      "detalhe": "LEVA 13 · BIDCAP 1-1-X · 0 spam, 1 sem motivo informado"
     },
     {
       "fonte": "meta",
       "tipo": "Venda",
-      "detalhe": "LEVA 14 · BIDCAP 1-1-X",
+      "leva": "LEVA 13",
+      "total": 47,
+      "quantidade": 2,
+      "detalhe": "LEVA 13 · CBO 1-1-X · 2 spam, 0 sem motivo informado"
+    },
+    {
+      "fonte": "meta",
+      "tipo": "Venda",
       "leva": "LEVA 14",
+      "total": 45,
       "quantidade": 5,
-      "total": 45
+      "detalhe": "LEVA 14 · BIDCAP 1-1-X · 3 spam, 2 sem motivo informado"
     },
     {
       "fonte": "meta",
       "tipo": "Venda",
-      "detalhe": "LEVA 16 · BIDCAP 1-1-X",
-      "leva": "LEVA 16",
-      "quantidade": 2,
-      "total": 45
-    },
-    {
-      "fonte": "meta",
-      "tipo": "Venda",
-      "detalhe": "LEVA 13 · CBO 1-1-X",
-      "leva": "LEVA 13",
-      "quantidade": 2,
-      "total": 47
-    },
-    {
-      "fonte": "meta",
-      "tipo": "Venda",
-      "detalhe": "LEVA 15 · BIDCAP 1-1-X",
       "leva": "LEVA 15",
+      "total": 45,
       "quantidade": 5,
-      "total": 45
+      "detalhe": "LEVA 15 · BIDCAP 1-1-X · 3 spam, 2 sem motivo informado"
     },
     {
       "fonte": "meta",
       "tipo": "Venda",
-      "detalhe": "LEVA 15 · CBO 1-1-X",
       "leva": "LEVA 15",
+      "total": 40,
       "quantidade": 2,
-      "total": 40
+      "detalhe": "LEVA 15 · CBO 1-1-X · 2 spam, 0 sem motivo informado"
     },
     {
       "fonte": "meta",
       "tipo": "Venda",
-      "detalhe": "LEVA 16 · CBO 1-1-X",
       "leva": "LEVA 16",
+      "total": 45,
       "quantidade": 2,
-      "total": 43
+      "detalhe": "LEVA 16 · BIDCAP 1-1-X · 2 spam, 0 sem motivo informado"
     },
     {
       "fonte": "meta",
       "tipo": "Venda",
-      "detalhe": "LEVA 17 · BIDCAP 1-1-X",
+      "leva": "LEVA 16",
+      "total": 43,
+      "quantidade": 2,
+      "detalhe": "LEVA 16 · CBO 1-1-X · 2 spam, 0 sem motivo informado"
+    },
+    {
+      "fonte": "meta",
+      "tipo": "Venda",
       "leva": "LEVA 17",
+      "total": 45,
       "quantidade": 5,
-      "total": 45
+      "detalhe": "LEVA 17 · BIDCAP 1-1-X · 4 spam, 1 sem motivo informado"
     },
     {
       "fonte": "meta",
       "tipo": "Venda",
-      "detalhe": "LEVA 17 · CBO 1-1-X",
       "leva": "LEVA 17",
+      "total": 40,
       "quantidade": 1,
-      "total": 40
+      "detalhe": "LEVA 17 · CBO 1-1-X · 1 spam, 0 sem motivo informado"
     }
   ],
   "reprovados_utmify": [
@@ -2412,7 +2437,7 @@
     "meta": "2026-12-20T01:31:21.085Z",
     "conta": "2026-12-20T02:40:37.613Z"
   },
-  "nota": "Parcial 17h42 BRT. Maia com 9 vendas Meta rastreadas e resultado de −US$ 311,54 sem os 9 upsells recuperados (+US$ 532,98). Meta indisponível no corte. Inventário anterior com 39 reprovações, motivos atuais pendentes de confirmação.",
+  "nota": "Fechamento 23h40 BRT · UTMify maia1. 10 vendas Meta rastreadas, resultado −US$ 441,78 antes de 9 upsells recuperados (US$ 532,98). Meta #78 às 23h44, 47 reprovados no inventário, 19 por spam e 28 sem motivo informado.",
   "upsell_pendente": {
     "vendas": 7,
     "fat": 399.35
