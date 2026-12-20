@@ -7,3 +7,15 @@ self.addEventListener('notificationclick',event=>{
  const url=event.notification.data
  event.waitUntil(clients.openWindow(/^https:\/\/business\.facebook\.com\/billing_hub\/payment_activity\?asset_id=\d+$/.test(url)?url:self.registration.scope))
 })
+
+self.addEventListener('install',event=>event.waitUntil(self.skipWaiting()))
+self.addEventListener('activate',event=>event.waitUntil(clients.claim()))
+self.addEventListener('fetch',event=>{
+ const req=event.request
+ if(req.method==='GET' && req.url.startsWith(self.registration.scope) &&
+    (req.mode==='navigate'||req.destination==='script'||new URL(req.url).pathname.endsWith('.json'))){
+  event.respondWith(fetch(req,{cache:'no-store'}).catch(()=>fetch(req)))
+ }
+})
+
+// visual ef339dbf9d5dc58b

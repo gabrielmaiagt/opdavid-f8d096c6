@@ -68,50 +68,97 @@ body.sheet{overflow:hidden}
 .event:is(.ajudou,.piorou,.neutro,.aguardando):before{display:none}
 .event time{color:var(--tone,var(--m))}.lessonBadge{display:inline-block;border:1px solid currentColor;border-radius:20px;padding:2px 8px;color:var(--tone,var(--m));font-size:12px}
 </style>
-<main><header><div class="brand"><img alt="" src="icon-192.png"><div>Chat Radar<small><span id="fresh"></span></small></div></div>
+<main><header><div class="brand"><img alt="" src="icon-192.png"><div>Chat Radar<small><span id="fresh"></span><button id="bell" aria-label="Notificações" aria-haspopup="dialog">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 6-3 6-3 8h18c0-2-3-2-3-8M10 21h4M12 3V2"/></svg>
+</button>
+</small></div></div>
 <div class="manager" role="group" aria-label="Gestor"><button onclick="choose(0)">Maia</button><button onclick="choose(1)">Abade</button><button onclick="choose(2)">David</button></div><nav><button onclick="view(0)">Resumo</button><button onclick="view(1)">Completo</button></nav><span class="tag">US$ · UTMify</span></header>
-<div class="manager types" role="group" aria-label="Tipo de campanha"><button>Tudo</button><button>Venda</button><button>Aquecimento</button></div>
-<div class="manager ups" role="group" aria-label="Upsell recuperado"><button>Com upsell</button><button>Sem upsell</button></div>
-<div class="periods" role="tablist" aria-label="Período"><button type="button" role="tab" data-act="kind" data-k="hoje">Hoje</button><button type="button" role="tab" data-act="kind" data-k="ontem">Ontem</button><button type="button" role="tab" data-act="kind" data-k="7">7 dias</button><button type="button" role="tab" data-act="kind" data-k="30">30 dias</button><button type="button" role="tab" data-act="kind" data-k="mes">Mês</button></div>
-<div class="navdays"><div class="rail"><button type="button" class="arrow" data-act="move" data-n="-1" aria-label="Dia anterior">‹</button><div class="chips"></div><button type="button" class="arrow" data-act="move" data-n="1" aria-label="Próximo dia">›</button><button type="button" class="arrow calbtn" data-act="cal" aria-label="Calendário" aria-expanded="false">📅</button></div>
-<div class="calback" data-act="back" hidden></div><div class="calpop" role="dialog" aria-modal="true" aria-label="Calendário" hidden></div></div>
-<section style="margin:12px 0">
-<button id="notifyOn">Ativar notificações</button>
-<span id="notifyInfo" role="status"></span>
-<div id="notifyPair" hidden>Copie a inscrição privada e transfira pro Mac por área de transferência universal. Não compartilhe.
-<textarea readonly style="width:100%" aria-label="Inscrição privada"></textarea>
-<button>Copiar inscrição</button></div>
-</section>
+<style>
+#bell{position:relative;border:0;background:none;color:var(--m);vertical-align:middle;padding:0;width:24px;min-height:20px;line-height:0}
+#bell::before{content:"";position:absolute;inset:-8px -3px}
+#bell.active{color:var(--s);opacity:.8}
+#notifications{width:min(340px,90vw);padding:20px;border:1px solid var(--b);border-radius:20px;background:#10232c;color:inherit}
+#notifications::backdrop{background:#02090fc9}
+#notifications button{color:var(--m)}
+#notifications textarea{width:100%;font-size:16px}
+</style>
+<dialog id="notifications" aria-labelledby="noticeTitle">
+<form method="dialog" class="row"><strong id="noticeTitle">Notificações</strong><button>Fechar</button></form>
+<p id="notifyInfo" role="status"></p>
+<button id="notifyOn" disabled>Ativar notificações</button>
+<div id="notifyPair" hidden>
+<p>Para vincular outro Mac, copie a inscrição privada. Não compartilhe.</p>
+<button>Copiar inscrição</button>
+<textarea hidden readonly aria-label="Inscrição privada"></textarea>
+</div>
+</dialog>
 <script>
 (()=>{
- const on=document.querySelector('#notifyOn'), info=document.querySelector('#notifyInfo'),
- pair=document.querySelector('#notifyPair'), field=pair.querySelector('textarea')
- if(!('serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window)){
-  on.disabled=true
-  info.textContent='No iPhone, abra pela Tela de Início (iOS 16.4+).'
+ const bell=document.querySelector('#bell'), dialog=document.querySelector('#notifications')
+ const on=document.querySelector('#notifyOn'), info=document.querySelector('#notifyInfo')
+ const pair=document.querySelector('#notifyPair'), field=pair.querySelector('textarea')
+ let sub,pm
+ bell.onclick=()=>dialog.showModal()
+ dialog.onclose=()=>{field.hidden=true;field.value=''}
+ if(!('serviceWorker' in navigator)){
+  info.textContent='Abra pela Tela de Início.'
   return
  }
- navigator.serviceWorker.register('./sw.js').catch(()=>info.textContent='Falha ao registrar. Reabra o painel.')
+ const sw=navigator.serviceWorker
+ let controlled=!!sw.controller
+ sw.addEventListener('controllerchange',()=>{
+  if(controlled)location.reload()
+  controlled=true
+ })
+ function active(value){
+  sub=value
+  bell.classList.add('active')
+  bell.setAttribute('aria-label','Notificações ativadas')
+  on.hidden=true
+  pair.hidden=false
+  info.textContent='Notificações ativadas neste aparelho.'
+ }
+ sw.register('./sw.js',{updateViaCache:'none'}).then(async reg=>{
+  document.addEventListener('visibilitychange',()=>{
+   if(!document.hidden)reg.update().catch(()=>{})
+  })
+  if(!('PushManager' in window && 'Notification' in window)){
+   info.textContent='No iPhone, abra pela Tela de Início (iOS 16.4+).'
+   return
+  }
+  pm=(await sw.ready).pushManager
+  const existing=Notification.permission==='granted'&&await pm.getSubscription()
+  if(existing)active(existing)
+  else on.disabled=false
+ }).catch(()=>info.textContent='Falha ao registrar. Reabra o painel.')
  on.onclick=async()=>{
   try{
    if(await Notification.requestPermission()!=='granted'){
     info.textContent='Libere as notificações nos ajustes do aparelho.'
     return
    }
-   const pm=(await navigator.serviceWorker.ready).pushManager
-   const sub=await pm.getSubscription()||await pm.subscribe({userVisibleOnly:true,applicationServerKey:'BHFK5wWLGPxxjsNoQW-8CP2IMQwFEEkw2RfTrlODM0-j7vussSiOosP4WV4yXdA80D0DxkeDSz6LIab3ArkrpVU'})
-   field.value=JSON.stringify(sub)
-   pair.hidden=false
-   info.textContent='Falta vincular ao Mac.'
+   active(await pm.getSubscription()||await pm.subscribe({userVisibleOnly:true,applicationServerKey:'BHFK5wWLGPxxjsNoQW-8CP2IMQwFEEkw2RfTrlODM0-j7vussSiOosP4WV4yXdA80D0DxkeDSz6LIab3ArkrpVU'}))
+   info.textContent='Copie a inscrição para vincular ao Mac.'
   }catch{info.textContent='Falha na ativação. Confira as permissões e reabra o app.'}
  }
  pair.querySelector('button').onclick=async()=>{
-  field.select()
-  try{await navigator.clipboard.writeText(field.value);info.textContent='Copiado. Conclua no Mac.'}
-  catch{info.textContent='Selecione e copie manualmente.'}
+  try{await navigator.clipboard.writeText(JSON.stringify(sub));info.textContent='Copiado. Conclua no Mac.'}
+  catch{
+   if(!dialog.open)return
+   field.hidden=false
+   field.value=JSON.stringify(sub)
+   field.select()
+   info.textContent='Copie manualmente.'
+  }
  }
 })()
 </script>
+
+<div class="manager types" role="group" aria-label="Tipo de campanha"><button>Tudo</button><button>Venda</button><button>Aquecimento</button></div>
+<div class="manager ups" role="group" aria-label="Upsell recuperado"><button>Com upsell</button><button>Sem upsell</button></div>
+<div class="periods" role="tablist" aria-label="Período"><button type="button" role="tab" data-act="kind" data-k="hoje">Hoje</button><button type="button" role="tab" data-act="kind" data-k="ontem">Ontem</button><button type="button" role="tab" data-act="kind" data-k="7">7 dias</button><button type="button" role="tab" data-act="kind" data-k="30">30 dias</button><button type="button" role="tab" data-act="kind" data-k="mes">Mês</button></div>
+<div class="navdays"><div class="rail"><button type="button" class="arrow" data-act="move" data-n="-1" aria-label="Dia anterior">‹</button><div class="chips"></div><button type="button" class="arrow" data-act="move" data-n="1" aria-label="Próximo dia">›</button><button type="button" class="arrow calbtn" data-act="cal" aria-label="Calendário" aria-expanded="false">📅</button></div>
+<div class="calback" data-act="back" hidden></div><div class="calpop" role="dialog" aria-modal="true" aria-label="Calendário" hidden></div></div>
 <div id="panel"></div>
 <section id="padroes"></section>
 </main>
