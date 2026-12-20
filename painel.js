@@ -345,8 +345,11 @@ function drawArea(canvas){
  canvas.onpointerleave=e=>{if(e.pointerType!=='touch')tip.hidden=true}
 }
 document.addEventListener('pointerdown',e=>document.querySelectorAll('.plot div').forEach(t=>t.hidden=true),true)
+function renderLessons(items){
+ return items.map(([date,lesson,evidence,confidence])=>`<div class="event"><time>${esc(date)}</time><div><span class="lessonBadge">Confiança ${esc(confidence)}</span><p>${esc(lesson)}</p><small>Evidência: ${esc(evidence)}</small></div></div>`).join('')||'ainda sem aprendizados'
+}
 function timeline(events,rows){
- return (events||[]).map(([time,event])=>`<div class="event"><time>${time}</time><div>${esc(event)}</div></div>`).join('')+(rows.length?`<details><summary>Movimentações do fechamento</summary>${rows.map(r=>'<div class="item">'+esc(r.detalhe)+'</div>').join('')}</details>`:'')
+ return (events||[]).map(([time,event,state])=>`<div class="event ${state||''}"><time>${esc(time)}</time><div>${state==='aguardando'?'<span class="lessonBadge">aguardando</span> ':''}${esc(event)}</div></div>`).join('')+(rows.length?`<details><summary>Movimentações do fechamento</summary>${rows.map(r=>'<div class="item">'+esc(r.detalhe)+'</div>').join('')}</details>`:'')
 }
 function freshness(){
  const d=days[dates[i]],stamp=d?.atualizado_em

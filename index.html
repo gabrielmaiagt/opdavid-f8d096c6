@@ -63,6 +63,10 @@ strong{display:block;font-size:clamp(24px,2.25vw,34px);letter-spacing:-1.2px;mar
 body.sheet{overflow:hidden}
 }
 @keyframes rise{from{transform:translateY(110%)}to{transform:translateY(0)}}
+ .event.ajudou{--tone:#62ffc6}.event.piorou{--tone:#ff777e}.event.neutro{--tone:#bbc2cc}.event.aguardando{--tone:#ffe793}
+.event:is(.ajudou,.piorou,.neutro,.aguardando){border:1px solid var(--tone);background:color-mix(in srgb,var(--tone) 12%,transparent);border-radius:10px;padding:12px;margin-bottom:12px}
+.event:is(.ajudou,.piorou,.neutro,.aguardando):before{display:none}
+.event time{color:var(--tone,var(--m))}.lessonBadge{display:inline-block;border:1px solid currentColor;border-radius:20px;padding:2px 8px;color:var(--tone,var(--m));font-size:12px}
 </style>
 <main><header><div class="brand"><img alt="" src="icon-192.png"><div>Chat Radar<small><span id="fresh"></span></small></div></div>
 <div class="manager" role="group" aria-label="Gestor"><button onclick="choose(0)">Maia</button><button onclick="choose(1)">Abade</button><button onclick="choose(2)">David</button></div><nav><button onclick="view(0)">Resumo</button><button onclick="view(1)">Completo</button></nav><span class="tag">US$ · UTMify</span></header>
@@ -105,7 +109,7 @@ function table(rows,fields){
  const keys=fields.split(' ').filter(k=>rows.some(r=>r[k]!=null))
  return '<div class="t"><table><tr>'+keys.map(k=>`<th>${labels[k]}</th>`).join('')+'</tr>'+rows.map(r=>'<tr>'+keys.map(k=>`<td class="${k==='lucro'?tone(r[k]):k==='roi'?tone(r[k]-1):''}">${val(r,k)}</td>`).join('')+'</tr>').join('')+'</table></div>'
 }
-</script><script src="painel.js"></script><script>
+</script><script src="painel.js?v=aprendizados1"></script><script>
 const short=d=>d.slice(5).split('-').reverse().join('/')
 const METRIC=['gasto','fat','lucro','vendas','imposto','taxas','pendentes','up_v','up_f']
 let nav={kind:'hoje',date:null},calOpen=false,calMonth=today.slice(0,7),campRaw=[]
@@ -276,7 +280,7 @@ function render(){
  const d={...last,resumo:sumResumos(bag.map(x=>x.resumo)),campanhas:camps,contas:mergeAccounts(bag),
   anuncios:mergeRows(bag.flatMap(x=>x.anuncios||[]),r=>[r.nome,r.conta,r.leva].join('|')),
   reprovados:last.reprovados||[],subidas:bag.flatMap(x=>x.subidas||[]),
-  eventos:bag.flatMap(x=>(x.eventos||[]).map(([t,e])=>[bag.length>1?short(x.date)+' '+t:t,e])),
+  eventos:bag.flatMap(x=>(x.eventos||[]).map(([t,e,state])=>[bag.length>1?short(x.date)+' '+t:t,e,state])),
   horas:single?(last.horas||[]):[],registro:single?last.registro:''}
  const date=single?start:last.date
  const {resumo:s,campanhas:c,contas:a,anuncios:ads,reprovados:r,subidas:u}=d
@@ -295,7 +299,7 @@ function render(){
  const rejected=r.map(x=>`<div class="item">${x.quantidade!=null?`<b class="negative">${x.quantidade}${x.total!=null?' de '+fmt(x.total):''} · </b>`:''}${esc(x.detalhe||x.nome)}</div>`).join('')
  const curve=chart(single?null:spanDates)
  const summary=(single?hourly(d.horas,date):'')+'<div class="grid">'+box('Levas · lucro',ranking(byBatch,true))+box('Estruturas',ranking(byType)+pending)+'</div>'+matrix(c,accounts)+curve+
- '<div class="grid">'+box('Contas · lucro'+(!abade&&(mx.bm!=='Todas'||mx.moeda!=='Todas')?' · '+mx.bm+(mx.moeda!=='Todas'?' '+mx.moeda:''):''),accountList(accountRows))+'<div>'+(!abade?box('Reprovados',rejected):'')+box('Anúncios vencedores',table([...ads].sort((a,b)=>b.roi-a.roi).map(upTag),'nome conta leva vendas roi gasto fat'))+'</div></div>'+(!abade?box('O que subiu e mudou',timeline(d.eventos,u)):'')
+ '<div class="grid">'+box('Contas · lucro'+(!abade&&(mx.bm!=='Todas'||mx.moeda!=='Todas')?' · '+mx.bm+(mx.moeda!=='Todas'?' '+mx.moeda:''):''),accountList(accountRows))+'<div>'+(!abade?box('Reprovados',rejected):'')+box('Anúncios vencedores',table([...ads].sort((a,b)=>b.roi-a.roi).map(upTag),'nome conta leva vendas roi gasto fat'))+'</div></div>'+(!abade?box('O que subiu e mudou',timeline(d.eventos,u))+box('O que aprendemos com a oferta',renderLessons(lessons)):'')
  const dsales=' vendas pendentes fat ticket'
  const dview=()=>(single?hourly(d.horas,date):curve)+'<div class="grid">'+box('Levas · vendas',table(byBatch.map(g=>({...totals(c.filter(x=>(x.leva??'—')===g.name)),leva:g.name})).sort((a,b)=>b.fat-a.fat),'leva'+dsales))+box('Contas · vendas',table([...a].sort((x,y)=>y.fat-x.fat),'conta'+dsales))+'</div>'+box('Campanhas',table([...c].sort((x,y)=>y.fat-x.fat).map(x=>upTag(x,'campanha')),'campanha conta leva estrutura'+dsales))+box('Anúncios com venda',table([...ads].sort((x,y)=>y.fat-x.fat).map(upTag),'nome conta leva'+dsales))
  const cover=bag.length===len?'':`<small style="font-size:13px;font-weight:450">${bag.length} de ${len} dias</small>`
@@ -352,7 +356,7 @@ document.addEventListener('keydown',e=>{
 let saved=0
 try{saved=[0,1,2].find(n=>localStorage.getItem('radar.manager')===String(n))??0}catch{}
 const get=p=>fetch('data/'+p+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)
-let stamp=''
+let stamp='',lessons=[]
 async function load(){
  get("analise-horarios.json").then(a=>a&&mostrarPadroes(a))
  const index=await get('index.json')
@@ -372,7 +376,8 @@ async function load(){
   }))
   return Object.fromEntries(Object.keys(days).sort().map(k=>[k,days[k]]))
  }))
- const next=JSON.stringify(out)
+ lessons=events.aprendizados||[]
+ const next=JSON.stringify([out,lessons])
  if(next===stamp)return
  const first=!stamp
  stamp=next;dashboards=out
