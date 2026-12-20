@@ -1,16 +1,16 @@
 {
   "resumo": {
     "gasto": 0,
-    "vendas": 52,
+    "vendas": 53,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 56,
-    "fat": 3983.59,
-    "lucro": 2288.19,
+    "fat": 4215.4,
+    "lucro": 2486.03,
     "roi": null,
     "upsell": {
-      "vendas": 39,
-      "fat": 2288.19
+      "vendas": 42,
+      "fat": 2486.03
     }
   },
   "contas": [
@@ -78,16 +78,16 @@
       "status": "Conta do David",
       "status_utmify": null,
       "gasto": 0,
-      "vendas": 15,
+      "vendas": 16,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 14,
-      "fat": 854.63,
-      "lucro": 378.89,
+      "fat": 1086.44,
+      "lucro": 576.73,
       "roi": null,
       "upsell": {
-        "vendas": 7,
-        "fat": 378.89
+        "vendas": 10,
+        "fat": 576.73
       }
     }
   ],
@@ -552,16 +552,16 @@
       "resultado": null,
       "quantidade": 1,
       "gasto": 0,
-      "vendas": 2,
+      "vendas": 3,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 3,
-      "fat": 120.72,
-      "lucro": 52.78,
+      "fat": 352.53,
+      "lucro": 250.62,
       "roi": null,
       "upsell": {
-        "vendas": 1,
-        "fat": 52.78
+        "vendas": 4,
+        "fat": 250.62
       }
     }
   ],
@@ -578,13 +578,17 @@
       "id": "David - Teste 01 - 1 - LEVA 12 - CBO Worldwide - 17/12/2026|CTV3 - 16/12/2026 — Cópia",
       "status": null,
       "gasto": 0,
-      "vendas": 1,
+      "vendas": 2,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 1,
-      "fat": 33.97,
-      "lucro": 0,
-      "roi": null
+      "fat": 265.78,
+      "lucro": 197.84,
+      "roi": null,
+      "upsell": {
+        "vendas": 3,
+        "fat": 197.84
+      }
     },
     {
       "nome": "CTV3 - 16/12/2026",
@@ -1227,6 +1231,10 @@
       "vendas": 3,
       "fat": 167.77
     },
+    "17": {
+      "vendas": 3,
+      "fat": 197.84
+    },
     "09": {
       "vendas": 1,
       "fat": 52.78
@@ -1264,10 +1272,10 @@
       "fat": 167.74
     }
   },
-  "atualizado_em": "2026-12-20T20:20:25.964Z",
+  "atualizado_em": "2026-12-20T20:30:27.110Z",
   "fontes": {
-    "conta": "2026-12-20T20:20:25.964Z",
-    "campanha": "2026-12-20T20:20:25.964Z",
-    "anuncio": "2026-12-20T20:20:25.964Z"
+    "conta": "2026-12-20T20:30:27.110Z",
+    "campanha": "2026-12-20T20:30:27.110Z",
+    "anuncio": "2026-12-20T20:30:27.110Z"
   }
 }
