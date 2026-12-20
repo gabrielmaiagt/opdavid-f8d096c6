@@ -71,7 +71,7 @@ body.sheet{overflow:hidden}
 <style>
 #filters summary,.jump a,.tools select{border-radius:12px;padding:9px 12px;color:#62ffc6;background:#102a30;border:1px solid var(--b);white-space:nowrap;font:inherit;cursor:pointer;text-decoration:none}
 header{flex-wrap:wrap}#filters summary{font-size:12px;white-space:normal}#filters[open]{width:100%}.controls,.tools,.jump{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:10px 0}.controls>*{margin:0!important;max-width:100%;overflow:auto}.jump{position:sticky;top:0;z-index:5;background:#09151b;flex-wrap:nowrap;overflow:auto;padding:7px 0;font-size:13px}.tools select{max-width:100%;font-size:13px}
-#panel section[id],#padroes{scroll-margin-top:70px;border-top:2px solid #387075}#panel section[id]>h2{font-size:20px}.inspect details,#panel .log{padding:10px 0;border-bottom:1px solid var(--b);overflow-wrap:anywhere}.inspect summary,.log summary{cursor:pointer}.amber{color:#ffbf65!important}.inspect .t{max-height:420px}.jump a{flex:none}.inspect a{color:#62ffc6}
+#panel section[id],#padroes{scroll-margin-top:70px;border-top:2px solid #387075}#panel section[id]>h2{font-size:20px}.inspect details,#panel .log{padding:10px 0;border-bottom:1px solid var(--b);overflow-wrap:anywhere}.inspect summary,.log summary{cursor:pointer}.amber{color:#ffbf65!important}.inspect:not(#camps) .t{max-height:420px}#camps .warmBox{margin:20px 0 12px;padding:14px;background:#09151b;border:1px solid #387075;border-radius:16px;min-width:0}#camps .warmBox h3{margin:0 0 8px;font-size:16px;color:#62ffc6}#camps .warmBox details:last-child{border:0}.jump a{flex:none}.inspect a{color:#62ffc6}
 </style><main><header><div class="brand"><img alt="" src="icon-192.png"><div><small><span id="fresh"></span><button id="bell" aria-label="Notificações" aria-haspopup="dialog">
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 6-3 6-3 8h18c0-2-3-2-3-8M10 21h4M12 3V2"/></svg>
 </button>
@@ -197,7 +197,7 @@ function table(rows,fields){
  const keys=fields.split(' ').filter(k=>rows.some(r=>r[k]!=null))
  return '<div class="t"><table><tr>'+keys.map(k=>`<th>${labels[k]}</th>`).join('')+'</tr>'+rows.map(r=>'<tr>'+keys.map(k=>`<td class="${k==='lucro'?tone(r[k]):k==='roi'?heatROI(r[k]):''}">${val(r,k)}</td>`).join('')+'</tr>').join('')+'</table></div>'
 }
-</script><script src="painel.js?v=camadas3"></script><script>
+</script><script src="painel.js?v=camadas4"></script><script>
 const short=d=>d.slice(5).split('-').reverse().join('/')
 const METRIC=['gasto','fat','lucro','vendas','imposto','taxas','pendentes','up_v','up_f']
 let nav={kind:'hoje',date:null},calOpen=false,calMonth=today.slice(0,7),campRaw=[]

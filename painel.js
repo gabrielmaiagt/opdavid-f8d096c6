@@ -555,8 +555,15 @@ function explorer(el,rows,ad,isToday){
   const grid=rs=>table(rs.map(x=>upTag(x,key)),key+(david?' vendas fat ticket pendentes':' roi vendas lucro gasto fat conta leva estrutura status imposto resultado'))
   const lost=main.filter(r=>r.status==='Ativa'&&r.gasto>0&&r.vendas===0)
   body.innerHTML=(!ad&&isToday&&!david?'<details><summary class="negative">Ativas sem vender · '+lost.length+' · '+money(lost.reduce((a,x)=>a+x.gasto,0))+'</summary>'+grid(lost)+'</details>':'')+grid(main)+(!selected.length?'<small>Sem resultados</small>':'')
-  for(const [name,rs] of Map.groupBy(selected.filter(warm),x=>x.conta))
-   body.insertAdjacentHTML('beforeend','<details><summary>Aquecimento · '+esc(name)+' · '+rs.length+' · '+money(rs.reduce((a,x)=>a+x.gasto,0))+'</summary>'+grid(rs)+'</details>')
+  const grouped=Map.groupBy(selected.filter(warm),x=>x.conta)
+  if(grouped.size){
+   const box=document.createElement('div')
+   box.className='warmBox'
+   box.innerHTML='<h3>Aquecimento (total por conta)</h3>'
+   for(const [name,rs] of grouped)
+    box.insertAdjacentHTML('beforeend','<details><summary>'+esc(name)+' · '+rs.length+' · '+money(rs.reduce((a,x)=>a+x.gasto,0))+'</summary>'+grid(rs)+'</details>')
+   body.append(box)
+  }
   if(!abade){
    const traffic=main.flatMap(r=>{
     if(!r.insights?.length||r.insights.some(x=>!x)||new Set(r.insights.map(x=>x.currency)).size!==1)return []
