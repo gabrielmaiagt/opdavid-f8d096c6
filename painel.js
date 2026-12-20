@@ -432,7 +432,7 @@ function mostrarPadroes(a){
  <p>Maior ROI em 3 horas consecutivas com pelo menos 5 fronts. Gasto estimado pela variação dos acumulados, incluindo aquecimento. ROI e CPA usam só períodos com gasto informado de Maia e Abade. David entra no volume.</p>
  <select aria-label="Gestor ou corte histórico"></select><div class="serie"></div>
  <p>Média diária e participação em fronts. Taxa = upsells por 100 fronts. Ticket = receita líquida por front, incluindo upsells. Cada pedido conta na hora do pedido pago. Valores em US$.</p>
- <h3>Fronts por dia da semana e hora · Total</h3><div class="mapa" style="overflow:auto"></div>`
+ <h3>Fronts por dia da semana e hora · Total</h3><div class="mapa" style="overflow:auto"></div>${leituraHoraria(a)}`
  const sel=root.querySelector('select')
  options.forEach(label=>sel.add(new Option(label,label)))
  if(options.includes(old))sel.value=old
@@ -452,4 +452,57 @@ function mostrarPadroes(a){
  sel.onchange()
  const max=Math.max(1,...a.semana.flat())
  root.querySelector('.mapa').innerHTML=a.dias.length<7?'Disponível a partir de 7 dias.':table(['BRT',...a.gestores.Total.map(x=>x.hora+'h')],a.semana.map((row,i)=>'<tr><th>'+['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'][i]+'</th>'+row.map(n=>`<td style="background:rgba(24,186,144,${n/max})">${n}</td>`).join('')+'</tr>'))
+}
+
+function leituraHoraria(a){
+ const t=a.gestores.Total, nomes=['Maia','Abade','David']
+ const hora=h=>String(h%24).padStart(2,'0')+'h'
+ const fmt=n=>n.toLocaleString('pt-BR',{maximumFractionDigits:2})
+ const soma=(rs,k)=>rs.reduce((s,r)=>s+(r[k]||0),0)
+ const roi=r=>r.roi==null?'sem ROI calculável':fmt(r.roi)+'×'
+ const janelas=t.map(({hora:h})=>{
+  const rs=[0,1,2].map(i=>t[(h+i)%24]), gasto=soma(rs,'gasto')
+  return {periodo:hora(h)+' às '+hora(h+3),n:soma(rs,'frontCoberto'),v:soma(rs,'front'),
+   roi:gasto && rs.every(r=>r.gasto!=null)?soma(rs,'receitaCoberta')/gasto:null,rs}
+ })
+ const lucro=janelas.filter(j=>j.n>=5&&j.roi!=null).sort((x,y)=>y.roi-x.roi||y.rs[0].hora-x.rs[0].hora)[0]
+ const volume=janelas.sort((x,y)=>y.v-x.v)[0], total=soma(t,'front')
+ const picos=rs=>{
+  const max=Math.max(...rs.map(r=>r.front))
+  return max?rs.filter(r=>r.front===max).map(r=>hora(r.hora)).join(', ')+' ('+max+' por hora)':'sem vendas'
+ }
+ const fracas=t.filter(r=>r.roi!=null&&r.roi<1)
+ const extras=t.filter(r=>r.front>=5).sort((x,y)=>y.taxa-x.taxa)[0]
+ const venda=r=>r.front?fmt(r.taxa)+' upsells a cada 100 fronts e ticket de US$ '+fmt(r.ticket):'sem base pra calcular taxa e ticket'
+ const acao=r=>{
+  if(r.roi==null)return 'segurar até entrar o gasto'
+  if((r.frontCoberto||0)<5)return r.roi<1?'segurar e revisar o gasto antes de cortar':'segurar até ter mais vendas com gasto'
+  if(r.roi>1)return 'testar escala aos poucos se superar a meta da campanha'
+  return r.roi<1?'cortar parte da verba se a perda se repetir em dias completos':'segurar no empate'
+ }
+ const cortes=tipo=>nomes.map(g=>{
+  const lista=a.cortes.filter(c=>c.gestor===g&&c.tipo===tipo&&!c.nome.startsWith('Sem ')&&soma(c.horas,'front'))
+   .sort((x,y)=>soma(y.horas,'front')-soma(x.horas,'front'))
+  return lista.length?'<p><b>'+g+'</b> — '+lista.map(c=>c.nome.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(' BRL · America/Los_Angeles',' BRL')+' teve pico às '+picos(c.horas)).join('. ')+'.</p>':''
+ }).join('')||'<p>Sem vendas identificadas nesse grupo.</p>'
+ return `<article style="max-width:78ch;margin:32px auto 0;white-space:normal;text-align:left">
+ <h2>Como usar esses horários na prática</h2>
+ <h3>Onde sobra dinheiro e onde sai mais venda</h3>
+ <p>${lucro?`Das ${lucro.periodo}, o melhor bloco de três horas devolveu US$ ${fmt(lucro.roi)} por dólar de anúncio, com ${lucro.n} vendas iniciais (fronts) com gasto registrado. ${lucro.roi>1?'Sobrou US$ '+fmt(lucro.roi-1)+' por dólar antes dos demais custos.':'Até o melhor bloco ficou no empate ou abaixo.'} Olhando hora por hora, deu ${lucro.rs.map(r=>hora(r.hora)+' com '+roi(r)).join(', ')}. Confira cada hora antes de subir a verba.`:'Ainda falta gasto ou volume pra comparar blocos de três horas.'}</p>
+ <p>${total?`Das ${volume.periodo}, a oferta somou ${volume.v} dos ${total} fronts (${fmt(volume.v*100/total)}%). É o maior volume em três horas, contando também o David. O pico isolado foi às ${picos(t)}. Esse número mostra quando mais gente comprou. Pra saber se compensa pagar por mais tráfego, confira o retorno sobre o gasto do mesmo período.`:'Ainda não entrou nenhum front.'}</p>
+ <h3>Quando segurar a verba</h3>
+ <p>${fracas.length?'Às '+fracas.map(r=>hora(r.hora)).join(', ')+', a receita com gasto registrado ficou abaixo do investimento. Aumentar a verba pode ampliar a perda.':'Nenhuma hora com ROI calculável ficou abaixo de 1×.'} Um ROI zero pode coexistir com vendas de outros gestores ou dias sem gasto informado.</p>
+ <h3>Quem vende e quanto entra depois do front</h3>
+ ${nomes.map(g=>`<p>${g} somou ${soma(a.gestores[g],'front')} fronts. ${soma(a.gestores[g],'front')?'Pico às '+picos(a.gestores[g])+'.':''}</p>`).join('')}
+ <p>${extras?'Entre as horas com pelo menos cinco fronts, a maior taxa foi às '+hora(extras.hora)+', com '+venda(extras)+'. ':''}O ticket divide toda a receita líquida da hora pelos fronts. Um upsell pago depois entra na hora do pagamento, então a taxa pode passar de 100%. Ela não mede quantos compradores daquela hora aceitaram o upsell.</p>
+ <h3>Em que hora cada grupo mais vendeu</h3>
+ <p>Os números entre parênteses são fronts em cada hora de pico, somados nos dias da análise. A mesma venda pode aparecer em vários grupos. Use esses picos pra escolher o que testar, pois falta gasto por grupo pra medir lucro.</p>
+ ${[['CTV','Criativos'],['leva','Levas'],['estrutura','Estruturas'],['conta','Contas']].map(([k,label])=>`<details><summary style="cursor:pointer;padding:9px 0">${label} por gestor</summary>${cortes(k)}</details>`).join('')}
+ <p>As contas CA3, CA4, CA6 e CA7 em BRL do Maia usam America/Los_Angeles. O dia do Meta vira às 04h ou 05h de Brasília, conforme o horário de verão de lá. Às 02h daqui, por exemplo, a venda ainda cai no dia anterior lá. Alinhe os períodos antes de comparar gasto e receita.</p>
+ <h3>Quanto dá pra confiar</h3>
+ <p>Em ${a.dias.length} dias, incluindo o dia parcial, ${soma(t,'frontCoberto')} de ${total} fronts têm gasto associado. O gasto é estimado, só de Maia e Abade. As horas que já passaram hoje tiveram mais tempo pra acumular vendas. Com poucos pedidos, um upsell pode mudar o resultado todo.</p>
+ <h3>Plano hora a hora em Brasília</h3>
+ <p>Como referência pra teste, segure com menos de cinco fronts com gasto na hora. A partir daí, compare o retorno com a meta e confirme o padrão em dias completos antes de mexer. Cada linha cobre até a próxima hora.</p>
+ ${t.map(r=>`<p><b>${hora(r.hora)} · ${acao(r)}</b><br>${nomes.map(g=>g+' '+a.gestores[g][r.hora].front).join(', ')} (fronts). Retorno de mídia — ${roi(r)} com ${r.frontCoberto||0} fronts cobertos. Na oferta toda, ${venda(r)}.</p>`).join('')}
+ </article>`
 }
