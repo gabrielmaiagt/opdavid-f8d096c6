@@ -31,6 +31,7 @@ function toggleCurve(el,index){
  if(index!==3&&on&&document.querySelectorAll('.key button:not(.compareToggle)[aria-pressed=true]').length===1)return
  el.setAttribute('aria-pressed',String(!on))
  $('#curve'+index).style.display=on?'none':''
+ if(index===0&&$(".forecast"))$(".forecast").hidden=on
  focusPoint(readingIndex)
 }
 function plotWidth(){
@@ -62,12 +63,18 @@ function graph(){
  series=daily?days.map(d=>({...d.resumo,label:d.d.slice(5).split('-').reverse().join('/'),t:Date.parse(d.d)})):days[0].horas.map(p=>({...p,label:p.hora.slice(0,5),t:clockPoint(p)}))
  if(!series.length)return '<p>Sem série horária para estes filtros.</p>'
  const width=plotWidth(),height=width<540?197:260
- const start=series[0].t,end=series.at(-1).t
+ const lastPoint=series.at(-1),start=series[0].t
+ const today=new Date().toLocaleDateString("sv-SE",{timeZone:"America/Sao_Paulo"})
+ const base=!daily&&days[0].d===today&&series.findLast(p=>p.t<=lastPoint.t-3600&&Number.isFinite(p.lucro))
+ const project=base&&lastPoint.t<=82799&&lastPoint.t-base.t<=4500&&Number.isFinite(lastPoint.lucro)
+ const end=lastPoint.t+(project?3600:0)
+ const estimate=project?lastPoint.lucro+(lastPoint.lucro-base.lucro)*3600/(lastPoint.t-base.t):null
  axis=series.map(p=>52+(width-78)*(p.t-start)/(end-start||1))
  const keys=chartKeys.filter(k=>series.some(p=>Number.isFinite(p[k])))
  if(!keys.length)return '<article>Sem valores disponíveis para este período.</article>'
  const reference=!daily&&previous&&!kind&&!filterAccount?priorHours.filter(p=>clockPoint(p)>=start&&clockPoint(p)<=end&&Number.isFinite(p.lucro)):[]
  const vals=series.flatMap(p=>keys.map(k=>p[k])).filter(Number.isFinite)
+ if(project)vals.push(estimate)
  vals.push(...reference.map(p=>p.lucro))
  const min=Math.min(0,...vals),max=Math.max(1,...vals),y=v=>height-26-(height-44)*(v-min)/(max-min)
  const ticks=[...new Set([min,min/2,0,max/2,max])].sort((a,b)=>a-b).filter(v=>v===0||Math.abs(y(0)-y(v))>38)
@@ -75,6 +82,8 @@ function graph(){
  let last=-100
  axis.forEach((x,i)=>{if(x-last>Math.max(57,width/9)&&x<width-84){labels.push(i);last=x}})
  labels.push(series.length-1)
+ const extension=project?`<path stroke-dasharray="1 5" d="M${axis.at(-1)} ${y(lastPoint.lucro)} L${width-26} ${y(estimate)}"/>`:""
+ const projection=project?`<small class="forecast">Projeção +1h · ${cash(estimate)} se mantiver o ritmo da última hora</small>`:""
  const curves=keys.map(k=>{
  const j=chartKeys.indexOf(k)
  let connected=false,d=''
@@ -85,7 +94,7 @@ function graph(){
  if(!connected)d+='h0.01'
  connected=true
  })
- return '<path id="curve'+j+'" data-key="'+k+'" d="'+d+'" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="'+palette[j]+'"/>'
+ return '<g id="curve'+j+'" stroke="'+palette[j]+'" stroke-width="2" stroke-linecap="round" fill="none"><path data-series="'+j+'" data-key="'+k+'" d="'+d+'" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="'+palette[j]+'"/>'+(j===0?extension:'')+'</g>'
  }).join('')
  const comparePath=reference.length>1?'<path id="curve3" d="'+reference.map((p,i)=>(i?'L':'M')+(52+(width-78)*(clockPoint(p)-start)/(end-start||1))+' '+y(p.lucro)).join('')+'" fill="none" stroke="#899eb6" stroke-width="1.4" stroke-dasharray="5 5"/>':''
  const controls=keys.map(k=>{
@@ -99,7 +108,7 @@ function graph(){
  const times=labels.map(i=>'<text x="'+axis[i]+'" y="'+(height-4)+'" text-anchor="middle">'+esc(series[i].label)+'</text>').join('')
  return '<article class=history><h3>'+(daily?'Evolução diária':'Acumulado por hora')+'</h3><div class=key>'+controls+compareKey+'</div>'+
  '<svg id=historyPlot tabindex=0 role="slider" aria-label="Histórico em dólares" aria-valuemin="0" aria-valuemax="'+(series.length-1)+'" width="'+width+'" height="'+height+'" viewBox="0 0 '+width+' '+height+'" onkeydown="stepPoint(event)" onpointermove="pointAt(event)" onpointerdown="pointAt(event)">'+scale+comparePath+curves+times+
- '<g id=marker><path d="M0 12V'+(height-24)+'" stroke="#93a6b7" stroke-dasharray="3 3"/></g></svg><output id=reading></output>'+note+'</article>'
+ '<g id=marker><path d="M0 12V'+(height-24)+'" stroke="#93a6b7" stroke-dasharray="3 3"/></g></svg><output id=reading></output>'+projection+note+'</article>'
 }
 function bars(){
  if(days.length!==1||!days[0].horas.length)return ''

@@ -267,3 +267,4 @@ aside nav button.on,body[data-page="1"] #mediaTabs .tabs button.on{color:#cec4fa
 #view table td:not(:first-child){font-variant-numeric:tabular-nums}
 @media(min-width:951px){#view .objects tbody td{height:43px;padding-block:2px}#view .objects tbody td:not(:first-child){font:13px var(--digits);text-align:right}#view .objects tbody td:first-child{background:var(--panel)}}
 @media(max-width:420px){#view .primary article>b,#view .primary article:first-child b{font-size:clamp(15px,4.6vw,19px)}}
+.forecast:not([hidden]){display:block;color:var(--muted);margin-top:6px;font-size:12px}
