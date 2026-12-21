@@ -22,7 +22,7 @@ function sortOrders(i){
  }
 }
 function sales(){
- const paid=orders.filter(r=>r.paid),sum=paid.reduce((s,r)=>s+r.value,0),t=totals(days.map(d=>d.resumo))
+ const paid=orders.filter(r=>r.paid),sum=paid.reduce((s,r)=>s+Math.round(r.value*100),0)/100,t=totals(days.map(d=>d.resumo))
  const products=[...new Set(orders.map(r=>r.product))].sort()
  const visible=orders.filter(r=>(!productFilter||r.product===productFilter)&&(statusFilter==='Todos'||(statusFilter==='Upsells'?r.up:statusFilter==='Aprovados'?r.paid:!r.paid)))
  const byGroup=new Map()
@@ -32,7 +32,7 @@ function sales(){
  }
  const key=x=>x.day+x.time
  const latest=list=>list.map(key).sort().at(-1)
- const amount=list=>list.reduce((sum,r)=>sum+r.value,0)
+ const amount=list=>list.reduce((sum,r)=>sum+Math.round(r.value*100),0)
  const compare=(a,b)=>{
  const newest=latest(b).localeCompare(latest(a))
  if(orderSort<2)return orderSort?-newest:newest
@@ -40,7 +40,8 @@ function sales(){
  }
  const sorted=[...byGroup.values()].sort(compare).flatMap(list=>list.sort((a,b)=>Number(a.up)-Number(b.up)||key(a).localeCompare(key(b))))
  const controls='<div class=tabs>'+['Todos','Aprovados','Pendentes',...(include?['Upsells']:[])].map(k=>'<button data-v="'+k+'" onclick="statusFilter=this.dataset.v;render()" class="'+(k===statusFilter?'on':'')+'">'+k+'</button>').join('')+'</div><select aria-label="Produto" onchange="productFilter=this.value;render()"><option value="">Todos os produtos</option>'+products.map(p=>'<option '+(p===productFilter?'selected':'')+'>'+esc(p)+'</option>').join('')+'</select>'
- const delta=Math.abs(sum-t.fat)>.005?'<p>Pedidos aprovados '+cash(sum)+' / Resumo '+cash(t.fat)+' / Diferença entre fontes '+cash(sum-t.fat)+'</p>':''
+ const gap=r2(sum-t.fat)
+ const delta=gap||paid.length!==t.vendas?`<details class="help orderAudit"><summary>Pedidos e Resumo · diferença de ${cash(gap)}${paid.length===t.vendas?"":" e "+(paid.length-t.vendas)+" aprovações"}</summary><p>Comparação do período inteiro, sem os filtros da lista. O Resumo usa o faturamento da Dash V1 para calcular lucro e ROI. A lista soma os valores líquidos de cada pedido aprovado.</p><dl><dt>Pedidos (${paid.length})</dt><dd>${cash(sum)}</dd><dt>Resumo (${t.vendas})</dt><dd>${cash(t.fat)}</dd><dt>Pedidos menos Resumo</dt><dd>${cash(gap)}</dd></dl></details>`:""
  const sort=`<select id=orderSort aria-label="Ordenar grupos de pedidos" onchange="sortOrders(this.selectedIndex)">${["Mais recentes","Mais antigos","Maior valor do grupo","Menor valor do grupo"].map((v,i)=>`<option ${i===orderSort?"selected":""}>${v}</option>`).join("")}</select>`
  return `<div class="orderControls">${controls}${sort}</div>`+delta+table('Pedido|Data BRT|Produto|Status|Valor líquido|País|Campanha',sorted.map(r=>['<button class=detail data-group="'+esc(r.group)+'" onclick="showOrder(this.dataset.group)">'+(r.up?'↳ ':'')+esc(r.group)+' ›</button>',`<button class="orderDate" data-group="${esc(r.group)}" onclick="showOrder(this.dataset.group)">${datesBR(r.day)} ${esc(r.time)}</button>`,(r.up?'<span class=violet>Upsell recuperado / </span>':'')+esc(r.product),badge(r.paid?'Aprovado':'Pendente'),cash(r.value),esc(r.country),esc(r.campaign)]))
 }
