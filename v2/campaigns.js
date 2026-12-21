@@ -73,8 +73,20 @@ function amountTone(v,k){
  return k==='roi'?(v<1.5?'neg':v>=2?'pos':'warn'):v<0?'neg':v>0?'pos':''
 }
 function budget(r){
- const currency=r.conta?.match(/(BRL|USD)$/)?.[0]
+ const currency=r.budgetCurrency||r.conta?.match(/(BRL|USD)$/)?.[0]
  return r.budget==null||!currency?'—':currency==='USD'?cash(r.budget):'R$ '+num(r.budget)
+}
+function budgetHistory(r){
+ if(!r.budgetHistory?.length)return ''
+ const statusLabel={ACTIVE:'Ativa',PAUSED:'Pausada',DISAPPROVED:'Recusada',ARCHIVED:'Arquivada',DELETED:'Excluída'}
+ let day=''
+ const items=r.budgetHistory.map(e=>{
+  const entry=day!==e.day
+  day=e.day
+  const status=e.effective||e.status
+  return (entry?'<li class=budgetDay>Entrada · '+esc(day.split('-').reverse().join('/'))+'</li>':'')+'<li><time>'+esc(e.hora.slice(0,5))+'</time><b>'+cash(e.value)+'</b><span>'+esc(statusLabel[status]||status)+'</span></li>'
+ }).join('')
+ return '<section class="budgetHistory"><h3>Orçamento diário · USD</h3><small>Primeira observação e mudanças · Brasília</small><ol>'+items+'</ol></section>'
 }
 function openObject(i,force=false){
  const r=groups[i]
@@ -83,6 +95,7 @@ function openObject(i,force=false){
  const box=$('#drawer')
  const facts=[['Lucro',signed(r.lucro)],['ROI',multiple(r.roi)],['Gasto',cash(r.gasto)],['Receita',cash(r.fat)],['Fronts',r.vendas-r.up_v],['Upsells',r.up_v],['Valor UP',cash(r.up_f)],['CPA',cash(r.cpa)],['Orçamento atual',budget(r)],['Cliques',r.click],['ICs',r.ic||'—'],['CPM',cash(r.cpm)]]
  box.innerHTML='<form method=dialog><button>Fechar '+glyph('close')+'</button></form><small>'+levels[level]+' / '+rowStatus(r)+'</small><h2 id=drawerTitle>'+esc(level?r.campanha:r.conta)+'</h2><p>'+esc(level===2?r.sets.join(', '):level?r.campanha_id:'')+'</p><button class=nextLevel>Ver '+levels[level+1].toLowerCase()+' '+glyph('right')+'</button><div class=cellStats>'+facts.map(([k,v])=>'<div><small>'+k+'</small><b>'+esc(v)+'</b></div>').join('')+'</div><small>'+esc($('#info').textContent)+' · '+(include?'Com':'Sem')+' upsell</small>'
+ box.querySelector('.nextLevel').insertAdjacentHTML('afterend',budgetHistory(r))
  box.querySelector('.nextLevel').onclick=()=>{box.close();enterLevel(i)}
  box.showModal()
 }
@@ -155,6 +168,14 @@ function gridTools(t,rows,cols){
   tr.cells[4].textContent=r.partial?'—':cash(r.gasto)
   tr.cells[7].textContent=cash(r.fat)
   tr.cells[1].textContent=budget(r)
+  if(r.budgetHistory?.length){
+   const button=document.createElement('button')
+   button.className='budgetLink'
+   button.title='Ver histórico do orçamento'
+   button.textContent=budget(r)
+   button.onclick=()=>openObject(i,true)
+   tr.cells[1].replaceChildren(button)
+  }
   tr.dataset.search=[r.nome,r.conta,r.campanha,r.campanha_id,r.id,...r.sets].join(' ').toLowerCase()
   tr.onclick=e=>{if(innerWidth<=950&&!e.target.closest('button'))openObject(i,true)}
  })

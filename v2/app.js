@@ -55,7 +55,7 @@ async function load(restore=null){
  if(i===7){to=new Date(Date.parse(today.slice(0,8)+'01')-86400000).toISOString().slice(0,10);from=to.slice(0,8)+'01'}
  if(i===8)from=index[0]
  let dates=index.filter(d=>d>=from&&d<=to).sort()
- const [all,n,o,counts]=await Promise.all([
+ const [all,n,o,counts,budgets]=await Promise.all([
  Promise.all(dates.map(async d=>{
  const [raw,horas,metrics]=await Promise.all([
  get(u+'/'+d),dates.length===1?optional(u+'/horas/'+d,'hours',[]):[],
@@ -63,7 +63,8 @@ async function load(restore=null){
  ])
  return {...upDay({...raw,horas},include),d,metrics}
  })),
- optional('eventos','notes',{}),optional('v2/'+u,'orders',[]),optional('v2/'+u+'-counts','counts',{})
+ optional('eventos','notes',{}),optional('v2/'+u,'orders',[]),optional('v2/'+u+'-counts','counts',{}),
+ u==='maia'?{}:optional('v2/orcamentos-'+u,'budgets',{})
  ])
  if(id!==seq)return
  if(failed.has('metrics'))for(const d of all)d.metrics={}
@@ -81,6 +82,13 @@ async function load(restore=null){
  if(seq!==id)return
  loadState='ready';missing=failed;$('#view').removeAttribute('aria-busy')
  priorHours=priorSeries;previous=prev?totals([prev]):null;comparison=label
+ for(const d of all){
+  d.budgetLog=new Map()
+  for(const [id,hora,value,status,effective] of budgets[d.d]||[]){
+   if(!d.budgetLog.has(id))d.budgetLog.set(id,[])
+   d.budgetLog.get(id).push({day:d.d,hora,value,status,effective})
+  }
+ }
  source=all;days=all;notes=n;allOrders=o;orders=o.filter(r=>dates.includes(r.day)&&(include||!r.up))
  uniqueCount=all.length===1&&include&&orders.filter(x=>x.paid).length===all[0].resumo.vendas?counts[dates[0]]:null
  productFilter=""
@@ -204,6 +212,18 @@ function meta(pixel){
  }
  const buckets=indexMetrics(l)
  groups.forEach(r=>{Object.assign(r,details(r,l,buckets));if(r.partial)for(const k of ["gasto","lucro","roi","cpm","cpc","cpa"])r[k]=null})
+ if(l===1&&!pixel){
+  for(const r of groups){
+   const history=days.flatMap(d=>d.budgetLog?.get(String(r.campanha_id))||[])
+   if(!history.length)continue
+   const last=history.at(-1)
+   r.budgetHistory=history
+   r.budget=last.value
+   r.budgetCurrency='USD'
+   r.status=last.effective||last.status||r.status
+   r.parentPaused=false
+  }
+ }
  if(l===0){
   const budgets=new Map(days.flatMap(d=>Object.values(d.metrics).map(x=>[x.c,x.budget])))
   for(const r of groups){

@@ -354,3 +354,11 @@ svg.icon{display:inline-block}
  .hourRead button:first-of-type{order:-1}
  .hourRead output{margin:0;text-align:center;line-height:1.35}
 }
+
+#view .objects .budgetLink{font:inherit;color:inherit;letter-spacing:inherit;text-decoration:underline dotted var(--muted);text-underline-offset:4px;padding:0}
+.budgetHistory{padding:14px 0;border-top:1px solid var(--line);margin-top:12px}
+.budgetHistory h3{margin:0}
+.budgetHistory ol{list-style:none;margin:0;padding:0;max-height:32vh;overflow:auto}
+.budgetHistory li{display:grid;grid-template-columns:55px 1fr auto;align-items:center;padding:7px 0;font-size:13px}
+.budgetHistory li.budgetDay{display:block;color:var(--muted);padding-top:12px}
+.budgetHistory b,.budgetHistory time{font-family:var(--digits)}
