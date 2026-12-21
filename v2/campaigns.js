@@ -4,13 +4,15 @@ function strokeIcon(path){
  return '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>'
 }
 const freshView=()=>({q:'',status:'',sort:3,dir:-1,top:0,left:0})
+let selectedSet=null
 let gridView=freshView(),parents=[]
 function gridSnapshot(){
  const box=$('.objects')?.parentElement
- return {level,account,campaign,gridView:{...gridView,top:box?.scrollTop||0,left:box?.scrollLeft||0},showSpent,showProfit,kind,filterAccount}
+ return {level,account,campaign,selectedSet,gridView:{...gridView,top:box?.scrollTop||0,left:box?.scrollLeft||0},showSpent,showProfit,kind,filterAccount}
 }
 function jumpLevel(next){
  if(next===level)return
+ if(next<3)selectedSet=null
  const previous=parents.findIndex(p=>p.level===next)
  if(previous>=0)return restoreLevel(previous)
  parents=parents.filter(p=>p.level<next)
@@ -26,19 +28,20 @@ function enterLevel(i){
  history.replaceState({...history.state,grid:gridSnapshot(),parents:parents.slice(0,-1)},'')
  history.pushState(null,'',location.href)
  account=r.conta
+ selectedSet=level===2?r.setId:null
  if(level>=1)campaign=r.campanha_id
  gridView=freshView();level++;render()
 }
 function restoreLevel(i){
  const item=parents[i]
  if(!item)return
- ;({level,account,campaign,gridView,showSpent,showProfit,kind,filterAccount}=item)
+ ;({level,account,campaign,selectedSet,gridView,showSpent,showProfit,kind,filterAccount}=item)
  parents=parents.slice(0,i)
  render()
 }
 function clearGrid(){
  filterAccount=kind='';showSpent=showProfit=false
- jumpLevel(1)
+ parents=[];gridView=freshView();selectedSet=null;account=campaign="";level=1;render()
  if(!include){include=true;load()}
 }
 function rowStatus(r){
@@ -53,7 +56,7 @@ function gridName(r){
  const leva=title.match(/LEVA\s*\d+|VENCEDORES|AQUECIMENTO/i)?.[0]
  const short=leva?ca+' · '+leva[0].toUpperCase()+leva.slice(1).toLowerCase():title.replace(/^(Maia|David|Abade)\s*-\s*/i,'')
  const detail=[r.estrutura,title.match(/\b(WW|EUA|US|UK)\b/i)?.[0],title.match(/\d\d\/\d\d/)?.[0]].filter(Boolean).join('  ·  ')
- return [[r.conta,'Conta de anúncio'],[short,detail||ca],[short,r.sets.length?'Conjunto '+r.sets.map(x=>'…'+String(x).slice(-6)).join(', '):'ID indisponível'],[r.nome,[ca,r.partial?'Parcial':r.estimated?'Rateio':''].filter(Boolean).join(' · ')]][level]
+ return [[r.conta,'Conta de anúncio'],[short,detail||ca],[r.setId?short+' · …'+r.setId.slice(-6):short,r.sets.length?'Conjunto '+r.sets.map(x=>'…'+String(x).slice(-6)).join(', '):'Sem ID de conjunto'],[r.nome,[ca,r.partial?'Parcial':r.estimated?'Rateio':''].filter(Boolean).join(' · ')]][level]
 }
 function signed(v){return v==null?'—':(v>0?'+':v<0?'−':'')+num(Math.abs(v))}
 function amountTone(v,k){

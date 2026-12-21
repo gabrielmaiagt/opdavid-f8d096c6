@@ -14,7 +14,7 @@ function currentRoute(){
  return '#'+routeNames[page]+(params.size?'?'+params:'')
 }
 function replaceRoute(){
- const state={route:true,level,account,campaign,kind,filterAccount,showSpent,showProfit,statusFilter,orderStage}
+ const state={route:true,level,account,campaign,selectedSet,kind,filterAccount,showSpent,showProfit,statusFilter,orderStage}
  if(page===1)Object.assign(state,{parents,grid:gridSnapshot()})
  const route=currentRoute()
  document.title=pages[page]+' — '+$('#user').value+' | Dash V2'

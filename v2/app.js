@@ -28,7 +28,7 @@ let uniqueCount=null,productFilter='',allOrders=[]
 let priorHours=[],previous=null,comparison=''
 let filterAccount='',kind='',include=true,source=[]
 let page=0,level=0,account='',campaign='',seq=0,days=[],notes={},orders=[]
-function go(i){if(i===1){gridView=freshView();parents=[]}if(i===3)pixelMode='Com atividade';page=i;level=i===1?1:0;account=campaign='';render()}
+function go(i){selectedSet=null;if(i===1){gridView=freshView();parents=[]}if(i===3)pixelMode='Com atividade';page=i;level=i===1?1:0;account=campaign='';render()}
 async function load(restore=null){
  let id=++seq,u=$('#user').value.toLowerCase(),i=$('#period').selectedIndex
  $('#date').hidden=![5,6].includes(i)
@@ -91,6 +91,7 @@ async function load(restore=null){
  if(restore&&restore.route){
  level=restore.level;parents=restore.parents||[];gridView=restore.grid?.gridView||freshView()
  account=restore.account||''
+ selectedSet=restore.selectedSet??null
  campaign=restore.campaign||''
  if(account&&!source.some(d=>d.contas.some(r=>r.conta===account)))account=''
  if(campaign&&!source.some(d=>d.campanhas.some(r=>r.campanha_id===campaign)))campaign=''
@@ -131,7 +132,7 @@ function dashboard(t){
  return '<section class=primary>'+[3,2,0,1].map(card).join('')+'</section>'+graph()+'<section class=auxiliary>'+ring+[7,8,11,10,9].map(card).join('')+'</section>'+bars()+compare+funnel()+matrix()+rankings()+breakdown()+timezoneDetails()+'<p>ROI = faturamento líquido ÷ gasto com anúncios. O ROAS líquido da Meta usa a mesma fórmula. Impostos '+cash(t.imposto)+' · Taxas '+cash(t.taxas)+'.</p>'
 }
 let groups=[]
-function backLevel(){
+function backLevel(){selectedSet=null;
  if(level===3){level=2}
  else if(level===2){level=1;campaign=''}
  else{level=0;campaign=account=''}
@@ -152,17 +153,36 @@ function indexMetrics(level){
  return buckets
 }
 function details(r,l,buckets){
- const m=buckets.get(l===3?r.id:l===0?r.conta:r.campanha_id)||[]
+ let m=buckets.get(l===3?r.id:l===0?r.conta:r.campanha_id)||[]
+ if(l===2)m=m.filter(x=>String(x.s||'')===r.setId)
  const sum=k=>m.length?m.reduce((s,x)=>s+x[k],0):null
  const imp=sum('imp'),click=sum('click')
  return {imp,click,pixel:sum('pixel'),ic:sum('ic'),ctr:imp?100*click/imp:null,cpm:imp?1000*r.gasto/imp:null,cpc:click?r.gasto/click:null,budget:l===1?m.at(-1)?.budget:null,sets:[...new Set(m.map(x=>x.s))]}
 }
+function setRows(day){
+ const byCampaign=new Map()
+ for(const ad of adRows(day)){
+  const id=ad.campanha_id
+  if(!byCampaign.has(id))byCampaign.set(id,new Map())
+  const sets=byCampaign.get(id),key=String(day.metrics[ad.id]?.s||'')
+  if(!sets.has(key))sets.set(key,[])
+  sets.get(key).push(ad)
+ }
+ return day.campanhas.flatMap(c=>{
+  const sets=byCampaign.get(c.campanha_id)
+  if(!sets?.size)return [{...c,setId:''}]
+  if(sets.size===1)return [{...c,setId:sets.keys().next().value}]
+  return Array.from(sets,([setId,ads])=>({...c,...totals(ads),setId,
+   partial:ads.some(a=>a.partial),estimated:ads.some(a=>a.estimated),
+   native:ads.reduce((s,a)=>s+(a.native||0),0)}))
+ })
+}
 function meta(pixel){
  const l=pixel?1:level,key=['contas','campanhas','campanhas','anuncios'][l]
  let m=new Map()
- for(let r of days.flatMap(d=>l===3?adRows(d):d[key])){
+ for(let r of days.flatMap(d=>l===2?setRows(d):l===3?adRows(d).filter(a=>selectedSet==null||String(d.metrics[a.id]?.s||'')===selectedSet):d[key])){
  if(!pixel&&((account&&account!==r.conta)||(campaign&&campaign!==r.campanha_id)))continue
- let id=[r.conta,r.campanha_id,r.campanha_id,r.id][l]||r.campanha
+ let id=[r.conta,r.campanha_id,JSON.stringify([r.campanha_id,r.setId]),r.id][l]||r.campanha
  if(!m.has(id))m.set(id,[])
  m.get(id).push(r)
  }
@@ -171,8 +191,8 @@ function meta(pixel){
  groups.forEach(r=>{Object.assign(r,details(r,l,buckets));if(r.partial)for(const k of ["gasto","lucro","roi","cpm","cpc","cpa"])r[k]=null})
  if(pixel)return comparePage()
  const alert='<details id=reconcile hidden></details>'
- const help=l===2?'Cada linha mostra uma campanha. No celular, os IDs dos conjuntos aparecem pelos seis últimos dígitos. O detalhe do anúncio mostra o ID completo. Custos e vendas ficam consolidados quando há mais de um conjunto.':l!==3?'':$('#user').value==='Maia'?'A V1 traz alguns anúncios com gasto. Para os demais, o saldo de gasto e imposto é distribuído em proporção ao gasto Meta. Essas linhas recebem a indicação Rateio.':$('#user').value==='Abade'?'A fonte inclui somente parte dos anúncios.':'Sem custos individuais de anúncios neste dashboard. Os totais do resumo incluem todo o gasto.'
- const selected=campaign?days.flatMap(d=>d.campanhas).find(c=>c.campanha_id===campaign)?.campanha:account
+ const help=l===2?'Cada linha agrupa anúncios pelo ID de conjunto. No celular, os IDs dos conjuntos aparecem pelos seis últimos dígitos. O detalhe do anúncio mostra o ID completo. Sem ID, os dados ficam agrupados por campanha.':l!==3?'':$('#user').value==='Maia'?'A V1 traz alguns anúncios com gasto. Para os demais, o saldo de gasto e imposto é distribuído em proporção ao gasto Meta. Essas linhas recebem a indicação Rateio.':$('#user').value==='Abade'?'A fonte inclui somente parte dos anúncios.':'Sem custos individuais de anúncios neste dashboard. Os totais do resumo incluem todo o gasto.'
+ const selected=selectedSet?'Conjunto …'+selectedSet.slice(-6):campaign?days.flatMap(d=>d.campanhas).find(c=>c.campanha_id===campaign)?.campanha:account
  const tabs=levels.map((k,i)=>`<button class="${l===i?'on':''}" onclick="jumpLevel(${i})">${strokeIcon(levelIcons[i])}${k}</button>`).join('')
  const crumbs=parents.map((parent,i)=>`<button class="back" onclick="restoreLevel(${i})">${esc(parent.level===0?'Contas':parent.level===1?account:levels[parent.level])}</button> / `).join('')
  const trail=parents.length?`<div class="trail">${crumbs}${esc(selected||levels[l])}</div>`:selected?`<button class="back" onclick="backLevel()">‹ ${esc(selected)}</button>`:''
@@ -183,7 +203,7 @@ function meta(pixel){
 function filterControls(){
  const names=[...new Set(source.flatMap(d=>d.contas.map(c=>c.conta)))].sort()
  if(source.length&&!names.includes(filterAccount))filterAccount=''
- const select=(title,key,value,items)=>'<label>'+title+'<select onchange="'+key+'=this.value;level=0;campaign=account=\'\';if(page===1)jumpLevel(1);else render()"><option value="">Todos</option>'+items.map(x=>'<option '+(x===value?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select></label>'
+ const select=(title,key,value,items)=>'<label>'+title+'<select onchange="'+key+'=this.value;parents=[];gridView=freshView();level=0;campaign=account=\'\';if(page===1)jumpLevel(1);else render()"><option value="">Todos</option>'+items.map(x=>'<option '+(x===value?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select></label>'
  $('#filters').innerHTML=page<2?select('Conta de anúncio','filterAccount',filterAccount,names)+select('Tipo de campanha','kind',kind,['Venda','Aquecimento'])+'<label>Atribuição<select onchange="include=!this.selectedIndex;load()"><option>Com upsell</option><option '+(!include?'selected':'')+'>Sem upsell</option></select></label>':''
  $('#openFilters').hidden=page!==0
  $('#openFilters').textContent=['Filtros',filterAccount,kind,include?'Com upsell':'Sem upsell'].filter(Boolean).join('  /  ')
