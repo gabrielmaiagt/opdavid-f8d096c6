@@ -11,6 +11,16 @@ function showOrder(id){
  drawer.innerHTML='<form method=dialog><button aria-label="Fechar">Fechar ×</button></form><h2>Pedido '+esc(id)+'</h2><small>Valor aprovado do grupo</small><b>'+cash(total)+'</b>'+(list.some(x=>!orders.includes(x))?'<p>Inclui pedidos vinculados fora do período selecionado.</p>':'')+list.map(r=>'<article><small>'+datesBR(r.day)+' às '+r.time+' BRT</small><h3>'+esc(r.product)+'</h3>'+badge(r.paid?'Aprovado':'Pendente')+'　'+cash(r.value)+'<p>'+(r.up?'Upsell recuperado':'Front')+' / '+esc(r.country)+'</p></article>').join('')+'<h3>Campanha de origem</h3><p>'+esc(front?.campaign||list[0].campaign)+'</p>'+(list.some(x=>x.up)?'<p>O upsell sem UTM foi vinculado ao último front aprovado do mesmo comprador nas 48 horas anteriores.</p>':'')
  drawer.showModal()
 }
+let orderSort=0
+function sortOrders(i){
+ const search=$(".tools input")?.value
+ orderSort=i
+ render()
+ if(search&&$(".tools input")){
+  $(".tools input").value=search
+  findRows(search)
+ }
+}
 function sales(){
  const paid=orders.filter(r=>r.paid),sum=paid.reduce((s,r)=>s+r.value,0),t=totals(days.map(d=>d.resumo))
  const products=[...new Set(orders.map(r=>r.product))].sort()
@@ -22,10 +32,17 @@ function sales(){
  }
  const key=x=>x.day+x.time
  const latest=list=>list.map(key).sort().at(-1)
- const sorted=[...byGroup.values()].sort((a,b)=>latest(b).localeCompare(latest(a))).flatMap(list=>list.sort((a,b)=>Number(a.up)-Number(b.up)||key(a).localeCompare(key(b))))
+ const amount=list=>list.reduce((sum,r)=>sum+r.value,0)
+ const compare=(a,b)=>{
+ const newest=latest(b).localeCompare(latest(a))
+ if(orderSort<2)return orderSort?-newest:newest
+ return (amount(b)-amount(a))*(orderSort===2?1:-1)||newest
+ }
+ const sorted=[...byGroup.values()].sort(compare).flatMap(list=>list.sort((a,b)=>Number(a.up)-Number(b.up)||key(a).localeCompare(key(b))))
  const controls='<div class=tabs>'+['Todos','Aprovados','Pendentes','Upsells'].map(k=>'<button data-v="'+k+'" onclick="statusFilter=this.dataset.v;render()" class="'+(k===statusFilter?'on':'')+'">'+k+'</button>').join('')+'</div><select aria-label="Produto" onchange="productFilter=this.value;render()"><option value="">Todos os produtos</option>'+products.map(p=>'<option '+(p===productFilter?'selected':'')+'>'+esc(p)+'</option>').join('')+'</select>'
  const delta=Math.abs(sum-t.fat)>.005?'<p>Pedidos aprovados '+cash(sum)+' / Resumo '+cash(t.fat)+' / Diferença entre fontes '+cash(sum-t.fat)+'</p>':''
- return controls+delta+table('Pedido|Data BRT|Produto|Status|Valor líquido|País|Campanha',sorted.map(r=>['<button class=detail data-group="'+esc(r.group)+'" onclick="showOrder(this.dataset.group)">'+(r.up?'↳ ':'')+esc(r.group)+' ›</button>',datesBR(r.day)+' '+r.time,(r.up?'<span class=violet>Upsell recuperado / </span>':'')+esc(r.product),badge(r.paid?'Aprovado':'Pendente'),cash(r.value),esc(r.country),esc(r.campaign)]))
+ const sort=`<select id=orderSort aria-label="Ordenar grupos de pedidos" onchange="sortOrders(this.selectedIndex)">${["Mais recentes","Mais antigos","Maior valor do grupo","Menor valor do grupo"].map((v,i)=>`<option ${i===orderSort?"selected":""}>${v}</option>`).join("")}</select>`
+ return `<div class="orderControls">${controls}${sort}</div>`+delta+table('Pedido|Data BRT|Produto|Status|Valor líquido|País|Campanha',sorted.map(r=>['<button class=detail data-group="'+esc(r.group)+'" onclick="showOrder(this.dataset.group)">'+(r.up?'↳ ':'')+esc(r.group)+' ›</button>',`<button class="orderDate" data-group="${esc(r.group)}" onclick="showOrder(this.dataset.group)">${datesBR(r.day)} ${esc(r.time)}</button>`,(r.up?'<span class=violet>Upsell recuperado / </span>':'')+esc(r.product),badge(r.paid?'Aprovado':'Pendente'),cash(r.value),esc(r.country),esc(r.campaign)]))
 }
 
 function weekdaySales(){
