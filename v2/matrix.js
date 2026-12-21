@@ -15,9 +15,9 @@ function matrixName(c){
  if(matrixGroup==='leva'&&key==='Outras'&&/VENCEDORES/i.test(c.campanha))return 'Vencedores'
  return key
 }
-function matrixCell(rows,heading,label){
+function matrixCell(rows,heading,label,official=null){
  if(!rows.length)return '<td class=blank>—</td>'
- const t=totals(rows),value=t[matrixMetric]
+ const t=official||totals(rows),value=t[matrixMetric]
  const tone=matrixMetric==='lucro'&&value?(value>0?'pos':'neg'):''
  const id=currentMatrix.push({rows,t,label})-1
  const detail=t.vendas?(t.vendas-t.up_v)+' front'+(t.up_v?' + '+t.up_v+' up':''):''
@@ -38,7 +38,13 @@ function cellInfo(id){
 }
 function repaintMatrix(){
  const panel=$('#matrix')
+ const inputs=[...panel.querySelectorAll("select,input")]
+ const idx=inputs.indexOf(document.activeElement)
+ const x=panel.querySelector(".matrixScroll")?.scrollLeft||0
  panel.innerHTML=matrixBody()
+ panel.querySelectorAll("select,input")[idx]?.focus({preventScroll:true})
+ const next=panel.querySelector(".matrixScroll")
+ if(next&&idx!==2)next.scrollLeft=x
 }
 function matrixBody(){
  currentMatrix=[]
@@ -61,10 +67,15 @@ function matrixBody(){
  if(!accounts.length)return controls+'<p>Nenhuma campanha para esta seleção.</p>'
  const headings=accounts.map(name=>'<th>'+esc(String(name).replace(/^GM /,''))+'</th>').join('')
  const groups=[...entries].map(([k,v])=>[k,v,totals(v)]).sort((a,b)=>(b[2][matrixMetric]??-Infinity)-(a[2][matrixMetric]??-Infinity))
+ const official=matrixBM||kind||filterAccount?null:totals(days.map(d=>d.resumo))
+ const detail=totals(filtered)
+ const delta=official?["gasto","fat","lucro"].filter(k=>Math.abs(detail[k]-official[k])>.005).map(k=>metricTitle[k]+" "+cash(official[k]-detail[k])):[]
+ if(official&&detail.vendas!==official.vendas)delta.push("Vendas "+(official.vendas-detail.vendas))
+ const note=delta.length?`<details class="help"><summary>Diferença entre resumo e campanhas</summary><p>O total geral usa o resumo. A diferença para a soma das campanhas detalhadas é de ${delta.join(", ")}.</p></details>`:""
  function row(name,rows,summary){
- return '<tr><td>'+esc(name)+'</td>'+matrixCell(rows,true,name+' / Todas as contas')+accounts.map(account=>matrixCell(rows.filter(r=>r.conta===account),summary,name+' / '+account)).join('')+'</tr>'
+ return '<tr><td>'+esc(name)+'</td>'+matrixCell(rows,true,name+' / Todas as contas',summary?official:null)+accounts.map(account=>matrixCell(rows.filter(r=>r.conta===account),summary,name+' / '+account)).join('')+'</tr>'
  }
- return controls+'<div class="scroll matrixScroll"><table class=matrix><thead><tr><th>'+groupTitle[matrixGroup]+'</th><th>Total</th>'+headings+'</tr></thead><tbody>'+row('Total',filtered,true)+groups.map(([k,list])=>row(k,list,false)).join('')+'</tbody></table></div><small>Valores das campanhas com detalhamento. Selecione um valor para ver as campanhas.</small>'
+ return controls+'<div class="scroll matrixScroll"><table class=matrix><thead><tr><th>'+groupTitle[matrixGroup]+'</th><th>Total</th>'+headings+'</tr></thead><tbody>'+row('Total',filtered,true)+groups.map(([k,list])=>row(k,list,false)).join('')+'</tbody></table></div><small>Selecione um valor para ver as campanhas.</small>'+note
 }
 function matrix(){
  return '<article id=matrixPanel><h3>Resultado por conta</h3><div id=matrix>'+matrixBody()+'</div></article>'
