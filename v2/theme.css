@@ -121,3 +121,16 @@ dialog::backdrop{background:#0008}dialog form{float:right}dialog h2{font-size:19
 #view[data-page="2"]>select{max-width:100%}
 .rank small{white-space:nowrap}.rank>span:last-child{white-space:nowrap}
 @media(max-width:550px){.rank{font-size:11px;gap:6px}.rank small{font-size:10px}.secondary b{font-size:17px}}
+
+.preferences{display:grid;gap:8px;margin:16px 0}
+.preferences label{display:flex;align-items:center;gap:12px;padding:6px 0;cursor:pointer;font-size:14px;color:var(--fg)}
+.preferences input{accent-color:var(--mint);height:17px;width:17px}
+#apply{background:var(--mint);color:var(--bg);float:right}
+.config{border:1px solid var(--line);background:var(--panel)}
+#view[data-page="2"] .tabs{display:inline-flex;margin-right:8px}
+#view[data-page="2"] .tools{margin:8px 0}
+@media(max-width:750px){
+.tools:has(.config) small{display:none}
+.tools .config{padding:10px 7px}
+header input[type=date]{max-width:46%;flex:1}
+}

@@ -49,6 +49,14 @@ function decorate(){
  }
  })
  t.className=['','objects','orders','compare'][page]
+ if(page===1){
+ const btn=document.createElement('button')
+ btn.className='config'
+ btn.textContent='Colunas'
+ btn.onclick=()=>chooseColumns(t)
+ $('.tools').append(btn)
+ applyColumns(t)
+ }
 }
 function breakdown(){
  const m=new Map()
@@ -82,4 +90,28 @@ function adRows(d){
  ads.set(id,{id,conta:c.conta,campanha_id:v.c,campanha:c.campanha,nome:(v.ctv||'Anúncio')+' / '+id.slice(-6),partial:true,native:v.native})
  }
  return [...ads.values()]
+}
+
+function columnPrefs(){
+ try{return JSON.parse(localStorage.getItem('dashV2.columns'))||[]}catch{return []}
+}
+function applyColumns(t){
+ const hidden=columnPrefs()
+ const cols=[...t.rows[0].cells].map(x=>x.textContent)
+ for(const row of t.rows)for(const cell of row.cells){
+ cell.hidden=cell.cellIndex>0&&hidden.includes(cols[cell.cellIndex])
+ }
+}
+function chooseColumns(t){
+ const drawer=$('#drawer')
+ const cols=[...t.rows[0].cells].slice(1)
+ drawer.innerHTML='<form method=dialog><button>Fechar ×</button></form><h2>Colunas da Meta</h2><p>Escolha as métricas que quer ver neste navegador.</p><div class=preferences>'+cols.map((c,i)=>'<label><input type=checkbox data-col="'+i+'" '+(c.hidden?'':'checked')+'>'+esc(c.textContent)+'</label>').join('')+'</div><button id=restore>Mostrar todas</button><button id=apply>Aplicar</button>'
+ $('#restore').onclick=()=>drawer.querySelectorAll('input').forEach(c=>c.checked=true)
+ $('#apply').onclick=()=>{
+ const list=[...drawer.querySelectorAll('input:not(:checked)')].map(el=>cols[+el.dataset.col].textContent)
+ try{localStorage.setItem('dashV2.columns',JSON.stringify(list))}catch{}
+ applyColumns(t)
+ drawer.close()
+ }
+ drawer.showModal()
 }

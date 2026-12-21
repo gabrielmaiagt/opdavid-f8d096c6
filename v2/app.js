@@ -9,16 +9,25 @@ let page=0,level=0,account='',campaign='',seq=0,days=[],notes={},orders=[]
 function go(i){page=i;level=i===1?1:0;account=campaign='';render()}
 async function load(){
  let id=++seq,u=$('#user').value.toLowerCase(),i=$('#period').selectedIndex
- $('#date').hidden=i!==5
+ $('#date').hidden=![5,6].includes(i)
+ $('#endDate').hidden=i!==6
  $('#view').textContent='Carregando…'
  try{
  const today=new Date().toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'})
  const shift=n=>new Date(Date.parse(today)-86400000*n).toISOString().slice(0,10)
  let from=[today,shift(1),shift(6),shift(29),today.slice(0,8)+'01',$('#date').value][i],to=i===5||i===1?from:today
- let dates=(await get('index'))[u].filter(d=>d>=from&&d<=to).sort()
+ const index=(await get('index'))[u]
+ if(i===6){
+ from=$('#date').value||shift(6);to=$('#endDate').value||today
+ $('#date').value=from;$('#endDate').value=to
+ if(from>to){$('#view').textContent='A data inicial deve vir antes da data final.';$('#info').textContent='';return}
+ }
+ if(i===7){to=new Date(Date.parse(today.slice(0,8)+'01')-86400000).toISOString().slice(0,10);from=to.slice(0,8)+'01'}
+ if(i===8)from=index[0]
+ let dates=index.filter(d=>d>=from&&d<=to).sort()
  const [all,n,o,counts]=await Promise.all([Promise.all(dates.map(async d=>({...upDay({...await get(u+'/'+d),horas:await get(u+'/horas/'+d).catch(()=>[])},include),d}))),get('eventos').catch(()=>({})),get('v2/'+u).catch(()=>[]),get('v2/'+u+'-counts').catch(()=>({}))])
  if(id!==seq)return
- await Promise.all(all.map(async d=>{d.metrics=u==="maia"?await get("v2/meta-"+d.d).catch(()=>({})):{} }));if(seq!==id)return;const last=dates.length===1?new Date(Date.parse(from)-86400000).toISOString().slice(0,10):null
+ await Promise.all(all.map(async d=>{d.metrics=u==="maia"?await get("v2/meta-"+d.d).catch(()=>({})):{} }));if(seq!==id)return;const last=dates.length===1&&from===to?new Date(Date.parse(from)-86400000).toISOString().slice(0,10):null
  let prev=null,label=''
  if(last)try{
  const prior=upDay({...await get(u+'/'+last),horas:await get(u+'/horas/'+last).catch(()=>[])},include)
