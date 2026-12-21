@@ -17,15 +17,15 @@ function journal(){
 }
 function findRows(v){
  const q=v.trim().toLowerCase(),status=$('#statusFilter')?.value||''
- document.querySelectorAll('#view tr:has(td),.entry').forEach(row=>row.hidden=!row.textContent.toLowerCase().includes(q)||(status&&row.querySelector('.badge')?.textContent!==status))
- const t=$('#view table');if(t){const count=t.querySelectorAll('tr:not([hidden]):has(td)').length;$('.tools small').textContent=count+' registros';$('.emptySearch').hidden=!!count}
+ document.querySelectorAll('#view tbody tr:has(td),.entry').forEach(row=>row.hidden=!row.textContent.toLowerCase().includes(q)||(status&&row.querySelector('.badge')?.textContent!==status))
+ const t=$('#view table');if(t){const count=t.querySelectorAll('tbody tr:not([hidden]):has(td)').length;$('.tools small').textContent=count+' registros';$('.emptySearch').hidden=!!count;if(page===1)sumVisible(t)}
 }
 function orderBy(el){
  const idx=el.cellIndex,t=el.closest('table'),dir=el.dataset.dir==='-1'?1:-1
  t.querySelectorAll('th').forEach(c=>delete c.dataset.dir)
  el.dataset.dir=dir
  const getValue=r=>r.cells[idx].textContent.trim().replace(/^\$ /,'').replaceAll('.','').replace(',','.')
- const rows=[...t.rows].slice(1)
+ const rows=[...t.tBodies[0].rows].slice(1)
  rows.sort((a,b)=>{
  const x=getValue(a),y=getValue(b)
  if(x==='—'||y==='—')return (x==='—')-(y==='—')
@@ -60,7 +60,8 @@ function decorate(){
  btn.textContent='Colunas'
  btn.onclick=()=>chooseColumns(t)
  $('.tools').append(btn)
- applyColumns(t)
+ ;[...t.tBodies[0].rows].slice(1).forEach((row,i)=>row.dataset.index=i)
+ sumVisible(t)
  }
 }
 function breakdown(){
@@ -86,17 +87,37 @@ function compactName(r){
  if(!leva)return esc(r.campanha)
  return '<span class=wideName>'+esc(r.campanha)+'</span><span class=shortName>'+esc(ca)+' / '+esc(leva.replace(/LEVA\s*/i,'L').replace(/VENCEDORES/i,'Venc.').replace(/AQUECIMENTO/i,'Aquec.'))+'<small>'+esc(r.estrutura)+' '+esc((r.campanha.match(/\d\d\/\d\d/)||[''])[0])+'</small></span>'
 }
+// Mantém os valores da V1 para anúncios com detalhamento. Distribui somente
+// o saldo de gasto e de imposto dos demais na proporção do gasto Meta em BRT.
 function adRows(d){
  const ads=new Map(d.anuncios.map(a=>[a.id,a]))
- const campaigns=new Map(d.campanhas.map(c=>[c.campanha_id,c]))
+ const byCampaign=new Map()
  for(const [id,v] of Object.entries(d.metrics)){
- const c=campaigns.get(v.c)
- if(!c||ads.has(id))continue
- ads.set(id,{id,conta:c.conta,campanha_id:v.c,campanha:c.campanha,nome:(v.ctv||'Anúncio')+' / '+id.slice(-6),partial:true,native:v.native})
+ if(ads.has(id))continue
+ if(!byCampaign.has(v.c))byCampaign.set(v.c,[])
+ byCampaign.get(v.c).push({id,...v})
+ }
+ for(const c of d.campanhas){
+ const extra=byCampaign.get(c.campanha_id)
+ if(!extra?.length)continue
+ const known=totals(d.anuncios.filter(a=>a.campanha_id===c.campanha_id))
+ const native=extra.reduce((s,v)=>s+Math.round(v.native*100),0)
+ const cost=Math.round((c.gasto-known.gasto)*100)
+ const tax=Math.round(((c.imposto||0)-known.imposto)*100)
+ const partial=cost<0||(!native&&cost!==0)||c.vendas!==known.vendas||Math.abs(c.fat-known.fat)>.05
+ let paid=0,levied=0,until=0
+ for(const v of extra){
+ until+=Math.round(v.native*100)
+ const next=Math.round(cost*until/(native||1)),fee=Math.round(tax*until/(native||1))
+ const gasto=(next-paid)/100,imposto=(fee-levied)/100
+ const row={id:v.id,conta:c.conta,campanha_id:v.c,campanha:c.campanha,nome:(v.ctv||'Anúncio')+' / '+v.id.slice(-6),partial,native:v.native,estimated:!partial}
+ if(!partial)Object.assign(row,{gasto,imposto,lucro:r2(-gasto-imposto),fat:0,vendas:0,up_v:0,up_f:0})
+ ads.set(v.id,row)
+ paid=next;levied=fee
+ }
  }
  return [...ads.values()]
 }
-
 function columnPrefs(){
  try{return JSON.parse(localStorage.getItem('dashV2.columns'))||[]}catch{return []}
 }
@@ -130,4 +151,15 @@ function comparePage(){
  const tabs=['Com atividade','Divergências','Todas'].map(k=>'<button data-mode="'+k+'" class="'+(pixelMode===k?'on':'')+'" onclick="pixelMode=this.dataset.mode;render()">'+k+'</button>').join('')
  const desc=covered.length?'<p>A diferença compara o pixel com fronts nas '+covered.length+' campanhas cobertas. O pixel pode contar upsells.</p>':''
  return compareSummary()+desc+'<div class=tabs>'+tabs+'</div>'+table('Campanha|Pixel|Fronts|Diferença|Upsells',list.slice().sort((a,b)=>Math.abs(diff(b))-Math.abs(diff(a))||b.vendas-a.vendas).map(r=>[compactName(r),r.pixel??'—',r.vendas-r.up_v,r.pixel==null?'—':(diff(r)>0?'+':'')+diff(r),r.up_v]))
+}
+
+function sumVisible(t){
+ const list=[...t.tBodies[0].rows].slice(1).filter(el=>!el.hidden).map(el=>groups[+el.dataset.index])
+ const v=totals(list),full=!list.some(x=>x.partial),sum=k=>list.every(x=>x[k]!=null)?list.reduce((n,r)=>n+r[k],0):null
+ const imp=sum('imp'),click=sum('click'),ic=sum('ic')
+ const values=['Total ('+list.length+')',full?cash(v.lucro):'—',full?num(v.roi):'—',full?cash(v.gasto):'—',v.vendas,cash(v.fat),'—',full?cash(v.cpa):'—',v.up_v,cash(v.up_f),full&&v.gasto?num((v.fat-v.up_f)/v.gasto):'—','—',full?num(v.roi):'—',imp&&full?cash(v.gasto*1000/imp):'—',imp?num(100*click/imp):'—',click&&full?cash(v.gasto/click):'—',ic??'—',ic&&full?cash(v.gasto/ic):'—',imp??'—',click??'—',v.fat&&full?num(100*v.lucro/v.fat)+'%':'—']
+ const footer=t.tFoot||t.createTFoot()
+ footer.innerHTML='<tr>'+values.map(x=>'<td>'+x+'</td>').join('')+'</tr>'
+ footer.hidden=!list.length
+ applyColumns(t)
 }

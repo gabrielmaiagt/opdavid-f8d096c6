@@ -83,16 +83,16 @@ function meta(pixel){
  if(!m.has(id))m.set(id,[])
  m.get(id).push(r)
  }
- groups=[...m.values()].map(a=>({...a.at(-1),...totals(a),native:a.reduce((n,r)=>n+(r.native||0),0),partial:a.some(r=>r.partial)})).sort((a,b)=>b.gasto-a.gasto)
- groups.forEach(r=>{Object.assign(r,details(r,l));if(r.partial)for(const k of ["gasto","lucro","roi","vendas","fat","up_f","up_v","cpm","cpc","cpa"])r[k]=null})
+ groups=[...m.values()].map(a=>({...a.at(-1),...totals(a),native:a.reduce((n,r)=>n+(r.native||0),0),partial:a.some(r=>r.partial),estimated:a.some(r=>r.estimated),nome:a.find(x=>!x.estimated&&x.nome)?.nome||a.at(-1).nome})).sort((a,b)=>b.gasto-a.gasto)
+ groups.forEach(r=>{Object.assign(r,details(r,l));if(r.partial)for(const k of ["gasto","lucro","roi","cpm","cpc","cpa"])r[k]=null})
  if(pixel)return comparePage()
  const gap=totals(days.map(x=>x.resumo)).gasto-totals(groups).gasto
  const alert=!account&&l<2&&Math.abs(gap)>.05?'<p class=notice>'+cash(gap)+' de diferença entre o resumo e o gasto detalhado.</p>':''
- return alert+'<div class=tabs>'+['Contas','Campanhas','Conjuntos','Anúncios'].map((k,i)=>'<button class="'+(l===i?'on':'')+'" onclick="level='+i+';campaign=account=\'\';render()">'+k+'</button>').join('')+'</div><p>'+esc(account||'')+' '+(l===2?'Conjuntos por campanha. Quando há mais de um, o financeiro é consolidado.':l===3?'Anúncios sem valor na V1 mostram o gasto Meta na moeda da conta.':'')+'</p>'+table('Nome|Lucro|ROI|Gasto|Aprovadas|Receita|Status|CPA|Upsells|Valor UP|ROI front|Orç. atual (moeda da conta)|ROAS líquido|CPM|CTR %|CPC|IC|CPI|Impressões|Cliques|Margem',groups.map((r,i)=>{
+ return alert+'<div class=tabs>'+['Contas','Campanhas','Conjuntos','Anúncios'].map((k,i)=>'<button class="'+(l===i?'on':'')+'" onclick="level='+i+';campaign=account=\'\';render()">'+k+'</button>').join('')+'</div><p>'+esc(account||'')+' '+(l===2?'Conjuntos por campanha. Quando há mais de um, o financeiro é consolidado.':l===3?'Rateio indica gasto e imposto não detalhados na V1, distribuídos conforme o gasto de cada anúncio na Meta. Vendas e receita vêm da V1.':'')+'</p>'+table('Nome|Lucro|ROI|Gasto|Aprovadas|Receita|Status|CPA|Upsells|Valor UP|ROI front|Orç. atual (moeda da conta)|ROAS líquido|CPM|CTR %|CPC|IC|CPI|Impressões|Cliques|Margem',groups.map((r,i)=>{
  let name=esc([r.conta,r.campanha,(r.sets.join(", ")||"Agrupado")+" · "+r.campanha,r.nome][l])
  if(l===1)name=compactName(r)
- const native=esc(r.conta?.match(/BRL|USD/)?.[0]||'')+' '+num(r.native)
- return [l===3?name:'<button onclick="drill('+i+')">'+name+'</button>',cash(r.lucro),num(r.roi),r.partial?native:cash(r.gasto),r.vendas??"—",cash(r.fat),badge(r.status),cash(r.cpa),r.up_v??"—",cash(r.up_f),num(r.gasto?(r.fat-r.up_f)/r.gasto:null),num(r.budget),num(r.roi),cash(r.cpm),num(r.ctr),cash(r.cpc),r.ic??"—",cash(r.ic&&r.gasto!=null?r.gasto/r.ic:null),r.imp??"—",r.click??"—",r.fat?num(100*r.lucro/r.fat)+"%":"—"]
+ if(l===3&&r.estimated)name+='<small class=assigned>Rateio</small>'
+ return [l===3?name:'<button onclick="drill('+i+')">'+name+'</button>',cash(r.lucro),num(r.roi),r.partial?'—':cash(r.gasto),r.vendas??"—",cash(r.fat),badge(r.status),cash(r.cpa),r.up_v??"—",cash(r.up_f),num(r.gasto?(r.fat-r.up_f)/r.gasto:null),num(r.budget),num(r.roi),cash(r.cpm),num(r.ctr),cash(r.cpc),r.ic??"—",cash(r.ic&&r.gasto!=null?r.gasto/r.ic:null),r.imp??"—",r.click??"—",r.fat?num(100*r.lucro/r.fat)+"%":"—"]
  }))
 }
 function filterControls(){
