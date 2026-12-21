@@ -98,7 +98,7 @@ async function load(restore=null){
  }catch(e){if(id===seq){loadState='error';$('#view').removeAttribute('aria-busy');$('#view').innerHTML=retryMessage('os dados');$('#sync').textContent='Atualização interrompida'}}
 }
 function dashboard(t){
- let cards=[['Faturamento líquido',cash(t.fat)],['Gasto com anúncios',cash(t.gasto)],['ROI',num(t.roi)],['Lucro',cash(t.lucro)],['ROAS líquido',num(t.roi)],['Margem',t.fat?num(100*t.lucro/t.fat)+'%':'—'],['Aprovadas',t.vendas],[orderLink('Fronts pendentes','pending'),t.pendentes],['CPA',cash(t.cpa)],['Ticket médio',cash(t.ticket)],['Fronts',t.vendas-t.up_v],[orderLink('Upsell recuperado','up'),t.up_v+' · '+cash(t.up_f)]]
+ let cards=[['Faturamento líquido',cash(t.fat)],['Gasto com anúncios',cash(t.gasto)],['ROI',num(t.roi)],['Lucro',cash(t.lucro)],null,['Margem',t.fat?num(100*t.lucro/t.fat)+'%':'—'],['Aprovadas',t.vendas],[orderLink('Fronts pendentes','pending'),t.pendentes],['CPA',cash(t.cpa)],['Ticket médio',cash(t.ticket)],['Fronts',t.vendas-t.up_v],[orderLink('Upsell recuperado','up'),t.up_v+' · '+cash(t.up_f)]]
  const show=previous&&!filterAccount&&!kind
  function change(i){
  if(!show||i>3)return ''
@@ -111,13 +111,18 @@ function dashboard(t){
  }
  const card=i=>'<article><small>'+cards[i][0]+'</small><b class="'+(i===3&&t.lucro<0?'neg':'')+'">'+cards[i][1]+'</b>'+change(i)+'</article>'
  const pct=t.vendas?100*(t.vendas-t.up_v)/t.vendas:0
- const ring='<article class=donut><small>'+orderLink('Vendas aprovadas','paid')+'</small><div class=ring style="background:conic-gradient(#74d4bb '+pct+'%, '+(t.vendas?'#a5b8d1':'#263946')+' 0)"><div><small>Total</small><b>'+t.vendas+'</b></div></div><div class=legend><span class=pos>● '+(t.vendas-t.up_v)+' front</span><span class=violet>● '+t.up_v+' up</span></div></article>'
+ const ring=`<article class="donut"><small>${orderLink("Vendas aprovadas","paid")}</small>
+ <div class="ring"><svg aria-hidden="true" viewBox="0 0 100 100" fill="none" stroke-width="10">
+ <circle cx="50" cy="50" r="44" stroke="${t.vendas?"#a5b8d1":"#263946"}"/>
+ <circle cx="50" cy="50" r="44" pathLength="100" stroke="#74d4bb" stroke-dasharray="${pct} 100" transform="rotate(-90 50 50)"/></svg>
+ <div><small>Total</small><b>${t.vendas}</b></div></div>
+ <div class="legend"><span class="pos">● ${t.vendas-t.up_v} front</span><span class="violet">● ${t.up_v} up</span></div></article>`
  if(show){
  const sync=$("#sync")
  sync.title="Variação em relação a "+comparison.toLowerCase()
  sync.textContent=sync.textContent.replace("Dados até ","Até ")+" · vs. "+comparison.toLowerCase()
  }else $("#sync").removeAttribute("title")
- return '<section>'+[0,1,2,3].map(card).join('')+ring+[7,5,8,11,4,9].map(card).join('')+'</section>'+secondary(t)+funnel()+bars()+graph()+matrix()+rankings()+breakdown()+timezoneDetails()+'<p>ROI e ROAS líquido = faturamento líquido ÷ gasto. Impostos '+cash(t.imposto)+' · Taxas '+cash(t.taxas)+'.</p>'
+ return '<section>'+[3,2,0,1].map(card).join('')+ring+[7,5,8,11,10,9].map(card).join('')+'</section>'+secondary(t)+funnel()+bars()+graph()+matrix()+rankings()+breakdown()+timezoneDetails()+'<p>ROI = faturamento líquido ÷ gasto com anúncios. O ROAS líquido da Meta usa a mesma fórmula. Impostos '+cash(t.imposto)+' · Taxas '+cash(t.taxas)+'.</p>'
 }
 let groups=[]
 function backLevel(){

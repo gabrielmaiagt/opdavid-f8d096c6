@@ -1,6 +1,6 @@
 function secondary(t){
  const arpu=uniqueCount&&!kind&&!filterAccount?t.fat/uniqueCount:null
- const rows=[['Imposto Meta',cash(t.imposto)],['Taxas',cash(t.taxas)],['Fronts',t.vendas-t.up_v],['ARPU diário',cash(arpu)]]
+ const rows=[['Imposto Meta',cash(t.imposto)],...(t.taxas?[['Taxas',cash(t.taxas)]]:[]),['ARPU diário',cash(arpu)]]
  return '<section class=secondary>'+rows.map(([k,v])=>'<article title="'+(k.startsWith('ARPU')?'Receita por comprador único aprovado. Disponível por dia, com upsell e sem filtros.':k)+'"><small>'+k+'</small><b>'+v+'</b></article>').join('')+'</section>'
 }
 const datesBR=d=>d.split('-').reverse().join('/')

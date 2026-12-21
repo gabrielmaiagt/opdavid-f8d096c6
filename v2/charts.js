@@ -128,19 +128,9 @@ function funnel(){
 
  if(missing.has("metrics"))return ""
  const fronts=front.vendas-front.up_v
- const stages=[["Cliques",sums.click],["ICs",sums.ic],["Fronts",fronts]]
+ const stages=[["Cliques",sums.click],["ICs",sums.ic||null],["Fronts",fronts]]
  if(include)stages.push(["Upsells",front.up_v])
- const max=Math.max(...stages.map(([,v])=>v))
- const bands=stages.map(([,v])=>48*Math.sqrt(v/max))
- const width=100*bands.length
- function edge(sign){
-  const ys=bands.map(h=>50+sign*h)
-  let path="M0 "+ys[0]+" H50"
-  for(let i=1;i<ys.length;i++)path+=` C${100*i} ${ys[i-1]} ${100*i} ${ys[i]} ${100*i+50} ${ys[i]}`
-  return path+` H${width} V50 H0 Z`
- }
- const graphic=`<svg class="conversion" viewBox="0 0 ${width} 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="stages"><stop stop-color="#62b09e"/><stop offset="0.52" stop-color="#659c9c"/><stop offset="1" stop-color="#83a0b8"/></linearGradient></defs><path stroke="url(#stages)" stroke-width="0.55" fill="url(#stages)" d="${edge(-1)} ${edge(1)}"/></svg>`
- const labels=stages.map(([k,v])=>`<div><small>${k}</small><b>${v.toLocaleString("pt-BR")}</b><small>${num(100*v/sums.click)}%</small></div>`).join("")
- const note=fronts>sums.ic?" A Meta registrou menos inícios de checkout do que fronts aprovados.":""
- return `<article><h3>Funil de conversão da Meta</h3><div class="funnel" style="grid-template-columns:repeat(${stages.length},1fr)">${labels}</div>${graphic}<small>Percentuais sobre cliques. Altura em escala de raiz quadrada para mostrar volumes pequenos. Cliques e inícios de checkout (ICs) vêm da Meta. Vendas vêm da UTMify.${note}</small></article>`
+ const labels=stages.map(([k,v])=>`<div><small>${k}</small><b>${v==null?"—":v.toLocaleString("pt-BR")}</b><small>${v==null?"Sem dado":num(100*v/sums.click)+"%"}</small></div>`).join("")
+ const note=sums.ic?"Cliques e inícios de checkout (ICs) vêm da Meta.":"A fonte não diferencia zero de ausência de eventos de início de checkout (ICs)."
+ return `<article><h3>Funil de conversão da Meta</h3><div class="funnel" style="grid-template-columns:repeat(${stages.length},1fr)">${labels}</div><small>Percentuais sobre cliques. ${note} Vendas da UTMify.</small></article>`
 }
