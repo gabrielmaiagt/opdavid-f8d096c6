@@ -2,6 +2,7 @@ const $=s=>document.querySelector(s),pages=['Dashboard','Meta','Vendas','Vendas 
 const num=v=>v==null?'—':v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}),cash=v=>v==null?'—':'$ '+num(v)
 const table=(heads,rows)=>rows.length?'<div class=scroll><table><tr>'+heads.split('|').map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table></div>':'<p>Sem registros no período.</p>'
 const get=async p=>{let r=await fetch('../data/'+p+'.json',{cache:'no-store'});if(!r.ok)throw Error(p);return r.json()}
+let uniqueCount=null,productFilter='',allOrders=[]
 let previous=null,comparison=''
 let filterAccount='',kind='',include=true,source=[]
 let page=0,level=0,account='',campaign='',seq=0,days=[],notes={},orders=[]
@@ -15,7 +16,7 @@ async function load(){
  const shift=n=>new Date(Date.parse(today)-86400000*n).toISOString().slice(0,10)
  let from=[today,shift(1),shift(6),shift(29),today.slice(0,8)+'01',$('#date').value][i],to=i===5||i===1?from:today
  let dates=(await get('index'))[u].filter(d=>d>=from&&d<=to).sort()
- const [all,n,o]=await Promise.all([Promise.all(dates.map(async d=>({...upDay({...await get(u+'/'+d),horas:await get(u+'/horas/'+d).catch(()=>[])},include),d}))),get('eventos').catch(()=>({})),get('v2/'+u).catch(()=>[])])
+ const [all,n,o,counts]=await Promise.all([Promise.all(dates.map(async d=>({...upDay({...await get(u+'/'+d),horas:await get(u+'/horas/'+d).catch(()=>[])},include),d}))),get('eventos').catch(()=>({})),get('v2/'+u).catch(()=>[]),get('v2/'+u+'-counts').catch(()=>({}))])
  if(id!==seq)return
  await Promise.all(all.map(async d=>{d.metrics=u==="maia"?await get("v2/meta-"+d.d).catch(()=>({})):{} }));if(seq!==id)return;const last=dates.length===1?new Date(Date.parse(from)-86400000).toISOString().slice(0,10):null
  let prev=null,label=''
@@ -29,7 +30,9 @@ async function load(){
  }catch{}
  if(seq!==id)return
  previous=prev?totals([prev]):null;comparison=label
- source=all;days=all;notes=n;orders=o.filter(r=>dates.includes(r.day))
+ source=all;days=all;notes=n;allOrders=o;orders=o.filter(r=>dates.includes(r.day))
+ uniqueCount=all.length===1&&include&&orders.filter(x=>x.paid).length===all[0].resumo.vendas?counts[dates[0]]:null
+ productFilter='';statusFilter='Todos'
  $('#info').textContent='USD  /  BRT  /  '+(dates.length===1?dates[0].split('-').reverse().join('/'):dates.length?dates[0]+' a '+dates.at(-1)+' ('+dates.length+' dias disponíveis)':'Sem dados publicados')
  go(page)
  }catch(e){if(id===seq)$('#view').textContent='Falha ao carregar. Tente atualizar a página.'}
@@ -43,13 +46,13 @@ function dashboard(t){
  if(base==null||cur==null)return ''
  const diff=cur-base
  const color=k==='gasto'||!diff?'':diff>0?'pos':'neg'
- const amount=base?num(Math.abs(diff/base)*100)+'%':k==='roi'?num(Math.abs(diff)):cash(Math.abs(diff))
+ const amount=base&&k!=='lucro'?num(Math.abs(diff/base)*100)+'%':k==='roi'?num(Math.abs(diff)):cash(Math.abs(diff))
  return '<small class="delta '+color+'">'+(diff>0?'↑ ':diff<0?'↓ ':'')+amount+'</small>'
  }
  const card=i=>'<article><small>'+cards[i][0]+'</small><b class="'+(i===3&&t.lucro<0?'neg':'')+'">'+cards[i][1]+'</b>'+change(i)+'</article>'
  const pct=t.vendas?100*(t.vendas-t.up_v)/t.vendas:0
  const ring='<article class=donut><small>Vendas aprovadas</small><div class=ring style="background:conic-gradient(#74d4bb '+pct+'%, '+(t.vendas?'#a5b8d1':'#263946')+' 0)"><div><small>Total</small><b>'+t.vendas+'</b></div></div><div class=legend><span class=pos>● '+(t.vendas-t.up_v)+' front</span><span class=violet>● '+t.up_v+' up</span></div></article>'
- return (show?'<p class=compareNote>Variação em relação a '+comparison.toLowerCase()+'</p>':'')+'<section>'+[0,1,2,3].map(card).join('')+ring+[7,5,8,11,4,9].map(card).join('')+'</section>'+funnel()+bars()+graph()+breakdown()+'<p>ROI e ROAS líquido = faturamento líquido ÷ gasto. Impostos '+cash(t.imposto)+' · Taxas '+cash(t.taxas)+'. ARPU indisponível sem contagem de usuários.</p>'
+ return (show?'<p class=compareNote>Variação em relação a '+comparison.toLowerCase()+'</p>':'')+'<section>'+[0,1,2,3].map(card).join('')+ring+[7,5,8,11,4,9].map(card).join('')+'</section>'+secondary(t)+funnel()+bars()+graph()+rankings()+breakdown()+'<p>ROI e ROAS líquido = faturamento líquido ÷ gasto. Impostos '+cash(t.imposto)+' · Taxas '+cash(t.taxas)+'.</p>'
 }
 let groups=[]
 function drill(i){let r=groups[i];account=r.conta;if(level===1)campaign=r.campanha_id;level++;render()}
@@ -107,10 +110,5 @@ function render(){
 }
 function badge(s){return '<span class="badge '+(/^(ACTIVE|Aprovado|Ativa)$/i.test(s)?'good':'')+'">'+esc(s)+'</span>'}
 let statusFilter='Todos'
-function sales(){
- const paid=orders.filter(r=>r.paid),sum=paid.reduce((s,r)=>s+r.value,0),t=totals(days.map(d=>d.resumo))
- const visible=orders.filter(r=>statusFilter==='Todos'||(statusFilter==='Upsells'?r.up:statusFilter==='Aprovados'?r.paid:!r.paid))
- return '<div class=tabs>'+['Todos','Aprovados','Pendentes','Upsells'].map(k=>'<button data-v="'+k+'" onclick="statusFilter=this.dataset.v;render()" class="'+(k===statusFilter?'on':'')+'">'+k+'</button>').join('')+'</div><p>'+paid.length+' aprovações no cache · '+cash(sum)+' · Diferença para resumo '+cash(sum-t.fat)+'</p>'+table('Pedido|Data BRT|Produto|Status|Valor|País|Campanha',visible.map(r=>[(r.up?'<span class=violet>↳ </span>':'')+esc(r.group),esc(r.day+' '+r.time),(r.up?'<span class=violet>Upsell recuperado · </span>':'')+esc(r.product),badge(r.paid?'Aprovado':'Pendente'),cash(r.value),esc(r.country),esc(r.campaign)]))
-}
 document.querySelectorAll('select,input').forEach(el=>el.onchange=load)
 load()

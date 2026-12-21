@@ -1,0 +1,42 @@
+function secondary(t){
+ const arpu=uniqueCount&&!kind&&!filterAccount?t.fat/uniqueCount:null
+ const rows=[['Imposto Meta',cash(t.imposto)],['Taxas',cash(t.taxas)],['Fronts',t.vendas-t.up_v],['ARPU diário',cash(arpu)]]
+ return '<section class=secondary>'+rows.map(([k,v])=>'<article title="'+(k.startsWith('ARPU')?'Receita por comprador único aprovado. Disponível por dia, com upsell e sem filtros.':k)+'"><small>'+k+'</small><b>'+v+'</b></article>').join('')+'</section>'
+}
+const datesBR=d=>d.split('-').reverse().join('/')
+function linkedOrders(id){return allOrders.filter(x=>x.group===id).sort((a,b)=>(a.day+a.time).localeCompare(b.day+b.time))}
+function showOrder(id){
+ const list=linkedOrders(id),front=list.find(x=>!x.up),total=list.filter(x=>x.paid).reduce((a,x)=>a+x.value,0)
+ const drawer=$('#drawer')
+ drawer.innerHTML='<form method=dialog><button aria-label="Fechar">Fechar ×</button></form><h2>Pedido '+esc(id)+'</h2><small>Valor aprovado do grupo</small><b>'+cash(total)+'</b><p>Inclui pedidos vinculados fora do período selecionado.</p>'+list.map(r=>'<article><small>'+datesBR(r.day)+' às '+r.time+' BRT</small><h3>'+esc(r.product)+'</h3>'+badge(r.paid?'Aprovado':'Pendente')+'　'+cash(r.value)+'<p>'+(r.up?'Upsell recuperado':'Front')+' / '+esc(r.country)+'</p></article>').join('')+'<h3>Campanha de origem</h3><p>'+esc(front?.campaign||list[0].campaign)+'</p>'+(list.some(x=>x.up)?'<p>O upsell sem UTM foi vinculado ao último front aprovado do mesmo comprador nas 48 horas anteriores.</p>':'')
+ drawer.showModal()
+}
+function sales(){
+ const paid=orders.filter(r=>r.paid),sum=paid.reduce((s,r)=>s+r.value,0),t=totals(days.map(d=>d.resumo))
+ const products=[...new Set(orders.map(r=>r.product))].sort()
+ const visible=orders.filter(r=>(!productFilter||r.product===productFilter)&&(statusFilter==='Todos'||(statusFilter==='Upsells'?r.up:statusFilter==='Aprovados'?r.paid:!r.paid)))
+ const byGroup=new Map()
+ for(const row of visible){
+ if(!byGroup.has(row.group))byGroup.set(row.group,[])
+ byGroup.get(row.group).push(row)
+ }
+ const key=x=>x.day+x.time
+ const latest=list=>list.map(key).sort().at(-1)
+ const sorted=[...byGroup.values()].sort((a,b)=>latest(b).localeCompare(latest(a))).flatMap(list=>list.sort((a,b)=>Number(a.up)-Number(b.up)||key(a).localeCompare(key(b))))
+ const controls='<div class=tabs>'+['Todos','Aprovados','Pendentes','Upsells'].map(k=>'<button data-v="'+k+'" onclick="statusFilter=this.dataset.v;render()" class="'+(k===statusFilter?'on':'')+'">'+k+'</button>').join('')+'</div><select aria-label="Produto" onchange="productFilter=this.value;render()"><option value="">Todos os produtos</option>'+products.map(p=>'<option '+(p===productFilter?'selected':'')+'>'+esc(p)+'</option>').join('')+'</select>'
+ const delta=Math.abs(sum-t.fat)>.005?'<p>Pedidos aprovados '+cash(sum)+' / Resumo '+cash(t.fat)+' / Diferença entre fontes '+cash(sum-t.fat)+'</p>':''
+ return controls+delta+table('Pedido|Data BRT|Produto|Status|Valor líquido|País|Campanha',sorted.map(r=>['<button class=detail data-group="'+esc(r.group)+'" onclick="showOrder(this.dataset.group)">'+(r.up?'↳ ':'')+esc(r.group)+' ›</button>',datesBR(r.day)+' '+r.time,(r.up?'<span class=violet>Upsell recuperado / </span>':'')+esc(r.product),badge(r.paid?'Aprovado':'Pendente'),cash(r.value),esc(r.country),esc(r.campaign)]))
+}
+function rankings(){
+ if(filterAccount||kind)return ''
+ const paid=orders.filter(r=>r.paid&&(include||!r.up))
+ if(!paid.length)return ''
+ return '<div class=split>'+[['País','country'],['Produto','product']].map(([title,key])=>{
+ const rows=new Map()
+ for(const r of paid){
+ const item=rows.get(r[key])||{count:0,value:0}
+ item.count++;item.value+=r.value;rows.set(r[key],item)
+ }
+ return '<article><h3>Vendas por '+title.toLowerCase()+'</h3>'+[...rows].sort((a,b)=>b[1].value-a[1].value).slice(0,6).map(([n,v])=>'<div class=rank><span>'+esc(n)+'</span><small>'+v.count+' / '+num(100*v.count/paid.length)+'%</small><span>'+cash(v.value)+'</span></div>').join('')+'</article>'
+ }).join('')+'</div>'
+}
