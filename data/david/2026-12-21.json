@@ -1,16 +1,16 @@
 {
   "resumo": {
     "gasto": 0,
-    "vendas": 1,
+    "vendas": 2,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 0,
-    "fat": 231.69,
-    "lucro": 197.73,
+    "fat": 301.5,
+    "lucro": 250.49,
     "roi": null,
     "upsell": {
-      "vendas": 3,
-      "fat": 197.73
+      "vendas": 4,
+      "fat": 250.49
     }
   },
   "contas": [
@@ -21,16 +21,16 @@
       "status": "Conta do David",
       "status_utmify": null,
       "gasto": 0,
-      "vendas": 1,
+      "vendas": 2,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
-      "fat": 231.69,
-      "lucro": 197.73,
+      "fat": 301.5,
+      "lucro": 250.49,
       "roi": null,
       "upsell": {
-        "vendas": 3,
-        "fat": 197.73
+        "vendas": 4,
+        "fat": 250.49
       }
     }
   ],
@@ -59,9 +59,58 @@
         "vendas": 3,
         "fat": 197.73
       }
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "CA3",
+      "leva": "LEVA 12",
+      "estrutura": "CBO",
+      "campanha": "David - CA3 - LEVA 12 - CBO Worldwide - 17/12/2026",
+      "campanha_id": "David - CA3 - LEVA 12 - CBO Worldwide - 17/12/2026",
+      "status": "Com pedido",
+      "status_utmify": null,
+      "resultado": null,
+      "quantidade": 1,
+      "gasto": 0,
+      "vendas": 1,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 69.81,
+      "lucro": 52.76,
+      "roi": null,
+      "upsell": {
+        "vendas": 1,
+        "fat": 52.76
+      }
     }
   ],
   "anuncios": [
+    {
+      "nome": "CTV3 - 16/12/2026",
+      "conta": "CA3",
+      "tipo": "Venda",
+      "objetivo": null,
+      "leva": "LEVA 12",
+      "estrutura": "CBO",
+      "campanha": "David - CA3 - LEVA 12 - CBO Worldwide - 17/12/2026",
+      "campanha_id": "David - CA3 - LEVA 12 - CBO Worldwide - 17/12/2026",
+      "id": "David - CA3 - LEVA 12 - CBO Worldwide - 17/12/2026|CTV3 - 16/12/2026",
+      "status": null,
+      "gasto": 0,
+      "vendas": 1,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 69.81,
+      "lucro": 52.76,
+      "roi": null,
+      "upsell": {
+        "vendas": 1,
+        "fat": 52.76
+      }
+    },
     {
       "nome": "CTV10 - 16/12/2026",
       "conta": "CA3",
@@ -92,11 +141,11 @@
   "nota": "David · US$ · só vendas pela UTM (utmCampaign com \"david\"), sem gasto",
   "paises": {
     "US": {
-      "f": 1,
-      "u": 3,
-      "a": 2,
+      "f": 2,
+      "u": 4,
+      "a": 3,
       "b": 1,
-      "cents": 23169
+      "cents": 30149
     }
   },
   "upsell_pendente": {
@@ -105,14 +154,14 @@
   },
   "upsell_horas": {
     "00": {
-      "vendas": 3,
-      "fat": 197.73
+      "vendas": 4,
+      "fat": 250.49
     }
   },
-  "atualizado_em": "2026-12-21T03:14:34.730Z",
+  "atualizado_em": "2026-12-21T03:21:09.924Z",
   "fontes": {
-    "conta": "2026-12-21T03:14:34.730Z",
-    "campanha": "2026-12-21T03:14:34.730Z",
-    "anuncio": "2026-12-21T03:14:34.730Z"
+    "conta": "2026-12-21T03:21:09.924Z",
+    "campanha": "2026-12-21T03:21:09.924Z",
+    "anuncio": "2026-12-21T03:21:09.924Z"
   }
 }

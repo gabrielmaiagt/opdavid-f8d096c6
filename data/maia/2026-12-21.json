@@ -1,13 +1,13 @@
 {
   "subidas": [],
   "resumo": {
-    "gasto": 6.07,
+    "gasto": 6.06,
     "vendas": 0,
-    "imposto": 0.29,
+    "imposto": 0.28,
     "taxas": 0,
     "pendentes": 0,
     "fat": 0,
-    "lucro": -6.36,
+    "lucro": -6.34,
     "roi": 0
   },
   "contas": [
@@ -325,13 +325,13 @@
       "dsl": 6590.13,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 0.05,
+      "gasto": 0.04,
       "vendas": 0,
-      "imposto": 0.01,
+      "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -0.06,
+      "lucro": -0.04,
       "roi": 0
     },
     {
@@ -1120,13 +1120,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 0.05,
+      "gasto": 0.01,
       "vendas": 0,
-      "imposto": 0.01,
+      "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -0.06,
+      "lucro": -0.01,
       "roi": 0
     },
     {
@@ -2822,14 +2822,14 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 0,
+      "gasto": 0.03,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": 0,
-      "roi": null
+      "lucro": -0.03,
+      "roi": 0
     },
     {
       "tipo": "Venda",
@@ -3073,10 +3073,10 @@
   "reprovados_utmify": [],
   "paises": {},
   "fontes": {
-    "conta": "2026-12-21T03:14:31.038Z",
-    "campanha": "2026-12-21T03:14:31.038Z",
-    "anuncio": "2026-12-21T03:14:31.038Z",
-    "meta": "2026-12-21T03:14:31.038Z"
+    "conta": "2026-12-21T03:21:08.039Z",
+    "campanha": "2026-12-21T03:21:08.039Z",
+    "anuncio": "2026-12-21T03:21:08.039Z",
+    "meta": "2026-12-21T03:21:08.039Z"
   },
   "gasto_brt": {
     "contas": [
@@ -3104,12 +3104,12 @@
       {
         "conta": "GM CA7 BRL",
         "fuso": "America/Los_Angeles",
-        "original": 0.05,
+        "original": 0.49,
         "moeda": "BRL",
         "utmify": 0
       }
     ],
-    "usd_por_brl": 1.0225225225225225
+    "usd_por_brl": 0.07437745740498033
   },
-  "atualizado_em": "2026-12-21T03:14:34.708Z"
+  "atualizado_em": "2026-12-21T03:21:08.050Z"
 }
