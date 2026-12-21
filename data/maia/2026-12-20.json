@@ -54,7 +54,7 @@
     "vendas": 36,
     "imposto": 133.21,
     "taxas": 0,
-    "pendentes": 40,
+    "pendentes": 41,
     "fat": 2314.79,
     "lucro": 845.22,
     "roi": 1.73,
@@ -305,7 +305,7 @@
       "vendas": 2,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 0,
+      "pendentes": 1,
       "fat": 182.92,
       "lucro": 94.24,
       "roi": 2.06,
@@ -1474,7 +1474,7 @@
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 0,
+      "pendentes": 1,
       "fat": 0,
       "lucro": 0,
       "roi": null
@@ -2297,6 +2297,26 @@
       "roi": 2.24
     },
     {
+      "nome": "Maia - CTV7 L10 - 20/12/2026",
+      "conta": "GM CA5-2 USD",
+      "tipo": "Venda",
+      "objetivo": "OUTCOME_SALES",
+      "leva": "Outras",
+      "estrutura": "CBO 1-1-X",
+      "campanha": "Maia - CA5-2 - VENCEDORES - CBO 1-1-X - EUA - 20/12",
+      "campanha_id": "120249430052230678",
+      "id": "120249430053860678",
+      "status": "ACTIVE",
+      "gasto": 0,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 1,
+      "fat": 0,
+      "lucro": 0,
+      "roi": null
+    },
+    {
       "nome": "Maia - CTV8 - 17/12/2026",
       "conta": "GM CA1 BRL",
       "tipo": "Venda",
@@ -2748,8 +2768,7 @@
       "detalhe": "LEVA 24 · CBO 1-1-X",
       "leva": "LEVA 24",
       "quantidade": 24,
-      "total": 24,
-      "motivo": "CA2 BRL WW sem motivo na API. Demais sem confirmação."
+      "total": 24
     }
   ],
   "reprovados_utmify": [
@@ -3139,12 +3158,12 @@
     }
   ],
   "fontes": {
-    "conta": "2026-12-21T02:43:36.051Z",
-    "campanha": "2026-12-21T02:43:36.051Z",
+    "conta": "2026-12-21T02:45:17.679Z",
+    "campanha": "2026-12-21T02:45:17.679Z",
     "meta": "2026-12-21T02:40:34.026Z",
-    "anuncio": "2026-12-21T02:43:36.051Z"
+    "anuncio": "2026-12-21T02:45:17.679Z"
   },
-  "atualizado_em": "2026-12-21T02:43:36.053Z",
+  "atualizado_em": "2026-12-21T02:45:17.685Z",
   "nota": "Corte de 20/12 às 23h40 BRT, última consulta completa do #78. Maia teve 36 fronts Meta rastreados e 20 upsells vinculados por comprador. ROI 1,46 com upsell. As consultas seguintes perderam a correção de fuso da Meta e podem subestimar o gasto.",
   "paises": {
     "AU": {
@@ -3198,6 +3217,10 @@
     }
   },
   "aviso_gasto": "gasto LA pode estar incompleto",
+  "notas": [
+    "Corte de 20/12 às 23h40 BRT, última consulta completa do #78. Maia teve 36 fronts Meta rastreados e 20 upsells vinculados por comprador. ROI 1,46 com upsell. As consultas seguintes perderam a correção de fuso da Meta e podem subestimar o gasto.",
+    "79 recusas acumuladas na Meta às 23h40. Das 48 verificadas às 11h42, 20 por spam e 28 sem motivo informado. Motivo das demais não confirmado. L24 WW na CA2 BRL teve 12 de 12 recusados sem motivo na API."
+  ],
   "upsell_pendente": {
     "vendas": 41,
     "fat": 2254.25
@@ -3239,9 +3262,5 @@
       "vendas": 3,
       "fat": 158.34
     }
-  },
-  "notas": [
-    "Corte de 20/12 às 23h40 BRT, última consulta completa do #78. Maia teve 36 fronts Meta rastreados e 20 upsells vinculados por comprador. ROI 1,46 com upsell. As consultas seguintes perderam a correção de fuso da Meta e podem subestimar o gasto.",
-    "79 recusas acumuladas na Meta às 23h40. Das 48 verificadas às 11h42, 20 por spam e 28 sem motivo informado. Motivo das demais não confirmado. L24 WW na CA2 BRL teve 12 de 12 recusados sem motivo na API."
-  ]
+  }
 }
