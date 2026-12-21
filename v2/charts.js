@@ -33,11 +33,35 @@ function toggleCurve(el,index){
  $('#curve'+index).style.display=on?'none':''
  focusPoint(readingIndex)
 }
+function plotWidth(){
+ const view=$("#view")
+ return Math.max(256,Math.floor(view.clientWidth-(innerWidth<=950?26:34)))
+}
+let resizePlotFrame
+function resizeHistory(){
+ cancelAnimationFrame(resizePlotFrame)
+ resizePlotFrame=requestAnimationFrame(()=>{
+ const svg=$("#historyPlot")
+ if(!svg||Number(svg.getAttribute("width"))===plotWidth())return
+ const panel=svg.closest(".history")
+ const focus=document.activeElement
+ const active=focus===svg?"plot":[...panel.querySelectorAll(".key button")].indexOf(focus)
+ const hidden=[...panel.querySelectorAll(".key button")].map(el=>el.getAttribute("aria-pressed")==="false")
+ const selected=readingIndex
+ panel.outerHTML=graph()
+ const buttons=document.querySelectorAll(".history .key button")
+ buttons.forEach((btn,i)=>{if(hidden[i])btn.click()})
+ focusPoint(selected)
+ const target=active==="plot"?$("#historyPlot"):buttons[active]
+ target?.focus({preventScroll:true})
+ })
+}
+window.addEventListener("resize",resizeHistory)
 function graph(){
  const daily=days.length>1
  series=daily?days.map(d=>({...d.resumo,label:d.d.slice(5).split('-').reverse().join('/'),t:Date.parse(d.d)})):days[0].horas.map(p=>({...p,label:p.hora.slice(0,5),t:clockPoint(p)}))
  if(!series.length)return '<p>Sem série horária para estes filtros.</p>'
- const width=Math.max(256,Math.floor($('#view').clientWidth-36)),height=width<540?197:260
+ const width=plotWidth(),height=width<540?197:260
  const start=series[0].t,end=series.at(-1).t
  axis=series.map(p=>52+(width-78)*(p.t-start)/(end-start||1))
  const keys=chartKeys.filter(k=>series.some(p=>Number.isFinite(p[k])))
