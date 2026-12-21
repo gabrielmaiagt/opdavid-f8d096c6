@@ -292,6 +292,12 @@ function fitCampaignRows(){
  if(!table?.tFoot)return
  const box=table.closest(".scroll")
  box.style.height=""
+ table.classList.remove("compactAmounts")
+ const first=table.rows[0].cells
+ if(innerWidth<=430&&first[4]&&!first[4].hidden){
+ const needed=[...first].slice(0,5).reduce((sum,c)=>sum+c.getBoundingClientRect().width,0)
+ table.classList.toggle("compactAmounts",needed>box.clientWidth-3)
+ }
  const bounds=box.getBoundingClientRect()
  const chrome=bounds.height-box.clientHeight
  const footer=table.tFoot.getBoundingClientRect().height
