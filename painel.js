@@ -193,7 +193,7 @@ function chart(span){
   legend.label=rows.length>1?rows[0].label+'–'+rows.at(-1).label:rows[0].label
   if(list.includes(today))title+=' · hoje parcial'
  }else if(note)title+=' · '+short(today)+' parcial fora da curva'
- return area('daily',title,rows,david?['fat']:['gasto','fat','lucro'],legend)
+ return area('daily',title,rows,['gasto','fat','lucro'],legend)
 }
 let hourDelta=false
 function hourly(points=[],date=dates[i]){
@@ -216,7 +216,7 @@ function hourly(points=[],date=dates[i]){
   return r
  })
  const rebuilt=points.some(p=>p.reconstruido)
- const salesOnly=david||(rebuilt&&points.every(p=>p.gasto==null))
+ const salesOnly=(rebuilt&&points.every(p=>p.gasto==null))
  const badge=rebuilt?'<small style="color:#62ffc6;border:1px solid currentColor;border-radius:14px;padding:3px 9px">reconstruído</small>':''
  const title=current?'Hoje por hora':short(date)+' por hora'
  const buttons=['Acumulado','Por hora'].map((s,j)=>`<button class="${j===+hourDelta?'selected':''}" aria-pressed="${j===+hourDelta}" onclick="hourDelta=!!${j};render()">${s}</button>`).join('')
@@ -337,7 +337,7 @@ function drawArea(canvas){
   const r=rows.reduce((a,b)=>Math.abs(x(a)-pos)<Math.abs(x(b)-pos)?a:b)
   tip.innerHTML=canvas.id!=='daily'?
    '<b>'+r.label+' · '+(r.hora||'sem amostra')+'</b><br>Vendas '+(r.up_v?(r.vendas_base??'—')+' + '+r.up_v+' upsell':(r.vendas??'—'))+' · Pendentes '+(r.pendentes??'—')+
-   (david?['fat']:['fat','gasto','lucro']).map(k=>'<br>'+labels[k]+' '+money(r[k])).join(''):
+   (['fat','gasto','lucro']).map(k=>'<br>'+labels[k]+' '+money(r[k])).join(''):
    '<b>'+esc(r.label)+'</b>'+keys.map(k=>'<br>'+labels[k]+' '+money(r[k])).join('')
   tip.hidden=false
   tip.style.left=Math.max(0,Math.min(w-tip.offsetWidth,x(r)+(x(r)>w/2?-tip.offsetWidth-8:8)))+'px'
