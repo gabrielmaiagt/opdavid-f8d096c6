@@ -1,11 +1,11 @@
 {
   "resumo": {
     "gasto": 0,
-    "vendas": 71,
+    "vendas": 72,
     "imposto": 0,
     "taxas": 0,
-    "pendentes": 81,
-    "fat": 6158.74,
+    "pendentes": 83,
+    "fat": 6192.72,
     "lucro": 3852.66,
     "roi": null,
     "upsell": {
@@ -21,11 +21,11 @@
       "status": "Conta do David",
       "status_utmify": null,
       "gasto": 0,
-      "vendas": 12,
+      "vendas": 13,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 13,
-      "fat": 1178.14,
+      "pendentes": 14,
+      "fat": 1212.12,
       "lucro": 775.05,
       "roi": null,
       "upsell": {
@@ -62,7 +62,7 @@
       "vendas": 25,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 35,
+      "pendentes": 36,
       "fat": 2144.13,
       "lucro": 1328.6,
       "roi": null,
@@ -105,11 +105,11 @@
       "resultado": null,
       "quantidade": 1,
       "gasto": 0,
-      "vendas": 1,
+      "vendas": 2,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 1,
-      "fat": 86.75,
+      "pendentes": 0,
+      "fat": 120.73,
       "lucro": 52.78,
       "roi": null,
       "upsell": {
@@ -154,7 +154,7 @@
       "vendas": 5,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 1,
+      "pendentes": 2,
       "fat": 786.23,
       "lucro": 618.5,
       "roi": null,
@@ -179,7 +179,7 @@
       "vendas": 3,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 10,
+      "pendentes": 11,
       "fat": 150.43,
       "lucro": 50.98,
       "roi": null,
@@ -463,7 +463,7 @@
       "vendas": 18,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 28,
+      "pendentes": 29,
       "fat": 1764.88,
       "lucro": 1170.25,
       "roi": null,
@@ -727,7 +727,7 @@
       "vendas": 2,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 1,
+      "pendentes": 2,
       "fat": 178.29,
       "lucro": 111.42,
       "roi": null,
@@ -735,6 +735,26 @@
         "vendas": 2,
         "fat": 111.42
       }
+    },
+    {
+      "nome": "CTV6 - 16/12/2026",
+      "conta": "CA1",
+      "tipo": "Venda",
+      "objetivo": null,
+      "leva": "LEVA 10",
+      "estrutura": "CBO",
+      "campanha": "David - CA1 - LEVA 10 - CBO Worldwide - 16/12/2026",
+      "campanha_id": "David - CA1 - LEVA 10 - CBO Worldwide - 16/12/2026",
+      "id": "David - CA1 - LEVA 10 - CBO Worldwide - 16/12/2026|CTV6 - 16/12/2026",
+      "status": null,
+      "gasto": 0,
+      "vendas": 1,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 33.98,
+      "lucro": 0,
+      "roi": null
     },
     {
       "nome": "CTV6 - 16/12/2026",
@@ -1111,7 +1131,7 @@
       "vendas": 16,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 19,
+      "pendentes": 20,
       "fat": 1499.09,
       "lucro": 972.41,
       "roi": null,
@@ -1207,7 +1227,7 @@
       "vendas": 3,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 10,
+      "pendentes": 11,
       "fat": 150.43,
       "lucro": 50.98,
       "roi": null,
@@ -1429,6 +1449,13 @@
   "reprovados_utmify": [],
   "nota": "David · US$ · só vendas pela UTM (utmCampaign com \"david\"), sem gasto",
   "paises": {
+    "AU": {
+      "f": 3,
+      "u": 1,
+      "a": 1,
+      "b": 0,
+      "cents": 15471
+    },
     "US": {
       "f": 63,
       "u": 54,
@@ -1478,13 +1505,6 @@
       "b": 0,
       "cents": 17351
     },
-    "AU": {
-      "f": 2,
-      "u": 1,
-      "a": 1,
-      "b": 0,
-      "cents": 12073
-    },
     "NZ": {
       "f": 1,
       "u": 0,
@@ -1522,8 +1542,8 @@
     }
   },
   "upsell_pendente": {
-    "vendas": 74,
-    "fat": 4211.97
+    "vendas": 75,
+    "fat": 4264.76
   },
   "upsell_horas": {
     "10": {
@@ -1611,10 +1631,10 @@
       "fat": 167.74
     }
   },
-  "atualizado_em": "2026-12-21T02:10:35.944Z",
+  "atualizado_em": "2026-12-21T02:20:27.413Z",
   "fontes": {
-    "conta": "2026-12-21T02:10:35.944Z",
-    "campanha": "2026-12-21T02:10:35.944Z",
-    "anuncio": "2026-12-21T02:10:35.944Z"
+    "conta": "2026-12-21T02:20:27.413Z",
+    "campanha": "2026-12-21T02:20:27.413Z",
+    "anuncio": "2026-12-21T02:20:27.413Z"
   }
 }
