@@ -83,7 +83,7 @@ nav{display:grid;grid-template-columns:repeat(5,1fr);gap:0;overflow:visible}nav 
 #openFilters,.shortName{display:none}
 th[tabindex]:not([data-dir]):after{content:''}
 th[tabindex]:not([data-dir]):hover:after{content:' ↓'}
-@media(max-width:750px){
+@media(max-width:950px){
 #openFilters:not([hidden]){display:block;text-align:left;font-size:12px;color:var(--muted);background:var(--panel);border-color:var(--line);margin:10px 0 0;width:100%;white-space:normal}
 #openFilters:after{content:'⌄';float:right}
 #filters:not(.expanded){display:none}
@@ -129,7 +129,7 @@ dialog::backdrop{background:#0008}dialog form{float:right}dialog h2{font-size:19
 .config{border:1px solid var(--line);background:var(--panel)}
 #view[data-page="2"] .tabs{display:inline-flex;margin-right:8px}
 #view[data-page="2"] .tools{margin:8px 0}
-@media(max-width:750px){
+@media(max-width:950px){
 .tools:has(.config) small{display:none}
 .tools .config{padding:10px 7px}
 header input[type=date]{max-width:46%;flex:1}
@@ -143,7 +143,7 @@ header input[type=date]{max-width:46%;flex:1}
 .entry small{font-size:12px}
 .journal .entry{padding:12px 0}
 #view[data-page="3"] .compare td,#view[data-page="3"] .compare th{padding:10px}
-@media(max-width:750px){
+@media(max-width:950px){
 .objects td:first-child button{display:block;line-height:1.25;width:100%;padding:2px 0}
 .objects .shortName,.compare .shortName{display:block}
 .objects .shortName small,.compare .shortName small{white-space:nowrap;font-size:10px}
@@ -161,10 +161,33 @@ header input[type=date]{max-width:46%;flex:1}
 .objects tbody th:first-child{z-index:4}
 
 #view[data-page="1"] .scroll{max-height:clamp(340px,calc(100dvh - 416px),75dvh)}
-@media(max-width:750px){#view[data-page="1"] .scroll{max-height:clamp(320px,calc(100dvh - 438px),68dvh)}}
+@media(max-width:950px){#view[data-page="1"] .scroll{max-height:clamp(320px,calc(100dvh - 438px),68dvh)}}
 
 #reconcile,.help{font-size:12px;color:#b2c1d1}
 #reconcile summary,.help summary{cursor:pointer}
 #reconcile{margin-top:8px}
 #reconcile p,.help p{max-width:85ch;line-height:1.65}
 .back{padding:6px 0;color:var(--mint);white-space:normal}
+
+.matrixControls{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.matrixControls label{display:flex;flex-direction:column;gap:4px}
+.matrixControls label.check{flex-direction:row;gap:6px;align-items:center;padding:8px}
+.check input{accent-color:var(--mint)}
+.matrix td,.matrix th{padding:8px;min-width:108px}
+.matrix th:first-child,.matrix td:first-child{min-width:94px}
+.matrix button{padding:0;width:100%;text-align:right}
+.matrix small{display:block;font-size:11px;color:#a6b5c4}
+.matrixTotal,.matrix tbody tr:first-child td{background:#202b35;font-weight:600}
+.matrixTotal button{font-weight:600}
+.matrix .blank{color:#74818f}
+.matrixScroll{max-height:490px}
+.cellStats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}
+.cellStats b{font-size:20px}
+@media(max-width:600px){
+.matrixControls{gap:8px}
+.matrixControls label{flex:1;min-width:42%}
+.matrixControls label.check{padding:6px 0;font-size:12px}
+.matrix td,.matrix th{padding:7px 6px;font-size:11px;min-width:88px}
+.matrix td:first-child,.matrix th:first-child{min-width:78px;max-width:78px}
+.matrix button{font-size:12px}.matrix small{font-size:10px}
+}
