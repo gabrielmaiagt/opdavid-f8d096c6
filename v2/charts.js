@@ -1,4 +1,4 @@
-const palette=['#7eb5ed','#b6a4e1','#c6d0df']
+const palette=['#76ddc4','#b6a4e1','#96bbeb']
 let series=[],axis=[],readingIndex=0
 const chartKeys=["lucro","gasto","fat"],chartLabels=["Lucro","Gasto","Receita"]
 function clockPoint(p){
@@ -28,7 +28,7 @@ function stepPoint(e){
 }
 function toggleCurve(el,index){
  const on=el.getAttribute('aria-pressed')==='true'
- if(on&&document.querySelectorAll('.key button[aria-pressed=true]').length===1)return
+ if(index!==3&&on&&document.querySelectorAll('.key button:not(.compareToggle)[aria-pressed=true]').length===1)return
  el.setAttribute('aria-pressed',String(!on))
  $('#curve'+index).style.display=on?'none':''
  focusPoint(readingIndex)
@@ -87,17 +87,17 @@ function graph(){
  })
  return '<path id="curve'+j+'" data-key="'+k+'" d="'+d+'" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="'+palette[j]+'"/>'
  }).join('')
- const comparePath=reference.length>1?'<path id="curve3" d="'+reference.map((p,i)=>(i?'L':'M')+(52+(width-78)*(clockPoint(p)-start)/(end-start||1))+' '+y(p.lucro)).join('')+'" fill="none" stroke="#93a6b7" stroke-width="2" stroke-dasharray="5 5"/>':''
+ const comparePath=reference.length>1?'<path id="curve3" d="'+reference.map((p,i)=>(i?'L':'M')+(52+(width-78)*(clockPoint(p)-start)/(end-start||1))+' '+y(p.lucro)).join('')+'" fill="none" stroke="#899eb6" stroke-width="1.4" stroke-dasharray="5 5"/>':''
  const controls=keys.map(k=>{
  const j=chartKeys.indexOf(k)
  return '<button style="color:'+palette[j]+'" aria-pressed="true" onclick="toggleCurve(this,'+j+')">'+chartLabels[j]+'</button>'
  }).join('')
- const compareKey=comparePath?'<button aria-pressed="true" onclick="toggleCurve(this,3)">┄ Lucro anterior</button>':''
+ const compareKey=comparePath?'<button class=compareToggle aria-label="Comparar lucro com o dia anterior" title="Lucro do dia anterior" aria-pressed="true" onclick="toggleCurve(this,3)">Comparar</button>':''
  const missing=chartKeys.filter(k=>series.some(p=>!Number.isFinite(p[k]))).map(k=>chartLabels[chartKeys.indexOf(k)].toLowerCase())
  const note=missing.length?'<p class=chartMissing>Há horários sem dados de '+missing.join(' e ')+'. As linhas mostram apenas os valores disponíveis.</p>':''
  const scale=ticks.map(v=>'<text x="42" y="'+(y(v)+4)+'" text-anchor="end">'+Math.round(v).toLocaleString('pt-BR')+'</text><path stroke="'+(v===0?"#74859a":"#303a46")+'" d="M48 '+y(v)+'H'+width+'"/>').join('')
  const times=labels.map(i=>'<text x="'+axis[i]+'" y="'+(height-4)+'" text-anchor="middle">'+esc(series[i].label)+'</text>').join('')
- return '<article class=history><h3>'+(daily?'Evolução diária':'Evolução acumulada por hora')+'</h3><div class=key>'+controls+compareKey+'</div>'+
+ return '<article class=history><h3>'+(daily?'Evolução diária':'Acumulado por hora')+'</h3><div class=key>'+controls+compareKey+'</div>'+
  '<svg id=historyPlot tabindex=0 role="slider" aria-label="Histórico em dólares" aria-valuemin="0" aria-valuemax="'+(series.length-1)+'" width="'+width+'" height="'+height+'" viewBox="0 0 '+width+' '+height+'" onkeydown="stepPoint(event)" onpointermove="pointAt(event)" onpointerdown="pointAt(event)">'+scale+comparePath+curves+times+
  '<g id=marker><path d="M0 12V'+(height-24)+'" stroke="#93a6b7" stroke-dasharray="3 3"/></g></svg><output id=reading></output>'+note+'</article>'
 }

@@ -196,3 +196,23 @@ body[data-page="1"] header button:before{content:"↻";font-size:20px}
 #view .objects .objectLink{height:39px}
 #view table.objects tbody tr td:nth-child(n+2){padding:1px 0 7px}
 }
+
+/* Indicadores e comparativo */
+body{--digits:var(--font-ui);font-variant-numeric:tabular-nums}
+#view :is(.primary,.auxiliary,.mini) article b,#view .objects td{font-variant-numeric:tabular-nums}
+#view .primary article .delta:is(small){background:transparent;padding:0;font-weight:550}
+#view .primary article{gap:6px}
+#view .primary article>b{margin:2px 0;letter-spacing:-.7px}
+#view .history{position:relative}
+#view .history .key{display:flex;gap:12px;margin:10px 0 8px}
+#view .history .key button{min-height:36px;padding:0 4px}
+#view .history .compareToggle{position:absolute;right:16px;top:10px;color:#bdcde0;border:1px solid var(--rule);border-radius:6px;padding:0 9px;font-size:12px}
+#view .history .compareToggle:before{background:transparent;border-top:2px dashed currentColor}
+#view .history .compareToggle[aria-pressed=true]{background:#213043}
+#view .history .key button:hover{background:var(--surface-raised)}
+@media(max-width:600px){
+#view .history h3{font-size:14px;margin-right:98px;line-height:22px}
+#view .history .compareToggle{right:10px;top:6px;padding:0 6px}
+#view .history .key{gap:4px;justify-content:space-between;margin-bottom:0}
+}
+#view .primary article small.delta:is(.pos,.neg){background:none!important}
