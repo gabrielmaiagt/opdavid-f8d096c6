@@ -230,3 +230,8 @@ body[data-page="1"] #openFilters{border-radius:0 0 5px 5px;margin:0}
 .key button[aria-pressed=false]{text-decoration:line-through;opacity:.68}
 .limits{font-size:12px}
 .bars{margin-top:12px}
+
+.loading,.unavailable{display:flex;align-items:center;gap:12px;padding:16px;border:1px solid var(--line);border-radius:6px;background:var(--panel);margin:12px 0;color:var(--muted)}
+.unavailable{justify-content:space-between;border-left:2px solid #c5aa77}
+.unavailable button,#view>article>button{color:var(--mint);border:1px solid var(--line)}
+@media(max-width:390px){.unavailable{align-items:start;flex-direction:column}}

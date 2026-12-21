@@ -1,7 +1,29 @@
 const $=s=>document.querySelector(s),pages=['Resumo','Meta','Vendas','Vendas Meta','Anotações'],esc=v=>String(v??'—').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const num=v=>v==null?'—':v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}),cash=v=>v==null?'—':'$ '+num(v)
 const table=(heads,rows)=>rows.length?'<div class=scroll><table><tr>'+heads.split('|').map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table></div>':'<p>Sem registros no período.</p>'
-const get=async p=>{let r=await fetch('../data/'+p+'.json',{cache:'no-store'});if(!r.ok)throw Error(p);return r.json()}
+const get=async p=>{
+ const controller=new AbortController()
+ const timeout=setTimeout(()=>controller.abort(),15000)
+ try{
+ const r=await fetch('../data/'+p+'.json',{cache:'no-store',signal:controller.signal})
+ if(!r.ok)throw Error('Dados indisponíveis')
+ return await r.json()
+ }finally{clearTimeout(timeout)}
+}
+let missing=new Set(),loadState='loading'
+function retryMessage(label){
+ return '<div role="alert" class=unavailable><span>Não foi possível carregar '+esc(label)+'.</span><button onclick="load(history.state)">Tentar de novo</button></div>'
+}
+function errorForPage(){
+ if(!days.length)return ''
+ const parts=[]
+ if(missing.has('orders')&&(page===2||page===0))parts.push('os pedidos')
+ if(missing.has('notes')&&page===4)parts.push('as anotações')
+ if(missing.has('metrics')&&[0,1,3].includes(page))parts.push('as métricas da Meta')
+ if(missing.has('hours')&&page===0&&days.length===1)parts.push('a evolução horária')
+ if(missing.has('counts')&&page===0&&days.length===1)parts.push('a contagem de compradores')
+ return parts.length?retryMessage(parts.join(' e ')):''
+}
 let uniqueCount=null,productFilter='',allOrders=[]
 let previous=null,comparison=''
 let filterAccount='',kind='',include=true,source=[]
@@ -11,7 +33,11 @@ async function load(restore=null){
  let id=++seq,u=$('#user').value.toLowerCase(),i=$('#period').selectedIndex
  $('#date').hidden=![5,6].includes(i)
  $('#endDate').hidden=i!==6
- $('#view').textContent='Carregando…'
+ loadState='loading'
+ const failed=new Set()
+ const optional=(path,key,fallback)=>get(path).catch(()=>{failed.add(key);return fallback})
+ $('#view').setAttribute('aria-busy','true')
+ $('#view').innerHTML='<div class=loading role=status>Carregando…</div>'
  $('#sync').textContent='Atualizando'
  $('#info').textContent=''
  if(i===5&&!$('#date').value)$('#date').value=new Date().toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'})
@@ -23,14 +49,24 @@ async function load(restore=null){
  if(i===6){
  from=$('#date').value||shift(6);to=$('#endDate').value||today
  $('#date').value=from;$('#endDate').value=to
- if(from>to){$('#view').textContent='A data inicial deve vir antes da data final.';$('#info').textContent='';return}
+ if(from>to){loadState='invalid';$('#view').textContent='A data inicial deve vir antes da data final.';$('#view').removeAttribute('aria-busy');$('#sync').textContent='Período inválido';return}
  }
  if(i===7){to=new Date(Date.parse(today.slice(0,8)+'01')-86400000).toISOString().slice(0,10);from=to.slice(0,8)+'01'}
  if(i===8)from=index[0]
  let dates=index.filter(d=>d>=from&&d<=to).sort()
- const [all,n,o,counts]=await Promise.all([Promise.all(dates.map(async d=>({...upDay({...await get(u+'/'+d),horas:await get(u+'/horas/'+d).catch(()=>[])},include),d}))),get('eventos').catch(()=>({})),get('v2/'+u).catch(()=>[]),get('v2/'+u+'-counts').catch(()=>({}))])
+ const [all,n,o,counts]=await Promise.all([
+ Promise.all(dates.map(async d=>{
+ const [raw,horas,metrics]=await Promise.all([
+ get(u+'/'+d),dates.length===1?optional(u+'/horas/'+d,'hours',[]):[],
+ u==='maia'?optional('v2/meta-'+d,'metrics',{}):{}
+ ])
+ return {...upDay({...raw,horas},include),d,metrics}
+ })),
+ optional('eventos','notes',{}),optional('v2/'+u,'orders',[]),optional('v2/'+u+'-counts','counts',{})
+ ])
  if(id!==seq)return
- await Promise.all(all.map(async d=>{d.metrics=u==="maia"?await get("v2/meta-"+d.d).catch(()=>({})):{} }));if(seq!==id)return;const last=dates.length===1&&from===to?new Date(Date.parse(from)-86400000).toISOString().slice(0,10):null
+ if(failed.has('metrics'))for(const d of all)d.metrics={}
+ const last=dates.length===1&&from===to?new Date(Date.parse(from)-86400000).toISOString().slice(0,10):null
  let prev=null,label=''
  if(last)try{
  const prior=upDay({...await get(u+'/'+last),horas:await get(u+'/horas/'+last).catch(()=>[])},include)
@@ -41,6 +77,7 @@ async function load(restore=null){
  }else{prev=prior.resumo;label='Dia anterior'}
  }catch{}
  if(seq!==id)return
+ loadState='ready';missing=failed;$('#view').removeAttribute('aria-busy')
  previous=prev?totals([prev]):null;comparison=label
  source=all;days=all;notes=n;allOrders=o;orders=o.filter(r=>dates.includes(r.day))
  uniqueCount=all.length===1&&include&&orders.filter(x=>x.paid).length===all[0].resumo.vendas?counts[dates[0]]:null
@@ -54,7 +91,7 @@ async function load(restore=null){
  if(campaign&&!source.some(d=>d.campanhas.some(r=>r.campanha_id===campaign)))campaign=''
  render()
  }else go(page)
- }catch(e){if(id===seq){$('#view').innerHTML='<article>Não foi possível carregar os dados. <button onclick="load()">Tentar de novo</button></article>';$('#sync').textContent='Atualização interrompida'}}
+ }catch(e){if(id===seq){loadState='error';$('#view').removeAttribute('aria-busy');$('#view').innerHTML=retryMessage('os dados');$('#sync').textContent='Atualização interrompida'}}
 }
 function dashboard(t){
  let cards=[['Faturamento líquido',cash(t.fat)],['Gasto com anúncios',cash(t.gasto)],['ROI',num(t.roi)],['Lucro',cash(t.lucro)],['ROAS líquido',num(t.roi)],['Margem',t.fat?num(100*t.lucro/t.fat)+'%':'—'],['Aprovadas',t.vendas],['Pendentes',t.pendentes],['CPA',cash(t.cpa)],['Ticket médio',cash(t.ticket)],['Fronts',t.vendas-t.up_v],['Upsell recuperado',t.up_v+' · '+cash(t.up_f)]]
@@ -140,13 +177,19 @@ function filterControls(){
  })
 }
 function render(){
+ if(loadState!=='ready')return
  filterControls()
  document.body.dataset.page=page
  $('#mediaTabs').replaceChildren()
  $('nav').innerHTML=pages.map((k,i)=>'<button onclick="navigatePage('+i+')" class="'+(page===i?'on':'')+'">'+icon(i)+'<span>'+k+'</span>'+'</button>').join('')
  $('h1').textContent=pages[page]
  let t=totals(days.map(d=>d.resumo))
- $('#view').dataset.page=page;$('#view').innerHTML=!days.length?'Escolha outro período.':[()=>dashboard(t),()=>meta(false),()=>sales(),()=>meta(true),journal][page]()
+ $('#view').dataset.page=page;$('#view').innerHTML=!days.length?'<article>Sem dados para o período selecionado. <button onclick="document.getElementById(&quot;period&quot;).selectedIndex=0;load()">Ver hoje</button></article>':[()=>dashboard(t),()=>meta(false),()=>sales(),()=>meta(true),journal][page]()
+ const warning=errorForPage()
+ if(warning){
+ if((page===2&&missing.has('orders'))||(page===4&&missing.has('notes'))||(page===3&&missing.has('metrics')))$('#view').replaceChildren()
+ $('#view').insertAdjacentHTML('afterbegin',warning)
+ }
  if(page===1&&$('#view .tabs'))$('#mediaTabs').append($('#view .tabs'))
  if(page!==0)decorate()
  if($('#reading'))focusPoint(series.length-1)
