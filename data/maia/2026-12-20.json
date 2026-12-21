@@ -32,13 +32,13 @@
     }
   ],
   "resumo": {
-    "gasto": 1336.34,
+    "gasto": 1336.36,
     "vendas": 36,
     "imposto": 133.21,
     "taxas": 0,
     "pendentes": 40,
     "fat": 2314.79,
-    "lucro": 845.24,
+    "lucro": 845.22,
     "roi": 1.73,
     "upsell": {
       "vendas": 20,
@@ -75,13 +75,13 @@
       "dsl": 87.85,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 5.44,
+      "gasto": 5.46,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -5.44,
+      "lucro": -5.46,
       "roi": 0
     },
     {
@@ -462,13 +462,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 5.44,
+      "gasto": 5.46,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -5.44,
+      "lucro": -5.46,
       "roi": 0
     },
     {
@@ -2855,6 +2855,18 @@
       "status": "DISAPPROVED"
     },
     {
+      "nome": "Maia - CTV5 - 21/12/2026",
+      "conta": "GM CA4-3 USD",
+      "tipo": "Venda",
+      "objetivo": "OUTCOME_SALES",
+      "leva": "LEVA 24",
+      "estrutura": "CBO 1-1-X",
+      "campanha": "Maia - CA4-3 - LEVA 24 - CBO 1-1-X - EUA-AU - 21/12",
+      "campanha_id": "120258563713570091",
+      "id": "120258563718870091",
+      "status": "DISAPPROVED"
+    },
+    {
       "nome": "Maia - CTV6 - 18/12/2026",
       "conta": "GM CA2-3 USD",
       "tipo": "Venda",
@@ -3071,6 +3083,18 @@
       "status": "DISAPPROVED"
     },
     {
+      "nome": "Maia - CTV13 - 21/12/2026",
+      "conta": "GM CA4-3 USD",
+      "tipo": "Venda",
+      "objetivo": "OUTCOME_SALES",
+      "leva": "LEVA 24",
+      "estrutura": "CBO 1-1-X",
+      "campanha": "Maia - CA4-3 - LEVA 24 - CBO 1-1-X - EUA-AU - 21/12",
+      "campanha_id": "120258563713570091",
+      "id": "120258563725830091",
+      "status": "DISAPPROVED"
+    },
+    {
       "nome": "Maia - CTV15 - 17/12/2026",
       "conta": "GM CA3-2 USD",
       "tipo": "Venda",
@@ -3096,12 +3120,12 @@
     }
   ],
   "fontes": {
-    "conta": "2026-12-21T02:42:42.998Z",
-    "campanha": "2026-12-21T02:42:42.998Z",
+    "conta": "2026-12-21T02:43:07.610Z",
+    "campanha": "2026-12-21T02:43:07.610Z",
     "meta": "2026-12-21T02:40:34.026Z",
-    "anuncio": "2026-12-21T02:42:42.998Z"
+    "anuncio": "2026-12-21T02:43:07.610Z"
   },
-  "atualizado_em": "2026-12-21T02:42:43.003Z",
+  "atualizado_em": "2026-12-21T02:43:07.612Z",
   "nota": "Parcial de 20/12 às 17h40 BRT. Maia teve 31 vendas Meta rastreadas e resultado de −US$ 515,63 após imposto. O sync inclui separadamente na análise 18 upsells atribuídos por comprador, que elevam o resultado a US$ 489,51. Das 48 recusas acumuladas, 20 por spam e 28 sem motivo informado na consulta das 11h42.",
   "paises": {
     "AU": {
@@ -3154,6 +3178,7 @@
       "cents": 8407
     }
   },
+  "aviso_gasto": "gasto LA pode estar incompleto",
   "upsell_pendente": {
     "vendas": 41,
     "fat": 2254.25
@@ -3195,6 +3220,5 @@
       "vendas": 3,
       "fat": 158.34
     }
-  },
-  "aviso_gasto": "gasto LA pode estar incompleto"
+  }
 }
