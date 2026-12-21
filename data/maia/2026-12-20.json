@@ -29,6 +29,24 @@
     },
     {
       "detalhe": "17h09 · Pausa da CA4 L15 bloqueada. CA4 ainda com código 3 às 17h41."
+    },
+    {
+      "detalhe": "17h44 · CA4 voltou a ativa. Às 18h06 L15 caiu de R$ 440 para R$ 308 e CA1 L10 CTV7 foi pausada."
+    },
+    {
+      "detalhe": "18h44 · CA4 BRL desativada por integridade. Às 19h10 pausa da CA7 L16."
+    },
+    {
+      "detalhe": "22h · Criadas CA7-4 e CA7-5 USD em fuso BR, fora das 21 contas do sync."
+    },
+    {
+      "detalhe": "23h30 · Clones WW CA5-2 L16, CA5-3 L15 e CA3-2 L11. EUA Vencedores CA1 e CA5-2 e L12 CA7-3. Uma recusa em L15 e uma em L11."
+    },
+    {
+      "detalhe": "21/12 00h · Programadas L14 CA7-2 e CA2-3, L10 CA1-3 e L16 CA6-3 a US$ 100 cada."
+    },
+    {
+      "detalhe": "21/12 00h · Testes WW × EUA-AU L22 CA2-2 × CA1-2, L23 CA4-2 × CA3-3 e L24 CA2 × CA4-3. L24 WW sem anúncio aprovado."
     }
   ],
   "resumo": {
@@ -2730,7 +2748,8 @@
       "detalhe": "LEVA 24 · CBO 1-1-X",
       "leva": "LEVA 24",
       "quantidade": 24,
-      "total": 24
+      "total": 24,
+      "motivo": "CA2 BRL WW sem motivo na API. Demais sem confirmação."
     }
   ],
   "reprovados_utmify": [
@@ -3126,7 +3145,7 @@
     "anuncio": "2026-12-21T02:43:36.051Z"
   },
   "atualizado_em": "2026-12-21T02:43:36.053Z",
-  "nota": "Parcial de 20/12 às 17h40 BRT. Maia teve 31 vendas Meta rastreadas e resultado de −US$ 515,63 após imposto. O sync inclui separadamente na análise 18 upsells atribuídos por comprador, que elevam o resultado a US$ 489,51. Das 48 recusas acumuladas, 20 por spam e 28 sem motivo informado na consulta das 11h42.",
+  "nota": "Corte de 20/12 às 23h40 BRT, última consulta completa do #78. Maia teve 36 fronts Meta rastreados e 20 upsells vinculados por comprador. ROI 1,46 com upsell. As consultas seguintes perderam a correção de fuso da Meta e podem subestimar o gasto.",
   "paises": {
     "AU": {
       "f": 5,
@@ -3220,5 +3239,9 @@
       "vendas": 3,
       "fat": 158.34
     }
-  }
+  },
+  "notas": [
+    "Corte de 20/12 às 23h40 BRT, última consulta completa do #78. Maia teve 36 fronts Meta rastreados e 20 upsells vinculados por comprador. ROI 1,46 com upsell. As consultas seguintes perderam a correção de fuso da Meta e podem subestimar o gasto.",
+    "79 recusas acumuladas na Meta às 23h40. Das 48 verificadas às 11h42, 20 por spam e 28 sem motivo informado. Motivo das demais não confirmado. L24 WW na CA2 BRL teve 12 de 12 recusados sem motivo na API."
+  ]
 }
