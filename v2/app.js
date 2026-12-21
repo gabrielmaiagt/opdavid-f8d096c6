@@ -74,8 +74,21 @@ function backLevel(){
  render()
 }
 function drill(i){let r=groups[i];account=r.conta;if(level===1)campaign=r.campanha_id;level++;render()}
-function details(r,l){
- const m=days.flatMap(d=>Object.entries(d.metrics).filter(([id,x])=>l===3?id===r.id:l?x.c===r.campanha_id:d.campanhas.some(z=>z.conta===r.conta&&z.campanha_id===x.c))).map(([,x])=>x)
+function indexMetrics(level){
+ const buckets=new Map()
+ for(const day of days){
+ const accounts=level===0?new Map(day.campanhas.map(c=>[c.campanha_id,c.conta])):null
+ for(const [ad,x] of Object.entries(day.metrics)){
+ const id=level===3?ad:level===0?accounts.get(x.c):x.c
+ if(id==null)continue
+ if(!buckets.has(id))buckets.set(id,[])
+ buckets.get(id).push(x)
+ }
+ }
+ return buckets
+}
+function details(r,l,buckets){
+ const m=buckets.get(l===3?r.id:l===0?r.conta:r.campanha_id)||[]
  const sum=k=>m.length?m.reduce((s,x)=>s+x[k],0):null
  const imp=sum('imp'),click=sum('click')
  return {imp,click,pixel:sum('pixel'),ic:sum('ic'),ctr:imp?100*click/imp:null,cpm:imp?1000*r.gasto/imp:null,cpc:click?r.gasto/click:null,budget:l===1?m.at(-1)?.budget:null,sets:[...new Set(m.map(x=>x.s))]}
@@ -90,7 +103,8 @@ function meta(pixel){
  m.get(id).push(r)
  }
  groups=[...m.values()].map(a=>({...a.at(-1),...totals(a),native:a.reduce((n,r)=>n+(r.native||0),0),partial:a.some(r=>r.partial),estimated:a.some(r=>r.estimated),nome:a.find(x=>!x.estimated&&x.nome)?.nome||a.at(-1).nome})).sort((a,b)=>b.gasto-a.gasto)
- groups.forEach(r=>{Object.assign(r,details(r,l));if(r.partial)for(const k of ["gasto","lucro","roi","cpm","cpc","cpa"])r[k]=null})
+ const buckets=indexMetrics(l)
+ groups.forEach(r=>{Object.assign(r,details(r,l,buckets));if(r.partial)for(const k of ["gasto","lucro","roi","cpm","cpc","cpa"])r[k]=null})
  if(pixel)return comparePage()
  const alert='<details id=reconcile hidden></details>'
  const help=l===2?'Cada linha mostra uma campanha e os IDs dos conjuntos encontrados. Custos e vendas ficam consolidados quando há mais de um conjunto.':l!==3?'':$('#user').value==='Maia'?'A V1 traz alguns anúncios com gasto. Para os demais, o saldo de gasto e imposto é distribuído em proporção ao gasto Meta. Essas linhas recebem a indicação Rateio.':$('#user').value==='Abade'?'A fonte inclui somente parte dos anúncios.':'Sem custos individuais de anúncios neste dashboard. Os totais do resumo incluem todo o gasto.'

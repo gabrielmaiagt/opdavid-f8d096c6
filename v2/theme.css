@@ -191,3 +191,9 @@ header input[type=date]{max-width:46%;flex:1}
 .matrix td:first-child,.matrix th:first-child{min-width:78px;max-width:78px}
 .matrix button{font-size:12px}.matrix small{font-size:10px}
 }
+
+.resize{position:absolute;top:0;bottom:0;right:0;width:8px;cursor:col-resize;touch-action:none}
+.resize:after{content:'';display:block;width:1px;height:40%;margin:14px auto;background:#41505e}
+.resize:is(:hover,:focus):after{height:100%;margin:0;background:var(--mint)}
+@media(pointer:coarse),(max-width:950px){.resize{display:none}}
+:focus-visible{outline:2px solid var(--mint);outline-offset:-2px}

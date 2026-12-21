@@ -22,16 +22,21 @@ function findRows(v){
 }
 function orderBy(el){
  const idx=el.cellIndex,t=el.closest('table'),dir=el.dataset.dir==='-1'?1:-1
- t.querySelectorAll('th').forEach(c=>delete c.dataset.dir)
+ t.querySelectorAll('th').forEach(c=>{delete c.dataset.dir;c.removeAttribute('aria-sort')})
+ el.setAttribute('aria-sort',dir===1?'ascending':'descending')
  el.dataset.dir=dir
- const getValue=r=>r.cells[idx].textContent.trim().replace(/^\$ /,'').replaceAll('.','').replace(',','.')
+ const getValue=r=>r.cells[idx].textContent.trim().replace(/^\$ /,'').replaceAll('.','').replace(',','.').replace(/%$/,'')
  const rows=[...t.tBodies[0].rows].slice(1)
+ const values=new Map(rows.map(r=>[r,getValue(r)]))
  rows.sort((a,b)=>{
- const x=getValue(a),y=getValue(b)
+ const x=values.get(a),y=values.get(b)
  if(x==='—'||y==='—')return (x==='—')-(y==='—')
  return dir*(Number.isFinite(+x)&&Number.isFinite(+y)?x-y:x.localeCompare(y,'pt-BR',{numeric:true}))
  })
- rows.forEach(r=>t.tBodies[0].append(r))
+ const fragment=document.createDocumentFragment()
+ rows.forEach(r=>fragment.append(r))
+ t.tBodies[0].append(fragment)
+ t.closest('.scroll').scrollTop=0
 }
 function decorate(){
  const t=$('#view table')
@@ -43,15 +48,16 @@ function decorate(){
  $('.tools input').insertAdjacentHTML('afterend','<select id=statusFilter aria-label="Status" onchange="findRows(document.querySelector(\'.tools input\').value)"><option value="">Status</option>'+states.map(s=>'<option>'+esc(s)+'</option>').join('')+'</select>')
  }
  const cols=[...t.rows[0].cells]
+ const rows=[...t.tBodies[0].rows].slice(1)
  cols.forEach((c,i)=>{
  if(page!==2){
- c.tabIndex=0;c.onclick=()=>orderBy(c);c.onkeydown=e=>{if(e.key==='Enter')orderBy(c)}
+ c.tabIndex=0;c.onclick=e=>{if(e.target===c)orderBy(c)};c.onkeydown=e=>{if(e.key==='Enter'&&e.target===c)orderBy(c)}
+ if(page===1)resizeColumn(c)
  }
- for(let j=1;j<t.rows.length;j++){
- const td=t.rows[j].cells[i]
- td.dataset.label=c.textContent
- if(c.textContent==='Lucro'){const val=Number(td.textContent.replace('$ ','').replaceAll('.','').replace(',','.'));if(Number.isFinite(val))td.classList.add((c.textContent==='ROI'?val<1.5:val<0)?'neg':val===0?'zero':'pos')}
- }
+ if(c.textContent==='Lucro')rows.forEach((row,j)=>{
+ const value=groups[j]?.lucro
+ if(value)row.cells[i].classList.add(value<0?'neg':'pos')
+ })
  })
  t.className=['','objects','orders','compare'][page]
  if(page===1){
@@ -60,7 +66,7 @@ function decorate(){
  btn.textContent='Colunas'
  btn.onclick=()=>chooseColumns(t)
  $('.tools').append(btn)
- ;[...t.tBodies[0].rows].slice(1).forEach((row,i)=>row.dataset.index=i)
+ rows.forEach((row,i)=>row.dataset.index=i)
  sumVisible(t)
  }
 }
@@ -125,8 +131,11 @@ function columnPrefs(){
 function applyColumns(t){
  const hidden=columnPrefs()
  const cols=[...t.rows[0].cells].map(x=>x.textContent)
+ const selected=cols.map((key,i)=>i>0&&hidden.includes(key))
+ if(!hidden.length&&!t.querySelector('td[hidden],th[hidden]'))return
  for(const row of t.rows)for(const cell of row.cells){
- cell.hidden=cell.cellIndex>0&&hidden.includes(cols[cell.cellIndex])
+ const inactive=selected[cell.cellIndex]
+ if(cell.hidden!==inactive)cell.hidden=inactive
  }
 }
 function chooseColumns(t){
@@ -176,4 +185,35 @@ function sumVisible(t){
  footer.innerHTML='<tr>'+values.map(x=>'<td>'+x+'</td>').join('')+'</tr>'
  footer.hidden=!list.length
  applyColumns(t)
+}
+
+function resizeColumn(cell){
+ const grip=document.createElement('span')
+ grip.className='resize'
+ grip.setAttribute('role','separator')
+ grip.setAttribute('aria-orientation','vertical')
+ grip.setAttribute('aria-label','Redimensionar '+cell.textContent)
+ grip.tabIndex=0
+ cell.append(grip)
+ const size=value=>{
+ const width=Math.max(70,Math.min(450,value))
+ cell.style.minWidth=width+'px'
+ cell.style.width=width+'px'
+ cell.style.maxWidth=width+'px'
+ grip.setAttribute('aria-valuenow',width)
+ }
+ grip.onkeydown=e=>{
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+ e.preventDefault()
+ size(cell.offsetWidth+(e.key==='ArrowRight'?12:-12))
+ }
+ }
+ grip.ondblclick=()=>{cell.style.width=cell.style.maxWidth=cell.style.minWidth=''}
+ grip.onpointerdown=e=>{
+ e.preventDefault()
+ grip.setPointerCapture(e.pointerId)
+ const start=e.clientX,width=cell.offsetWidth
+ grip.onpointermove=move=>size(width+move.clientX-start)
+ grip.onlostpointercapture=()=>{grip.onpointermove=null}
+ }
 }

@@ -20,8 +20,8 @@ function matrixCell(rows,heading,label){
  const t=totals(rows),value=t[matrixMetric]
  const tone=matrixMetric==='lucro'&&value?(value>0?'pos':'neg'):''
  const id=currentMatrix.push({rows,t,label})-1
- const detail=t.vendas-t.up_v+' front'+(t.up_v?' + '+t.up_v+' up':'')
- return '<td class="'+(heading?'matrixTotal':'')+'"><button data-cell="'+id+'" onclick="cellInfo('+id+')" title="'+esc(label)+'" class="'+tone+'">'+metricText(t)+'<small>'+detail+'</small></button></td>'
+ const detail=t.vendas?(t.vendas-t.up_v)+' front'+(t.up_v?' + '+t.up_v+' up':''):''
+ return '<td class="'+(heading?'matrixTotal':'')+'"><button data-cell="'+id+'" onclick="cellInfo('+id+')" title="'+esc(label)+'" class="'+tone+'">'+metricText(t)+(detail?'<small>'+detail+'</small>':'')+'</button></td>'
 }
 function cellInfo(id){
  const {rows,t,label}=currentMatrix[id]
