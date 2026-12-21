@@ -3,7 +3,8 @@ const levelIcons=['M3 6h18v14H3z M8 6V3h8v3 M3 11h18','M3 6h7l2 2h9v12H3z','M3 3
 function strokeIcon(path){
  return '<svg class="icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>'
 }
-const freshView=()=>({q:'',status:'',sort:3,dir:-1,top:0,left:0})
+let sortPreference={sort:3,dir:-1}
+const freshView=()=>({q:'',status:'',...sortPreference,top:0,left:0})
 let selectedSet=null
 let gridView=freshView(),parents=[]
 function gridSnapshot(){
@@ -36,6 +37,7 @@ function restoreLevel(i){
  const item=parents[i]
  if(!item)return
  ;({level,account,campaign,selectedSet,gridView,showSpent,showProfit,kind,filterAccount}=item)
+ Object.assign(gridView,sortPreference)
  parents=parents.slice(0,i)
  render()
 }
@@ -58,21 +60,21 @@ function gridName(r){
  const detail=[r.estrutura,title.match(/\b(WW|EUA|US|UK)\b/i)?.[0],title.match(/\d\d\/\d\d/)?.[0]].filter(Boolean).join('  ·  ')
  return [[r.conta,'Conta de anúncio'],[short,detail||ca],[r.setId?short+' · …'+r.setId.slice(-6):short,r.sets.length?'Conjunto '+r.sets.map(x=>'…'+String(x).slice(-6)).join(', '):'Sem ID de conjunto'],[r.nome,[ca,r.partial?'Parcial':r.estimated?'Rateio':''].filter(Boolean).join(' · ')]][level]
 }
-function signed(v){return v==null?'—':(v>0?'+':v<0?'−':'')+num(Math.abs(v))}
+function signed(v){return v==null?'—':(v>0?'+':v<0?'−':'')+cash(Math.abs(v))}
 function amountTone(v,k){
  if(v==null)return ''
  return k==='roi'?(v<1.5?'neg':v>=2?'pos':''):v<0?'neg':v>0?'pos':''
 }
 function budget(r){
  const currency=r.conta?.match(/(BRL|USD)$/)?.[0]
- return r.budget==null||!currency?'—':currency+' '+num(r.budget)
+ return r.budget==null||!currency?'—':currency==='USD'?cash(r.budget):'R$ '+num(r.budget)
 }
 function openObject(i,force=false){
  const r=groups[i]
  if(level===3)return adDetail(i)
  if(!force)return enterLevel(i)
  const box=$('#drawer')
- const facts=[['Lucro',cash(r.lucro)],['ROI',num(r.roi)],['Gasto',cash(r.gasto)],['Receita',cash(r.fat)],['Fronts',r.vendas-r.up_v],['Upsells',r.up_v],['Valor UP',cash(r.up_f)],['CPA',cash(r.cpa)],['Orçamento atual',budget(r)],['Cliques',r.click],['ICs',r.ic||'—'],['CPM',cash(r.cpm)]]
+ const facts=[['Lucro',signed(r.lucro)],['ROI',multiple(r.roi)],['Gasto',cash(r.gasto)],['Receita',cash(r.fat)],['Fronts',r.vendas-r.up_v],['Upsells',r.up_v],['Valor UP',cash(r.up_f)],['CPA',cash(r.cpa)],['Orçamento atual',budget(r)],['Cliques',r.click],['ICs',r.ic||'—'],['CPM',cash(r.cpm)]]
  box.innerHTML='<form method=dialog><button>Fechar '+glyph('close')+'</button></form><small>'+levels[level]+' / '+rowStatus(r)+'</small><h2 id=drawerTitle>'+esc(level?r.campanha:r.conta)+'</h2><p>'+esc(level===2?r.sets.join(', '):level?r.campanha_id:'')+'</p><button class=nextLevel>Ver '+levels[level+1].toLowerCase()+' '+glyph('right')+'</button><div class=cellStats>'+facts.map(([k,v])=>'<div><small>'+k+'</small><b>'+esc(v)+'</b></div>').join('')+'</div><small>'+esc($('#info').textContent)+' · '+(include?'Com':'Sem')+' upsell</small>'
  box.querySelector('.nextLevel').onclick=()=>{box.close();enterLevel(i)}
  box.showModal()
@@ -116,27 +118,37 @@ function gridTools(t,rows,cols){
  status.value=gridView.status
  input.value=gridView.q
  describe()
+ const sortMenu=document.createElement('select')
+ sortMenu.className='sortMenu'
+ sortMenu.setAttribute('aria-label','Ordenar por')
+ sortMenu.innerHTML='<option value="">Ordenar por</option>'+cols.flatMap((c,i)=>i===6?[]:[-1,1].map(dir=>'<option value="'+i+','+dir+'">'+esc(i?c.textContent:levels[level])+(dir===1?' ↑':' ↓')+'</option>')).join('')
+ sortMenu.onchange=()=>{
+  if(!sortMenu.value)return
+  const [idx,dir]=sortMenu.value.split(',').map(Number)
+  cols[idx].dataset.dir=String(-dir);orderBy(cols[idx])
+ }
+ line.append(sortMenu)
  const label=['Conta','Campanha','Conjunto','Anúncio'][level]
  cols[0].innerHTML='<span>Status</span>'+label
  cols[0].title='Status somente leitura'
- cols[3].dataset.dir='-1';cols[3].setAttribute('aria-sort','descending')
+
  rows.forEach((tr,i)=>{
   const r=groups[i],name=gridName(r),s=rowStatus(r)
   const state='<span class="state '+(s==='Ativa'?'active':s==='Pausada'?'paused':'unknown')+'" title="Somente leitura">'+s+'</span>'
   const detail='<span class="objectTitle"><strong>'+esc(name[0])+'</strong><small>'+esc(name[1])+'</small></span>'
   tr.cells[0].innerHTML=state+'<button class=objectLink onclick="openObject('+i+')">'+detail+'</button>'+(level<3?'<button class=inspect aria-label="Detalhes" onclick="openObject('+i+',true)">'+glyph('more')+'</button>':'')
   tr.cells[1].textContent=signed(r.lucro)
-  tr.cells[2].textContent=r.roi==null?'—':num(r.roi)+'×'
+  tr.cells[2].textContent=r.roi==null?'—':multiple(r.roi)
   tr.cells[2].className=amountTone(r.roi,'roi')
-  tr.cells[3].textContent=r.partial?'—':num(r.gasto)
-  tr.cells[5].textContent=num(r.fat)
+  tr.cells[3].textContent=r.partial?'—':cash(r.gasto)
+  tr.cells[5].textContent=cash(r.fat)
   tr.cells[11].textContent=budget(r)
   tr.dataset.search=[r.nome,r.conta,r.campanha,r.campanha_id,r.id,...r.sets].join(' ').toLowerCase()
   tr.onclick=e=>{if(innerWidth<=950&&!e.target.closest('button'))openObject(i,true)}
  })
  cols[5].title=include?'Receita com upsells recuperados':'Receita sem upsells recuperados'
  cols[3].title='Gasto em US$'
- if(gridView.sort!==3||gridView.dir!==-1){
+ {
   const c=cols[gridView.sort]
   c.dataset.dir=String(-gridView.dir);orderBy(c)
  }

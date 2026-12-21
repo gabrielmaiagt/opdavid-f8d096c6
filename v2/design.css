@@ -192,7 +192,7 @@ body[data-page="1"] header h1{font-size:18px}
 body[data-page="1"] header #period{width:94px;min-width:0}
 body[data-page="1"] header #sync{width:auto;order:1;font-size:11px;margin:0}
 body[data-page="1"] header button{font-size:0;width:32px;padding:0}
-body[data-page="1"] header button:before{content:"↻";font-size:20px}
+body[data-page="1"] header button:before{content:none}
 #view .objects .objectLink{height:39px}
 #view table.objects tbody tr td:nth-child(n+2){padding:1px 0 7px}
 }
@@ -289,3 +289,12 @@ aside strong{letter-spacing:-.7px;font-weight:650}
  #view .primary article:first-child b{font-size:clamp(22px,2vw,32px)}
  #view .primary article small.delta{margin-top:2px}
 }
+
+.sortMenu{display:none}
+@media(max-width:950px){
+ .gridContext{flex-wrap:wrap}
+ .sortMenu{display:block;max-width:120px;height:28px;padding:2px 5px;font-size:12px}
+ #view table.objects tr>:is(td,th):nth-child(n+2){font-size:clamp(10px,3.2vw,13px)}
+}
+header button,header a,.mobileV1{white-space:nowrap}
+@media(max-width:600px){.mobileV1 .icon{display:none}}

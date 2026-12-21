@@ -1,6 +1,6 @@
 for(const el of document.querySelectorAll('[data-icon]'))el.outerHTML=glyph(el.dataset.icon)
 const $=s=>document.querySelector(s),pages=['Resumo','Meta','Vendas','Vendas Meta','Anotações'],esc=v=>String(v??'—').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
-const num=v=>v==null?'—':v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}),cash=v=>v==null?'—':'$ '+num(v)
+const num=v=>v==null?'—':v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}),cash=v=>v==null?'—':(v<0?'−':'')+'$ '+num(Math.abs(v)),multiple=v=>v==null?'—':num(v)+'×'
 const table=(heads,rows)=>rows.length?'<div class=scroll><table><tr>'+heads.split('|').map(x=>(x==='Aprovadas'?'<th class=approved aria-label=Aprovadas title=Aprovadas>':'<th>')+x+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table></div>':'<p>Sem registros no período.</p>'
 const get=async p=>{
  const controller=new AbortController()
@@ -101,7 +101,7 @@ async function load(restore=null){
  }catch(e){if(id===seq){loadState='error';$('#view').removeAttribute('aria-busy');$('#view').innerHTML=retryMessage('os dados');$('#sync').textContent='Atualização interrompida'}}
 }
 function dashboard(t){
- let cards=[['Faturamento líquido',cash(t.fat)],['Gasto com anúncios',cash(t.gasto)],['ROI',num(t.roi)],['Lucro',cash(t.lucro).replace('$ -','−$ ')],null,['Margem',t.fat?num(100*t.lucro/t.fat)+'%':'—'],['Aprovadas',t.vendas],[orderLink('Fronts pendentes','pending'),t.pendentes],['CPA',cash(t.cpa)],['Ticket médio',cash(t.ticket)],['Fronts',t.vendas-t.up_v],[orderLink('Upsell recuperado','up'),t.up_v+' · '+cash(t.up_f)]]
+ let cards=[['Faturamento líquido',cash(t.fat)],['Gasto com anúncios',cash(t.gasto)],['ROI',multiple(t.roi)],['Lucro',signed(t.lucro).replace('$ -','−$ ')],null,['Margem',t.fat?num(100*t.lucro/t.fat)+'%':'—'],['Aprovadas',t.vendas],[orderLink('Fronts pendentes','pending'),t.pendentes],['CPA',cash(t.cpa)],['Ticket médio',cash(t.ticket)],['Fronts',t.vendas-t.up_v],[orderLink('Upsell recuperado','up'),t.up_v+' · '+cash(t.up_f)]]
  const show=previous&&!filterAccount&&!kind
  function change(i){
  if(!show||i>3)return ''
@@ -198,7 +198,7 @@ function meta(pixel){
  const crumbs=parents.map((parent,i)=>`<button class="back" onclick="restoreLevel(${i})">${esc(parent.level===0?'Contas':parent.level===1?account:levels[parent.level])}</button> / `).join('')
  const trail=parents.length?`<div class="trail">${crumbs}${esc(selected||levels[l])}</div>`:selected?`<button class="back" onclick="backLevel()">${glyph('left')} ${esc(selected)}</button>`:''
  return alert+'<div class=tabs>'+tabs+'</div>'+trail+(help?'<details class=help><summary>Sobre este nível</summary><p>'+help+'</p></details>':'')+table('Nome|Lucro|ROI|Gasto|Aprovadas|Receita|Status|CPA|Upsells|Valor UP|ROI front|Orç. atual (moeda da conta)|ROAS líquido|CPM|CTR %|CPC|IC|CPI|Impressões|Cliques|Margem',groups.map((r,i)=>{
- return ['',cash(r.lucro),num(r.roi),r.partial?'—':cash(r.gasto),r.vendas??"—",cash(r.fat),badge(rowStatus(r)),cash(r.cpa),r.up_v??"—",cash(r.up_f),num(r.gasto?(r.fat-r.up_f)/r.gasto:null),num(r.budget),num(r.roi),cash(r.cpm),num(r.ctr),cash(r.cpc),r.ic??"—",cash(r.ic&&r.gasto!=null?r.gasto/r.ic:null),r.imp??"—",r.click??"—",r.fat?num(100*r.lucro/r.fat)+"%":"—"]
+ return ['',signed(r.lucro),multiple(r.roi),r.partial?'—':cash(r.gasto),r.vendas??"—",cash(r.fat),badge(rowStatus(r)),cash(r.cpa),r.up_v??"—",cash(r.up_f),multiple(r.gasto?(r.fat-r.up_f)/r.gasto:null),num(r.budget),multiple(r.roi),cash(r.cpm),num(r.ctr),cash(r.cpc),r.ic??"—",cash(r.ic&&r.gasto!=null?r.gasto/r.ic:null),r.imp??"—",r.click??"—",r.fat?num(100*r.lucro/r.fat)+"%":"—"]
  }))
 }
 function keepCampaign(x,acct,type){

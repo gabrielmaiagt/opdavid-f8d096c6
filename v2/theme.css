@@ -92,7 +92,6 @@ nav{display:grid;grid-template-columns:repeat(5,1fr);gap:0;overflow:visible}nav 
 
 #openFilters,.shortName{display:none}
 th[tabindex]:not([data-dir]):after{content:''}
-th[tabindex]:not([data-dir]):hover:after{content:' ↓'}
 @media(max-width:950px){
 #openFilters:not([hidden]){display:block;text-align:left;font-size:12px;color:var(--muted);background:var(--panel);border-color:var(--line);margin:10px 0 0;width:100%;white-space:normal}
 #openFilters:after{content:'⌄';float:right}
@@ -202,10 +201,6 @@ header input[type=date]{max-width:46%;flex:1}
 .matrix button{font-size:12px}.matrix small{font-size:10px}
 }
 
-.resize{position:absolute;top:0;bottom:0;right:0;width:8px;cursor:col-resize;touch-action:none}
-.resize:after{content:'';display:block;width:1px;height:40%;margin:14px auto;background:#41505e}
-.resize:is(:hover,:focus):after{height:100%;margin:0;background:var(--mint)}
-@media(pointer:coarse),(max-width:950px){.resize{display:none}}
 :focus-visible{outline:2px solid var(--mint);outline-offset:-2px}
 
 #mediaTabs:empty{display:none}
@@ -288,3 +283,5 @@ article:has(.orderLink:is(:hover,:focus-visible)){border-color:#60827f}
 .hourLabels span:first-child{left:0!important;transform:none}.hourLabels span:last-child{left:auto!important;right:0;transform:none}
 @media(max-width:950px){nav{grid-template-columns:minmax(max-content,1.1fr) minmax(max-content,.8fr) minmax(max-content,.9fr) minmax(max-content,1.1fr) minmax(max-content,1.1fr)}nav button:first-child{min-width:56px}nav button span{display:block;min-width:max-content;flex-shrink:0}}
 .bars button.future,.futureKey:before{background:repeating-linear-gradient(135deg,#202a35 0 4px,#354454 4px 5px)}.futureKey:not([hidden]){display:flex;align-items:center;gap:7px;font-size:12px;color:#c7d5e2;margin-top:6px}.futureKey:before{content:"";width:18px;height:11px;border:1px solid #738596;border-radius:2px}.hourLabels span.future{color:#a5b5c6}.hourLabels,.hourScale small{color:#cedbe7}
+#view .objects th[tabindex]{touch-action:manipulation;cursor:pointer}
+#view .objects th[aria-sort]{color:var(--fg)}
