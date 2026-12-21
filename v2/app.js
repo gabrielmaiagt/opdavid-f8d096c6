@@ -203,7 +203,7 @@ function render(){
 function badge(s){return '<span class="badge '+(/^(ACTIVE|Aprovado|Ativa)$/i.test(s)?'good':'')+'">'+esc(s)+'</span>'}
 let statusFilter='Todos'
 document.querySelectorAll('select,input').forEach(el=>el.onchange=()=>{
- if(el.id==='user'){filterAccount=kind='';matrixBM='';showSpent=false}
+ if(el.id==='user'){filterAccount=kind='';matrixBM='';showSpent=showProfit=false}
  load()
 })
 startRoute()

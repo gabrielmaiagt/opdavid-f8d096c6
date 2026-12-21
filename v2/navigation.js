@@ -12,7 +12,7 @@ function currentRoute(){
  return '#'+routeNames[page]+(params.size?'?'+params:'')
 }
 function replaceRoute(){
- const state={route:true,level,account,campaign,kind,filterAccount,showSpent}
+ const state={route:true,level,account,campaign,kind,filterAccount,showSpent,showProfit}
  const route=currentRoute()
  document.title=pages[page]+' — '+$('#user').value+' | Dash V2'
  const target=route==='#resumo'&&!location.hash?location.pathname+location.search:route
@@ -39,6 +39,7 @@ function startRoute(){
  filterAccount=previous.filterAccount||''
  kind=['Venda','Aquecimento'].includes(previous.kind)?previous.kind:''
  showSpent=!!previous.showSpent
+ showProfit=!!previous.showProfit
  const level=page===1?(['0','1','2','3'].includes(params.get('nivel'))?Number(params.get('nivel')):1):0
  if($('#drawer').open)$('#drawer').close()
  return load({...previous,route:true,level})

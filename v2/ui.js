@@ -15,7 +15,7 @@ function journal(){
  }).join('')+(entries.length?'':'<p>Nenhuma anotação neste dia.</p>')+'</article>'
  }).join('')
 }
-let showSpent=false
+let showSpent=false,showProfit=false
 function findRows(v){
  if(page===4){
  const normalize=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim()
@@ -34,7 +34,7 @@ function findRows(v){
  return
  }
  const q=v.trim().toLowerCase(),status=$('#statusFilter')?.value||''
- document.querySelectorAll('#view tbody tr:has(td),.entry').forEach(row=>row.hidden=!row.textContent.toLowerCase().includes(q)||(status&&row.querySelector('.badge')?.textContent!==status)||(page===1&&showSpent&&!(groups[+row.dataset.index]?.gasto>0)))
+ document.querySelectorAll('#view tbody tr:has(td),.entry').forEach(row=>row.hidden=!row.textContent.toLowerCase().includes(q)||(status&&row.querySelector('.badge')?.textContent!==status)||(page===1&&showProfit&&!(groups[+row.dataset.index]?.lucro>0))||(page===1&&showSpent&&!(groups[+row.dataset.index]?.gasto>0)))
  const t=$('#view table');if(t){const count=t.querySelectorAll('tbody tr:not([hidden]):has(td)').length;$('.tools small').textContent=count+' registros';$('.emptySearch').hidden=!!count;if(page===1)sumVisible(t)}
 }
 function orderBy(el){
@@ -87,10 +87,21 @@ function decorate(){
  const cost=document.createElement('label')
  cost.className='spent'
  cost.innerHTML='<input id=spent type=checkbox '+(showSpent?'checked':'')+'>Com gasto'
- $('.tools small').before(cost)
+ const filters=document.createElement("div")
+ filters.className="quickFilters"
+ const positive=document.createElement("label")
+ positive.className="spent"
+ positive.innerHTML=`<input id=profitOnly type=checkbox ${showProfit?"checked":""}>Com lucro`
+ filters.append(cost,positive)
+ $(".tools small").before(filters)
+ $("#profitOnly").onchange=()=>{
+ showProfit=$("#profitOnly").checked
+ replaceRoute()
+ findRows($(".tools input").value)
+ }
  $('#spent').onchange=()=>{showSpent=$('#spent').checked;replaceRoute();findRows($('.tools input').value)}
  rows.forEach((row,i)=>row.dataset.index=i)
- if(showSpent)findRows('');else sumVisible(t)
+ if(showSpent||showProfit)findRows('');else sumVisible(t)
  }
 }
 function breakdown(){
@@ -222,7 +233,7 @@ function comparePage(){
 function sumVisible(t){
  const list=[...t.tBodies[0].rows].slice(1).filter(el=>!el.hidden).map(el=>groups[+el.dataset.index])
  const rows=totals(list)
- const noFilter=!showSpent&&!account&&!campaign&&!kind&&!filterAccount&&!$('.tools input').value&&!$('#statusFilter')?.value
+ const noFilter=!showSpent&&!showProfit&&!account&&!campaign&&!kind&&!filterAccount&&!$('.tools input').value&&!$('#statusFilter')?.value
  const official=totals(source.map(x=>x.resumo))
  const v=noFilter?official:rows
  const full=noFilter||!list.some(x=>x.partial)
