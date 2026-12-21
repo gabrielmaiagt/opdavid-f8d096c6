@@ -2,6 +2,7 @@ const $=s=>document.querySelector(s),pages=['Dashboard','Meta','Vendas','Vendas 
 const num=v=>v==null?'—':v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}),cash=v=>v==null?'—':'$ '+num(v)
 const table=(heads,rows)=>rows.length?'<div class=scroll><table><tr>'+heads.split('|').map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table></div>':'<p>Sem registros no período.</p>'
 const get=async p=>{let r=await fetch('../data/'+p+'.json',{cache:'no-store'});if(!r.ok)throw Error(p);return r.json()}
+let previous=null,comparison=''
 let filterAccount='',kind='',include=true,source=[]
 let page=0,level=0,account='',campaign='',seq=0,days=[],notes={},orders=[]
 function go(i){page=i;level=i===1?1:0;account=campaign='';render()}
@@ -16,8 +17,20 @@ async function load(){
  let dates=(await get('index'))[u].filter(d=>d>=from&&d<=to).sort()
  const [all,n,o]=await Promise.all([Promise.all(dates.map(async d=>({...upDay({...await get(u+'/'+d),horas:await get(u+'/horas/'+d).catch(()=>[])},include),d}))),get('eventos').catch(()=>({})),get('v2/'+u).catch(()=>[])])
  if(id!==seq)return
- await Promise.all(all.map(async d=>{d.metrics=u==="maia"?await get("v2/meta-"+d.d).catch(()=>({})):{} }));if(seq!==id)return;source=all;days=all;notes=n;orders=o.filter(r=>dates.includes(r.day))
- $('#info').textContent=u.toUpperCase()+' · USD · São Paulo · '+(dates.length?dates[0]+' a '+dates.at(-1)+' · '+dates.length+' dia(s) com dados':'Sem dados publicados')
+ await Promise.all(all.map(async d=>{d.metrics=u==="maia"?await get("v2/meta-"+d.d).catch(()=>({})):{} }));if(seq!==id)return;const last=dates.length===1?new Date(Date.parse(from)-86400000).toISOString().slice(0,10):null
+ let prev=null,label=''
+ if(last)try{
+ const prior=upDay({...await get(u+'/'+last),horas:await get(u+'/horas/'+last).catch(()=>[])},include)
+ if(from===today){
+ const limit=all[0].horas.at(-1)?.hora
+ prev=prior.horas.filter(p=>p.hora<=limit).at(-1)
+ if(prev)label='Ontem até '+prev.hora.slice(0,5)
+ }else{prev=prior.resumo;label='Dia anterior'}
+ }catch{}
+ if(seq!==id)return
+ previous=prev?totals([prev]):null;comparison=label
+ source=all;days=all;notes=n;orders=o.filter(r=>dates.includes(r.day))
+ $('#info').textContent='USD  /  São Paulo  /  '+(dates.length===1?dates[0].split('-').reverse().join('/'):dates.length?dates[0]+' a '+dates.at(-1)+' ('+dates.length+' dias disponíveis)':'Sem dados publicados')
  go(page)
  }catch(e){if(id===seq)$('#view').textContent='Falha ao carregar. Tente atualizar a página.'}
 }
@@ -25,20 +38,23 @@ function graph(){
  let pts=days.length>1?days.map(x=>({...x.resumo,hora:x.d.slice(5)})):days[0].horas
  if(!pts.length)return ''
  let vals=pts.flatMap(p=>[p.gasto,p.lucro]),min=Math.min(0,...vals),max=Math.max(1,...vals),x=i=>65+810*i/Math.max(1,pts.length-1),y=v=>213-190*(v-min)/(max-min)
- return '<article style="overflow:auto"><h3><span class=pos>● Lucro</span>　<span style="color:#b6a1ff">● Gasto</span> · '+(days.length>1?'por dia':'acumulado por hora')+'</h3><svg viewBox="0 0 910 250" fill="#a7bac5" font-size="13">'+[max,0,...min?[min]:[]].map(v=>'<text y="'+y(v)+'">'+Math.round(v)+'</text><path stroke="#ffffff25" d="M60 '+y(v)+'h830"/>').join('')+['lucro','gasto'].map((k,j)=>'<polyline fill="none" stroke-width="3" stroke="'+(j?'#b6a1ff':'#66efc1')+'" points="'+pts.map((p,i)=>x(i)+','+y(p[k])).join(' ')+'"/>').join('')+pts.map((p,i)=>'<rect fill="transparent" x="'+(x(i)-10)+'" width="22" height="220"><title>'+esc(p.hora)+' · Lucro '+cash(p.lucro)+' · Gasto '+cash(p.gasto)+'</title></rect>'+(i%Math.ceil(pts.length/8)?'':'<text text-anchor="middle" x="'+x(i)+'" y="240">'+esc(p.hora.slice(0,5))+'</text>')).join('')+'</svg></article>'
+ return '<article style="overflow:auto"><h3><span class=pos>— Lucro</span>　<span style="color:#a5b8d1">— Gasto</span> · '+(days.length>1?'por dia':'acumulado por hora')+'</h3><svg viewBox="0 0 910 250" fill="#a7bac5" font-size="13">'+[max,0,...min?[min]:[]].map(v=>'<text y="'+y(v)+'">'+Math.round(v)+'</text><path stroke="#ffffff25" d="M60 '+y(v)+'h830"/>').join('')+['lucro','gasto'].map((k,j)=>'<polyline fill="none" stroke-width="2" stroke="'+(j?'#a5b8d1':'#74d4bb')+'" points="'+pts.map((p,i)=>x(i)+','+y(p[k])).join(' ')+'"/>').join('')+pts.map((p,i)=>'<rect fill="transparent" x="'+(x(i)-10)+'" width="22" height="220"><title>'+esc(p.hora)+' · Lucro '+cash(p.lucro)+' · Gasto '+cash(p.gasto)+'</title></rect>'+(i%Math.ceil(pts.length/8)?'':'<text text-anchor="middle" x="'+x(i)+'" y="240">'+esc(p.hora.slice(0,5))+'</text>')).join('')+'</svg></article>'
 }
 function dashboard(t){
- let cards=[['Faturamento líquido',cash(t.fat)],['Gasto com anúncios',cash(t.gasto)],['ROAS líquido',num(t.roi)],['Lucro',cash(t.lucro)],['ROI',num(t.roi)],['Margem',t.fat?num(100*t.lucro/t.fat)+'%':'—'],['Aprovadas',t.vendas],['Pendentes',t.pendentes],['CPA',cash(t.cpa)],['Ticket médio',cash(t.ticket)],['Fronts',t.vendas-t.up_v],['Upsell recuperado',t.up_v+' · '+cash(t.up_f)]]
- const series=days.length===1?days[0].horas:days.map(d=>d.resumo)
- function spark(k){
- const values=series.map(p=>k==='roi'?p.gasto?p.fat/p.gasto:0:p[k]).filter(Number.isFinite)
- if(values.length<2)return ''
- const min=Math.min(...values),span=Math.max(...values)-min||1
- return '<svg class=spark viewBox="0 0 200 36" preserveAspectRatio="none"><polyline fill="none" stroke="currentColor" stroke-opacity=".65" stroke-width="1.8" points="'+values.map((v,i)=>i*200/(values.length-1)+','+(33-30*(v-min)/span)).join(' ')+'"/></svg>'
+ let cards=[['Faturamento líquido',cash(t.fat)],['Gasto com anúncios',cash(t.gasto)],['ROI',num(t.roi)],['Lucro',cash(t.lucro)],['ROAS líquido',num(t.roi)],['Margem',t.fat?num(100*t.lucro/t.fat)+'%':'—'],['Aprovadas',t.vendas],['Pendentes',t.pendentes],['CPA',cash(t.cpa)],['Ticket médio',cash(t.ticket)],['Fronts',t.vendas-t.up_v],['Upsell recuperado',t.up_v+' · '+cash(t.up_f)]]
+ const show=previous&&!filterAccount&&!kind
+ function change(i){
+ if(!show||i>3)return ''
+ const k=['fat','gasto','roi','lucro'][i],base=previous[k],cur=t[k]
+ if(base==null||cur==null)return ''
+ const diff=cur-base
+ const color=k==='gasto'||!diff?'':diff>0?'pos':'neg'
+ const amount=base?num(Math.abs(diff/base)*100)+'%':k==='roi'?num(Math.abs(diff)):cash(Math.abs(diff))
+ return '<small class="delta '+color+'">'+(diff>0?'↑ ':diff<0?'↓ ':'')+amount+' <span>'+comparison.toLowerCase()+'</span></small>'
  }
- const card=i=>'<article class="'+(i===0?'hero':'')+'"><small>'+cards[i][0]+'</small><b class="'+([3,4,5].includes(i)?(i===4?t.roi<1.5:t.lucro<0)?'neg':'pos':i===0?'pos':'')+'">'+cards[i][1]+'</b>'+(i<4?spark(['fat','gasto','roi','lucro'][i]):'')+'</article>'
+ const card=i=>'<article><small>'+cards[i][0]+'</small><b class="'+(i===3&&t.lucro<0?'neg':'')+'">'+cards[i][1]+'</b>'+change(i)+'</article>'
  const pct=t.vendas?100*(t.vendas-t.up_v)/t.vendas:0
- const ring='<article class=donut><small>Vendas aprovadas</small><div class=ring style="background:conic-gradient(#66efc1 '+pct+'%, '+(t.vendas?'#b49bff':'#263946')+' 0)"><div><small>Total</small><b>'+t.vendas+'</b></div></div><div class=legend><span class=pos>● '+(t.vendas-t.up_v)+' front</span><span class=violet>● '+t.up_v+' up</span></div></article>'
+ const ring='<article class=donut><small>Vendas aprovadas</small><div class=ring style="background:conic-gradient(#74d4bb '+pct+'%, '+(t.vendas?'#a5b8d1':'#263946')+' 0)"><div><small>Total</small><b>'+t.vendas+'</b></div></div><div class=legend><span class=pos>● '+(t.vendas-t.up_v)+' front</span><span class=violet>● '+t.up_v+' up</span></div></article>'
  return '<section>'+[0,1,2,3].map(card).join('')+ring+[7,5,8,11,4,9].map(card).join('')+'</section>'+graph()+breakdown()+'<p>ROI da V1 e ROAS líquido = faturamento líquido ÷ gasto. Impostos '+cash(t.imposto)+' · Taxas '+cash(t.taxas)+'. ARPU indisponível sem contagem de usuários.</p>'
 }
 let groups=[]
@@ -61,7 +77,9 @@ function meta(pixel){
  groups=[...m.values()].map(a=>({...a.at(-1),...totals(a)})).sort((a,b)=>b.gasto-a.gasto)
  groups.forEach(r=>Object.assign(r,details(r,l)))
  if(pixel)return compareSummary()+'<p>Compras atribuídas pela Meta × fronts aprovados. O pixel pode incluir upsells. Traço indica falta de cobertura.</p>'+table('Campanha|Pixel|Fronts UTMify|Upsells|Diferença',groups.map(r=>[esc(r.campanha),r.pixel??'—',r.vendas-r.up_v,r.up_v,r.pixel==null?'—':r.pixel-r.vendas+r.up_v]))
- return '<div class=tabs>'+['Contas','Campanhas','Conjuntos','Anúncios'].map((k,i)=>'<button class="'+(l===i?'on':'')+'" onclick="level='+i+';campaign=account=\'\';render()">'+k+'</button>').join('')+'</div><p>'+esc(account)+' '+(l===2?'Conjuntos por campanha. Quando há mais de um, o financeiro é consolidado.':'')+'</p>'+table('Nome|Lucro|ROI com UP|Gasto|Aprovadas|Receita|Status|CPA|Upsells|Valor UP|ROI front|Orç. atual (moeda da conta)|ROAS líquido|CPM|CTR %|CPC|IC',groups.map((r,i)=>{
+ const gap=totals(days.map(x=>x.resumo)).gasto-totals(groups).gasto
+ const alert=!account&&l<2&&Math.abs(gap)>.05?'<p class=notice>'+cash(gap)+' de diferença entre o resumo e o gasto detalhado.</p>':''
+ return alert+'<div class=tabs>'+['Contas','Campanhas','Conjuntos','Anúncios'].map((k,i)=>'<button class="'+(l===i?'on':'')+'" onclick="level='+i+';campaign=account=\'\';render()">'+k+'</button>').join('')+'</div><p>'+esc(account||'')+' '+(l===2?'Conjuntos por campanha. Quando há mais de um, o financeiro é consolidado.':'')+'</p>'+table('Nome|Lucro|ROI com UP|Gasto|Aprovadas|Receita|Status|CPA|Upsells|Valor UP|ROI front|Orç. atual (moeda da conta)|ROAS líquido|CPM|CTR %|CPC|IC',groups.map((r,i)=>{
  let name=esc([r.conta,r.campanha,(r.sets.join(", ")||"Agrupado")+" · "+r.campanha,r.nome][l])
  return [l===3?name:'<button onclick="drill('+i+')">'+name+' ›</button>',cash(r.lucro),num(r.roi),cash(r.gasto),r.vendas,cash(r.fat),badge(r.status),cash(r.cpa),r.up_v,cash(r.up_f),num(r.gasto?(r.fat-r.up_f)/r.gasto:null),num(r.budget),num(r.roi),cash(r.cpm),num(r.ctr),cash(r.cpc),r.ic??"—"]
  }))
