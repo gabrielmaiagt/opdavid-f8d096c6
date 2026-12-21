@@ -72,7 +72,7 @@ function graph(){
  axis=series.map(p=>52+(width-78)*(p.t-start)/(end-start||1))
  const keys=chartKeys.filter(k=>series.some(p=>Number.isFinite(p[k])))
  if(!keys.length)return '<article>Sem valores disponíveis para este período.</article>'
- const reference=!daily&&previous&&!kind&&!filterAccount?priorHours.filter(p=>clockPoint(p)>=start&&clockPoint(p)<=end&&Number.isFinite(p.lucro)):[]
+ const reference=!daily&&previous&&!filterAccount?byType(priorHours,kind).filter(p=>clockPoint(p)>=start&&clockPoint(p)<=end&&Number.isFinite(p.lucro)):[]
  const vals=series.flatMap(p=>keys.map(k=>p[k])).filter(Number.isFinite)
  if(project)vals.push(estimate)
  vals.push(...reference.map(p=>p.lucro))

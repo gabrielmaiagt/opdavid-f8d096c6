@@ -312,3 +312,20 @@ svg.icon{display:inline-block}
  #view .objects .state{flex-shrink:0;text-align:right}
  #view .objects tbody tr:first-child th{white-space:normal}
 }
+
+#view .primary article>b.neg,#view .primary article:has(>b.neg) .caption{color:#f58b90}
+#view .primary article>b.pos,#view .primary article:has(>b.pos) .caption{color:#75d4ad}
+#view .primary article>b.warn,#view .objects .warn{color:#e7bc76}
+#view .auxiliary article small.delta{font-size:11px;line-height:17px;padding:1px 7px;border-radius:20px}
+#view .auxiliary article small.delta.pos{background:#18332b;color:#75d4ad}
+#view .auxiliary article small.delta.neg{background:#382126;color:#f58b90}
+
+@media(max-width:950px){
+ body #view table.objects tr>:is(td,th):nth-child(5){display:block!important}
+ body #view table.objects:not(.hasBudget) tr>:is(td,th):nth-child(2){display:none!important}
+ body #view table.objects.hasBudget tr:not([hidden]){grid-template-columns:1fr 1fr .65fr 1fr;gap:3px;padding-inline:6px}
+ body #view table.objects.hasBudget tr>:is(td,th):nth-child(n+2){font-size:clamp(10px,2.8vw,13px);letter-spacing:-.4px}
+}
+
+#view #reconcile summary{white-space:normal;color:var(--muted);font-size:12px;line-height:1.55}
+#view table.objects th[aria-sort]{font-weight:600}

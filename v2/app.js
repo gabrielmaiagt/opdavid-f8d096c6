@@ -100,23 +100,28 @@ async function load(restore=null){
  }else go(page)
  }catch(e){if(id===seq){loadState='error';$('#view').removeAttribute('aria-busy');$('#view').innerHTML=retryMessage('os dados');$('#sync').textContent='Atualização interrompida'}}
 }
+function byType(points,type){
+ return type?points.filter(p=>p.porTipo?.[type]).map(p=>({hora:p.hora,reconstruido:p.reconstruido,...p.porTipo[type]})):points
+}
 function dashboard(t){
+ const baseline=kind?byType(priorHours,kind).filter(p=>p.hora<=days[0].horas.at(-1)?.hora).at(-1):previous
+ const prior=kind&&baseline?totals([baseline]):baseline
  let cards=[['Faturamento líquido',cash(t.fat)],['Gasto com anúncios',cash(t.gasto)],['ROI',multiple(t.roi)],['Lucro',signed(t.lucro).replace('$ -','−$ ')],null,['Margem',t.fat?num(100*t.lucro/t.fat)+'%':'—'],['Aprovadas',t.vendas],[orderLink('Fronts pendentes','pending'),t.pendentes],['CPA',cash(t.cpa)],['Ticket médio',cash(t.ticket)],['Fronts',t.vendas-t.up_v],[orderLink('Upsell recuperado','up'),t.up_v+' · '+cash(t.up_f)]]
- const show=previous&&!filterAccount&&!kind
+ const show=prior&&!filterAccount
  function change(i){
- if(!show||i>3)return ''
- const k=['fat','gasto','roi','lucro'][i],base=previous[k],cur=t[k]
+ if(!show||(i>3&&i!==8))return ''
+ const k=i===8?'cpa':['fat','gasto','roi','lucro'][i],base=prior[k],cur=t[k]
  if(base==null||cur==null)return ''
  const diff=cur-base
- const color=k==='gasto'||!diff?'':diff>0?'pos':'neg'
+ const color=!diff?'':(k==='gasto'||k==='cpa'?diff<0:diff>0)?'pos':'neg'
  const amount=base&&k!=='lucro'?num(Math.abs(diff/base)*100)+'%':k==='roi'?num(Math.abs(diff)):cash(Math.abs(diff))
  return '<small class="delta '+color+'">'+(diff>0?'↑ ':diff<0?'↓ ':'')+amount+'</small>'
  }
- const caption=['ARPU diário '+cash(uniqueCount&&!kind&&!filterAccount?t.fat/uniqueCount:null),'Imposto '+cash(t.imposto)+(t.taxas?' · Taxas '+cash(t.taxas):''),'Receita / gasto','Margem '+cards[5][1]]
- const card=i=>'<article><small>'+cards[i][0]+'</small><b class="'+(i===3?t.lucro<0?'neg':t.lucro>0?'pos':'':'')+'">'+cards[i][1]+'</b>'+change(i)+(caption[i]?'<small class="caption">'+caption[i]+'</small>':'')+'</article>'
+ const caption=['ARPU diário '+cash(uniqueCount&&!filterAccount&&t.vendas===source[0].resumo.vendas?t.fat/uniqueCount:null),'Imposto '+cash(t.imposto)+(t.taxas?' · Taxas '+cash(t.taxas):''),'Receita / gasto','Margem '+cards[5][1]]
+ const card=i=>'<article><small>'+cards[i][0]+'</small><b class="'+(i===2?amountTone(t.roi,'roi'):i===3?amountTone(t.lucro):'')+'">'+cards[i][1]+'</b>'+change(i)+(caption[i]?'<small class="caption">'+caption[i]+'</small>':'')+'</article>'
  const compare=show?'<article class="comparison"><h3>Comparativo</h3><div><span>Indicador</span><span>Período</span><span>'+esc(comparison)+'</span></div>'+['lucro','roi','fat','gasto','vendas'].map((k,i)=>{
- const fmt=v=>i===1?num(v):i===4?v:cash(v)
- return '<div><span>'+['Lucro','ROI','Receita','Gasto','Aprovadas'][i]+'</span><span>'+fmt(t[k])+'</span><span>'+fmt(previous[k])+'</span></div>'
+ const fmt=v=>i===1?multiple(v):i===4?v:i===0?signed(v):cash(v)
+ return '<div><span>'+['Lucro','ROI','Receita','Gasto','Aprovadas'][i]+'</span><span>'+fmt(t[k])+'</span><span>'+fmt(prior[k])+'</span></div>'
  }).join('')+'</article>':''
  const pct=t.vendas?100*(t.vendas-t.up_v)/t.vendas:0
  const ring=`<article class="donut"><small>${orderLink("Vendas aprovadas","paid")}</small>
@@ -158,7 +163,7 @@ function details(r,l,buckets){
  if(l===2)m=m.filter(x=>String(x.s||'')===r.setId)
  const sum=k=>m.length?m.reduce((s,x)=>s+x[k],0):null
  const imp=sum('imp'),click=sum('click')
- return {imp,click,pixel:sum('pixel'),ic:sum('ic'),ctr:imp?100*click/imp:null,cpm:imp?1000*r.gasto/imp:null,cpc:click?r.gasto/click:null,budget:l===1?m.at(-1)?.budget:null,sets:[...new Set(m.map(x=>x.s))]}
+ return {imp,click,pixel:sum('pixel'),ic:sum('ic'),ctr:imp?100*click/imp:null,cpm:imp?1000*r.gasto/imp:null,cpc:click?r.gasto/click:null,budget:l===1?m.at(-1)?.budget:l===2?m.at(-1)?.setBudget:null,sets:[...new Set(m.map(x=>x.s))]}
 }
 function setRows(day){
  const byCampaign=new Map()
@@ -199,6 +204,14 @@ function meta(pixel){
  }
  const buckets=indexMetrics(l)
  groups.forEach(r=>{Object.assign(r,details(r,l,buckets));if(r.partial)for(const k of ["gasto","lucro","roi","cpm","cpc","cpa"])r[k]=null})
+ if(l===0){
+  const budgets=new Map(days.flatMap(d=>Object.values(d.metrics).map(x=>[x.c,x.budget])))
+  for(const r of groups){
+   const active=[...latestCampaigns.values()].filter(c=>c.conta===r.conta&&/^ACTIVE$/i.test(c.status))
+   if(r.accountStatus===1&&active.length&&active.every(c=>budgets.get(c.campanha_id)!=null))
+    r.budget=r2(active.reduce((n,c)=>n+budgets.get(c.campanha_id),0))
+  }
+ }
  if(pixel)return comparePage()
  const alert='<details id=reconcile hidden></details>'
  const help=l===2?'Cada linha agrupa anúncios pelo ID de conjunto. No celular, os IDs dos conjuntos aparecem pelos seis últimos dígitos. O detalhe do anúncio mostra o ID completo. Sem ID, os dados ficam agrupados por campanha.':l!==3?'':$('#user').value==='Maia'?'A V1 traz alguns anúncios com gasto. Para os demais, o saldo de gasto e imposto é distribuído em proporção ao gasto Meta. Essas linhas recebem a indicação Rateio.':$('#user').value==='Abade'?'A fonte inclui somente parte dos anúncios.':'Sem custos individuais de anúncios neste dashboard. Os totais do resumo incluem todo o gasto.'
@@ -206,8 +219,8 @@ function meta(pixel){
  const tabs=levels.map((k,i)=>`<button class="${l===i?'on':''}" onclick="jumpLevel(${i})">${strokeIcon(levelIcons[i])}${k}</button>`).join('')
  const crumbs=parents.map((parent,i)=>`<button class="back" onclick="restoreLevel(${i})">${esc(parent.level===0?'Contas':parent.level===1?account:levels[parent.level])}</button> / `).join('')
  const trail=parents.length?`<div class="trail">${crumbs}${esc(selected||levels[l])}</div>`:selected?`<button class="back" onclick="backLevel()">${glyph('left')} ${esc(selected)}</button>`:''
- return alert+'<div class=tabs>'+tabs+'</div>'+trail+(help?'<details class=help><summary>Sobre este nível</summary><p>'+help+'</p></details>':'')+table('Nome|Lucro|ROI|Gasto|Aprovadas|Receita|Status|CPA|Upsells|Valor UP|ROI front|Orç. atual (moeda da conta)|ROAS líquido|CPM|CTR %|CPC|IC|CPI|Impressões|Cliques|Margem',groups.map((r,i)=>{
- return ['',signed(r.lucro),multiple(r.roi),r.partial?'—':cash(r.gasto),r.vendas??"—",cash(r.fat),badge(rowStatus(r)),cash(r.cpa),r.up_v??"—",cash(r.up_f),multiple(r.gasto?(r.fat-r.up_f)/r.gasto:null),num(r.budget),multiple(r.roi),cash(r.cpm),num(r.ctr),cash(r.cpc),r.ic??"—",cash(r.ic&&r.gasto!=null?r.gasto/r.ic:null),r.imp??"—",r.click??"—",r.fat?num(100*r.lucro/r.fat)+"%":"—"]
+ return alert+'<div class=tabs>'+tabs+'</div>'+trail+(help?'<details class=help><summary>Sobre este nível</summary><p>'+help+'</p></details>':'')+table('Nome|Orçamento|Lucro|ROI|Gasto|Aprovadas|Status|Receita|CPA|Upsells|Valor UP|ROI front|ROAS líquido|CPM|CTR %|CPC|IC|CPI|Impressões|Cliques|Margem',groups.map((r,i)=>{
+ return ['',budget(r),signed(r.lucro),multiple(r.roi),r.partial?'—':cash(r.gasto),r.vendas??"—",badge(rowStatus(r)),cash(r.fat),cash(r.cpa),r.up_v??"—",cash(r.up_f),multiple(r.gasto?(r.fat-r.up_f)/r.gasto:null),multiple(r.roi),cash(r.cpm),num(r.ctr),cash(r.cpc),r.ic??"—",cash(r.ic&&r.gasto!=null?r.gasto/r.ic:null),r.imp??"—",r.click??"—",r.fat?num(100*r.lucro/r.fat)+"%":"—"]
  }))
 }
 function keepCampaign(x,acct,type){
@@ -226,7 +239,7 @@ function filterControls(){
  const keep=x=>keepCampaign(x,filterAccount,kind)
  const campanhas=d.campanhas.filter(keep),anuncios=d.anuncios.filter(keep)
  const contas=d.contas.filter(x=>campanhas.some(c=>c.conta===x.conta)).map(x=>({...x,...totals(campanhas.filter(c=>c.conta===x.conta))}))
- return {...d,campanhas,anuncios,contas,resumo:totals(campanhas),horas:[]}
+ return {...d,campanhas,anuncios,contas,resumo:totals(campanhas),horas:filterAccount?[]:byType(d.horas,kind)}
  })
 }
 function render(){

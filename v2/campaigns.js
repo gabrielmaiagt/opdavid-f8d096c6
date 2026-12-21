@@ -3,7 +3,7 @@ const levelIcons=['M3 6h18v14H3z M8 6V3h8v3 M3 11h18','M3 6h7l2 2h9v12H3z','M3 3
 function strokeIcon(path){
  return '<svg class="icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>'
 }
-let sortPreference={sort:3,dir:-1}
+let sortPreference={sort:4,dir:-1}
 const freshView=()=>({q:'',status:'',...sortPreference,top:0,left:0})
 let selectedSet=null
 let gridView=freshView(),parents=[]
@@ -55,6 +55,7 @@ function rowStatus(r){
   return r.gasto>0?'Ativa':'Sem entrega'
  }
  if(/PAUSED|Pausada/i.test(r.status))return 'Pausada'
+ if(r.status==='Com pedido')return 'Com pedido'
  if(/DISAPPROVED|reprovad/i.test(r.status))return 'Recusada'
  return '—'
 }
@@ -69,7 +70,7 @@ function gridName(r){
 function signed(v){return v==null?'—':(v>0?'+':v<0?'−':'')+cash(Math.abs(v))}
 function amountTone(v,k){
  if(v==null)return ''
- return k==='roi'?(v<1.5?'neg':v>=2?'pos':''):v<0?'neg':v>0?'pos':''
+ return k==='roi'?(v<1.5?'neg':v>=2?'pos':'warn'):v<0?'neg':v>0?'pos':''
 }
 function budget(r){
  const currency=r.conta?.match(/(BRL|USD)$/)?.[0]
@@ -124,10 +125,14 @@ function gridTools(t,rows,cols){
  status.value=gridView.status
  input.value=gridView.q
  describe()
+ const hasBudget=groups.some(r=>r.budget!=null)
+ t.classList.toggle('hasBudget',hasBudget)
+ cols[1].title='Orçamento diário · ordenado por moeda e valor'
+ if(!hasBudget&&gridView.sort===1)gridView.sort=4
  const sortMenu=document.createElement('select')
  sortMenu.className='sortMenu'
  sortMenu.setAttribute('aria-label','Ordenar por')
- sortMenu.innerHTML='<option value="">Ordenar por</option>'+cols.flatMap((c,i)=>i===6?[]:[-1,1].map(dir=>'<option value="'+i+','+dir+'">'+esc(i?c.textContent:levels[level])+(dir===1?' ↑':' ↓')+'</option>')).join('')
+ sortMenu.innerHTML='<option value="">Ordenar por</option>'+cols.flatMap((c,i)=>i===6||i===1&&!hasBudget?[]:[-1,1].map(dir=>'<option value="'+i+','+dir+'">'+esc(i?c.textContent:levels[level])+(dir===1?' ↑':' ↓')+'</option>')).join('')
  sortMenu.onchange=()=>{
   if(!sortMenu.value)return
   const [idx,dir]=sortMenu.value.split(',').map(Number)
@@ -137,23 +142,24 @@ function gridTools(t,rows,cols){
  const label=['Conta','Campanha','Conjunto','Anúncio'][level]
  cols[0].innerHTML='<span>Status</span>'+label
  cols[0].title='Status somente leitura'
+ if(groups.length&&groups.every(r=>!r.status||r.status==='Com pedido'))summary.textContent+=' · Status Meta indisponível'
 
  rows.forEach((tr,i)=>{
   const r=groups[i],name=gridName(r),s=rowStatus(r)
   const state='<span class="state '+(['Conta desativada','Anúncios recusados','Recusada'].includes(s)?'blocked':s==='Ativa'?'active':s==='Pausada'?'paused':'unknown')+'" title="Somente leitura">'+s+'</span>'
   const detail='<span class="objectTitle"><strong>'+esc(name[0])+'</strong><small>'+esc(name[1])+'</small></span>'
   tr.cells[0].innerHTML=state+'<button class=objectLink onclick="openObject('+i+')">'+detail+'</button>'+(level<3?'<button class=inspect aria-label="Detalhes" onclick="openObject('+i+',true)">'+glyph('more')+'</button>':'')
-  tr.cells[1].textContent=signed(r.lucro)
-  tr.cells[2].textContent=r.roi==null?'—':multiple(r.roi)
-  tr.cells[2].className=amountTone(r.roi,'roi')
-  tr.cells[3].textContent=r.partial?'—':cash(r.gasto)
-  tr.cells[5].textContent=cash(r.fat)
-  tr.cells[11].textContent=budget(r)
+  tr.cells[2].textContent=signed(r.lucro)
+  tr.cells[3].textContent=r.roi==null?'—':multiple(r.roi)
+  tr.cells[3].className=amountTone(r.roi,'roi')
+  tr.cells[4].textContent=r.partial?'—':cash(r.gasto)
+  tr.cells[7].textContent=cash(r.fat)
+  tr.cells[1].textContent=budget(r)
   tr.dataset.search=[r.nome,r.conta,r.campanha,r.campanha_id,r.id,...r.sets].join(' ').toLowerCase()
   tr.onclick=e=>{if(innerWidth<=950&&!e.target.closest('button'))openObject(i,true)}
  })
- cols[5].title=include?'Receita com upsells recuperados':'Receita sem upsells recuperados'
- cols[3].title='Gasto em US$'
+ cols[7].title=include?'Receita com upsells recuperados':'Receita sem upsells recuperados'
+ cols[4].title='Gasto em US$'
  {
   const c=cols[gridView.sort]
   c.dataset.dir=String(-gridView.dir);orderBy(c)

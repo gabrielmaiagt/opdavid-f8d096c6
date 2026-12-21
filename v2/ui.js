@@ -62,12 +62,12 @@ function findRows(v){
  const t=$('#view table');if(t){const count=t.querySelectorAll('tbody tr:not([hidden]):has(td)').length;($(".gridContext small")||$(".tools small")).textContent=page===1?count+(count===groups.length?'':' de '+groups.length)+' '+levels[level].toLowerCase():count+' registros';$('.emptySearch').hidden=!!count;if(page===1)sumVisible(t)}
 }
 function syncMobileMetric(t,idx){
- const swap=idx>3&&idx!==6
+ const swap=idx>4&&idx!==6
  const style=document.getElementById('metricStyle')||document.createElement('style')
  style.id='metricStyle'
  if(!style.isConnected)document.head.append(style)
  style.textContent=swap?`@media(max-width:950px){
- body #view table.objects tr>:is(td,th):nth-child(4){display:none!important}
+ body #view table.objects tr>:is(td,th):nth-child(5){display:none!important}
  body #view table.objects tr>:is(td,th):nth-child(${idx+1}){display:block!important;white-space:normal;overflow-wrap:anywhere}
  }`:''
 }
@@ -88,6 +88,11 @@ function orderBy(el){
  rows.sort((a,b)=>{
   const x=values.get(a),y=values.get(b)
   if(x==null||y==null)return Number(x==null)-Number(y==null)
+  if(page===1&&idx===1){
+   const currency=row=>row.cells[1].textContent.startsWith('R$')?0:1
+   const group=currency(a)-currency(b)
+   if(group)return group
+  }
   return dir*(typeof x==='number'&&typeof y==='number'?x-y:String(x).localeCompare(String(y),'pt-BR',{numeric:true}))
  })
  const fragment=document.createDocumentFragment()
@@ -222,7 +227,7 @@ function applyColumns(t){
  const cols=[...t.rows[0].cells].map(x=>x.textContent)
  const selected=hiddenColumns(cols,hidden)
  for(const row of t.rows)for(const cell of row.cells){
- const inactive=selected[cell.cellIndex]
+ const inactive=selected[cell.cellIndex]||cell.cellIndex===1&&!t.classList.contains('hasBudget')
  if(cell.hidden!==inactive)cell.hidden=inactive
  }
 }
@@ -233,7 +238,8 @@ function chooseColumns(t){
 
  const boxes=[...drawer.querySelectorAll(".preferences input")]
  boxes[5].disabled=true
- const presets={profit:[0,1,2,3,4,6,19],traffic:[0,1,2,5,12,13,14,15,16,17,18],up:[0,1,3,4,7,8,9]}
+ if(!t.classList.contains('hasBudget')){boxes[0].disabled=true;boxes[0].parentElement.style.display='none'}
+ const presets={profit:[0,1,2,3,4,6,7,19],traffic:[0,1,2,3,12,13,14,15,16,17,18],up:[0,1,2,4,6,8,9,10]}
  const search=$("#columnSearch")
  search.oninput=()=>boxes.forEach(box=>box.parentElement.hidden=!box.parentElement.textContent.toLowerCase().includes(search.value.trim().toLowerCase()))
  function count(){
@@ -252,7 +258,7 @@ function chooseColumns(t){
  $("#restore").onclick=()=>choose(null)
  count()
  $('#apply').onclick=()=>{
- const list=[...drawer.querySelectorAll('.preferences input:not(:checked)')].map(el=>cols[+el.dataset.col].textContent)
+ const list=[...drawer.querySelectorAll('.preferences input:not(:checked):not(:disabled)')].map(el=>cols[+el.dataset.col].textContent)
  try{localStorage.setItem('dashV2.columns',JSON.stringify(list))}catch{}
  applyColumns(t)
  fitCampaignRows()
@@ -290,23 +296,28 @@ function sumVisible(t){
  const rows=totals(list)
  const noFilter=!showSpent&&!showProfit&&!account&&!campaign&&!kind&&!filterAccount&&!$('.tools input').value&&!$('#statusFilter')?.value
  const official=totals(source.map(x=>x.resumo))
- const v=noFilter?official:rows
- const full=noFilter||!list.some(x=>x.partial)
+ const v=rows
+ const full=list.length>0&&list.every(x=>!x.partial&&x.gasto!=null)
+ const mismatch=['gasto','fat','lucro','vendas'].some(k=>Math.abs(rows[k]-official[k])>.005)
  const note=$('#reconcile')
  if(note){
  t.closest('.scroll').after(note)
  const issues=[['gasto','gasto'],['fat','receita'],['lucro','lucro']].filter(([k])=>Math.abs(official[k]-rows[k])>.005).map(([k,n])=>n+' '+cash(official[k]-rows[k]))
  if(official.vendas!==rows.vendas)issues.push((official.vendas-rows.vendas)+' vendas')
- note.hidden=!noFilter||!issues.length
- note.innerHTML='<summary>Diferença entre resumo e linhas</summary><p>Resumo menos linhas do nível selecionado em '+issues.join(', ')+'. O total sem filtros usa o resumo da V1. Ao filtrar, o total considera as linhas visíveis.</p>'
+ note.hidden=!noFilter||(!issues.length&&full)
+ const small=full&&Math.abs(official.fat-rows.fat)<.1&&Math.abs(official.gasto-rows.gasto)<.1&&Math.abs(official.lucro-rows.lucro)<.1
+ note.innerHTML='<summary>Resumo geral · Gasto '+cash(official.gasto)+' · Receita '+cash(official.fat)+' · Lucro '+signed(official.lucro)+'</summary><p>'+(small?'Diferenças de centavos podem decorrer do arredondamento das linhas. ':'O resumo inclui dados sem atribuição completa neste nível. ')+(full?'Resumo menos linhas — '+issues.join(', '):'O traço indica que a fonte não informou o custo de todas as linhas.')+'</p>'
  }
  const sum=k=>list.every(x=>x[k]!=null)?list.reduce((n,r)=>n+r[k],0):null
  const imp=sum('imp'),click=sum('click'),ic=sum('ic')
- const values=[(noFilter?'Total':'Total filtrado')+' ('+list.length+')',full?signed(v.lucro):'—',full&&v.roi!=null?multiple(v.roi):'—',full?cash(v.gasto):'—',v.vendas,cash(v.fat),'—',full?cash(v.cpa):'—',v.up_v,cash(v.up_f),full&&v.gasto?multiple((v.fat-v.up_f)/v.gasto):'—','—',full?multiple(v.roi):'—',imp&&full?cash(v.gasto*1000/imp):'—',imp?num(100*click/imp):'—',click&&full?cash(v.gasto/click):'—',ic??'—',ic&&full?cash(v.gasto/ic):'—',imp??'—',click??'—',v.fat&&full?num(100*v.lucro/v.fat)+'%':'—']
+ const values=[(!full?'Cobertura parcial':noFilter?mismatch?'Soma visível':'Total':'Total filtrado')+' ('+list.length+')',full?signed(v.lucro):'—',full&&v.roi!=null?multiple(v.roi):'—',full?cash(v.gasto):'—',v.vendas,cash(v.fat),'—',full?cash(v.cpa):'—',v.up_v,cash(v.up_f),full&&v.gasto?multiple((v.fat-v.up_f)/v.gasto):'—','—',full?multiple(v.roi):'—',imp&&full?cash(v.gasto*1000/imp):'—',imp?num(100*click/imp):'—',click&&full?cash(v.gasto/click):'—',ic??'—',ic&&full?cash(v.gasto/ic):'—',imp??'—',click??'—',v.fat&&full?num(100*v.lucro/v.fat)+'%':'—']
+ const budgetValue=values.splice(11,1)[0]
+ values.splice(1,0,budgetValue)
+ ;[values[6],values[7]]=[values[7],values[6]]
  const footer=t.tFoot||t.createTFoot()
  footer.innerHTML='<tr>'+values.map(x=>'<td>'+x+'</td>').join('')+'</tr>'
- footer.rows[0].cells[1].className=full?amountTone(v.lucro):''
- footer.rows[0].cells[2].className=full?amountTone(v.roi,'roi'):''
+ footer.rows[0].cells[2].className=full?amountTone(v.lucro):''
+ footer.rows[0].cells[3].className=full?amountTone(v.roi,'roi'):''
  footer.hidden=!list.length
  applyColumns(t)
  fitCampaignRows()
