@@ -164,12 +164,32 @@ function applyColumns(t){
 function chooseColumns(t){
  const drawer=$('#drawer')
  const cols=[...t.rows[0].cells].slice(1)
- drawer.innerHTML='<form method=dialog><button>Fechar ×</button></form><h2>Colunas da Meta</h2><p>Escolha as métricas que quer ver neste navegador.</p><div class=preferences>'+cols.map((c,i)=>'<label><input type=checkbox data-col="'+i+'" '+(c.hidden?'':'checked')+'>'+esc(c.textContent)+'</label>').join('')+'</div><button id=restore>Mostrar todas</button><button id=apply>Aplicar</button>'
- $('#restore').onclick=()=>drawer.querySelectorAll('input').forEach(c=>c.checked=true)
+ drawer.innerHTML='<form method=dialog><button>Fechar ×</button></form><h2>Colunas da Meta</h2><div class=presets><button data-set=profit>Lucro</button><button data-set=traffic>Tráfego</button><button data-set=up>Upsell</button></div><input id=columnSearch type=search placeholder="Buscar métrica" aria-label="Buscar métrica"><div class=preferences>'+cols.map((c,i)=>'<label><input type=checkbox data-col="'+i+'" '+(c.hidden?'':'checked')+'>'+esc(c.textContent)+'</label>').join('')+'</div><div class=columnActions><button id=restore>Mostrar todas</button><button id=apply>Aplicar</button></div>'
+
+ const boxes=[...drawer.querySelectorAll(".preferences input")]
+ const presets={profit:[0,1,2,3,4,6,19],traffic:[0,1,2,5,12,13,14,15,16,17,18],up:[0,1,3,4,7,8,9]}
+ const search=$("#columnSearch")
+ search.oninput=()=>boxes.forEach(box=>box.parentElement.hidden=!box.parentElement.textContent.toLowerCase().includes(search.value.trim().toLowerCase()))
+ function count(){
+ const n=boxes.filter(b=>b.checked).length
+ $("#apply").textContent="Aplicar ("+n+")"
+ $("#apply").disabled=!n
+ }
+ function choose(set){
+ search.value=""
+ search.oninput()
+ boxes.forEach((box,i)=>box.checked=!set||set.includes(i))
+ count()
+ }
+ drawer.querySelectorAll("[data-set]").forEach(button=>button.onclick=()=>choose(presets[button.dataset.set]))
+ for(const box of boxes)box.onchange=count
+ $("#restore").onclick=()=>choose(null)
+ count()
  $('#apply').onclick=()=>{
- const list=[...drawer.querySelectorAll('input:not(:checked)')].map(el=>cols[+el.dataset.col].textContent)
+ const list=[...drawer.querySelectorAll('.preferences input:not(:checked)')].map(el=>cols[+el.dataset.col].textContent)
  try{localStorage.setItem('dashV2.columns',JSON.stringify(list))}catch{}
  applyColumns(t)
+ fitCampaignRows()
  drawer.close()
  }
  drawer.showModal()
