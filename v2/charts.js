@@ -101,5 +101,22 @@ function funnel(){
  for(const row of Object.values(d.metrics))if(ids.has(row.c)){sums.click+=row.click;sums.ic+=row.ic}
  }
  if(!sums.click)return ''
- return '<article><h3>Funil de conversão da Meta</h3><div class=funnel>'+[['Cliques',sums.click],['ICs',sums.ic],['Fronts',front.vendas-front.up_v],['Upsells',front.up_v]].map(([k,v])=>'<div><small>'+k+'</small><b>'+v.toLocaleString('pt-BR')+'</b><small>'+num(100*v/sums.click)+'%</small></div>').join('')+'</div><small>Participação sobre cliques. ICs informados pela Meta, vendas pela UTMify.</small></article>'
+
+ if(missing.has("metrics"))return ""
+ const fronts=front.vendas-front.up_v
+ const stages=[["Cliques",sums.click],["ICs",sums.ic],["Fronts",fronts]]
+ if(include)stages.push(["Upsells",front.up_v])
+ const max=Math.max(...stages.map(([,v])=>v))
+ const bands=stages.map(([,v])=>48*Math.sqrt(v/max))
+ const width=100*bands.length
+ function edge(sign){
+  const ys=bands.map(h=>50+sign*h)
+  let path="M0 "+ys[0]+" H50"
+  for(let i=1;i<ys.length;i++)path+=` C${100*i} ${ys[i-1]} ${100*i} ${ys[i]} ${100*i+50} ${ys[i]}`
+  return path+` H${width} V50 H0 Z`
+ }
+ const graphic=`<svg class="conversion" viewBox="0 0 ${width} 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="stages"><stop stop-color="#55bfa8"/><stop offset="0.52" stop-color="#779dc7"/><stop offset="1" stop-color="#b1a0da"/></linearGradient></defs><path stroke="url(#stages)" stroke-width="0.55" fill="url(#stages)" d="${edge(-1)} ${edge(1)}"/></svg>`
+ const labels=stages.map(([k,v])=>`<div><small>${k}</small><b>${v.toLocaleString("pt-BR")}</b><small>${num(100*v/sums.click)}%</small></div>`).join("")
+ const note=fronts>sums.ic?" A Meta registrou menos inícios de checkout do que fronts aprovados.":""
+ return `<article><h3>Funil de conversão da Meta</h3><div class="funnel" style="grid-template-columns:repeat(${stages.length},1fr)">${labels}</div>${graphic}<small>Percentuais sobre cliques. Altura em escala de raiz quadrada para mostrar volumes pequenos. Cliques e inícios de checkout (ICs) vêm da Meta. Vendas vêm da UTMify.${note}</small></article>`
 }
