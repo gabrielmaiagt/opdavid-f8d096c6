@@ -69,3 +69,29 @@ body #view[data-page="1"] .tabs button{flex-direction:column;font-size:12px;gap:
 }
 body[data-page="1"] main{padding-top:16px} @media(max-width:600px){body[data-page="1"] header #sync{order:2;width:55%}body[data-page="1"] header button{order:3}body[data-page="1"] main{padding-top:10px}}
 @media(max-width:950px){body #view[data-page="1"] table.objects thead tr>th:first-child:nth-child(1){display:none!important}} body #view[data-page="1"] .tabs button{background:none!important;border-radius:0!important;justify-content:center}
+
+#view .primary,#view .auxiliary{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,2fr) repeat(2,minmax(0,3fr));gap:16px;margin:0 0 16px}
+#view .auxiliary{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:16px}
+#view :is(.primary,.auxiliary) article{grid-area:auto;display:flex;flex-direction:column;gap:8px;padding:18px;align-items:flex-start;justify-content:center;border:1px solid var(--rule);border-radius:8px;min-width:0}
+#view .auxiliary .donut{grid-row:span 2;align-items:center}
+#view .auxiliary article:nth-child(4){grid-column:span 2}
+#view :is(.primary,.auxiliary) article>b{font:600 clamp(17px,1.9vw,28px)/1.25 var(--digits);letter-spacing:-1px;white-space:nowrap;margin:0}
+#view .primary article:first-child{background:var(--surface-raised);border-color:#41505f}
+#view .primary article:first-child b{font-size:clamp(22px,2.4vw,34px)}
+#view .primary small{font-size:13px;margin:0}
+#view .primary .delta{font:500 12px/18px var(--digits);padding:2px 6px;background:#26313d;border-radius:5px}
+#view .primary .delta.neg{background:#402932}
+#view .primary .delta.pos{background:#203937}
+#view .primary .caption{font-size:12px}
+.comparison{margin:16px 0}
+.comparison>div{display:grid;grid-template-columns:1fr 1fr 1fr;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}
+.comparison>div span+span{text-align:right;font:13px var(--digits)}
+.comparison>div:first-of-type,.comparison>div span:last-child{color:var(--muted)}
+#view h3{font-size:16px;letter-spacing:-.2px}
+@media(max-width:1080px){
+#view .primary,#view .auxiliary{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#view :is(.primary,.auxiliary) article{padding:12px;gap:6px}
+#view .primary article:first-child b,#view .primary article>b{font-size:clamp(16px,5vw,25px)}
+#view .primary small{font-size:12px}
+#view .comparison span,#view .comparison>div span+span{font-size:12px}
+}

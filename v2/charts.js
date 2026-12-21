@@ -66,7 +66,9 @@ function graph(){
  axis=series.map(p=>52+(width-78)*(p.t-start)/(end-start||1))
  const keys=chartKeys.filter(k=>series.some(p=>Number.isFinite(p[k])))
  if(!keys.length)return '<article>Sem valores disponíveis para este período.</article>'
+ const reference=!daily&&previous&&!kind&&!filterAccount?priorHours.filter(p=>clockPoint(p)>=start&&clockPoint(p)<=end&&Number.isFinite(p.lucro)):[]
  const vals=series.flatMap(p=>keys.map(k=>p[k])).filter(Number.isFinite)
+ vals.push(...reference.map(p=>p.lucro))
  const min=Math.min(0,...vals),max=Math.max(1,...vals),y=v=>height-26-(height-44)*(v-min)/(max-min)
  const ticks=[...new Set([min,min/2,0,max/2,max])].sort((a,b)=>a-b).filter(v=>v===0||Math.abs(y(0)-y(v))>38)
  const labels=[]
@@ -85,16 +87,18 @@ function graph(){
  })
  return '<path id="curve'+j+'" data-key="'+k+'" d="'+d+'" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="'+palette[j]+'"/>'
  }).join('')
+ const comparePath=reference.length>1?'<path id="curve3" d="'+reference.map((p,i)=>(i?'L':'M')+(52+(width-78)*(clockPoint(p)-start)/(end-start||1))+' '+y(p.lucro)).join('')+'" fill="none" stroke="#93a6b7" stroke-width="2" stroke-dasharray="5 5"/>':''
  const controls=keys.map(k=>{
  const j=chartKeys.indexOf(k)
  return '<button style="color:'+palette[j]+'" aria-pressed="true" onclick="toggleCurve(this,'+j+')">'+chartLabels[j]+'</button>'
  }).join('')
+ const compareKey=comparePath?'<button aria-pressed="true" onclick="toggleCurve(this,3)">┄ Lucro anterior</button>':''
  const missing=chartKeys.filter(k=>series.some(p=>!Number.isFinite(p[k]))).map(k=>chartLabels[chartKeys.indexOf(k)].toLowerCase())
  const note=missing.length?'<p class=chartMissing>Há horários sem dados de '+missing.join(' e ')+'. As linhas mostram apenas os valores disponíveis.</p>':''
- const scale=ticks.map(v=>'<text x="42" y="'+(y(v)+4)+'" text-anchor="end">'+Math.round(v).toLocaleString('pt-BR')+'</text><path stroke="#344150" d="M48 '+y(v)+'H'+width+'"/>').join('')
+ const scale=ticks.map(v=>'<text x="42" y="'+(y(v)+4)+'" text-anchor="end">'+Math.round(v).toLocaleString('pt-BR')+'</text><path stroke="'+(v===0?"#74859a":"#303a46")+'" d="M48 '+y(v)+'H'+width+'"/>').join('')
  const times=labels.map(i=>'<text x="'+axis[i]+'" y="'+(height-4)+'" text-anchor="middle">'+esc(series[i].label)+'</text>').join('')
- return '<article class=history><h3>'+(daily?'Evolução diária':'Evolução acumulada por hora')+'</h3><div class=key>'+controls+'</div>'+
- '<svg id=historyPlot tabindex=0 role="slider" aria-label="Histórico em dólares" aria-valuemin="0" aria-valuemax="'+(series.length-1)+'" width="'+width+'" height="'+height+'" viewBox="0 0 '+width+' '+height+'" onkeydown="stepPoint(event)" onpointermove="pointAt(event)" onpointerdown="pointAt(event)">'+scale+curves+times+
+ return '<article class=history><h3>'+(daily?'Evolução diária':'Evolução acumulada por hora')+'</h3><div class=key>'+controls+compareKey+'</div>'+
+ '<svg id=historyPlot tabindex=0 role="slider" aria-label="Histórico em dólares" aria-valuemin="0" aria-valuemax="'+(series.length-1)+'" width="'+width+'" height="'+height+'" viewBox="0 0 '+width+' '+height+'" onkeydown="stepPoint(event)" onpointermove="pointAt(event)" onpointerdown="pointAt(event)">'+scale+comparePath+curves+times+
  '<g id=marker><path d="M0 12V'+(height-24)+'" stroke="#93a6b7" stroke-dasharray="3 3"/></g></svg><output id=reading></output>'+note+'</article>'
 }
 function bars(){

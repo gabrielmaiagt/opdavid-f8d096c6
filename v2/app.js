@@ -25,7 +25,7 @@ function errorForPage(){
  return parts.length?retryMessage(parts.join(' e ')):''
 }
 let uniqueCount=null,productFilter='',allOrders=[]
-let previous=null,comparison=''
+let priorHours=[],previous=null,comparison=''
 let filterAccount='',kind='',include=true,source=[]
 let page=0,level=0,account='',campaign='',seq=0,days=[],notes={},orders=[]
 function go(i){if(i===1){gridView=freshView();parents=[]}if(i===3)pixelMode='Com atividade';page=i;level=i===1?1:0;account=campaign='';render()}
@@ -67,9 +67,10 @@ async function load(restore=null){
  if(id!==seq)return
  if(failed.has('metrics'))for(const d of all)d.metrics={}
  const last=dates.length===1&&from===to?new Date(Date.parse(from)-86400000).toISOString().slice(0,10):null
- let prev=null,label=''
+ let prev=null,label='',priorSeries=[]
  if(last)try{
  const prior=upDay({...await get(u+'/'+last),horas:await get(u+'/horas/'+last).catch(()=>[])},include)
+ priorSeries=prior.horas
  if(from===today){
  const limit=all[0].horas.at(-1)?.hora
  prev=prior.horas.filter(p=>p.hora<=limit).at(-1)
@@ -78,7 +79,7 @@ async function load(restore=null){
  }catch{}
  if(seq!==id)return
  loadState='ready';missing=failed;$('#view').removeAttribute('aria-busy')
- previous=prev?totals([prev]):null;comparison=label
+ priorHours=priorSeries;previous=prev?totals([prev]):null;comparison=label
  source=all;days=all;notes=n;allOrders=o;orders=o.filter(r=>dates.includes(r.day)&&(include||!r.up))
  uniqueCount=all.length===1&&include&&orders.filter(x=>x.paid).length===all[0].resumo.vendas?counts[dates[0]]:null
  productFilter=""
@@ -109,7 +110,12 @@ function dashboard(t){
  const amount=base&&k!=='lucro'?num(Math.abs(diff/base)*100)+'%':k==='roi'?num(Math.abs(diff)):cash(Math.abs(diff))
  return '<small class="delta '+color+'">'+(diff>0?'↑ ':diff<0?'↓ ':'')+amount+'</small>'
  }
- const card=i=>'<article><small>'+cards[i][0]+'</small><b class="'+(i===3&&t.lucro<0?'neg':'')+'">'+cards[i][1]+'</b>'+change(i)+'</article>'
+ const caption=['ARPU diário '+cash(uniqueCount&&!kind&&!filterAccount?t.fat/uniqueCount:null),'Imposto '+cash(t.imposto)+(t.taxas?' · Taxas '+cash(t.taxas):''),'Receita / gasto','Margem '+cards[5][1]]
+ const card=i=>'<article><small>'+cards[i][0]+'</small><b class="'+(i===3?t.lucro<0?'neg':t.lucro>0?'pos':'':'')+'">'+cards[i][1]+'</b>'+change(i)+(caption[i]?'<small class="caption">'+caption[i]+'</small>':'')+'</article>'
+ const compare=show?'<article class="comparison"><h3>Comparativo</h3><div><span>Indicador</span><span>Período</span><span>'+esc(comparison)+'</span></div>'+['lucro','roi','fat','gasto','vendas'].map((k,i)=>{
+ const fmt=v=>i===1?num(v):i===4?v:cash(v)
+ return '<div><span>'+['Lucro','ROI','Receita','Gasto','Aprovadas'][i]+'</span><span>'+fmt(t[k])+'</span><span>'+fmt(previous[k])+'</span></div>'
+ }).join('')+'</article>':''
  const pct=t.vendas?100*(t.vendas-t.up_v)/t.vendas:0
  const ring=`<article class="donut"><small>${orderLink("Vendas aprovadas","paid")}</small>
  <div class="ring"><svg aria-hidden="true" viewBox="0 0 100 100" fill="none" stroke-width="10">
@@ -122,7 +128,7 @@ function dashboard(t){
  sync.title="Variação em relação a "+comparison.toLowerCase()
  sync.textContent=sync.textContent.replace("Dados até ","Até ")+" · vs. "+comparison.toLowerCase()
  }else $("#sync").removeAttribute("title")
- return '<section>'+[3,2,0,1].map(card).join('')+ring+[7,5,8,11,10,9].map(card).join('')+'</section>'+secondary(t)+funnel()+bars()+graph()+matrix()+rankings()+breakdown()+timezoneDetails()+'<p>ROI = faturamento líquido ÷ gasto com anúncios. O ROAS líquido da Meta usa a mesma fórmula. Impostos '+cash(t.imposto)+' · Taxas '+cash(t.taxas)+'.</p>'
+ return '<section class=primary>'+[3,2,0,1].map(card).join('')+'</section>'+graph()+'<section class=auxiliary>'+ring+[7,8,11,10,9].map(card).join('')+'</section>'+bars()+compare+funnel()+matrix()+rankings()+breakdown()+timezoneDetails()+'<p>ROI = faturamento líquido ÷ gasto com anúncios. O ROAS líquido da Meta usa a mesma fórmula. Impostos '+cash(t.imposto)+' · Taxas '+cash(t.taxas)+'.</p>'
 }
 let groups=[]
 function backLevel(){
