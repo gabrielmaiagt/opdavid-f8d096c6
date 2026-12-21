@@ -134,11 +134,11 @@ function bars(){
  }
  const columns=values.map((v,h)=>{
   const pos=v<0?base+100*v/range:base
-  return `<button data-hour="${h}" aria-pressed="${h===last}" tabindex="${h===last?0:-1}" aria-label="${describe(v,h)}" ${v==null?"disabled":""} onpointerenter="readBar(this)" onclick="readBar(this)" onfocus="readBar(this)" onkeydown="barKey(event)"><span style="background:${v<0?"#df898d":palette[j]};height:${Math.abs(v)*100/range}%;bottom:${pos}%"></span></button>`
+  return `<button data-hour="${h}" aria-pressed="${h===last}" tabindex="${h===last?0:-1}" aria-label="${describe(v,h)}" ${v==null?"disabled":""} onpointerenter="if(event.pointerType==='mouse')readBar(this)" onclick="readBar(this)" onfocus="readBar(this)" onkeydown="barKey(event)"><span style="background:${v<0?"#df898d":palette[j]};height:${Math.abs(v)*100/range}%;bottom:${pos}%"></span></button>`
  }).join("")
  const labels=[0,4,8,12,16,20,23].map(h=>`<span data-tick="${h}" style="left:${(h+.5)*100/24}%">${h}h</span>`).join("")
  const scale=j?"Máximo "+high+(high===1?" venda":" vendas"):cash(low)+" a "+cash(high)
- return `<article class="byHour"><h3>${j?"Vendas":"Lucro"} por hora</h3><div class="hourScale"><small class="limits">${scale}</small><small class="clockNow"></small></div><div class="bars"><div class="timeMark" aria-hidden="true" hidden></div><div class="baseline"  style="bottom:${base}%"></div>${columns}</div><div class="hourLabels">${labels}</div><small class="futureKey" hidden></small><div class="hourRead"><output>${describe(values[last],last)}</output><button onclick="moveBar(this,-1)" aria-label="Hora anterior">‹</button><button onclick="moveBar(this,1)" aria-label="Próxima hora">›</button></div></article>`
+ return `<article class="byHour"><h3>${j?"Vendas":"Lucro"} por hora</h3><div class="hourScale"><small class="limits">${scale}</small><small class="clockNow"></small></div><div class="bars"><div class="timeMark" aria-hidden="true" hidden></div><div class="baseline"  style="bottom:${base}%"></div>${columns}</div><div class="hourLabels">${labels}</div><small class="futureKey" hidden></small><div class="hourRead"><output>${describe(values[last],last)}</output><button onclick="moveBar(this,-1)" aria-label="Hora anterior">${glyph("left")}</button><button onclick="moveBar(this,1)" aria-label="Próxima hora">${glyph("left")}</button></div></article>`
  }).join("")+"</div>"
 }
 function readBar(el){

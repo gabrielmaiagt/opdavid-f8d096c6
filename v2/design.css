@@ -346,3 +346,11 @@ svg.icon{display:inline-block}
 #pushPrefs{padding:6px;color:var(--muted)}
 @media(min-width:951px){#pushPrefs{position:absolute;top:24px;right:12px}}
 @media(max-width:950px){aside{position:relative}#pushPrefs{position:absolute;top:10px;right:48%}}
+
+.hourRead button:last-child .icon{transform:rotate(180deg)}
+@media(max-width:950px){
+ .hourRead{gap:10px;justify-content:space-between}
+ .hourRead button{display:grid;place-items:center;min-width:46px;height:46px;touch-action:manipulation;background:var(--surface-raised)}
+ .hourRead button:first-of-type{order:-1}
+ .hourRead output{margin:0;text-align:center;line-height:1.35}
+}
