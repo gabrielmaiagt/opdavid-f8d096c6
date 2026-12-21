@@ -1,16 +1,16 @@
 {
   "resumo": {
-    "gasto": 476.92,
-    "vendas": 10,
+    "gasto": 498.65,
+    "vendas": 11,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 3,
-    "fat": 697.42,
-    "lucro": 220.5,
-    "roi": 1.4623416925270485,
+    "fat": 929.03,
+    "lucro": 430.38,
+    "roi": 1.8630903439286073,
     "upsell": {
-      "vendas": 7,
-      "fat": 408.62
+      "vendas": 10,
+      "fat": 606.28
     }
   },
   "contas": [
@@ -36,16 +36,16 @@
       "status": "Conta do David",
       "status_utmify": null,
       "gasto": 161.58,
-      "vendas": 7,
+      "vendas": 8,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
-      "fat": 629.39,
-      "lucro": 467.81,
-      "roi": 3.89522218096299,
+      "fat": 861,
+      "lucro": 699.42,
+      "roi": 5.328629780913479,
       "upsell": {
-        "vendas": 7,
-        "fat": 408.62
+        "vendas": 10,
+        "fat": 606.28
       }
     },
     {
@@ -135,16 +135,16 @@
       "resultado": null,
       "quantidade": 1,
       "gasto": 114.03,
-      "vendas": 5,
+      "vendas": 6,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
-      "fat": 472.92,
-      "lucro": 358.89,
-      "roi": 4.1473296500920815,
+      "fat": 704.53,
+      "lucro": 590.5,
+      "roi": 6.1784618082960625,
       "upsell": {
-        "vendas": 5,
-        "fat": 303.14
+        "vendas": 8,
+        "fat": 500.8
       }
     },
     {
@@ -212,42 +212,6 @@
       "pendentes": 1,
       "fat": 0,
       "lucro": -14.8,
-      "roi": 0
-    },
-    {
-      "tipo": "Venda",
-      "objetivo": null,
-      "conta": "Sem conta",
-      "leva": "LEVA 10",
-      "estrutura": "CBO",
-      "campanha": "David - Teste 01 - 1 - LEVA 10 - CBO Worldwide - 17/12/2026",
-      "campanha_id": "120273124796020362",
-      "quantidade": 1,
-      "gasto": 10.64,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": -10.64,
-      "roi": 0
-    },
-    {
-      "tipo": "Venda",
-      "objetivo": null,
-      "conta": "Sem conta",
-      "leva": "LEVA 12",
-      "estrutura": "CBO",
-      "campanha": "David - Teste 01 - 1 - LEVA 12 - CBO Worldwide - 17/12/2026",
-      "campanha_id": "120273124824280362",
-      "quantidade": 1,
-      "gasto": 17.44,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": -17.44,
       "roi": 0
     },
     {
@@ -410,6 +374,42 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": -16.15,
+      "roi": 0
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "Sem conta",
+      "leva": "LEVA 10",
+      "estrutura": "CBO",
+      "campanha": "David - Teste 01 - 1 - LEVA 10 - CBO Worldwide - 17/12/2026",
+      "campanha_id": "120273124796020362",
+      "quantidade": 1,
+      "gasto": 10.64,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -10.64,
+      "roi": 0
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "Sem conta",
+      "leva": "LEVA 12",
+      "estrutura": "CBO",
+      "campanha": "David - Teste 01 - 1 - LEVA 12 - CBO Worldwide - 17/12/2026",
+      "campanha_id": "120273124824280362",
+      "quantidade": 1,
+      "gasto": 17.44,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -17.44,
       "roi": 0
     },
     {
@@ -622,16 +622,16 @@
       "id": "David - CA3 - LEVA 12 - CBO EUA - 16/12/2026|CTV10 - 16/12/2026",
       "status": null,
       "gasto": 0,
-      "vendas": 4,
+      "vendas": 5,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
-      "fat": 386.23,
-      "lucro": 250.4,
+      "fat": 617.84,
+      "lucro": 448.06,
       "roi": null,
       "upsell": {
-        "vendas": 4,
-        "fat": 250.4
+        "vendas": 7,
+        "fat": 448.06
       }
     },
     {
@@ -684,11 +684,11 @@
   "nota": "David · US$ · só vendas pela UTM (utmCampaign com \"david\"), gasto Meta da dash David",
   "paises": {
     "US": {
-      "f": 11,
-      "u": 7,
-      "a": 6,
-      "b": 1,
-      "cents": 73138
+      "f": 12,
+      "u": 10,
+      "a": 8,
+      "b": 2,
+      "cents": 96298
     }
   },
   "upsell_pendente": {
@@ -697,18 +697,18 @@
   },
   "upsell_horas": {
     "01": {
-      "vendas": 1,
-      "fat": 52.74
+      "vendas": 4,
+      "fat": 250.4
     },
     "00": {
       "vendas": 6,
       "fat": 355.88
     }
   },
-  "atualizado_em": "2026-12-21T04:58:52.029Z",
+  "atualizado_em": "2026-12-21T05:01:35.159Z",
   "fontes": {
-    "conta": "2026-12-21T04:58:52.029Z",
-    "campanha": "2026-12-21T04:58:52.029Z",
-    "anuncio": "2026-12-21T04:58:52.029Z"
+    "conta": "2026-12-21T05:01:35.159Z",
+    "campanha": "2026-12-21T05:01:35.159Z",
+    "anuncio": "2026-12-21T05:01:35.159Z"
   }
 }
