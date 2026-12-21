@@ -6,6 +6,7 @@ const paths=[
 'M12 4H4v16h16v-8 M9 15l1-4 9-9 3 3-9 9z']
 function icon(i){return strokeIcon(paths[i])}
 const glyphs={
+ bell:'M5 10a7 7 0 0 1 14 0v4l2 3H3l2-3z M10 20q2 3 4 0',
  refresh:'M20 10a8 8 0 1 0 0 5 M20 4v6h-6',
  clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M12 7v5l3 2',
  external:'M6 18 18 6M7 6h11v11',

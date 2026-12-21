@@ -135,7 +135,7 @@ function dashboard(t){
  sync.title="Variação em relação a "+comparison.toLowerCase()
  sync.textContent=sync.textContent.replace("Dados até ","Até ")+" · vs. "+comparison.toLowerCase()
  }else $("#sync").removeAttribute("title")
- return '<section class=primary>'+[3,2,0,1].map(card).join('')+'</section>'+graph()+'<section class=auxiliary>'+ring+[7,8,11,10,9].map(card).join('')+'</section>'+bars()+compare+funnel()+matrix()+rankings()+breakdown()+timezoneDetails()+'<p>ROI = faturamento líquido ÷ gasto com anúncios. O ROAS líquido da Meta usa a mesma fórmula. Impostos '+cash(t.imposto)+' · Taxas '+cash(t.taxas)+'.</p>'
+ return '<section class=primary>'+[3,2,0,1].map(card).join('')+'</section>'+graph()+'<section class=auxiliary>'+ring+[7,8,11,10,9].map(card).join('')+'</section>'+bars()+compare+funnel()+matrix()+rankings()+breakdown()+timezoneDetails()+extraReports()+'<p>ROI = faturamento líquido ÷ gasto com anúncios. O ROAS líquido da Meta usa a mesma fórmula. Impostos '+cash(t.imposto)+' · Taxas '+cash(t.taxas)+'.</p>'
 }
 let groups=[]
 function backLevel(){selectedSet=null;
