@@ -15,9 +15,10 @@ function journal(){
  }).join('')+(entries.length?'':'<p>Nenhuma anotação neste dia.</p>')+'</article>'
  }).join('')
 }
+let showSpent=false
 function findRows(v){
  const q=v.trim().toLowerCase(),status=$('#statusFilter')?.value||''
- document.querySelectorAll('#view tbody tr:has(td),.entry').forEach(row=>row.hidden=!row.textContent.toLowerCase().includes(q)||(status&&row.querySelector('.badge')?.textContent!==status))
+ document.querySelectorAll('#view tbody tr:has(td),.entry').forEach(row=>row.hidden=!row.textContent.toLowerCase().includes(q)||(status&&row.querySelector('.badge')?.textContent!==status)||(page===1&&showSpent&&!(groups[+row.dataset.index]?.gasto>0)))
  const t=$('#view table');if(t){const count=t.querySelectorAll('tbody tr:not([hidden]):has(td)').length;$('.tools small').textContent=count+' registros';$('.emptySearch').hidden=!!count;if(page===1)sumVisible(t)}
 }
 function orderBy(el){
@@ -66,8 +67,13 @@ function decorate(){
  btn.textContent='Colunas'
  btn.onclick=()=>chooseColumns(t)
  $('.tools').append(btn)
+ const cost=document.createElement('label')
+ cost.className='spent'
+ cost.innerHTML='<input id=spent type=checkbox '+(showSpent?'checked':'')+'>Com gasto'
+ $('.tools small').before(cost)
+ $('#spent').onchange=()=>{showSpent=$('#spent').checked;findRows($('.tools input').value)}
  rows.forEach((row,i)=>row.dataset.index=i)
- sumVisible(t)
+ if(showSpent)findRows('');else sumVisible(t)
  }
 }
 function breakdown(){
@@ -166,7 +172,7 @@ function comparePage(){
 function sumVisible(t){
  const list=[...t.tBodies[0].rows].slice(1).filter(el=>!el.hidden).map(el=>groups[+el.dataset.index])
  const rows=totals(list)
- const noFilter=!account&&!campaign&&!kind&&!filterAccount&&!$('.tools input').value&&!$('#statusFilter')?.value
+ const noFilter=!showSpent&&!account&&!campaign&&!kind&&!filterAccount&&!$('.tools input').value&&!$('#statusFilter')?.value
  const official=totals(source.map(x=>x.resumo))
  const v=noFilter?official:rows
  const full=noFilter||!list.some(x=>x.partial)

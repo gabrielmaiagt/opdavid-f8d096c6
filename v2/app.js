@@ -134,10 +134,13 @@ function filterControls(){
 }
 function render(){
  filterControls()
+ document.body.dataset.page=page
+ $('#mediaTabs').replaceChildren()
  $('nav').innerHTML=pages.map((k,i)=>'<button onclick="go('+i+')" class="'+(page===i?'on':'')+'">'+icon(i)+'<span>'+k+'</span>'+'</button>').join('')
  $('h1').textContent=pages[page]
  let t=totals(days.map(d=>d.resumo))
  $('#view').dataset.page=page;$('#view').innerHTML=!days.length?'Escolha outro período.':[()=>dashboard(t),()=>meta(false),()=>sales(),()=>meta(true),journal][page]()
+ if(page===1&&$('#view .tabs'))$('#mediaTabs').append($('#view .tabs'))
  if(page!==0)decorate()
  if($('#reading'))focusPoint(series.length-1)
 }
