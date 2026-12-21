@@ -4,7 +4,7 @@
     "vendas": 31,
     "imposto": 0,
     "taxas": 0,
-    "pendentes": 36,
+    "pendentes": 38,
     "fat": 2644.01,
     "lucro": 1215.32,
     "roi": 1.8506533957681512,
@@ -43,7 +43,7 @@
       "vendas": 3,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 0,
+      "pendentes": 2,
       "fat": 327.6,
       "lucro": 91.06,
       "roi": 1.3849666018432403,
@@ -233,6 +233,27 @@
       "fat": 17.04,
       "lucro": -33.63,
       "roi": 0.3362936648904677
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "CA2",
+      "leva": "LEVA 10",
+      "estrutura": "CBO",
+      "campanha": "David - CA2 - LEVA 10 - CBO Worldwide - 21/12/2026",
+      "campanha_id": "120250640944730641",
+      "status": "Com pedido",
+      "status_utmify": null,
+      "resultado": null,
+      "quantidade": 1,
+      "gasto": 11.83,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 2,
+      "fat": 0,
+      "lucro": -11.83,
+      "roi": 0
     },
     {
       "tipo": "Venda",
@@ -636,24 +657,6 @@
       "fat": 0,
       "lucro": 0,
       "roi": null
-    },
-    {
-      "tipo": "Venda",
-      "objetivo": null,
-      "conta": "CA2",
-      "leva": "LEVA 10",
-      "estrutura": "CBO",
-      "campanha": "David - CA2 - LEVA 10 - CBO Worldwide - 21/12/2026",
-      "campanha_id": "120250640944730641",
-      "quantidade": 1,
-      "gasto": 11.83,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": -11.83,
-      "roi": 0
     },
     {
       "tipo": "Venda",
@@ -1620,10 +1623,10 @@
       "fat": 355.88
     }
   },
-  "atualizado_em": "2026-12-21T10:31:02.910Z",
+  "atualizado_em": "2026-12-21T10:40:58.131Z",
   "fontes": {
-    "conta": "2026-12-21T10:31:02.910Z",
-    "campanha": "2026-12-21T10:31:02.910Z",
-    "anuncio": "2026-12-21T10:31:02.910Z"
+    "conta": "2026-12-21T10:40:58.131Z",
+    "campanha": "2026-12-21T10:40:58.131Z",
+    "anuncio": "2026-12-21T10:40:58.131Z"
   }
 }
