@@ -250,3 +250,7 @@ body[data-page="1"] #openFilters{border-radius:0 0 5px 5px;margin:0}
 .top .sync{color:#d3dee9}.objects tbody:after{content:"";display:table-row;height:8px}
 @media(max-width:600px){.tools #journalType{width:125px}}.journal[hidden]{display:none}.entry[data-type=lesson] small{color:#c4b8eb}
 .conversion{height:clamp(84px,12vw,170px);margin:8px 0 14px}.conversion+small{display:block;line-height:1.55}
+@media(min-width:951px){aside{overflow-y:auto;display:flex;flex-direction:column}aside>*{flex:none}footer{position:static;margin-top:auto;padding-top:20px}}
+@media(min-width:951px) and (max-height:500px){aside{padding-block:12px}aside strong{margin-bottom:8px}aside select{margin-bottom:8px}nav button{padding-block:7px}}
+@media(max-width:950px){aside{padding:8px 12px 4px}nav{margin-top:6px}nav button{padding:5px 1px;gap:3px;min-height:44px}nav .on{border-radius:5px}.top{height:40px}#view[data-page="1"] .scroll{max-height:clamp(285px,calc(100dvh - 405px),68dvh)}}
+@media(min-width:601px) and (max-width:950px){nav button{flex-direction:row;gap:6px;font-size:13px}}

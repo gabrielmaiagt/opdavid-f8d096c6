@@ -115,7 +115,7 @@ function funnel(){
   for(let i=1;i<ys.length;i++)path+=` C${100*i} ${ys[i-1]} ${100*i} ${ys[i]} ${100*i+50} ${ys[i]}`
   return path+` H${width} V50 H0 Z`
  }
- const graphic=`<svg class="conversion" viewBox="0 0 ${width} 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="stages"><stop stop-color="#55bfa8"/><stop offset="0.52" stop-color="#779dc7"/><stop offset="1" stop-color="#b1a0da"/></linearGradient></defs><path stroke="url(#stages)" stroke-width="0.55" fill="url(#stages)" d="${edge(-1)} ${edge(1)}"/></svg>`
+ const graphic=`<svg class="conversion" viewBox="0 0 ${width} 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="stages"><stop stop-color="#62b09e"/><stop offset="0.52" stop-color="#659c9c"/><stop offset="1" stop-color="#83a0b8"/></linearGradient></defs><path stroke="url(#stages)" stroke-width="0.55" fill="url(#stages)" d="${edge(-1)} ${edge(1)}"/></svg>`
  const labels=stages.map(([k,v])=>`<div><small>${k}</small><b>${v.toLocaleString("pt-BR")}</b><small>${num(100*v/sums.click)}%</small></div>`).join("")
  const note=fronts>sums.ic?" A Meta registrou menos inícios de checkout do que fronts aprovados.":""
  return `<article><h3>Funil de conversão da Meta</h3><div class="funnel" style="grid-template-columns:repeat(${stages.length},1fr)">${labels}</div>${graphic}<small>Percentuais sobre cliques. Altura em escala de raiz quadrada para mostrar volumes pequenos. Cliques e inícios de checkout (ICs) vêm da Meta. Vendas vêm da UTMify.${note}</small></article>`
