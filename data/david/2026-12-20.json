@@ -1,16 +1,16 @@
 {
   "resumo": {
     "gasto": 0,
-    "vendas": 74,
+    "vendas": 75,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 82,
-    "fat": 6313.47,
-    "lucro": 3905.45,
+    "fat": 6400.24,
+    "lucro": 3958.24,
     "roi": null,
     "upsell": {
-      "vendas": 66,
-      "fat": 3905.45
+      "vendas": 67,
+      "fat": 3958.24
     }
   },
   "contas": [
@@ -21,16 +21,16 @@
       "status": "Conta do David",
       "status_utmify": null,
       "gasto": 0,
-      "vendas": 13,
+      "vendas": 14,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 14,
-      "fat": 1212.12,
-      "lucro": 775.05,
+      "fat": 1298.89,
+      "lucro": 827.84,
       "roi": null,
       "upsell": {
-        "vendas": 13,
-        "fat": 775.05
+        "vendas": 14,
+        "fat": 827.84
       }
     },
     {
@@ -176,16 +176,16 @@
       "resultado": null,
       "quantidade": 1,
       "gasto": 0,
-      "vendas": 3,
+      "vendas": 4,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 12,
-      "fat": 150.43,
-      "lucro": 50.98,
+      "fat": 237.2,
+      "lucro": 103.77,
       "roi": null,
       "upsell": {
-        "vendas": 1,
-        "fat": 50.98
+        "vendas": 2,
+        "fat": 103.77
       }
     },
     {
@@ -1244,16 +1244,16 @@
       "id": "David - CA1 - LEVA 12 - CBO Worldwide - 17/12/2026|CTV10 - 17/12/2026",
       "status": null,
       "gasto": 0,
-      "vendas": 3,
+      "vendas": 4,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 12,
-      "fat": 150.43,
-      "lucro": 50.98,
+      "fat": 237.2,
+      "lucro": 103.77,
       "roi": null,
       "upsell": {
-        "vendas": 1,
-        "fat": 50.98
+        "vendas": 2,
+        "fat": 103.77
       }
     },
     {
@@ -1469,19 +1469,19 @@
   "reprovados_utmify": [],
   "nota": "David · US$ · só vendas pela UTM (utmCampaign com \"david\"), sem gasto",
   "paises": {
+    "AU": {
+      "f": 4,
+      "u": 2,
+      "a": 2,
+      "b": 0,
+      "cents": 24148
+    },
     "US": {
       "f": 65,
       "u": 55,
       "a": 47,
       "b": 8,
       "cents": 535796
-    },
-    "AU": {
-      "f": 3,
-      "u": 1,
-      "a": 1,
-      "b": 0,
-      "cents": 15471
     },
     "SI": {
       "f": 1,
@@ -1615,8 +1615,8 @@
       "fat": 250.64
     },
     "23": {
-      "vendas": 1,
-      "fat": 52.79
+      "vendas": 2,
+      "fat": 105.58
     },
     "09": {
       "vendas": 1,
@@ -1655,10 +1655,10 @@
       "fat": 167.74
     }
   },
-  "atualizado_em": "2026-12-21T02:30:25.548Z",
+  "atualizado_em": "2026-12-21T02:40:35.016Z",
   "fontes": {
-    "conta": "2026-12-21T02:30:25.548Z",
-    "campanha": "2026-12-21T02:30:25.548Z",
-    "anuncio": "2026-12-21T02:30:25.548Z"
+    "conta": "2026-12-21T02:40:35.016Z",
+    "campanha": "2026-12-21T02:40:35.016Z",
+    "anuncio": "2026-12-21T02:40:35.016Z"
   }
 }
