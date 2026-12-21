@@ -60,7 +60,7 @@ function decorate(){
  const t=$('#view table')
  if(!t)return
  t.closest('.scroll').insertAdjacentHTML('afterend','<p class=emptySearch hidden>Nenhum resultado. Altere a busca ou os filtros.</p>')
- t.closest('.scroll').before(Object.assign(document.createElement('div'),{className:'tools',innerHTML:'<input type=search placeholder="Pesquisar na tabela" oninput="findRows(this.value)"><small>'+ (t.rows.length-1)+' registros</small>'}))
+ t.closest('.scroll').before(Object.assign(document.createElement('div'),{className:'tools',innerHTML:'<input type=search aria-label="Pesquisar na tabela" placeholder="Pesquisar na tabela" oninput="findRows(this.value)"><small>'+ (t.rows.length-1)+' registros</small>'}))
  if(page===1){
  const states=[...new Set([...t.querySelectorAll('.badge')].map(x=>x.textContent))]
  $('.tools input').insertAdjacentHTML('afterend','<select id=statusFilter aria-label="Status" onchange="findRows(document.querySelector(\'.tools input\').value)"><option value="">Status</option>'+states.map(s=>'<option>'+esc(s)+'</option>').join('')+'</select>')
@@ -69,7 +69,7 @@ function decorate(){
  const rows=[...t.tBodies[0].rows].slice(1)
  cols.forEach((c,i)=>{
  if(page!==2){
- c.tabIndex=0;c.onclick=e=>{if(e.target===c)orderBy(c)};c.onkeydown=e=>{if(e.key==='Enter'&&e.target===c)orderBy(c)}
+ c.tabIndex=0;c.onclick=e=>{if(e.target===c)orderBy(c)};c.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target===c){e.preventDefault();orderBy(c)}}
  if(page===1)resizeColumn(c)
  }
  if(c.textContent==='Lucro')rows.forEach((row,j)=>{
@@ -175,7 +175,7 @@ function applyColumns(t){
 function chooseColumns(t){
  const drawer=$('#drawer')
  const cols=[...t.rows[0].cells].slice(1)
- drawer.innerHTML='<form method=dialog><button>Fechar ×</button></form><h2>Colunas da Meta</h2><div class=presets><button data-set=profit>Lucro</button><button data-set=traffic>Tráfego</button><button data-set=up>Upsell</button></div><input id=columnSearch type=search placeholder="Buscar métrica" aria-label="Buscar métrica"><div class=preferences>'+cols.map((c,i)=>'<label><input type=checkbox data-col="'+i+'" '+(c.hidden?'':'checked')+'>'+esc(c.textContent)+'</label>').join('')+'</div><div class=columnActions><button id=restore>Mostrar todas</button><button id=apply>Aplicar</button></div>'
+ drawer.innerHTML='<form method=dialog><button>Fechar ×</button></form><h2 id=drawerTitle>Colunas da Meta</h2><div class=presets><button data-set=profit>Lucro</button><button data-set=traffic>Tráfego</button><button data-set=up>Upsell</button></div><input id=columnSearch type=search placeholder="Buscar métrica" aria-label="Buscar métrica"><div class=preferences>'+cols.map((c,i)=>'<label><input type=checkbox data-col="'+i+'" '+(c.hidden?'':'checked')+'>'+esc(c.textContent)+'</label>').join('')+'</div><div class=columnActions><button id=restore>Mostrar todas</button><button id=apply>Aplicar</button></div>'
 
  const boxes=[...drawer.querySelectorAll(".preferences input")]
  const presets={profit:[0,1,2,3,4,6,19],traffic:[0,1,2,5,12,13,14,15,16,17,18],up:[0,1,3,4,7,8,9]}

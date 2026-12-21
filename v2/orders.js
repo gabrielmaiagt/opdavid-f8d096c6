@@ -8,7 +8,7 @@ function linkedOrders(id){return allOrders.filter(x=>x.group===id).sort((a,b)=>(
 function showOrder(id){
  const list=linkedOrders(id),front=list.find(x=>!x.up),total=list.filter(x=>x.paid).reduce((a,x)=>a+x.value,0)
  const drawer=$('#drawer')
- drawer.innerHTML='<form method=dialog><button aria-label="Fechar">Fechar ×</button></form><h2>Pedido '+esc(id)+'</h2><small>Valor aprovado do grupo</small><b>'+cash(total)+'</b>'+(list.some(x=>!orders.includes(x))?'<p>Inclui pedidos vinculados fora do período selecionado.</p>':'')+list.map(r=>'<article><small>'+datesBR(r.day)+' às '+r.time+' BRT</small><h3>'+esc(r.product)+'</h3>'+badge(r.paid?'Aprovado':'Pendente')+'　'+cash(r.value)+'<p>'+(r.up?'Upsell recuperado':'Front')+' / '+esc(r.country)+'</p></article>').join('')+'<h3>Campanha de origem</h3><p>'+esc(front?.campaign||list[0].campaign)+'</p>'+(list.some(x=>x.up)?'<p>O upsell sem UTM foi vinculado ao último front aprovado do mesmo comprador nas 48 horas anteriores.</p>':'')
+ drawer.innerHTML='<form method=dialog><button aria-label="Fechar">Fechar ×</button></form><h2 id=drawerTitle>Pedido '+esc(id)+'</h2><small>Valor aprovado do grupo</small><b>'+cash(total)+'</b>'+(list.some(x=>!orders.includes(x))?'<p>Inclui pedidos vinculados fora do período selecionado.</p>':'')+list.map(r=>'<article><small>'+datesBR(r.day)+' às '+r.time+' BRT</small><h3>'+esc(r.product)+'</h3>'+badge(r.paid?'Aprovado':'Pendente')+'　'+cash(r.value)+'<p>'+(r.up?'Upsell recuperado':'Front')+' / '+esc(r.country)+'</p></article>').join('')+'<h3>Campanha de origem</h3><p>'+esc(front?.campaign||list[0].campaign)+'</p>'+(list.some(x=>x.up)?'<p>O upsell sem UTM foi vinculado ao último front aprovado do mesmo comprador nas 48 horas anteriores.</p>':'')
  drawer.showModal()
 }
 let orderSort=0

@@ -183,6 +183,8 @@ function filterControls(){
 }
 function render(){
  if(loadState!=='ready')return
+ const current=document.activeElement
+ const refocus=current.closest("nav")?"nav .on":current.closest(".tabs")?".tabs .on":null
  filterControls()
  document.body.dataset.page=page
  $('#mediaTabs').replaceChildren()
@@ -196,6 +198,10 @@ function render(){
  $('#view').insertAdjacentHTML('afterbegin',warning)
  }
  if(page===1&&$('#view .tabs'))$('#mediaTabs').append($('#view .tabs'))
+ $("nav .on")?.setAttribute("aria-current","page")
+ $("#openFilters").setAttribute("aria-expanded",$("#filters").classList.contains("expanded"))
+ for(const tab of document.querySelectorAll(".tabs button"))tab.setAttribute("aria-pressed",tab.classList.contains("on"))
+ if(refocus)$(refocus)?.focus({preventScroll:true})
  if(page!==0)decorate()
  if($('#reading'))focusPoint(series.length-1)
  replaceRoute()
