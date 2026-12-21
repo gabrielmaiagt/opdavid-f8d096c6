@@ -1,5 +1,42 @@
 {
-  "subidas": [],
+  "subidas": [
+    {
+      "detalhe": "Maia - CA1-2 - LEVA 22 - CBO 1-1-X - EUA-AU - 21/12 · PAUSED · recusados 1/15"
+    },
+    {
+      "detalhe": "Maia - CA1-3 - LEVA 10 - CBO 1-1-X - WW - 21/12 · PAUSED · recusados 1/8"
+    },
+    {
+      "detalhe": "Maia - CA2 - LEVA 24 - CBO 1-1-X - WW - 21/12 · ACTIVE · recusados 12/12"
+    },
+    {
+      "detalhe": "Maia - CA2-2 - LEVA 22 - CBO 1-1-X - WW - 21/12 · ACTIVE · recusados 0/15"
+    },
+    {
+      "detalhe": "Maia - CA2-3 - LEVA 14 - CBO 1-1-X - WW - 21/12 · PAUSED · recusados 3/12"
+    },
+    {
+      "detalhe": "Maia - CA3-3 - LEVA 23 - CBO 1-1-X - EUA-AU - 21/12 · PAUSED · recusados 0/15"
+    },
+    {
+      "detalhe": "Maia - CA4-2 - LEVA 23 - CBO 1-1-X - WW - 21/12 · PAUSED · recusados 0/15"
+    },
+    {
+      "detalhe": "Maia - CA4-3 - LEVA 24 - CBO 1-1-X - EUA-AU - 21/12 · ACTIVE · recusados 12/12"
+    },
+    {
+      "detalhe": "Maia - CA6-3 - LEVA 16 - CBO 1-1-X - WW - 21/12 · PAUSED · recusados 0/13"
+    },
+    {
+      "detalhe": "Maia - CA7-2 - LEVA 14 - CBO 1-1-X - WW - 21/12 · PAUSED · recusados 0/12"
+    },
+    {
+      "detalhe": "Pausas no diário · 02:17 CA5-2 VENCEDORES, 02:17 CA3-2 LEVA 11, 02:26 CA1 VENCEDORES, 02:59 CA1 LEVA 11, 03:35 CA7-2 LEVA 14, 03:50 CA6-3 LEVA 16, 04:25 CA4-2 LEVA 23, 05:30 CA1 LEVA 14, 07:42 CA2-3 LEVA 14, 08:09 CA7 LEVA 17, 08:09 CA7 LEVA 16, 08:39 CA1-2 LEVA 22, 08:39 CA5-3 LEVA 15, 09:10 CA7-3 LEVA 12, 10:08 CA5-2 LEVA 10, 10:08 CA3-3 LEVA 23, 10:37 CA1-3 LEVA 10"
+    },
+    {
+      "detalhe": "11h11 · CA2-2 L22 reduzida a US$ 56 e CA7 L11 a R$ 246,40."
+    }
+  ],
   "resumo": {
     "gasto": 1016.59,
     "vendas": 15,
@@ -3385,7 +3422,7 @@
     {
       "fonte": "meta",
       "tipo": "Venda",
-      "detalhe": "LEVA 10 · CBO 1-1-X",
+      "detalhe": "LEVA 10 · CBO 1-1-X · motivo não informado nas recusas das campanhas de 21/12",
       "leva": "LEVA 10",
       "quantidade": 1,
       "total": 80
@@ -3425,7 +3462,7 @@
     {
       "fonte": "meta",
       "tipo": "Venda",
-      "detalhe": "LEVA 14 · BIDCAP 1-1-X",
+      "detalhe": "LEVA 14 · BIDCAP 1-1-X · CA2-3 em 21/12 teve 2 por Spam e 1 sem motivo informado",
       "leva": "LEVA 14",
       "quantidade": 5,
       "total": 45
@@ -3433,7 +3470,7 @@
     {
       "fonte": "meta",
       "tipo": "Venda",
-      "detalhe": "LEVA 14 · CBO 1-1-X",
+      "detalhe": "LEVA 14 · CBO 1-1-X · CA2-3 em 21/12 teve 2 por Spam e 1 sem motivo informado",
       "leva": "LEVA 14",
       "quantidade": 3,
       "total": 64
@@ -3489,7 +3526,7 @@
     {
       "fonte": "meta",
       "tipo": "Venda",
-      "detalhe": "LEVA 22 · CBO 1-1-X",
+      "detalhe": "LEVA 22 · CBO 1-1-X · motivo não informado nas recusas das campanhas de 21/12",
       "leva": "LEVA 22",
       "quantidade": 1,
       "total": 30
@@ -3497,7 +3534,7 @@
     {
       "fonte": "meta",
       "tipo": "Venda",
-      "detalhe": "LEVA 24 · CBO 1-1-X",
+      "detalhe": "LEVA 24 · CBO 1-1-X · motivo não informado nas recusas das campanhas de 21/12",
       "leva": "LEVA 24",
       "quantidade": 24,
       "total": 24
@@ -3577,5 +3614,10 @@
       "vendas": 3,
       "fat": 158.27
     }
-  }
+  },
+  "nota": "Parcial de 21/12 às 11h41 Brasília. UTMify MCP, somente Meta rastreada. Faturamento e ROI já incluem upsells vinculados.",
+  "notas": [
+    "Parcial de 21/12 às 11h41 Brasília. UTMify MCP, somente Meta rastreada. Faturamento e ROI já incluem upsells vinculados.",
+    "29 de 129 anúncios recusados nas campanhas de 21/12. CA2-3 L14 teve 2 por Spam e 1 sem motivo informado. Também sem motivo informado ficaram CA1-2 L22 e CA1-3 L10 com 1 cada e L24 com 12/12 em CA2 e 12/12 em CA4-3. Não repetir L24."
+  ]
 }
