@@ -1,0 +1,71 @@
+/* Escala visual compartilhada pela Dash V2 */
+:root{
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:20px; --space-6:24px;
+  --font-ui:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  --surface-raised:#202934; --surface-inset:#131a22; --rule:#303b48;
+  --text-subtle:#a5b4c5; --accent-soft:#1c3534;
+  --radius-control:6px; --radius-panel:10px;
+}
+
+body{font-family:var(--font-ui);--digits:ui-monospace,"SF Mono",Menlo,monospace}
+body[data-page="1"] :is(.top,#openFilters,#filters:empty),.preferences label:has([data-col="5"]){display:none!important}
+body[data-page="1"] header{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+body[data-page="1"] header h1{margin:0 auto 0 0}
+body[data-page="1"] header a{order:5}
+body #view[data-page="1"] .tabs{display:flex;gap:16px;margin:0 0 12px;border-bottom:1px solid var(--line)}
+body #view[data-page="1"] .tabs button{display:flex;align-items:center;gap:7px;padding:10px 5px;border:0;border-radius:0;background:transparent;box-shadow:none;color:var(--muted)}
+body #view[data-page="1"] .tabs button.on{box-shadow:inset 0 -2px var(--mint);color:var(--mint)}
+body #view[data-page="1"] .tabs svg,.moreFilters svg{width:16px;height:16px;margin:0}
+.campaignBar,.gridExtra,.gridContext,.moreFilters,.gridOptions label,.trail{display:flex;gap:8px;align-items:center}
+.campaignBar{flex-wrap:wrap}
+#view .campaignBar :is(.tools,.gridOptions){display:contents}
+#view .campaignBar input[type=search]{flex:1;min-width:150px;width:auto}
+.gridOptions>label{font-size:0;gap:0}
+.gridOptions select{max-width:154px}
+#view .campaignBar .quickFilters{width:auto;margin:0;gap:12px}
+.campaignBar .moreFilters{order:3}
+.campaignBar .config{order:4}
+.gridExtra{order:5;width:100%;flex-wrap:wrap}
+.gridOptions:not(.expanded) .gridExtra{display:none}
+.gridContext{justify-content:space-between;margin:9px 0;color:var(--muted);font-size:12px}
+.gridContext small{font-size:inherit;flex-shrink:0}
+#view table.objects :is(th,td){border:0;border-bottom:1px solid var(--line);padding:8px 14px;font:500 14px/20px var(--digits);width:auto;min-width:0;max-width:none;letter-spacing:-.3px}
+#view table.objects th{font:550 13px/20px var(--font-ui);letter-spacing:0}
+#view table.objects tr>:first-child{width:36%;min-width:300px;max-width:420px;font-family:var(--font-ui)}
+#view .objects tbody td:first-child{padding-block:0}
+#view .objects th span,.state{display:inline-block;width:76px;font:450 12px/16px var(--font-ui);color:var(--muted);vertical-align:middle}
+.state:before{content:"";display:block;width:24px;height:14px;border-radius:10px;background:#afbccb;box-shadow:inset -11px 0 #475565;border:3px solid #475565;margin-bottom:1px;box-sizing:border-box}
+.state.active{color:var(--mint)}
+.state.active:before{background:var(--mint);border-color:#27534e;box-shadow:inset 11px 0 #27534e}
+.state.unknown:before{display:none}
+#view .objects .objectLink,#view .objects .inspect{display:inline-block;vertical-align:middle;width:calc(100% - 110px);margin:0;padding:0;height:54px;text-align:left;border:0;background:none}
+#view .objects .inspect{width:30px;text-align:center;color:var(--muted)}
+#view .objects .objectTitle :is(strong,small){display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 14px/20px var(--font-ui);margin:0;letter-spacing:0}
+#view .objects .objectTitle small{font-size:12px;font-weight:400;color:var(--muted)}
+#view .objects tbody tr:hover td{background:var(--surface-raised)}
+#view .objects tfoot td{font-weight:650}
+.nextLevel{background:var(--accent-soft);color:var(--mint);min-height:44px}
+@media(max-width:950px){
+body[data-page="1"] header{gap:6px;margin-bottom:6px}
+body[data-page="1"] header #sync{margin:0 auto 0 0}
+body #view[data-page="1"] .tabs{gap:0;justify-content:space-between}
+body #view[data-page="1"] .tabs button{flex-direction:column;font-size:12px;gap:3px;padding:6px 2px}
+#view .campaignBar :is(.config,.gridOptions:not(.expanded)){display:none}
+#view .campaignBar .gridOptions.expanded{display:flex;flex-wrap:wrap;order:4;width:100%;gap:6px}
+#view .campaignBar :is(input[type=search],button,select){min-height:44px}
+.gridContext span{text-align:right}
+#view[data-page="1"] .scroll{overflow-x:hidden}
+#view table.objects,#view table.objects :is(thead,tbody,tfoot){display:block;min-width:0;width:100%;max-width:100%}
+#view table.objects :is(thead,tfoot){position:sticky;z-index:5;background:var(--surface-raised)}
+#view table.objects thead{top:0}
+#view table.objects tfoot{bottom:0}
+#view table.objects tr:not([hidden]){display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line);padding:0 10px}
+#view table.objects tr>:is(td,th):nth-child(n){position:static;display:block!important;width:auto;min-width:0;max-width:none;height:auto;box-shadow:none;border:none;background:none;padding:4px 0 8px;text-align:right;font-size:13px}
+#view table.objects tr>:first-child:nth-child(1){grid-column:1/-1;text-align:left;padding:0;display:flex!important;align-items:center}
+#view table.objects tr>:is(td,th):nth-child(n+5),#view table.objects thead tr>th:first-child:nth-child(1):nth-child(1),#view .objects .inspect,#view .objects .objectTitle small{display:none!important}
+#view .objects .objectLink{height:44px;flex:1;min-width:0}
+.state{order:2;display:flex;align-items:center;gap:6px;justify-content:end;width:90px}
+#view table.objects tfoot tr>td:first-child:nth-child(1){padding-top:6px}
+}
+body[data-page="1"] main{padding-top:16px} @media(max-width:600px){body[data-page="1"] header #sync{order:2;width:55%}body[data-page="1"] header button{order:3}body[data-page="1"] main{padding-top:10px}}
+@media(max-width:950px){body #view[data-page="1"] table.objects thead tr>th:first-child:nth-child(1){display:none!important}} body #view[data-page="1"] .tabs button{background:none!important;border-radius:0!important;justify-content:center}

@@ -15,6 +15,7 @@ function currentRoute(){
 }
 function replaceRoute(){
  const state={route:true,level,account,campaign,kind,filterAccount,showSpent,showProfit,statusFilter,orderStage}
+ if(page===1)Object.assign(state,{parents,grid:gridSnapshot()})
  const route=currentRoute()
  document.title=pages[page]+' — '+$('#user').value+' | Dash V2'
  const target=route==='#resumo'&&!location.hash?location.pathname+location.search:route
@@ -38,6 +39,7 @@ function startRoute(){
  include=params.get('upsell')!=='0'
  page=Math.max(0,routeNames.indexOf(path))
  const previous=history.state?.route?history.state:{}
+ parents=previous.parents||[];gridView=previous.grid?.gridView||freshView()
  filterAccount=previous.filterAccount||''
  kind=['Venda','Aquecimento'].includes(previous.kind)?previous.kind:''
  showSpent=!!previous.showSpent

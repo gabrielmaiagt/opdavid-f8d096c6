@@ -1,0 +1,133 @@
+const levels=['Contas','Campanhas','Conjuntos','Anúncios']
+const levelIcons=['M3 6h18v14H3z M8 6V3h8v3 M3 11h18','M3 6h7l2 2h9v12H3z','M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z','M3 4h18v16H3z M4 17l5-5 4 4 3-3 5 5 M15 8h2']
+function strokeIcon(path){
+ return '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>'
+}
+const freshView=()=>({q:'',status:'',sort:3,dir:-1,top:0,left:0})
+let gridView=freshView(),parents=[]
+function gridSnapshot(){
+ const box=$('.objects')?.parentElement
+ return {level,account,campaign,gridView:{...gridView,top:box?.scrollTop||0,left:box?.scrollLeft||0},showSpent,showProfit,kind,filterAccount}
+}
+function jumpLevel(next){
+ parents=[];gridView=freshView();level=next;account=campaign='';render()
+}
+function enterLevel(i){
+ const r=groups[i]
+ parents.push(gridSnapshot())
+ history.replaceState({...history.state,grid:gridSnapshot(),parents:parents.slice(0,-1)},'')
+ history.pushState(null,'',location.href)
+ account=r.conta
+ if(level===1)campaign=r.campanha_id
+ gridView=freshView();level++;render()
+}
+function restoreLevel(i){
+ const item=parents[i]
+ if(!item)return
+ ;({level,account,campaign,gridView,showSpent,showProfit,kind,filterAccount}=item)
+ parents=parents.slice(0,i)
+ render()
+}
+function clearGrid(){
+ filterAccount=kind='';showSpent=showProfit=false
+ jumpLevel(1)
+ if(!include){include=true;load()}
+}
+function rowStatus(r){
+ if(/^ACTIVE$|^Ativa$/i.test(r.status))return 'Ativa'
+ if(/PAUSED|Pausada/i.test(r.status))return 'Pausada'
+ if(/DISAPPROVED|reprovad/i.test(r.status))return 'Recusada'
+ return '—'
+}
+function gridName(r){
+ const ca=(r.conta||'').replace(/^GM /,'').replace(/ (USD|BRL)$/,'')
+ const title=r.campanha||''
+ const leva=title.match(/LEVA\s*\d+|VENCEDORES|AQUECIMENTO/i)?.[0]
+ const short=leva?ca+' · '+leva[0].toUpperCase()+leva.slice(1).toLowerCase():title.replace(/^(Maia|David|Abade)\s*-\s*/i,'')
+ const detail=[r.estrutura,title.match(/\b(WW|EUA|US|UK)\b/i)?.[0],title.match(/\d\d\/\d\d/)?.[0]].filter(Boolean).join('  ·  ')
+ return [[r.conta,'Conta de anúncio'],[short,detail||ca],[short,r.sets.length?'Conjunto '+r.sets.map(x=>'…'+String(x).slice(-6)).join(', '):'ID indisponível'],[r.nome,[ca,r.partial?'Parcial':r.estimated?'Rateio':''].filter(Boolean).join(' · ')]][level]
+}
+function signed(v){return v==null?'—':(v>0?'+':v<0?'−':'')+num(Math.abs(v))}
+function amountTone(v,k){
+ if(v==null)return ''
+ return k==='roi'?(v<1.5?'neg':v>=2?'pos':''):v<0?'neg':v>0?'pos':''
+}
+function budget(r){
+ const currency=r.conta?.match(/(BRL|USD)$/)?.[0]
+ return r.budget==null||!currency?'—':currency+' '+num(r.budget)
+}
+function openObject(i,force=false){
+ const r=groups[i]
+ if(level===3)return adDetail(i)
+ if(!force&&innerWidth>950)return enterLevel(i)
+ const box=$('#drawer')
+ const facts=[['Lucro',cash(r.lucro)],['ROI',num(r.roi)],['Gasto',cash(r.gasto)],['Receita',cash(r.fat)],['Fronts',r.vendas-r.up_v],['Upsells',r.up_v],['Valor UP',cash(r.up_f)],['CPA',cash(r.cpa)],['Orçamento atual',budget(r)],['Cliques',r.click],['ICs',r.ic||'—'],['CPM',cash(r.cpm)]]
+ box.innerHTML='<form method=dialog><button>Fechar ×</button></form><small>'+levels[level]+' / '+rowStatus(r)+'</small><h2 id=drawerTitle>'+esc(level?r.campanha:r.conta)+'</h2><p>'+esc(level===2?r.sets.join(', '):level?r.campanha_id:'')+'</p><button class=nextLevel>Ver '+levels[level+1].toLowerCase()+' →</button><div class=cellStats>'+facts.map(([k,v])=>'<div><small>'+k+'</small><b>'+esc(v)+'</b></div>').join('')+'</div><small>'+esc($('#info').textContent)+' · '+(include?'Com':'Sem')+' upsell</small>'
+ box.querySelector('.nextLevel').onclick=()=>{box.close();enterLevel(i)}
+ box.showModal()
+}
+function gridTools(t,rows,cols){
+ const tools=$('.tools'),input=tools.querySelector('input'),status=$('#statusFilter')
+ input.placeholder='Buscar por nome ou ID'
+ const filters=$('#filters')
+ const more=document.createElement('button')
+ more.className='moreFilters'
+ more.innerHTML=strokeIcon('M3 7h5m4 0h9M3 17h10m4 0h4M8 4h4v6H8zM13 14h4v6h-4z')+'<span>Filtros</span>'
+ const clear=document.createElement('button')
+ clear.className='clearGrid';clear.textContent='Limpar';clear.onclick=clearGrid
+ const options=document.createElement('div')
+ options.className='gridOptions'
+ const acct=filters.firstElementChild
+ options.append(acct,status,tools.querySelector('.quickFilters'))
+ tools.append(more,tools.querySelector('.config'))
+ tools.after(options)
+ const bar=document.createElement("div");bar.className="campaignBar";tools.before(bar);bar.append(tools,options)
+ const other=document.createElement('div')
+ other.className='gridExtra'
+ other.append(...filters.children,clear)
+ options.append(other)
+ more.onclick=()=>{more.setAttribute('aria-expanded',options.classList.toggle('expanded'));fitCampaignRows()}
+ more.setAttribute('aria-expanded','false')
+ const line=document.createElement('div')
+ line.className='gridContext'
+ line.append(tools.querySelector('small'))
+ const summary=document.createElement('span')
+ line.append(summary)
+ bar.after(line)
+ const count=()=>[filterAccount,status.value,showSpent,showProfit,kind,!include].filter(Boolean).length
+ function describe(){
+  more.querySelector('span').textContent='Filtros'+(count()?' ('+count()+')':'')
+  summary.textContent=[filterAccount,status.value,showSpent?'Com gasto':'',showProfit?'Com lucro':'',kind,include?'Com UP':'Sem UP'].filter(Boolean).join(' · ')
+ }
+ options.addEventListener('change',describe)
+ status.value=gridView.status
+ input.value=gridView.q
+ describe()
+ const label=['Conta','Campanha','Conjunto','Anúncio'][level]
+ cols[0].innerHTML='<span>Status</span>'+label
+ cols[0].title='Status somente leitura'
+ cols[3].dataset.dir='-1';cols[3].setAttribute('aria-sort','descending')
+ rows.forEach((tr,i)=>{
+  const r=groups[i],name=gridName(r),s=rowStatus(r)
+  const state='<span class="state '+(s==='Ativa'?'active':s==='Pausada'?'paused':'unknown')+'" title="Somente leitura">'+s+'</span>'
+  const detail='<span class="objectTitle"><strong>'+esc(name[0])+'</strong><small>'+esc(name[1])+'</small></span>'
+  tr.cells[0].innerHTML=state+'<button class=objectLink onclick="openObject('+i+')">'+detail+'</button>'+(level<3?'<button class=inspect aria-label="Detalhes" onclick="openObject('+i+',true)">···</button>':'')
+  tr.cells[1].textContent=signed(r.lucro)
+  tr.cells[2].textContent=r.roi==null?'—':num(r.roi)+'×'
+  tr.cells[2].className=amountTone(r.roi,'roi')
+  tr.cells[3].textContent=num(r.gasto)
+  tr.cells[5].textContent=num(r.fat)
+  tr.cells[11].textContent=budget(r)
+  tr.dataset.search=[r.nome,r.conta,r.campanha,r.campanha_id,r.id,...r.sets].join(' ').toLowerCase()
+  tr.onclick=e=>{if(innerWidth<=950&&!e.target.closest('button'))openObject(i,true)}
+ })
+ cols[5].title=include?'Receita com upsells recuperados':'Receita sem upsells recuperados'
+ cols[3].title='Gasto em US$'
+ if(gridView.sort!==3||gridView.dir!==-1){
+  const c=cols[gridView.sort]
+  c.dataset.dir=String(-gridView.dir);orderBy(c)
+ }
+ findRows(input.value)
+ const box=t.parentElement
+ box.scrollTop=gridView.top;box.scrollLeft=gridView.left
+}

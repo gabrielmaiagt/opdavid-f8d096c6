@@ -34,15 +34,17 @@ function findRows(v){
  return
  }
  const q=v.trim().toLowerCase(),status=$('#statusFilter')?.value||''
- document.querySelectorAll('#view tbody tr:has(td),.entry').forEach(row=>row.hidden=!row.textContent.toLowerCase().includes(q)||(status&&row.querySelector('.badge')?.textContent!==status)||(page===1&&showProfit&&!(groups[+row.dataset.index]?.lucro>0))||(page===1&&showSpent&&!(groups[+row.dataset.index]?.gasto>0)))
- const t=$('#view table');if(t){const count=t.querySelectorAll('tbody tr:not([hidden]):has(td)').length;$('.tools small').textContent=count+' registros';$('.emptySearch').hidden=!!count;if(page===1)sumVisible(t)}
+ if(page===1){gridView.q=v;gridView.status=status}
+ document.querySelectorAll('#view tbody tr:has(td),.entry').forEach(row=>row.hidden=!(row.textContent.toLowerCase()+' '+(row.dataset.search||'')).includes(q)||(status&&row.querySelector('.state,.badge')?.textContent!==status)||(page===1&&showProfit&&!(groups[+row.dataset.index]?.lucro>0))||(page===1&&showSpent&&!(groups[+row.dataset.index]?.gasto>0)))
+ const t=$('#view table');if(t){const count=t.querySelectorAll('tbody tr:not([hidden]):has(td)').length;($(".gridContext small")||$(".tools small")).textContent=page===1?count+' de '+groups.length+' '+levels[level].toLowerCase():count+' registros';$('.emptySearch').hidden=!!count;if(page===1)sumVisible(t)}
 }
 function orderBy(el){
  const idx=el.cellIndex,t=el.closest('table'),dir=el.dataset.dir==='-1'?1:-1
  t.querySelectorAll('th').forEach(c=>{delete c.dataset.dir;c.removeAttribute('aria-sort')})
  el.setAttribute('aria-sort',dir===1?'ascending':'descending')
  el.dataset.dir=dir
- const getValue=r=>r.cells[idx].textContent.trim().replace(/^\$ /,'').replaceAll('.','').replace(',','.').replace(/%$/,'')
+ if(page===1){gridView.sort=idx;gridView.dir=dir}
+ const getValue=r=>r.cells[idx].textContent.trim().replace(/^(USD|BRL) /,'').replace('−','-').replace('×','').replace(/^\$ /,'').replaceAll('.','').replace(',','.').replace(/%$/,'')
  const rows=[...t.tBodies[0].rows].slice(1)
  const values=new Map(rows.map(r=>[r,getValue(r)]))
  rows.sort((a,b)=>{
@@ -101,7 +103,7 @@ function decorate(){
  }
  $('#spent').onchange=()=>{showSpent=$('#spent').checked;replaceRoute();findRows($('.tools input').value)}
  rows.forEach((row,i)=>row.dataset.index=i)
- if(showSpent||showProfit)findRows('');else sumVisible(t)
+ gridTools(t,rows,cols)
  }
 }
 function breakdown(){
@@ -160,15 +162,14 @@ function adRows(d){
  return [...ads.values()]
 }
 function columnPrefs(){
- try{return JSON.parse(localStorage.getItem('dashV2.columns'))||[]}catch{return []}
+ try{return JSON.parse(localStorage.getItem('dashV2.columns'))||['CPA','Upsells','Valor UP','ROI front','Orç. atual (moeda da conta)','ROAS líquido','CPM','CTR %','CPC','IC','CPI','Impressões','Cliques','Margem']}catch{return []}
 }
 function applyColumns(t){
  const hidden=columnPrefs()
  const cols=[...t.rows[0].cells].map(x=>x.textContent)
  const selected=cols.map((key,i)=>i>0&&hidden.includes(key))
- if(!hidden.length&&!t.querySelector('td[hidden],th[hidden]'))return
  for(const row of t.rows)for(const cell of row.cells){
- const inactive=selected[cell.cellIndex]
+ const inactive=cell.cellIndex===6||selected[cell.cellIndex]
  if(cell.hidden!==inactive)cell.hidden=inactive
  }
 }
@@ -247,9 +248,11 @@ function sumVisible(t){
  }
  const sum=k=>list.every(x=>x[k]!=null)?list.reduce((n,r)=>n+r[k],0):null
  const imp=sum('imp'),click=sum('click'),ic=sum('ic')
- const values=[(noFilter?'Resumo':'Total')+' ('+list.length+')',full?cash(v.lucro):'—',full?num(v.roi):'—',full?cash(v.gasto):'—',v.vendas,cash(v.fat),'—',full?cash(v.cpa):'—',v.up_v,cash(v.up_f),full&&v.gasto?num((v.fat-v.up_f)/v.gasto):'—','—',full?num(v.roi):'—',imp&&full?cash(v.gasto*1000/imp):'—',imp?num(100*click/imp):'—',click&&full?cash(v.gasto/click):'—',ic??'—',ic&&full?cash(v.gasto/ic):'—',imp??'—',click??'—',v.fat&&full?num(100*v.lucro/v.fat)+'%':'—']
+ const values=[(noFilter?'Total':'Total filtrado')+' ('+list.length+')',full?signed(v.lucro):'—',full&&v.roi!=null?num(v.roi)+'×':'—',full?num(v.gasto):'—',v.vendas,num(v.fat),'—',full?cash(v.cpa):'—',v.up_v,cash(v.up_f),full&&v.gasto?num((v.fat-v.up_f)/v.gasto):'—','—',full?num(v.roi):'—',imp&&full?cash(v.gasto*1000/imp):'—',imp?num(100*click/imp):'—',click&&full?cash(v.gasto/click):'—',ic??'—',ic&&full?cash(v.gasto/ic):'—',imp??'—',click??'—',v.fat&&full?num(100*v.lucro/v.fat)+'%':'—']
  const footer=t.tFoot||t.createTFoot()
  footer.innerHTML='<tr>'+values.map(x=>'<td>'+x+'</td>').join('')+'</tr>'
+ footer.rows[0].cells[1].className=full?amountTone(v.lucro):''
+ footer.rows[0].cells[2].className=full?amountTone(v.roi,'roi'):''
  footer.hidden=!list.length
  applyColumns(t)
  fitCampaignRows()
@@ -298,6 +301,7 @@ function fitCampaignRows(){
  const needed=[...first].slice(0,5).reduce((sum,c)=>sum+c.getBoundingClientRect().width,0)
  table.classList.toggle("compactAmounts",needed>box.clientWidth-3)
  }
+ box.style.maxHeight=Math.max(290,innerHeight-(box.getBoundingClientRect().top+scrollY)-30)+'px'
  const bounds=box.getBoundingClientRect()
  const chrome=bounds.height-box.clientHeight
  const footer=table.tFoot.getBoundingClientRect().height

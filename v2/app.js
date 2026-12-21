@@ -28,7 +28,7 @@ let uniqueCount=null,productFilter='',allOrders=[]
 let previous=null,comparison=''
 let filterAccount='',kind='',include=true,source=[]
 let page=0,level=0,account='',campaign='',seq=0,days=[],notes={},orders=[]
-function go(i){if(i===3)pixelMode='Com atividade';page=i;level=i===1?1:0;account=campaign='';render()}
+function go(i){if(i===1){gridView=freshView();parents=[]}if(i===3)pixelMode='Com atividade';page=i;level=i===1?1:0;account=campaign='';render()}
 async function load(restore=null){
  let id=++seq,u=$('#user').value.toLowerCase(),i=$('#period').selectedIndex
  $('#date').hidden=![5,6].includes(i)
@@ -88,7 +88,7 @@ async function load(restore=null){
  if(!include&&statusFilter==="Upsells")statusFilter="Todos"
  $('#info').textContent=dates.length?(i===0?'Hoje, ':i===1?'Ontem, ':'')+datesBR(dates[0]).slice(0,5)+(dates.length>1?' a '+datesBR(dates.at(-1)).slice(0,5)+' ('+dates.length+' dias disponíveis)':'')+'  /  BRT  /  USD':'Sem dados publicados'
  if(restore&&restore.route){
- level=restore.level
+ level=restore.level;parents=restore.parents||[];gridView=restore.grid?.gridView||freshView()
  account=restore.account||''
  campaign=restore.campaign||''
  if(account&&!source.some(d=>d.contas.some(r=>r.conta===account)))account=''
@@ -167,7 +167,10 @@ function meta(pixel){
  const alert='<details id=reconcile hidden></details>'
  const help=l===2?'Cada linha mostra uma campanha. No celular, os IDs dos conjuntos aparecem pelos seis últimos dígitos. O detalhe do anúncio mostra o ID completo. Custos e vendas ficam consolidados quando há mais de um conjunto.':l!==3?'':$('#user').value==='Maia'?'A V1 traz alguns anúncios com gasto. Para os demais, o saldo de gasto e imposto é distribuído em proporção ao gasto Meta. Essas linhas recebem a indicação Rateio.':$('#user').value==='Abade'?'A fonte inclui somente parte dos anúncios.':'Sem custos individuais de anúncios neste dashboard. Os totais do resumo incluem todo o gasto.'
  const selected=campaign?days.flatMap(d=>d.campanhas).find(c=>c.campanha_id===campaign)?.campanha:account
- return alert+'<div class=tabs>'+['Contas','Campanhas','Conjuntos','Anúncios'].map((k,i)=>'<button class="'+(l===i?'on':'')+'" onclick="level='+i+';campaign=account=\'\';render()">'+k+'</button>').join('')+'</div>'+(selected?'<button class="back" onclick="backLevel()">‹ '+esc(selected)+'</button>':'')+(help?'<details class=help><summary>Sobre este nível</summary><p>'+help+'</p></details>':'')+table('Nome|Lucro|ROI|Gasto|Aprovadas|Receita|Status|CPA|Upsells|Valor UP|ROI front|Orç. atual (moeda da conta)|ROAS líquido|CPM|CTR %|CPC|IC|CPI|Impressões|Cliques|Margem',groups.map((r,i)=>{
+ const tabs=levels.map((k,i)=>`<button class="${l===i?'on':''}" onclick="jumpLevel(${i})">${strokeIcon(levelIcons[i])}${k}</button>`).join('')
+ const crumbs=parents.map((parent,i)=>`<button class="back" onclick="restoreLevel(${i})">${esc(parent.level===0?'Contas':parent.level===1?account:levels[parent.level])}</button> / `).join('')
+ const trail=parents.length?`<div class="trail">${crumbs}${esc(selected||levels[l])}</div>`:selected?`<button class="back" onclick="backLevel()">‹ ${esc(selected)}</button>`:''
+ return alert+'<div class=tabs>'+tabs+'</div>'+trail+(help?'<details class=help><summary>Sobre este nível</summary><p>'+help+'</p></details>':'')+table('Nome|Lucro|ROI|Gasto|Aprovadas|Receita|Status|CPA|Upsells|Valor UP|ROI front|Orç. atual (moeda da conta)|ROAS líquido|CPM|CTR %|CPC|IC|CPI|Impressões|Cliques|Margem',groups.map((r,i)=>{
  let name=l===0?esc(r.conta):l===3?esc(r.nome):compactName(r)
  if(l===2){
  const ids=r.sets.filter(Boolean).join(", ")||"ID indisponível"
@@ -179,15 +182,15 @@ function meta(pixel){
  const accountLabel=String(r.conta||"").replace(/^GM /,"").replace(/ (USD|BRL)$/,"")
  name+=`<small class="assigned">${esc([accountLabel,tag].filter(Boolean).join(" / "))}</small>`
  }
- return [`<button onclick="${l===3?"adDetail":"drill"}(${i})">${name}</button>`,cash(r.lucro),num(r.roi),r.partial?'—':cash(r.gasto),r.vendas??"—",cash(r.fat),badge(r.status),cash(r.cpa),r.up_v??"—",cash(r.up_f),num(r.gasto?(r.fat-r.up_f)/r.gasto:null),num(r.budget),num(r.roi),cash(r.cpm),num(r.ctr),cash(r.cpc),r.ic??"—",cash(r.ic&&r.gasto!=null?r.gasto/r.ic:null),r.imp??"—",r.click??"—",r.fat?num(100*r.lucro/r.fat)+"%":"—"]
+ return [`<button onclick="${l===3?"adDetail":"drill"}(${i})">${name}</button>`,cash(r.lucro),num(r.roi),r.partial?'—':cash(r.gasto),r.vendas??"—",cash(r.fat),badge(rowStatus(r)),cash(r.cpa),r.up_v??"—",cash(r.up_f),num(r.gasto?(r.fat-r.up_f)/r.gasto:null),num(r.budget),num(r.roi),cash(r.cpm),num(r.ctr),cash(r.cpc),r.ic??"—",cash(r.ic&&r.gasto!=null?r.gasto/r.ic:null),r.imp??"—",r.click??"—",r.fat?num(100*r.lucro/r.fat)+"%":"—"]
  }))
 }
 function filterControls(){
  const names=[...new Set(source.flatMap(d=>d.contas.map(c=>c.conta)))].sort()
  if(source.length&&!names.includes(filterAccount))filterAccount=''
- const select=(title,key,value,items)=>'<label>'+title+'<select onchange="'+key+'=this.value;level=0;campaign=account=\'\';level=page===1?1:0;render()"><option value="">Todos</option>'+items.map(x=>'<option '+(x===value?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select></label>'
+ const select=(title,key,value,items)=>'<label>'+title+'<select onchange="'+key+'=this.value;level=0;campaign=account=\'\';if(page===1)jumpLevel(1);else render()"><option value="">Todos</option>'+items.map(x=>'<option '+(x===value?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select></label>'
  $('#filters').innerHTML=page<2?select('Conta de anúncio','filterAccount',filterAccount,names)+select('Tipo de campanha','kind',kind,['Venda','Aquecimento'])+'<label>Atribuição<select onchange="include=!this.selectedIndex;load()"><option>Com upsell</option><option '+(!include?'selected':'')+'>Sem upsell</option></select></label>':''
- $('#openFilters').hidden=page>1
+ $('#openFilters').hidden=page!==0
  $('#openFilters').textContent=['Filtros',filterAccount,kind,include?'Com upsell':'Sem upsell'].filter(Boolean).join('  /  ')
  $('#crumb').textContent='Dashboard / '+$('#user').value
  $('#sync').textContent=!source.at(-1)?.atualizado_em?'Sem atualização':'Dados até '+new Date(source.at(-1).atualizado_em).toLocaleTimeString('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit'})+' BRT'
@@ -206,7 +209,9 @@ function render(){
  document.body.dataset.page=page
  $('#mediaTabs').replaceChildren()
  $('nav').innerHTML=pages.map((k,i)=>'<button onclick="navigatePage('+i+')" class="'+(page===i?'on':'')+'">'+icon(i)+'<span>'+k+'</span>'+'</button>').join('')
- $('h1').textContent=pages[page]
+ $('h1').textContent=page===1?'Meta Ads':pages[page]
+ const host=page===1?$('header'):$('.top')
+ host.append($('#sync'),$('main button[title="Atualizar dados publicados"]'))
  let t=totals(days.map(d=>d.resumo))
  $('#view').dataset.page=page;$('#view').innerHTML=!days.length?'<article>Sem dados para o período selecionado. <button onclick="document.getElementById(&quot;period&quot;).selectedIndex=0;load()">Ver hoje</button></article>':[()=>dashboard(t),()=>meta(false),()=>sales(),()=>meta(true),journal][page]()
  const warning=errorForPage()
