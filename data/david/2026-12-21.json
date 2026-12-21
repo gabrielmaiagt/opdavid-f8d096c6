@@ -1,11 +1,11 @@
 {
   "resumo": {
     "gasto": 0,
-    "vendas": 5,
+    "vendas": 6,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 3,
-    "fat": 508.72,
+    "fat": 542.67,
     "lucro": 355.88,
     "roi": null,
     "upsell": {
@@ -21,11 +21,11 @@
       "status": "Conta do David",
       "status_utmify": null,
       "gasto": 0,
-      "vendas": 4,
+      "vendas": 5,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
-      "fat": 474.77,
+      "fat": 508.72,
       "lucro": 355.88,
       "roi": null,
       "upsell": {
@@ -88,11 +88,11 @@
       "resultado": null,
       "quantidade": 1,
       "gasto": 0,
-      "vendas": 2,
+      "vendas": 3,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
-      "fat": 318.3,
+      "fat": 352.25,
       "lucro": 250.4,
       "roi": null,
       "upsell": {
@@ -249,11 +249,11 @@
       "id": "David - CA3 - LEVA 12 - CBO EUA - 16/12/2026|CTV10 - 16/12/2026",
       "status": null,
       "gasto": 0,
-      "vendas": 1,
+      "vendas": 2,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
-      "fat": 231.61,
+      "fat": 265.56,
       "lucro": 197.66,
       "roi": null,
       "upsell": {
@@ -291,16 +291,16 @@
   "nota": "David · US$ · só vendas pela UTM (utmCampaign com \"david\"), sem gasto",
   "paises": {
     "US": {
-      "f": 5,
+      "f": 6,
       "u": 6,
       "a": 5,
       "b": 1,
-      "cents": 50870
+      "cents": 54265
     }
   },
   "upsell_pendente": {
-    "vendas": 3,
-    "fat": 167.67
+    "vendas": 4,
+    "fat": 220.34
   },
   "upsell_horas": {
     "00": {
@@ -308,10 +308,10 @@
       "fat": 355.88
     }
   },
-  "atualizado_em": "2026-12-21T04:01:06.409Z",
+  "atualizado_em": "2026-12-21T04:11:09.429Z",
   "fontes": {
-    "conta": "2026-12-21T04:01:06.409Z",
-    "campanha": "2026-12-21T04:01:06.409Z",
-    "anuncio": "2026-12-21T04:01:06.409Z"
+    "conta": "2026-12-21T04:11:09.429Z",
+    "campanha": "2026-12-21T04:11:09.429Z",
+    "anuncio": "2026-12-21T04:11:09.429Z"
   }
 }
