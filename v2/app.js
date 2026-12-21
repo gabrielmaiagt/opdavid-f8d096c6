@@ -30,7 +30,7 @@ async function load(){
  if(seq!==id)return
  previous=prev?totals([prev]):null;comparison=label
  source=all;days=all;notes=n;orders=o.filter(r=>dates.includes(r.day))
- $('#info').textContent='USD  /  São Paulo  /  '+(dates.length===1?dates[0].split('-').reverse().join('/'):dates.length?dates[0]+' a '+dates.at(-1)+' ('+dates.length+' dias disponíveis)':'Sem dados publicados')
+ $('#info').textContent='USD  /  BRT  /  '+(dates.length===1?dates[0].split('-').reverse().join('/'):dates.length?dates[0]+' a '+dates.at(-1)+' ('+dates.length+' dias disponíveis)':'Sem dados publicados')
  go(page)
  }catch(e){if(id===seq)$('#view').textContent='Falha ao carregar. Tente atualizar a página.'}
 }
@@ -66,29 +66,33 @@ function details(r,l){
  return {pixel:sum('pixel'),ic:sum('ic'),ctr:imp?100*click/imp:null,cpm:imp?1000*r.gasto/imp:null,cpc:click?r.gasto/click:null,budget:l===1?m.at(-1)?.budget:null,sets:[...new Set(m.map(x=>x.s))]}
 }
 function meta(pixel){
- const l=pixel?1:level,key=['contas','campanhas','anuncios','anuncios'][l]
+ const l=pixel?1:level,key=['contas','campanhas','campanhas','anuncios'][l]
  let m=new Map()
- for(let r of days.flatMap(d=>d[key])){
+ for(let r of days.flatMap(d=>l===3?adRows(d):d[key])){
  if(!pixel&&((account&&account!==r.conta)||(campaign&&campaign!==r.campanha_id)))continue
  let id=[r.conta,r.campanha_id,r.campanha_id,r.id][l]||r.campanha
  if(!m.has(id))m.set(id,[])
  m.get(id).push(r)
  }
- groups=[...m.values()].map(a=>({...a.at(-1),...totals(a)})).sort((a,b)=>b.gasto-a.gasto)
- groups.forEach(r=>Object.assign(r,details(r,l)))
+ groups=[...m.values()].map(a=>({...a.at(-1),...totals(a),native:a.reduce((n,r)=>n+(r.native||0),0),partial:a.some(r=>r.partial)})).sort((a,b)=>b.gasto-a.gasto)
+ groups.forEach(r=>{Object.assign(r,details(r,l));if(r.partial)for(const k of ["gasto","lucro","roi","vendas","fat","up_f","up_v","cpm","cpc","cpa"])r[k]=null})
  if(pixel)return compareSummary()+'<p>Compras atribuídas pela Meta × fronts aprovados. O pixel pode incluir upsells. Traço indica falta de cobertura.</p>'+table('Campanha|Pixel|Fronts UTMify|Upsells|Diferença',groups.map(r=>[esc(r.campanha),r.pixel??'—',r.vendas-r.up_v,r.up_v,r.pixel==null?'—':r.pixel-r.vendas+r.up_v]))
  const gap=totals(days.map(x=>x.resumo)).gasto-totals(groups).gasto
  const alert=!account&&l<2&&Math.abs(gap)>.05?'<p class=notice>'+cash(gap)+' de diferença entre o resumo e o gasto detalhado.</p>':''
- return alert+'<div class=tabs>'+['Contas','Campanhas','Conjuntos','Anúncios'].map((k,i)=>'<button class="'+(l===i?'on':'')+'" onclick="level='+i+';campaign=account=\'\';render()">'+k+'</button>').join('')+'</div><p>'+esc(account||'')+' '+(l===2?'Conjuntos por campanha. Quando há mais de um, o financeiro é consolidado.':'')+'</p>'+table('Nome|Lucro|ROI com UP|Gasto|Aprovadas|Receita|Status|CPA|Upsells|Valor UP|ROI front|Orç. atual (moeda da conta)|ROAS líquido|CPM|CTR %|CPC|IC',groups.map((r,i)=>{
+ return alert+'<div class=tabs>'+['Contas','Campanhas','Conjuntos','Anúncios'].map((k,i)=>'<button class="'+(l===i?'on':'')+'" onclick="level='+i+';campaign=account=\'\';render()">'+k+'</button>').join('')+'</div><p>'+esc(account||'')+' '+(l===2?'Conjuntos por campanha. Quando há mais de um, o financeiro é consolidado.':l===3?'Anúncios sem valor na V1 mostram o gasto Meta na moeda da conta.':'')+'</p>'+table('Nome|Lucro|ROI|Gasto|Aprovadas|Receita|Status|CPA|Upsells|Valor UP|ROI front|Orç. atual (moeda da conta)|ROAS líquido|CPM|CTR %|CPC|IC',groups.map((r,i)=>{
  let name=esc([r.conta,r.campanha,(r.sets.join(", ")||"Agrupado")+" · "+r.campanha,r.nome][l])
- return [l===3?name:'<button onclick="drill('+i+')">'+name+' ›</button>',cash(r.lucro),num(r.roi),cash(r.gasto),r.vendas,cash(r.fat),badge(r.status),cash(r.cpa),r.up_v,cash(r.up_f),num(r.gasto?(r.fat-r.up_f)/r.gasto:null),num(r.budget),num(r.roi),cash(r.cpm),num(r.ctr),cash(r.cpc),r.ic??"—"]
+ if(l===1)name=compactName(r)
+ const native=esc(r.conta?.match(/BRL|USD/)?.[0]||'')+' '+num(r.native)
+ return [l===3?name:'<button onclick="drill('+i+')">'+name+' ›</button>',cash(r.lucro),num(r.roi),r.partial?native:cash(r.gasto),r.vendas??"—",cash(r.fat),badge(r.status),cash(r.cpa),r.up_v??"—",cash(r.up_f),num(r.gasto?(r.fat-r.up_f)/r.gasto:null),num(r.budget),num(r.roi),cash(r.cpm),num(r.ctr),cash(r.cpc),r.ic??"—"]
  }))
 }
 function filterControls(){
  const names=[...new Set(source.flatMap(d=>d.contas.map(c=>c.conta)))].sort()
  if(!names.includes(filterAccount))filterAccount=''
- const select=(title,key,value,items)=>'<label>'+title+'<select onchange="'+key+'=this.value;level=0;campaign=account=\'\';render()"><option value="">Todos</option>'+items.map(x=>'<option '+(x===value?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select></label>'
+ const select=(title,key,value,items)=>'<label>'+title+'<select onchange="'+key+'=this.value;level=0;campaign=account=\'\';level=page===1?1:0;render()"><option value="">Todos</option>'+items.map(x=>'<option '+(x===value?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select></label>'
  $('#filters').innerHTML=page<2?select('Conta de anúncio','filterAccount',filterAccount,names)+select('Tipo de campanha','kind',kind,['Venda','Aquecimento'])+'<label>Atribuição<select onchange="include=!this.selectedIndex;load()"><option>Com upsell</option><option '+(!include?'selected':'')+'>Sem upsell</option></select></label>':''
+ $('#openFilters').hidden=page>1
+ $('#openFilters').textContent='Filtros  /  '+[filterAccount||'Todas as contas',kind,include?'Com upsell':'Sem upsell'].filter(Boolean).join('  /  ')
  $('#crumb').textContent='Dashboards　 /　 '+$('#user').value+'　 /　 '+pages[page]
  $('#sync').textContent='Dados até '+new Date(source.at(-1)?.atualizado_em||Date.now()).toLocaleTimeString('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit'})+' BRT'
  days=page>1||!kind&&!filterAccount?source:source.map(d=>{

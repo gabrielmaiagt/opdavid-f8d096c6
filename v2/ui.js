@@ -17,7 +17,7 @@ function findRows(v){
  document.querySelectorAll('#view tr:has(td),.entry').forEach(row=>row.hidden=!row.textContent.toLowerCase().includes(q))
 }
 function orderBy(el){
- const idx=el.cellIndex,t=el.closest('table'),dir=el.dataset.dir==='1'?-1:1
+ const idx=el.cellIndex,t=el.closest('table'),dir=el.dataset.dir==='-1'?1:-1
  t.querySelectorAll('th').forEach(c=>delete c.dataset.dir)
  el.dataset.dir=dir
  const getValue=r=>r.cells[idx].textContent.trim().replace(/^\$ /,'').replaceAll('.','').replace(',','.')
@@ -41,7 +41,7 @@ function decorate(){
  for(let j=1;j<t.rows.length;j++){
  const td=t.rows[j].cells[i]
  td.dataset.label=c.textContent
- if(c.textContent==='Lucro'||c.textContent==='ROI com UP')td.classList.add(td.textContent.includes('-')?'neg':'pos')
+ if(c.textContent==='Lucro'||c.textContent==='ROI'){const val=Number(td.textContent.replace('$ ','').replaceAll('.','').replace(',','.'));if(Number.isFinite(val))td.classList.add((c.textContent==='ROI'?val<1.5:val<0)?'neg':val===0?'zero':'pos')}
  }
  })
  t.className=['','objects','orders','compare'][page]
@@ -62,4 +62,20 @@ function breakdown(){
 function compareSummary(){
  const covered=groups.filter(r=>r.pixel!=null),pixel=covered.reduce((a,r)=>a+r.pixel,0),front=covered.reduce((a,r)=>a+r.vendas-r.up_v,0)
  return covered.length?'<section class=mini>'+[['Pixel',pixel],['Fronts',front],['Diferença',pixel-front],['Campanhas',covered.length]].map(([k,v])=>'<article><small>'+k+'</small><b>'+v+'</b></article>').join('')+'</section><p>Totais apenas das campanhas com dados do pixel. Horário de São Paulo.</p>':'<p>Sem cobertura do pixel neste período.</p>'
+}
+function compactName(r){
+ const ca=r.conta?.match(/CA[\d-]+/)?.[0]||r.conta
+ const leva=r.campanha?.match(/LEVA\s*\d+|VENCEDORES|AQUECIMENTO/i)?.[0]
+ if(!leva)return esc(r.campanha)
+ return '<span class=wideName>'+esc(r.campanha)+'</span><span class=shortName>'+esc(ca)+' / '+esc(leva.replace(/LEVA\s*/i,'L').replace(/VENCEDORES/i,'Venc.').replace(/AQUECIMENTO/i,'Aquec.'))+'<small>'+esc(r.estrutura)+'</small></span>'
+}
+function adRows(d){
+ const ads=new Map(d.anuncios.map(a=>[a.id,a]))
+ const campaigns=new Map(d.campanhas.map(c=>[c.campanha_id,c]))
+ for(const [id,v] of Object.entries(d.metrics)){
+ const c=campaigns.get(v.c)
+ if(!c||ads.has(id))continue
+ ads.set(id,{id,conta:c.conta,campanha_id:v.c,campanha:c.campanha,nome:(v.ctv||'Anúncio')+' / '+id.slice(-6),partial:true,native:v.native})
+ }
+ return [...ads.values()]
 }

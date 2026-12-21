@@ -79,3 +79,16 @@ nav{display:grid;grid-template-columns:repeat(5,1fr);gap:0;overflow:visible}nav 
 
 .delta{display:block;font-size:12px;margin-top:4px}.delta span{color:var(--muted);font-size:11px}.notice{border-left:2px solid #dbb980;padding:8px 12px;color:#dbbc92}
 @media(max-width:650px){.delta span{display:block}#filters{margin:8px 0}#filters label:last-child{flex:1 1 100%}}
+
+#openFilters,.shortName{display:none}
+th[tabindex]:not([data-dir]):after{content:''}
+th[tabindex]:not([data-dir]):hover:after{content:' ↓'}
+@media(max-width:750px){
+#openFilters:not([hidden]){display:block;text-align:left;font-size:12px;color:var(--muted);background:var(--panel);border-color:var(--line);margin:10px 0 0;width:100%;white-space:normal}
+#openFilters:after{content:'⌄';float:right}
+#filters:not(.expanded){display:none}
+.wideName{display:none}.shortName{display:inline-block;line-height:1.35;font-size:12px;font-weight:500}.shortName small{display:block;font-size:11px;font-weight:400}
+.objects td:first-child,.objects th:first-child{min-width:114px;width:114px;max-width:114px}
+.objects td,.objects th{padding:8px}.objects th{font-size:12px}
+#info{margin:8px 0;font-size:11px}
+}
