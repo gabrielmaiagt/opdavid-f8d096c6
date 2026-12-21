@@ -134,3 +134,21 @@ dialog::backdrop{background:#0008}dialog form{float:right}dialog h2{font-size:19
 .tools .config{padding:10px 7px}
 header input[type=date]{max-width:46%;flex:1}
 }
+
+.entry details{margin-top:4px}
+.entry summary{cursor:pointer;line-height:1.5}
+.entry details[open] summary{font-size:0}
+.entry details[open] summary:after{content:'Recolher';font-size:13px;color:var(--mint)}
+.entry p{margin:6px 0;color:#d8dfe7;font-size:14px;max-width:85ch;line-height:1.62}
+.entry small{font-size:12px}
+.journal .entry{padding:12px 0}
+#view[data-page="3"] .compare td,#view[data-page="3"] .compare th{padding:10px}
+@media(max-width:750px){
+.objects td:first-child button{display:block;line-height:1.25;width:100%;padding:2px 0}
+.objects .shortName,.compare .shortName{display:block}
+.objects .shortName small,.compare .shortName small{white-space:nowrap;font-size:10px}
+#view[data-page="3"] .compare td,#view[data-page="3"] .compare th{padding:8px 6px}
+#view[data-page="3"] .compare th:first-child,#view[data-page="3"] .compare td:first-child{min-width:106px;width:106px}
+#view[data-page="3"] .compare th{font-size:11px}
+#view[data-page="3"] .compare .shortName{font-size:12px}
+}

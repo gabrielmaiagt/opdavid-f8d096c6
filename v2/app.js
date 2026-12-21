@@ -6,17 +6,20 @@ let uniqueCount=null,productFilter='',allOrders=[]
 let previous=null,comparison=''
 let filterAccount='',kind='',include=true,source=[]
 let page=0,level=0,account='',campaign='',seq=0,days=[],notes={},orders=[]
-function go(i){page=i;level=i===1?1:0;account=campaign='';render()}
+function go(i){if(i===3)pixelMode='Com atividade';page=i;level=i===1?1:0;account=campaign='';render()}
 async function load(){
  let id=++seq,u=$('#user').value.toLowerCase(),i=$('#period').selectedIndex
  $('#date').hidden=![5,6].includes(i)
  $('#endDate').hidden=i!==6
  $('#view').textContent='Carregando…'
+ $('#sync').textContent='Atualizando'
+ $('#info').textContent=''
+ if(i===5&&!$('#date').value)$('#date').value=new Date().toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'})
  try{
  const today=new Date().toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'})
  const shift=n=>new Date(Date.parse(today)-86400000*n).toISOString().slice(0,10)
  let from=[today,shift(1),shift(6),shift(29),today.slice(0,8)+'01',$('#date').value][i],to=i===5||i===1?from:today
- const index=(await get('index'))[u]
+ const index=(await get('index'))[u];if(id!==seq)return
  if(i===6){
  from=$('#date').value||shift(6);to=$('#endDate').value||today
  $('#date').value=from;$('#endDate').value=to
@@ -42,9 +45,9 @@ async function load(){
  source=all;days=all;notes=n;allOrders=o;orders=o.filter(r=>dates.includes(r.day))
  uniqueCount=all.length===1&&include&&orders.filter(x=>x.paid).length===all[0].resumo.vendas?counts[dates[0]]:null
  productFilter='';statusFilter='Todos'
- $('#info').textContent='USD  /  BRT  /  '+(dates.length===1?dates[0].split('-').reverse().join('/'):dates.length?dates[0]+' a '+dates.at(-1)+' ('+dates.length+' dias disponíveis)':'Sem dados publicados')
+ $('#info').textContent=dates.length?(i===0?'Hoje, ':i===1?'Ontem, ':'')+datesBR(dates[0]).slice(0,5)+(dates.length>1?' a '+datesBR(dates.at(-1)).slice(0,5)+' ('+dates.length+' dias disponíveis)':'')+'  /  BRT  /  USD':'Sem dados publicados'
  go(page)
- }catch(e){if(id===seq)$('#view').textContent='Falha ao carregar. Tente atualizar a página.'}
+ }catch(e){if(id===seq){$('#view').innerHTML='<article>Não foi possível carregar os dados. <button onclick="load()">Tentar de novo</button></article>';$('#sync').textContent='Atualização interrompida'}}
 }
 function dashboard(t){
  let cards=[['Faturamento líquido',cash(t.fat)],['Gasto com anúncios',cash(t.gasto)],['ROI',num(t.roi)],['Lucro',cash(t.lucro)],['ROAS líquido',num(t.roi)],['Margem',t.fat?num(100*t.lucro/t.fat)+'%':'—'],['Aprovadas',t.vendas],['Pendentes',t.pendentes],['CPA',cash(t.cpa)],['Ticket médio',cash(t.ticket)],['Fronts',t.vendas-t.up_v],['Upsell recuperado',t.up_v+' · '+cash(t.up_f)]]
@@ -82,25 +85,25 @@ function meta(pixel){
  }
  groups=[...m.values()].map(a=>({...a.at(-1),...totals(a),native:a.reduce((n,r)=>n+(r.native||0),0),partial:a.some(r=>r.partial)})).sort((a,b)=>b.gasto-a.gasto)
  groups.forEach(r=>{Object.assign(r,details(r,l));if(r.partial)for(const k of ["gasto","lucro","roi","vendas","fat","up_f","up_v","cpm","cpc","cpa"])r[k]=null})
- if(pixel)return compareSummary()+'<p>Compras atribuídas pela Meta × fronts aprovados. O pixel pode incluir upsells. Traço indica falta de cobertura.</p>'+table('Campanha|Pixel|Fronts UTMify|Upsells|Diferença',groups.map(r=>[esc(r.campanha),r.pixel??'—',r.vendas-r.up_v,r.up_v,r.pixel==null?'—':r.pixel-r.vendas+r.up_v]))
+ if(pixel)return comparePage()
  const gap=totals(days.map(x=>x.resumo)).gasto-totals(groups).gasto
  const alert=!account&&l<2&&Math.abs(gap)>.05?'<p class=notice>'+cash(gap)+' de diferença entre o resumo e o gasto detalhado.</p>':''
  return alert+'<div class=tabs>'+['Contas','Campanhas','Conjuntos','Anúncios'].map((k,i)=>'<button class="'+(l===i?'on':'')+'" onclick="level='+i+';campaign=account=\'\';render()">'+k+'</button>').join('')+'</div><p>'+esc(account||'')+' '+(l===2?'Conjuntos por campanha. Quando há mais de um, o financeiro é consolidado.':l===3?'Anúncios sem valor na V1 mostram o gasto Meta na moeda da conta.':'')+'</p>'+table('Nome|Lucro|ROI|Gasto|Aprovadas|Receita|Status|CPA|Upsells|Valor UP|ROI front|Orç. atual (moeda da conta)|ROAS líquido|CPM|CTR %|CPC|IC|CPI|Impressões|Cliques|Margem',groups.map((r,i)=>{
  let name=esc([r.conta,r.campanha,(r.sets.join(", ")||"Agrupado")+" · "+r.campanha,r.nome][l])
  if(l===1)name=compactName(r)
  const native=esc(r.conta?.match(/BRL|USD/)?.[0]||'')+' '+num(r.native)
- return [l===3?name:'<button onclick="drill('+i+')">'+name+' ›</button>',cash(r.lucro),num(r.roi),r.partial?native:cash(r.gasto),r.vendas??"—",cash(r.fat),badge(r.status),cash(r.cpa),r.up_v??"—",cash(r.up_f),num(r.gasto?(r.fat-r.up_f)/r.gasto:null),num(r.budget),num(r.roi),cash(r.cpm),num(r.ctr),cash(r.cpc),r.ic??"—",cash(r.ic&&r.gasto!=null?r.gasto/r.ic:null),r.imp??"—",r.click??"—",r.fat?num(100*r.lucro/r.fat)+"%":"—"]
+ return [l===3?name:'<button onclick="drill('+i+')">'+name+'</button>',cash(r.lucro),num(r.roi),r.partial?native:cash(r.gasto),r.vendas??"—",cash(r.fat),badge(r.status),cash(r.cpa),r.up_v??"—",cash(r.up_f),num(r.gasto?(r.fat-r.up_f)/r.gasto:null),num(r.budget),num(r.roi),cash(r.cpm),num(r.ctr),cash(r.cpc),r.ic??"—",cash(r.ic&&r.gasto!=null?r.gasto/r.ic:null),r.imp??"—",r.click??"—",r.fat?num(100*r.lucro/r.fat)+"%":"—"]
  }))
 }
 function filterControls(){
  const names=[...new Set(source.flatMap(d=>d.contas.map(c=>c.conta)))].sort()
- if(!names.includes(filterAccount))filterAccount=''
+ if(source.length&&!names.includes(filterAccount))filterAccount=''
  const select=(title,key,value,items)=>'<label>'+title+'<select onchange="'+key+'=this.value;level=0;campaign=account=\'\';level=page===1?1:0;render()"><option value="">Todos</option>'+items.map(x=>'<option '+(x===value?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select></label>'
  $('#filters').innerHTML=page<2?select('Conta de anúncio','filterAccount',filterAccount,names)+select('Tipo de campanha','kind',kind,['Venda','Aquecimento'])+'<label>Atribuição<select onchange="include=!this.selectedIndex;load()"><option>Com upsell</option><option '+(!include?'selected':'')+'>Sem upsell</option></select></label>':''
  $('#openFilters').hidden=page>1
- $('#openFilters').textContent='Filtros  /  '+[filterAccount||'Todas as contas',kind,include?'Com upsell':'Sem upsell'].filter(Boolean).join('  /  ')
+ $('#openFilters').textContent=['Filtros',filterAccount,kind,include?'Com upsell':'Sem upsell'].filter(Boolean).join('  /  ')
  $('#crumb').textContent='Dashboards　 /　 '+$('#user').value+'　 /　 '+pages[page]
- $('#sync').textContent='Dados até '+new Date(source.at(-1)?.atualizado_em||Date.now()).toLocaleTimeString('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit'})+' BRT'
+ $('#sync').textContent=!source.at(-1)?.atualizado_em?'Sem atualização':'Dados até '+new Date(source.at(-1).atualizado_em).toLocaleTimeString('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit'})+' BRT'
  days=page>1||!kind&&!filterAccount?source:source.map(d=>{
  const keep=x=>(!filterAccount||x.conta===filterAccount)&&(!kind||x.tipo===kind)
  const campanhas=d.campanhas.filter(keep),anuncios=d.anuncios.filter(keep)

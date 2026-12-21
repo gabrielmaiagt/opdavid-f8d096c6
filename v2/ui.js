@@ -9,12 +9,16 @@ function journal(){
  return '<div class=tools><input type=search placeholder="Buscar anotação" oninput="findRows(this.value)"></div>'+days.slice().reverse().map(({d})=>{
  const short=d.slice(8)+'/'+d.slice(5,7)
  const entries=[...(notes[d]||[]),...(notes.aprendizados||[]).filter(r=>r[0].startsWith(short)).map(([h,s])=>[h.slice(-5),s,true])].sort(([a],[b])=>b.localeCompare(a))
- return '<article><h3>'+short+' · Operação David</h3>'+entries.map(([h,s,lesson])=>'<div class=entry><time>'+esc(h)+'</time><div>'+(lesson?'<span class=violet>Aprendizado</span><br>':'')+esc(s)+'</div></div>').join('')+'</article>'
+ return '<article class=journal><h3>'+short+' / Operação David</h3>'+entries.map(([h,s,lesson])=>{
+ const body=esc(s),caption=lesson?'Aprendizado':'Operação'
+ return '<div class=entry><time>'+esc(h)+'</time><div><small>'+caption+'</small>'+(body.length>155?'<details><summary>'+esc(s.slice(0,120).replace(/\s+\S*$/,''))+'…</summary><p>'+body+'</p></details>':'<p>'+body+'</p>')+'</div></div>'
+ }).join('')+(entries.length?'':'<p>Nenhuma anotação neste dia.</p>')+'</article>'
  }).join('')
 }
 function findRows(v){
  const q=v.trim().toLowerCase(),status=$('#statusFilter')?.value||''
  document.querySelectorAll('#view tr:has(td),.entry').forEach(row=>row.hidden=!row.textContent.toLowerCase().includes(q)||(status&&row.querySelector('.badge')?.textContent!==status))
+ const t=$('#view table');if(t){const count=t.querySelectorAll('tr:not([hidden]):has(td)').length;$('.tools small').textContent=count+' registros';$('.emptySearch').hidden=!!count}
 }
 function orderBy(el){
  const idx=el.cellIndex,t=el.closest('table'),dir=el.dataset.dir==='-1'?1:-1
@@ -32,6 +36,7 @@ function orderBy(el){
 function decorate(){
  const t=$('#view table')
  if(!t)return
+ t.closest('.scroll').insertAdjacentHTML('afterend','<p class=emptySearch hidden>Nenhum resultado. Altere a busca ou os filtros.</p>')
  t.closest('.scroll').before(Object.assign(document.createElement('div'),{className:'tools',innerHTML:'<input type=search placeholder="Pesquisar na tabela" oninput="findRows(this.value)"><small>'+ (t.rows.length-1)+' registros</small>'}))
  if(page===1){
  const states=[...new Set([...t.querySelectorAll('.badge')].map(x=>x.textContent))]
@@ -73,7 +78,7 @@ function breakdown(){
 }
 function compareSummary(){
  const covered=groups.filter(r=>r.pixel!=null),pixel=covered.reduce((a,r)=>a+r.pixel,0),front=covered.reduce((a,r)=>a+r.vendas-r.up_v,0)
- return covered.length?'<section class=mini>'+[['Pixel',pixel],['Fronts',front],['Diferença',pixel-front],['Campanhas',covered.length]].map(([k,v])=>'<article><small>'+k+'</small><b>'+v+'</b></article>').join('')+'</section><p>Totais apenas das campanhas com dados do pixel. Horário de São Paulo.</p>':'<p>Sem cobertura do pixel neste período.</p>'
+ return covered.length?'<section class=mini>'+[['Pixel',pixel],['Fronts',front],['Diferença',pixel-front],['Campanhas',covered.length]].map(([k,v])=>'<article><small>'+k+'</small><b>'+v+'</b></article>').join('')+'</section>':'<p>Sem cobertura do pixel neste período.</p>'
 }
 function compactName(r){
  const ca=r.conta?.match(/CA[\d-]+/)?.[0]||r.conta
@@ -114,4 +119,15 @@ function chooseColumns(t){
  drawer.close()
  }
  drawer.showModal()
+}
+
+let pixelMode='Com atividade'
+function comparePage(){
+ const covered=groups.filter(x=>x.pixel!=null)
+ const active=groups.filter(x=>x.pixel||x.vendas)
+ const diff=r=>r.pixel-(r.vendas-r.up_v)
+ const list=pixelMode==='Todas'?groups:pixelMode==='Divergências'?covered.filter(diff):active
+ const tabs=['Com atividade','Divergências','Todas'].map(k=>'<button data-mode="'+k+'" class="'+(pixelMode===k?'on':'')+'" onclick="pixelMode=this.dataset.mode;render()">'+k+'</button>').join('')
+ const desc=covered.length?'<p>A diferença compara o pixel com fronts nas '+covered.length+' campanhas cobertas. O pixel pode contar upsells.</p>':''
+ return compareSummary()+desc+'<div class=tabs>'+tabs+'</div>'+table('Campanha|Pixel|Fronts|Diferença|Upsells',list.slice().sort((a,b)=>Math.abs(diff(b))-Math.abs(diff(a))||b.vendas-a.vendas).map(r=>[compactName(r),r.pixel??'—',r.vendas-r.up_v,r.pixel==null?'—':(diff(r)>0?'+':'')+diff(r),r.up_v]))
 }
