@@ -61,6 +61,16 @@ function findRows(v){
  document.querySelectorAll('#view tbody tr:has(td),.entry').forEach(row=>row.hidden=!(row.textContent.toLowerCase()+' '+(row.dataset.search||'')).includes(q)||(status&&row.querySelector('.state,.badge')?.textContent!==status)||(page===1&&!matchesMetrics(groups[+row.dataset.index],showProfit,showSpent)))
  const t=$('#view table');if(t){const count=t.querySelectorAll('tbody tr:not([hidden]):has(td)').length;($(".gridContext small")||$(".tools small")).textContent=page===1?count+(count===groups.length?'':' de '+groups.length)+' '+levels[level].toLowerCase():count+' registros';$('.emptySearch').hidden=!!count;if(page===1)sumVisible(t)}
 }
+function syncMobileMetric(t,idx){
+ const swap=idx>3&&idx!==6
+ const style=document.getElementById('metricStyle')||document.createElement('style')
+ style.id='metricStyle'
+ if(!style.isConnected)document.head.append(style)
+ style.textContent=swap?`@media(max-width:950px){
+ body #view table.objects tr>:is(td,th):nth-child(4){display:none!important}
+ body #view table.objects tr>:is(td,th):nth-child(${idx+1}){display:block!important;white-space:normal;overflow-wrap:anywhere}
+ }`:''
+}
 function orderBy(el){
  const idx=el.cellIndex,t=el.closest('table'),dir=el.dataset.dir==='-1'?1:-1
  t.querySelectorAll('th').forEach(c=>{delete c.dataset.dir;c.removeAttribute('aria-sort')})
@@ -83,7 +93,7 @@ function orderBy(el){
  const fragment=document.createDocumentFragment()
  rows.forEach(r=>fragment.append(r))
  t.tBodies[0].append(fragment)
- if(page===1){sortPreference={sort:idx,dir};if($('.sortMenu'))$('.sortMenu').value=idx+','+dir;fitCampaignRows();replaceRoute()}
+ if(page===1){sortPreference={sort:idx,dir};syncMobileMetric(t,idx);if($('.sortMenu'))$('.sortMenu').value=idx+','+dir;fitCampaignRows();replaceRoute()}
  t.closest('.scroll').scrollTop=0
 }
 function decorate(){
@@ -93,7 +103,7 @@ function decorate(){
  t.closest('.scroll').before(Object.assign(document.createElement('div'),{className:'tools',innerHTML:'<input type=search aria-label="Pesquisar na tabela" placeholder="Pesquisar na tabela" oninput="findRows(this.value)"><small>'+ (t.rows.length-1)+' registros</small>'}))
  if(page===1){
  const states=[...new Set([...t.querySelectorAll('.badge')].map(x=>x.textContent))]
- $('.tools input').insertAdjacentHTML('afterend','<select id=statusFilter aria-label="Status" onchange="findRows(document.querySelector(\'.tools input\').value)"><option value="">Status</option>'+states.map(s=>'<option>'+esc(s)+'</option>').join('')+'</select>')
+ $('.tools input').insertAdjacentHTML('afterend','<select id=statusFilter aria-label="Status" onchange="findRows(document.querySelector(\'.tools input\').value)"><option value="">Status</option>'+states.map(s=>'<option value="'+esc(s)+'">'+(s==='Ativa'?'Só entregando':esc(s))+'</option>').join('')+'</select>')
  }
  const cols=[...t.rows[0].cells]
  const rows=[...t.tBodies[0].rows].slice(1)

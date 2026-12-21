@@ -188,6 +188,15 @@ function meta(pixel){
  m.get(id).push(r)
  }
  groups=[...m.values()].map(a=>({...a.at(-1),...totals(a),native:a.reduce((n,r)=>n+(r.native||0),0),partial:a.some(r=>r.partial),estimated:a.some(r=>r.estimated),nome:a.find(x=>!x.estimated&&x.nome)?.nome||a.at(-1).nome})).sort((a,b)=>b.gasto-a.gasto)
+ const latestAccounts=new Map(days.flatMap(d=>d.contas.map(c=>[c.conta,c])))
+ const latestCampaigns=new Map(days.flatMap(d=>d.campanhas.map(c=>[c.campanha_id,c])))
+ for(const row of groups){
+  const owner=latestAccounts.get(row.conta)
+  const parent=l?latestCampaigns.get(row.campanha_id):null
+  row.accountStatus=owner?.status_meta
+  row.allRejected=Number(parent?.total_ads)>0&&Number(parent.rejeitados)===Number(parent.total_ads)
+  row.parentPaused=/PAUSED/i.test(parent?.status||'')
+ }
  const buckets=indexMetrics(l)
  groups.forEach(r=>{Object.assign(r,details(r,l,buckets));if(r.partial)for(const k of ["gasto","lucro","roi","cpm","cpc","cpa"])r[k]=null})
  if(pixel)return comparePage()

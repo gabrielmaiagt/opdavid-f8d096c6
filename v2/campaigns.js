@@ -47,7 +47,13 @@ function clearGrid(){
  if(!include){include=true;load()}
 }
 function rowStatus(r){
- if(/^ACTIVE$|^Ativa$/i.test(r.status))return 'Ativa'
+ if(r.accountStatus!=null&&Number(r.accountStatus)!==1)return 'Conta desativada'
+ if(r.allRejected)return 'Anúncios recusados'
+ if(r.parentPaused)return 'Pausada'
+ if(/^ACTIVE$|^Ativa$/i.test(r.status)){
+  if(r.partial||r.gasto==null)return '—'
+  return r.gasto>0?'Ativa':'Sem entrega'
+ }
  if(/PAUSED|Pausada/i.test(r.status))return 'Pausada'
  if(/DISAPPROVED|reprovad/i.test(r.status))return 'Recusada'
  return '—'
@@ -112,7 +118,7 @@ function gridTools(t,rows,cols){
  const count=()=>[filterAccount,status.value,showSpent,showProfit,kind,!include].filter(Boolean).length
  function describe(){
   more.querySelector('span').textContent='Filtros'+(count()?' ('+count()+')':'')
-  summary.textContent=[filterAccount,status.value,showSpent?'Com gasto':'',showProfit?'Com lucro':'',kind,include?'Com UP':'Sem UP'].filter(Boolean).join(' · ')
+  summary.textContent=[filterAccount,status.value==='Ativa'?'Só entregando':status.value,showSpent?'Com gasto':'',showProfit?'Com lucro':'',kind,include?'Com UP':'Sem UP'].filter(Boolean).join(' · ')
  }
  options.addEventListener('change',describe)
  status.value=gridView.status
@@ -134,7 +140,7 @@ function gridTools(t,rows,cols){
 
  rows.forEach((tr,i)=>{
   const r=groups[i],name=gridName(r),s=rowStatus(r)
-  const state='<span class="state '+(s==='Ativa'?'active':s==='Pausada'?'paused':'unknown')+'" title="Somente leitura">'+s+'</span>'
+  const state='<span class="state '+(['Conta desativada','Anúncios recusados','Recusada'].includes(s)?'blocked':s==='Ativa'?'active':s==='Pausada'?'paused':'unknown')+'" title="Somente leitura">'+s+'</span>'
   const detail='<span class="objectTitle"><strong>'+esc(name[0])+'</strong><small>'+esc(name[1])+'</small></span>'
   tr.cells[0].innerHTML=state+'<button class=objectLink onclick="openObject('+i+')">'+detail+'</button>'+(level<3?'<button class=inspect aria-label="Detalhes" onclick="openObject('+i+',true)">'+glyph('more')+'</button>':'')
   tr.cells[1].textContent=signed(r.lucro)

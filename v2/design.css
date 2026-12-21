@@ -298,3 +298,17 @@ aside strong{letter-spacing:-.7px;font-weight:650}
 }
 header button,header a,.mobileV1{white-space:nowrap}
 @media(max-width:600px){.mobileV1 .icon{display:none}}
+
+svg.icon{display:inline-block}
+.top button{white-space:nowrap}
+#view .objects .state{white-space:normal;line-height:14px}
+#view .objects .state.blocked{color:#e59c9f;font-weight:550}
+@media(min-width:951px){
+ #view .objects th span,#view .objects .state{width:86px}
+ #view .objects .objectLink{width:calc(100% - 120px)}
+ #view .objects tbody td:first-child{padding-block:0}
+}
+@media(max-width:950px){
+ #view .objects .state{flex-shrink:0;text-align:right}
+ #view .objects tbody tr:first-child th{white-space:normal}
+}
