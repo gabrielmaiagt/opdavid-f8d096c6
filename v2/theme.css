@@ -248,3 +248,4 @@ body[data-page="1"] #openFilters{border-radius:0 0 5px 5px;margin:0}
 @media(max-width:600px){.objects th.approved{font-size:0}.objects th.approved:before{content:"Aprov.";font-size:11px}.objects td,.objects th{padding-inline:5px}.funnel small{color:#bbcad8}}
 @media(max-width:600px){.sync{line-height:1.35;font-size:11px}.top button{flex:none}.top{margin-bottom:4px}.objects td,.objects th{padding-inline:7px}}
 .top .sync{color:#d3dee9}.objects tbody:after{content:"";display:table-row;height:8px}
+@media(max-width:600px){.tools #journalType{width:125px}}.journal[hidden]{display:none}.entry[data-type=lesson] small{color:#c4b8eb}

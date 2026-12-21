@@ -6,17 +6,33 @@ const paths=[
 'M12 4H4v16h16v-8 M9 15l1-4 9-9 3 3-9 9z']
 function icon(i){return '<svg class=icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7"><path d="'+paths[i]+'"/></svg>'}
 function journal(){
- return '<div class=tools><input type=search placeholder="Buscar anotação" oninput="findRows(this.value)"></div>'+days.slice().reverse().map(({d})=>{
+ return '<div class=tools><input type=search placeholder="Buscar anotação" aria-label="Buscar anotação" oninput="findRows(this.value)"><select aria-label="Tipo de anotação" id=journalType onchange="findRows(this.previousElementSibling.value)"><option value="">Todos os tipos</option><option value=lesson>Aprendizados</option><option value=action>Operação</option></select></div><p class=emptySearch hidden>Nenhuma anotação corresponde aos filtros.</p>'+days.slice().reverse().map(({d})=>{
  const short=d.slice(8)+'/'+d.slice(5,7)
  const entries=[...(notes[d]||[]),...(notes.aprendizados||[]).filter(r=>r[0].startsWith(short)).map(([h,s])=>[h.slice(-5),s,true])].sort(([a],[b])=>b.localeCompare(a))
  return '<article class=journal><h3>'+short+' / Operação David</h3>'+entries.map(([h,s,lesson])=>{
  const body=esc(s),caption=lesson?'Aprendizado':'Operação'
- return '<div class=entry><time>'+esc(h)+'</time><div><small>'+caption+'</small>'+(body.length>155?'<details><summary>'+esc(s.slice(0,120).replace(/\s+\S*$/,''))+'…</summary><p>'+body+'</p></details>':'<p>'+body+'</p>')+'</div></div>'
+ return '<div class=entry data-type='+(lesson?"lesson":"action")+'><time>'+esc(h)+'</time><div><small>'+caption+'</small>'+(body.length>155?'<details><summary>'+esc(s.slice(0,120).replace(/\s+\S*$/,''))+'…</summary><p>'+body+'</p></details>':'<p>'+body+'</p>')+'</div></div>'
  }).join('')+(entries.length?'':'<p>Nenhuma anotação neste dia.</p>')+'</article>'
  }).join('')
 }
 let showSpent=false
 function findRows(v){
+ if(page===4){
+ const normalize=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim()
+ const term=normalize(v),type=$("#journalType").value
+ let count=0
+ for(const section of document.querySelectorAll(".journal")){
+ let visible=0
+ for(const row of section.querySelectorAll(".entry")){
+ row.hidden=Boolean(type&&row.dataset.type!==type)||!normalize(row.textContent).includes(term)
+ if(!row.hidden)visible++
+ }
+ count+=visible
+ section.hidden=Boolean(term||type)&&!visible
+ }
+ $(".emptySearch").hidden=Boolean(count||(!term&&!type))
+ return
+ }
  const q=v.trim().toLowerCase(),status=$('#statusFilter')?.value||''
  document.querySelectorAll('#view tbody tr:has(td),.entry').forEach(row=>row.hidden=!row.textContent.toLowerCase().includes(q)||(status&&row.querySelector('.badge')?.textContent!==status)||(page===1&&showSpent&&!(groups[+row.dataset.index]?.gasto>0)))
  const t=$('#view table');if(t){const count=t.querySelectorAll('tbody tr:not([hidden]):has(td)').length;$('.tools small').textContent=count+' registros';$('.emptySearch').hidden=!!count;if(page===1)sumVisible(t)}
