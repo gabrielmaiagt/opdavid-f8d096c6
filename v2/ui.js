@@ -108,7 +108,7 @@ function breakdown(){
 }
 function compareSummary(){
  const covered=groups.filter(r=>r.pixel!=null),pixel=covered.reduce((a,r)=>a+r.pixel,0),front=covered.reduce((a,r)=>a+r.vendas-r.up_v,0)
- return covered.length?'<section class=mini>'+[['Pixel',pixel],['Fronts',front],['Diferença',pixel-front],['Campanhas',covered.length]].map(([k,v])=>'<article><small>'+k+'</small><b>'+v+'</b></article>').join('')+'</section>':'<p>Sem cobertura do pixel neste período.</p>'
+ return covered.length?'<section class=mini>'+[['Pixel',pixel],['Fronts',front],['Diferença',pixel-front],['Com cobertura',covered.length+' / '+groups.length]].map(([k,v])=>'<article><small>'+k+'</small><b>'+v+'</b></article>').join('')+'</section>':'<p>Sem cobertura do pixel neste período.</p>'
 }
 function compactName(r){
  const ca=r.conta?.match(/CA[\d-]+/)?.[0]||r.conta
@@ -197,13 +197,26 @@ function chooseColumns(t){
 
 let pixelMode='Com atividade'
 function comparePage(){
+ // Only compare campaigns with a matching pixel feed on every active day.
+ const gaps=new Set()
+ for(const day of days){
+  const ids=new Set(Object.values(day.metrics).map(x=>x.c))
+  for(const row of day.campanhas){
+   if((row.gasto||row.vendas||row.up_v)&&!ids.has(row.campanha_id))gaps.add(row.campanha_id)
+  }
+ }
+ for(const row of groups)if(gaps.has(row.campanha_id))row.pixel=null
  const covered=groups.filter(x=>x.pixel!=null)
  const active=groups.filter(x=>x.pixel||x.vendas)
  const diff=r=>r.pixel-(r.vendas-r.up_v)
  const list=pixelMode==='Todas'?groups:pixelMode==='Divergências'?covered.filter(diff):active
  const tabs=['Com atividade','Divergências','Todas'].map(k=>'<button data-mode="'+k+'" class="'+(pixelMode===k?'on':'')+'" onclick="pixelMode=this.dataset.mode;render()">'+k+'</button>').join('')
- const desc=covered.length?'<p>A diferença compara o pixel com fronts nas '+covered.length+' campanhas cobertas. O pixel pode contar upsells.</p>':''
- return compareSummary()+desc+'<div class=tabs>'+tabs+'</div>'+table('Campanha|Pixel|Fronts|Diferença|Upsells',list.slice().sort((a,b)=>Math.abs(diff(b))-Math.abs(diff(a))||b.vendas-a.vendas).map(r=>[compactName(r),r.pixel??'—',r.vendas-r.up_v,r.pixel==null?'—':(diff(r)>0?'+':'')+diff(r),r.up_v]))
+
+ const over=covered.reduce((sum,r)=>sum+Math.max(diff(r),0),0)
+ const under=covered.reduce((sum,r)=>sum+Math.max(-diff(r),0),0)
+ const missingFronts=groups.filter(r=>r.pixel==null).reduce((sum,r)=>sum+r.vendas-r.up_v,0)
+ const desc=covered.length?`<div class="pixelNote"><div><strong>${over}</strong> a mais no pixel</div><div><strong>${under}</strong> a menos no pixel</div></div><details class="help pixelHelp"><summary>Como comparar${missingFronts?" · "+missingFronts+" fronts fora do cálculo":""}</summary><p>O saldo é a soma das diferenças por campanha entre compras no pixel e fronts da UTMify. O pixel pode contar upsells. Só entram campanhas com dados da Meta em todos os dias com gasto ou vendas. O traço indica cobertura ausente ou parcial.</p></details>`:""
+ return compareSummary()+desc+'<div class=tabs>'+tabs+'</div>'+table('Campanha|Pixel|Fronts|Diferença|Upsells',list.slice().sort((a,b)=>(b.pixel==null?-1:Math.abs(diff(b)))-(a.pixel==null?-1:Math.abs(diff(a)))||b.vendas-a.vendas).map(r=>[compactName(r),r.pixel??'—',r.vendas-r.up_v,r.pixel==null?'—':(diff(r)>0?'+':'')+diff(r),r.up_v]))
 }
 
 function sumVisible(t){
