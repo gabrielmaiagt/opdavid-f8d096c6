@@ -38,13 +38,13 @@
     }
   ],
   "resumo": {
-    "gasto": 1180.36,
+    "gasto": 1180.22,
     "vendas": 16,
-    "imposto": 29.36,
+    "imposto": 29.33,
     "taxas": 0,
     "pendentes": 23,
     "fat": 773.31,
-    "lucro": -436.41,
+    "lucro": -436.24,
     "roi": 0.66,
     "upsell": {
       "vendas": 5,
@@ -374,13 +374,13 @@
       "dsl": 19249.97,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 128.48,
+      "gasto": 128.34,
       "vendas": 2,
-      "imposto": 15.63,
+      "imposto": 15.6,
       "taxas": 0,
       "pendentes": 1,
       "fat": 120.75,
-      "lucro": -23.36,
+      "lucro": -23.19,
       "roi": 0.94,
       "upsell": {
         "vendas": 1,
@@ -1173,13 +1173,13 @@
       "status_utmify": "PAUSED",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 3.99,
+      "gasto": 3.96,
       "vendas": 0,
-      "imposto": 0.49,
+      "imposto": 0.48,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -4.48,
+      "lucro": -4.44,
       "roi": 0
     },
     {
@@ -2411,8 +2411,8 @@
       "campanha_id": "120249429999290678",
       "total_ads": 13,
       "rejeitados": 0,
-      "status": "ACTIVE",
-      "status_utmify": "ACTIVE",
+      "status": "PAUSED",
+      "status_utmify": "PAUSED",
       "resultado": null,
       "quantidade": 1,
       "gasto": 117.99,
@@ -2680,13 +2680,13 @@
       "status_utmify": "PAUSED",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 65.39,
+      "gasto": 65.16,
       "vendas": 0,
-      "imposto": 7.95,
+      "imposto": 7.92,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -73.34,
+      "lucro": -73.08,
       "roi": 0
     },
     {
@@ -2887,13 +2887,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 38.16,
+      "gasto": 38.36,
       "vendas": 1,
-      "imposto": 4.64,
+      "imposto": 4.66,
       "taxas": 0,
       "pendentes": 1,
       "fat": 33.98,
-      "lucro": -8.82,
+      "lucro": -9.04,
       "roi": 0.89
     },
     {
@@ -2933,14 +2933,14 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 20.94,
+      "gasto": 20.86,
       "vendas": 1,
-      "imposto": 2.55,
+      "imposto": 2.54,
       "taxas": 0,
       "pendentes": 0,
       "fat": 86.77,
-      "lucro": 63.28,
-      "roi": 4.14,
+      "lucro": 63.37,
+      "roi": 4.16,
       "upsell": {
         "vendas": 1,
         "fat": 52.79
@@ -3240,14 +3240,14 @@
       "campanha_id": "52609334654557",
       "id": "52609334786157",
       "status": "ACTIVE",
-      "gasto": 29.28,
+      "gasto": 29.53,
       "vendas": 1,
-      "imposto": 3.56,
+      "imposto": 3.59,
       "taxas": 0,
       "pendentes": 1,
       "fat": 33.98,
-      "lucro": 1.14,
-      "roi": 1.16
+      "lucro": 0.86,
+      "roi": 1.15
     },
     {
       "nome": "Maia - CTV7 - 17/12/2026",
@@ -3384,14 +3384,14 @@
       "campanha_id": "52609334291757",
       "id": "52609334476957",
       "status": "ACTIVE",
-      "gasto": 1.28,
+      "gasto": 1.26,
       "vendas": 1,
-      "imposto": 0.16,
+      "imposto": 0.15,
       "taxas": 0,
       "pendentes": 0,
       "fat": 86.77,
-      "lucro": 85.33,
-      "roi": 67.79,
+      "lucro": 85.36,
+      "roi": 68.87,
       "upsell": {
         "vendas": 1,
         "fat": 52.79
@@ -3571,10 +3571,10 @@
     }
   },
   "fontes": {
-    "conta": "2026-12-21T20:30:46.000Z",
-    "campanha": "2026-12-21T20:30:46.000Z",
-    "anuncio": "2026-12-21T20:30:46.000Z",
-    "meta": "2026-12-21T20:30:46.000Z"
+    "conta": "2026-12-21T20:36:12.092Z",
+    "campanha": "2026-12-21T20:36:12.092Z",
+    "anuncio": "2026-12-21T20:36:12.092Z",
+    "meta": "2026-12-21T20:36:12.092Z"
   },
   "gasto_brt": {
     "contas": [
@@ -3602,14 +3602,14 @@
       {
         "conta": "GM CA7 BRL",
         "fuso": "America/Los_Angeles",
-        "original": 729.48,
+        "original": 731.46,
         "moeda": "BRL",
         "utmify": 91.15
       }
     ],
-    "usd_por_brl": 0.1761284588035245
+    "usd_por_brl": 0.17545717035611164
   },
-  "atualizado_em": "2026-12-21T20:30:50.954Z",
+  "atualizado_em": "2026-12-21T20:36:15.238Z",
   "nota": "Parcial de 21/12 às 11h41 Brasília. UTMify MCP, somente Meta rastreada. Faturamento e ROI já incluem upsells vinculados.",
   "notas": [
     "Parcial de 21/12 às 11h41 Brasília. UTMify MCP, somente Meta rastreada. Faturamento e ROI já incluem upsells vinculados.",
