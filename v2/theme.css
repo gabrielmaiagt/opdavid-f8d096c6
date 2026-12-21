@@ -162,3 +162,9 @@ header input[type=date]{max-width:46%;flex:1}
 
 #view[data-page="1"] .scroll{max-height:clamp(340px,calc(100dvh - 416px),75dvh)}
 @media(max-width:750px){#view[data-page="1"] .scroll{max-height:clamp(320px,calc(100dvh - 438px),68dvh)}}
+
+#reconcile,.help{font-size:12px;color:#b2c1d1}
+#reconcile summary,.help summary{cursor:pointer}
+#reconcile{margin-top:8px}
+#reconcile p,.help p{max-width:85ch;line-height:1.65}
+.back{padding:6px 0;color:var(--mint);white-space:normal}

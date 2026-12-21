@@ -67,6 +67,12 @@ function dashboard(t){
  return (show?'<p class=compareNote>Variação em relação a '+comparison.toLowerCase()+'</p>':'')+'<section>'+[0,1,2,3].map(card).join('')+ring+[7,5,8,11,4,9].map(card).join('')+'</section>'+secondary(t)+funnel()+bars()+graph()+rankings()+breakdown()+'<p>ROI e ROAS líquido = faturamento líquido ÷ gasto. Impostos '+cash(t.imposto)+' · Taxas '+cash(t.taxas)+'.</p>'
 }
 let groups=[]
+function backLevel(){
+ if(level===3){level=2}
+ else if(level===2){level=1;campaign=''}
+ else{level=0;campaign=account=''}
+ render()
+}
 function drill(i){let r=groups[i];account=r.conta;if(level===1)campaign=r.campanha_id;level++;render()}
 function details(r,l){
  const m=days.flatMap(d=>Object.entries(d.metrics).filter(([id,x])=>l===3?id===r.id:l?x.c===r.campanha_id:d.campanhas.some(z=>z.conta===r.conta&&z.campanha_id===x.c))).map(([,x])=>x)
@@ -86,9 +92,10 @@ function meta(pixel){
  groups=[...m.values()].map(a=>({...a.at(-1),...totals(a),native:a.reduce((n,r)=>n+(r.native||0),0),partial:a.some(r=>r.partial),estimated:a.some(r=>r.estimated),nome:a.find(x=>!x.estimated&&x.nome)?.nome||a.at(-1).nome})).sort((a,b)=>b.gasto-a.gasto)
  groups.forEach(r=>{Object.assign(r,details(r,l));if(r.partial)for(const k of ["gasto","lucro","roi","cpm","cpc","cpa"])r[k]=null})
  if(pixel)return comparePage()
- const gap=totals(days.map(x=>x.resumo)).gasto-totals(groups).gasto
- const alert=!account&&l<2&&Math.abs(gap)>.05?'<p class=notice>'+cash(gap)+' de diferença entre o resumo e o gasto detalhado.</p>':''
- return alert+'<div class=tabs>'+['Contas','Campanhas','Conjuntos','Anúncios'].map((k,i)=>'<button class="'+(l===i?'on':'')+'" onclick="level='+i+';campaign=account=\'\';render()">'+k+'</button>').join('')+'</div><p>'+esc(account||'')+' '+(l===2?'Conjuntos por campanha. Quando há mais de um, o financeiro é consolidado.':l===3?'Rateio indica gasto e imposto não detalhados na V1, distribuídos conforme o gasto de cada anúncio na Meta. Vendas e receita vêm da V1.':'')+'</p>'+table('Nome|Lucro|ROI|Gasto|Aprovadas|Receita|Status|CPA|Upsells|Valor UP|ROI front|Orç. atual (moeda da conta)|ROAS líquido|CPM|CTR %|CPC|IC|CPI|Impressões|Cliques|Margem',groups.map((r,i)=>{
+ const alert='<details id=reconcile hidden></details>'
+ const help=l===2?'Cada linha mostra uma campanha e os IDs dos conjuntos encontrados. Custos e vendas ficam consolidados quando há mais de um conjunto.':l!==3?'':$('#user').value==='Maia'?'A V1 traz alguns anúncios com gasto. Para os demais, o saldo de gasto e imposto é distribuído em proporção ao gasto Meta. Essas linhas recebem a indicação Rateio.':$('#user').value==='Abade'?'A fonte inclui somente parte dos anúncios.':'Sem custos individuais de anúncios neste dashboard. Os totais do resumo incluem todo o gasto.'
+ const selected=campaign?days.flatMap(d=>d.campanhas).find(c=>c.campanha_id===campaign)?.campanha:account
+ return alert+'<div class=tabs>'+['Contas','Campanhas','Conjuntos','Anúncios'].map((k,i)=>'<button class="'+(l===i?'on':'')+'" onclick="level='+i+';campaign=account=\'\';render()">'+k+'</button>').join('')+'</div>'+(selected?'<button class="back" onclick="backLevel()">‹ '+esc(selected)+'</button>':'')+(help?'<details class=help><summary>Sobre este nível</summary><p>'+help+'</p></details>':'')+table('Nome|Lucro|ROI|Gasto|Aprovadas|Receita|Status|CPA|Upsells|Valor UP|ROI front|Orç. atual (moeda da conta)|ROAS líquido|CPM|CTR %|CPC|IC|CPI|Impressões|Cliques|Margem',groups.map((r,i)=>{
  let name=esc([r.conta,r.campanha,(r.sets.join(", ")||"Agrupado")+" · "+r.campanha,r.nome][l])
  if(l===1)name=compactName(r)
  if(l===3&&r.estimated)name+='<small class=assigned>Rateio</small>'

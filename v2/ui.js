@@ -90,7 +90,8 @@ function compactName(r){
 // Mantém os valores da V1 para anúncios com detalhamento. Distribui somente
 // o saldo de gasto e de imposto dos demais na proporção do gasto Meta em BRT.
 function adRows(d){
- const ads=new Map(d.anuncios.map(a=>[a.id,a]))
+ const noSpend=$('#user').value==='David'&&d.resumo.gasto>0&&!d.anuncios.some(x=>x.gasto>0)
+ const ads=new Map(d.anuncios.map(a=>[a.id,noSpend?{...a,partial:true}:a]))
  const byCampaign=new Map()
  for(const [id,v] of Object.entries(d.metrics)){
  if(ads.has(id))continue
@@ -155,9 +156,22 @@ function comparePage(){
 
 function sumVisible(t){
  const list=[...t.tBodies[0].rows].slice(1).filter(el=>!el.hidden).map(el=>groups[+el.dataset.index])
- const v=totals(list),full=!list.some(x=>x.partial),sum=k=>list.every(x=>x[k]!=null)?list.reduce((n,r)=>n+r[k],0):null
+ const rows=totals(list)
+ const noFilter=!account&&!campaign&&!kind&&!filterAccount&&!$('.tools input').value&&!$('#statusFilter')?.value
+ const official=totals(source.map(x=>x.resumo))
+ const v=noFilter?official:rows
+ const full=noFilter||!list.some(x=>x.partial)
+ const note=$('#reconcile')
+ if(note){
+ t.closest('.scroll').after(note)
+ const issues=[['gasto','gasto'],['fat','receita'],['lucro','lucro']].filter(([k])=>Math.abs(official[k]-rows[k])>.005).map(([k,n])=>n+' '+cash(official[k]-rows[k]))
+ if(official.vendas!==rows.vendas)issues.push((official.vendas-rows.vendas)+' vendas')
+ note.hidden=!noFilter||!issues.length
+ note.innerHTML='<summary>Diferença entre resumo e linhas</summary><p>Resumo menos linhas do nível selecionado em '+issues.join(', ')+'. O total sem filtros usa o resumo da V1. Ao filtrar, o total considera as linhas visíveis.</p>'
+ }
+ const sum=k=>list.every(x=>x[k]!=null)?list.reduce((n,r)=>n+r[k],0):null
  const imp=sum('imp'),click=sum('click'),ic=sum('ic')
- const values=['Total ('+list.length+')',full?cash(v.lucro):'—',full?num(v.roi):'—',full?cash(v.gasto):'—',v.vendas,cash(v.fat),'—',full?cash(v.cpa):'—',v.up_v,cash(v.up_f),full&&v.gasto?num((v.fat-v.up_f)/v.gasto):'—','—',full?num(v.roi):'—',imp&&full?cash(v.gasto*1000/imp):'—',imp?num(100*click/imp):'—',click&&full?cash(v.gasto/click):'—',ic??'—',ic&&full?cash(v.gasto/ic):'—',imp??'—',click??'—',v.fat&&full?num(100*v.lucro/v.fat)+'%':'—']
+ const values=[(noFilter?'Resumo':'Total')+' ('+list.length+')',full?cash(v.lucro):'—',full?num(v.roi):'—',full?cash(v.gasto):'—',v.vendas,cash(v.fat),'—',full?cash(v.cpa):'—',v.up_v,cash(v.up_f),full&&v.gasto?num((v.fat-v.up_f)/v.gasto):'—','—',full?num(v.roi):'—',imp&&full?cash(v.gasto*1000/imp):'—',imp?num(100*click/imp):'—',click&&full?cash(v.gasto/click):'—',ic??'—',ic&&full?cash(v.gasto/ic):'—',imp??'—',click??'—',v.fat&&full?num(100*v.lucro/v.fat)+'%':'—']
  const footer=t.tFoot||t.createTFoot()
  footer.innerHTML='<tr>'+values.map(x=>'<td>'+x+'</td>').join('')+'</tr>'
  footer.hidden=!list.length
