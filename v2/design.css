@@ -216,3 +216,24 @@ body{--digits:var(--font-ui);font-variant-numeric:tabular-nums}
 #view .history .key{gap:4px;justify-content:space-between;margin-bottom:0}
 }
 #view .primary article small.delta:is(.pos,.neg){background:none!important}
+
+/* Pedidos relacionados */
+#view .orders tr:has(td){cursor:pointer}
+#view .orders tr.continuation td{background:#202433;border-top:0}
+#view .orders tr:has(.violet) td:first-child{box-shadow:none}
+#view .orders tr.continuation td:nth-child(3){color:#c8bedf}
+#view .orders tr:hover td,#view .orders tr:focus-within td{background:#233441}
+#view .orders .orderDate{font-variant-numeric:tabular-nums}
+#view .orders .detail{font-weight:550}
+#view .orderControls .tabs{margin:0}
+#view .orderStrip{margin-bottom:10px}
+#view .orderStrip div:last-child b{color:var(--mint)}
+@media(max-width:950px){
+#view .orders tr.continuation{background:#202433;box-shadow:inset 3px 0 #a99cde}
+#view .orders tr.continuation td{background:none}
+#view .orders tr:active{background:var(--surface-raised)}
+#view .orders tr:not([hidden]):has(td){padding-block:9px;row-gap:4px}
+#view .orders td:nth-child(7){font-size:11px;color:#afbfce}
+#view .orders .badge{font-size:11px}
+#view[data-page="2"] .tools input{min-width:0}
+}

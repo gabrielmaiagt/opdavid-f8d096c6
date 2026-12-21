@@ -35,6 +35,17 @@ function sortOrders(i){
   findRows(search)
  }
 }
+let listedOrders=[]
+function filterOrderGroups(query){
+ const rows=[...document.querySelectorAll(".orders tr:has(td)")]
+ const selected=new Set(rows.flatMap((row,i)=>row.textContent.toLowerCase().includes(query)?[listedOrders[i].group]:[]))
+ const matches=listedOrders.filter((r,i)=>{rows[i].hidden=!selected.has(r.group);return !rows[i].hidden})
+ const paid=matches.filter(r=>r.paid)
+ const stats=[selected.size,paid.length,cash(orderNet(paid))]
+ document.querySelectorAll(".orderStrip b").forEach((el,i)=>el.textContent=stats[i])
+ $(".tools small").textContent=matches.length+" registros"
+ $(".emptySearch").hidden=!!matches.length
+}
 function sales(){
  const paid=orders.filter(r=>r.paid),sum=orderNet(paid),t=totals(days.map(d=>d.resumo))
  const products=[...new Set(orders.map(r=>r.product))].sort()
@@ -53,6 +64,7 @@ function sales(){
  return (amount(b)-amount(a))*(orderSort===2?1:-1)||newest
  }
  const sorted=[...byGroup.values()].sort(compare).flatMap(list=>list.sort((a,b)=>Number(a.up)-Number(b.up)||key(a).localeCompare(key(b))))
+ listedOrders=sorted
  const controls='<div class=tabs>'+['Todos','Aprovados','Pendentes',...(include?['Upsells']:[])].map(k=>'<button data-v="'+k+'" onclick="chooseStatus(this.dataset.v)" class="'+(k===statusFilter?'on':'')+'">'+k+'</button>').join('')+'</div><select aria-label="Produto" onchange="productFilter=this.value;render()"><option value="">Todos os produtos</option>'+products.map(p=>'<option '+(p===productFilter?'selected':'')+'>'+esc(p)+'</option>').join('')+'</select>'
  const gap=r2(sum-t.fat)
  const delta=gap||paid.length!==t.vendas?`<details class="help orderAudit"><summary>Pedidos e Resumo · diferença de ${cash(gap)}${paid.length===t.vendas?"":" e "+(paid.length-t.vendas)+" aprovações"}</summary><p>Comparação do período inteiro, sem os filtros da lista. O Resumo usa o faturamento da Dash V1 para calcular lucro e ROI. A lista soma os valores líquidos dos pedidos aprovados e arredonda o total no fim. Os valores exibidos em cada linha já estão arredondados.</p><dl><dt>Pedidos (${paid.length})</dt><dd>${cash(sum)}</dd><dt>Resumo (${t.vendas})</dt><dd>${cash(t.fat)}</dd><dt>Pedidos menos Resumo</dt><dd>${cash(gap)}</dd></dl></details>`:""

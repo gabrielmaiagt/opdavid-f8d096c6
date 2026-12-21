@@ -35,7 +35,7 @@ function findRows(v){
  return
  }
  const q=v.trim().toLowerCase(),status=$('#statusFilter')?.value||''
- if(page===2) $(".orderStrip").hidden=!!q
+ if(page===2)return filterOrderGroups(q)
  if(page===1){gridView.q=v;gridView.status=status}
  document.querySelectorAll('#view tbody tr:has(td),.entry').forEach(row=>row.hidden=!(row.textContent.toLowerCase()+' '+(row.dataset.search||'')).includes(q)||(status&&row.querySelector('.state,.badge')?.textContent!==status)||(page===1&&showProfit&&!(groups[+row.dataset.index]?.lucro>0))||(page===1&&showSpent&&!(groups[+row.dataset.index]?.gasto>0)))
  const t=$('#view table');if(t){const count=t.querySelectorAll('tbody tr:not([hidden]):has(td)').length;($(".gridContext small")||$(".tools small")).textContent=page===1?count+(count===groups.length?'':' de '+groups.length)+' '+levels[level].toLowerCase():count+' registros';$('.emptySearch').hidden=!!count;if(page===1)sumVisible(t)}
@@ -86,6 +86,13 @@ function decorate(){
   if(v)cell.innerHTML='<span class="gapTag '+(v>0?'over':'under')+'">'+esc(cell.textContent)+'</span>'
  }
  t.className=['','objects','orders','compare'][page]
+ if(page===2){
+ const input=$(".tools input");input.placeholder="Buscar pedido ou campanha";input.setAttribute("aria-label","Buscar grupos de pedidos")
+ rows.forEach((row,i)=>{
+ row.classList.toggle("continuation",i>0&&listedOrders[i-1].group===listedOrders[i].group)
+ row.onclick=e=>{if(!e.target.closest("button")&&!getSelection().toString())showOrder(listedOrders[i].group)}
+ })
+ }
  if(page===1){
  const btn=document.createElement('button')
  btn.className='config'
