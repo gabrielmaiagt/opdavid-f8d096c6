@@ -37,6 +37,7 @@ function orderBy(el){
  const fragment=document.createDocumentFragment()
  rows.forEach(r=>fragment.append(r))
  t.tBodies[0].append(fragment)
+ if(page===1)fitCampaignRows()
  t.closest('.scroll').scrollTop=0
 }
 function decorate(){
@@ -191,6 +192,7 @@ function sumVisible(t){
  footer.innerHTML='<tr>'+values.map(x=>'<td>'+x+'</td>').join('')+'</tr>'
  footer.hidden=!list.length
  applyColumns(t)
+ fitCampaignRows()
 }
 
 function resizeColumn(cell){
@@ -223,3 +225,24 @@ function resizeColumn(cell){
  grip.onlostpointercapture=()=>{grip.onpointermove=null}
  }
 }
+
+// Keep the first visible group of rows clear of both sticky edges.
+function fitCampaignRows(){
+ const table=$(".objects")
+ if(!table?.tFoot)return
+ const box=table.closest(".scroll")
+ box.style.height=""
+ const bounds=box.getBoundingClientRect()
+ const chrome=bounds.height-box.clientHeight
+ const footer=table.tFoot.getBoundingClientRect().height
+ box.style.scrollPaddingBlock=table.rows[0].offsetHeight+"px "+(footer+8)+"px"
+ let height=table.rows[0].getBoundingClientRect().height+footer+chrome
+ for(const row of [...table.tBodies[0].rows].slice(1)){
+  if(row.hidden)continue
+  const next=height+row.getBoundingClientRect().height
+  if(next>bounds.height+0.5)break
+  height=next
+ }
+ if(height>180&&height<bounds.height-1)box.style.height=Math.ceil(height)+"px"
+}
+window.addEventListener("resize",fitCampaignRows)
