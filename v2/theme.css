@@ -34,3 +34,27 @@ article.hero:after{content:'';position:absolute;width:95px;height:95px;border:16
 th{background:#162b37;font-size:12px;position:sticky;top:0;z-index:2}th:first-child{z-index:3}
 .scroll{max-height:70vh;scrollbar-color:#365560 #101c24}td{font-size:13px}td:first-child{min-width:215px}tr:nth-child(even){background:#ffffff03}
 @media(max-width:950px){main{margin:0;padding:0 14px 25px}aside{width:auto;padding:13px 14px 5px}strong{display:inline-flex;vertical-align:middle;font-size:18px}aside select{float:right;margin:0;width:42%;padding:8px}aside label,footer{display:none}nav{margin-top:14px;gap:1px}nav button{padding:12px 10px;font-size:13px}nav .on{box-shadow:inset 0 -2px var(--mint)}.top{height:50px;margin-bottom:10px}#crumb{display:none}.sync{margin:0 auto 0 0}h1{width:auto;font-size:21px}header select,header a{padding:8px;font-size:12px}#filters{padding:10px;gap:8px}#filters label{min-width:42%}section{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}article small{font-size:12px}b{font-size:19px}.ring{width:103px;padding:11px}.legend{font-size:10px;gap:6px}td:first-child{min-width:134px}.spark{min-width:0}.tabs button{font-size:12px;padding:8px}.top button{padding:6px 10px}}
+
+.icon{width:19px;height:19px;min-width:0;flex:none}
+nav button{display:flex;align-items:center;gap:12px}
+.tools,.rank{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+.tools input{background:#0d1c26;cursor:text;width:min(70%,340px);padding:11px 14px}
+th[tabindex]{cursor:pointer;user-select:none}th[tabindex]:hover{color:var(--mint)}th[tabindex]:after{content:' ↕';color:#72919e}th[data-dir="1"]:after{content:' ↑';color:var(--mint)}th[data-dir="-1"]:after{content:' ↓';color:var(--mint)}
+.entry{padding:17px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:65px 1fr;line-height:1.7;color:#cbdae2}
+.entry[hidden]{display:none}time{color:var(--mint);font-variant-numeric:tabular-nums}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}.rank{font-size:13px;font-variant-numeric:tabular-nums}.track{background:#ffffff09;height:6px;border-radius:6px;margin-top:9px}.track div{background:var(--mint);height:100%;border-radius:inherit}.split article:nth-child(2) .track div{background:#baa4ff}
+#view>article>svg{min-width:0}#view>article>svg text{font-size:16px}
+.objects td:first-child,.compare td:first-child{white-space:normal;width:250px;min-width:230px}
+td{padding:12px 14px}
+@media(max-width:950px){
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:0;overflow:visible}nav button{flex-direction:column;gap:5px;justify-content:center;padding:9px 2px;font-size:11px}nav .on{border-radius:9px}
+.split{display:block}.entry{grid-template-columns:48px 1fr;font-size:13px}.tools small{font-size:11px}
+#view>article>svg text{font-size:25px}
+.objects td:first-child,.compare td:first-child,.objects th:first-child,.compare th:first-child{min-width:125px;width:125px;max-width:125px;overflow-wrap:anywhere;line-height:1.4}
+.objects td,.compare td{padding:12px 9px;font-size:12px}.tabs{width:100%;justify-content:space-between;gap:1px}.tabs button{padding:8px 5px;font-size:11px}
+.scroll:has(.orders){background:none;max-height:none;border:0;overflow:visible}
+.orders,.orders tbody{display:block}.orders tr:first-child{display:none}
+.orders tr:not([hidden]):has(td){display:grid;grid-template-columns:1fr auto;gap:8px;padding:14px;background:#11242e;border:1px solid var(--line);border-radius:12px;margin:0 0 10px}
+.orders td,.orders td:first-child{display:block;border:0;background:none;padding:0;min-width:0;max-width:none;position:static;white-space:normal;text-align:left;font-size:12px;color:#b2c8d4}
+.orders td:nth-child(1){grid-row:1;grid-column:1}.orders td:nth-child(2){grid-row:1;grid-column:2;text-align:right}.orders td:nth-child(3){grid-row:2;grid-column:1;font-size:13px;color:white;font-weight:600}.orders td:nth-child(5){grid-row:2;grid-column:2;font-size:16px;color:white;text-align:right;font-weight:600}.orders td:nth-child(4){grid-row:3;grid-column:2;text-align:right}.orders td:nth-child(7){grid-column:1/-1;line-height:1.5;border-top:1px solid var(--line);padding-top:8px}
+}

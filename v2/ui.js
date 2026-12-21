@@ -1,0 +1,65 @@
+const paths=[
+'M3 3h7v8H3z M14 3h7v5h-7z M14 12h7v9h-7z M3 15h7v6H3z',
+'M12 12C9 7 8 5 6 5 2 5 0 19 5 19 9 19 14 5 17 5 22 5 24 19 19 19 16 19 14 15 12 12',
+'M4 7h16l1 14H3L4 7 M8 9V6a4 4 0 0 1 8 0v3',
+'M3 20V4 M3 20h18 M7 16l4-6 4 3 6-9',
+'M12 4H4v16h16v-8 M9 15l1-4 9-9 3 3-9 9z']
+function icon(i){return '<svg class=icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7"><path d="'+paths[i]+'"/></svg>'}
+function journal(){
+ return '<div class=tools><input type=search placeholder="Buscar anotação" oninput="findRows(this.value)"></div>'+days.slice().reverse().map(({d})=>{
+ const short=d.slice(8)+'/'+d.slice(5,7)
+ const entries=[...(notes[d]||[]),...(notes.aprendizados||[]).filter(r=>r[0].startsWith(short)).map(([h,s])=>[h.slice(-5),s,true])].sort(([a],[b])=>b.localeCompare(a))
+ return '<article><h3>'+short+' · Operação David</h3>'+entries.map(([h,s,lesson])=>'<div class=entry><time>'+esc(h)+'</time><div>'+(lesson?'<span class=violet>Aprendizado</span><br>':'')+esc(s)+'</div></div>').join('')+'</article>'
+ }).join('')
+}
+function findRows(v){
+ const q=v.trim().toLowerCase()
+ document.querySelectorAll('#view tr:has(td),.entry').forEach(row=>row.hidden=!row.textContent.toLowerCase().includes(q))
+}
+function orderBy(el){
+ const idx=el.cellIndex,t=el.closest('table'),dir=el.dataset.dir==='1'?-1:1
+ t.querySelectorAll('th').forEach(c=>delete c.dataset.dir)
+ el.dataset.dir=dir
+ const getValue=r=>r.cells[idx].textContent.trim().replace(/^\$ /,'').replaceAll('.','').replace(',','.')
+ const rows=[...t.rows].slice(1)
+ rows.sort((a,b)=>{
+ const x=getValue(a),y=getValue(b)
+ if(x==='—'||y==='—')return (x==='—')-(y==='—')
+ return dir*(Number.isFinite(+x)&&Number.isFinite(+y)?x-y:x.localeCompare(y,'pt-BR',{numeric:true}))
+ })
+ rows.forEach(r=>t.tBodies[0].append(r))
+}
+function decorate(){
+ const t=$('#view table')
+ if(!t)return
+ t.closest('.scroll').before(Object.assign(document.createElement('div'),{className:'tools',innerHTML:'<input type=search placeholder="Pesquisar na tabela" oninput="findRows(this.value)"><small>'+ (t.rows.length-1)+' registros</small>'}))
+ const cols=[...t.rows[0].cells]
+ cols.forEach((c,i)=>{
+ if(page!==2){
+ c.tabIndex=0;c.onclick=()=>orderBy(c);c.onkeydown=e=>{if(e.key==='Enter')orderBy(c)}
+ }
+ for(let j=1;j<t.rows.length;j++){
+ const td=t.rows[j].cells[i]
+ td.dataset.label=c.textContent
+ if(c.textContent==='Lucro'||c.textContent==='ROI com UP')td.classList.add(td.textContent.includes('-')?'neg':'pos')
+ }
+ })
+ t.className=['','objects','orders','compare'][page]
+}
+function breakdown(){
+ const m=new Map()
+ for(const d of days)for(const c of d.campanhas){
+ const name=c.leva||'Outras'
+ if(!m.has(name))m.set(name,[])
+ m.get(name).push(c)
+ }
+ const entries=[...m].map(([n,arr])=>[n,totals(arr)]).filter(([,t])=>t.gasto||t.vendas)
+ return '<div class=split>'+[['Gasto por leva','gasto'],['Receita por leva','fat']].map(([title,k])=>{
+ const sum=entries.reduce((s,[,t])=>s+t[k],0)
+ return '<article><h3>'+title+'</h3>'+entries.sort((a,b)=>b[1][k]-a[1][k]).slice(0,6).map(([n,t])=>'<div class=rank><span>'+esc(n)+'</span><span>'+cash(t[k])+'</span></div><div class=track><div style="width:'+(sum?100*t[k]/sum:0)+'%"></div></div>').join('')+'</article>'
+ }).join('')+'</div>'
+}
+function compareSummary(){
+ const covered=groups.filter(r=>r.pixel!=null),pixel=covered.reduce((a,r)=>a+r.pixel,0),front=covered.reduce((a,r)=>a+r.vendas-r.up_v,0)
+ return covered.length?'<section class=mini>'+[['Pixel',pixel],['Fronts',front],['Diferença',pixel-front],['Campanhas',covered.length]].map(([k,v])=>'<article><small>'+k+'</small><b>'+v+'</b></article>').join('')+'</section><p>Totais apenas das campanhas com dados do pixel. Horário de São Paulo.</p>':'<p>Sem cobertura do pixel neste período.</p>'
+}
