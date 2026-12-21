@@ -2,8 +2,8 @@
 :root{
   --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:20px; --space-6:24px;
   --font-ui:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
-  --surface-raised:#202934; --surface-inset:#131a22; --rule:#303b48;
-  --text-subtle:#a5b4c5; --accent-soft:#1c3534;
+  --surface-raised:#1c1c21; --surface-inset:#111114; --rule:#2b2b31;
+  --text-subtle:#a3a3ad; --accent-soft:#28243b;
   --radius-control:6px; --radius-panel:10px;
 }
 
@@ -76,7 +76,7 @@ body[data-page="1"] main{padding-top:16px} @media(max-width:600px){body[data-pag
 #view .auxiliary .donut{grid-row:span 2;align-items:center}
 #view .auxiliary article:nth-child(4){grid-column:span 1}
 #view :is(.primary,.auxiliary) article>b{font:600 clamp(17px,1.9vw,28px)/1.25 var(--digits);letter-spacing:-1px;white-space:nowrap;margin:0}
-#view .primary article:first-child{background:var(--surface-raised);border-color:#41505f}
+#view .primary article:first-child{background:var(--surface-raised);border-color:#37373e}
 #view .primary article:first-child b{font-size:clamp(22px,2.4vw,34px)}
 #view .primary small{font-size:13px;margin:0}
 #view .primary .delta{font:500 12px/18px var(--digits);padding:2px 6px;background:#26313d;border-radius:5px}
@@ -145,7 +145,7 @@ body #view[data-page="1"] table.objects tbody tr>th:first-child:nth-child(1){dis
 #view .campaignBar .spent input{accent-color:var(--mint);width:15px;height:15px}
 #view .campaignBar .moreFilters[aria-expanded=true]{background:var(--accent-soft);color:var(--mint)}
 #view .gridContext{margin:12px 0}
-#view .objects tbody tr:focus-within td{background:#20303a}
+#view .objects tbody tr:focus-within td{background:#262630}
 #view .objects tbody tr:focus-within td:first-child{box-shadow:inset 3px 0 var(--mint)}
 body :is(input,select,button,summary,th):focus-visible{outline:2px solid var(--mint);outline-offset:-2px}
 @media(hover:hover){
@@ -208,7 +208,7 @@ body{--digits:var(--font-ui);font-variant-numeric:tabular-nums}
 #view .history .key button{min-height:36px;padding:0 4px}
 #view .history .compareToggle{position:absolute;right:16px;top:10px;color:#bdcde0;border:1px solid var(--rule);border-radius:6px;padding:0 9px;font-size:12px}
 #view .history .compareToggle:before{background:transparent;border-top:2px dashed currentColor}
-#view .history .compareToggle[aria-pressed=true]{background:#213043}
+#view .history .compareToggle[aria-pressed=true]{background:#292738}
 #view .history .key button:hover{background:var(--surface-raised)}
 @media(max-width:600px){
 #view .history h3{font-size:14px;margin-right:98px;line-height:22px}
@@ -219,17 +219,17 @@ body{--digits:var(--font-ui);font-variant-numeric:tabular-nums}
 
 /* Pedidos relacionados */
 #view .orders tr:has(td){cursor:pointer}
-#view .orders tr.continuation td{background:#202433;border-top:0}
+#view .orders tr.continuation td{background:#1c1b24;border-top:0}
 #view .orders tr:has(.violet) td:first-child{box-shadow:none}
 #view .orders tr.continuation td:nth-child(3){color:#c8bedf}
-#view .orders tr:hover td,#view .orders tr:focus-within td{background:#233441}
+#view .orders tr:hover td,#view .orders tr:focus-within td{background:#24242b}
 #view .orders .orderDate{font-variant-numeric:tabular-nums}
 #view .orders .detail{font-weight:550}
 #view .orderControls .tabs{margin:0}
 #view .orderStrip{margin-bottom:10px}
 #view .orderStrip div:last-child b{color:var(--mint)}
 @media(max-width:950px){
-#view .orders tr.continuation{background:#202433;box-shadow:inset 3px 0 #a99cde}
+#view .orders tr.continuation{background:#1c1b24;box-shadow:inset 3px 0 #a99cde}
 #view .orders tr.continuation td{background:none}
 #view .orders tr:active{background:var(--surface-raised)}
 #view .orders tr:not([hidden]):has(td){padding-block:9px;row-gap:4px}
@@ -257,3 +257,13 @@ body{--digits:var(--font-ui);font-variant-numeric:tabular-nums}
 #view .compare .shortName small{display:block;color:var(--muted);font-weight:400;font-size:12px}
 }
 @media(max-width:950px){#view table.objects tbody tr td:first-child .inspect{display:inline-block!important;width:30px}#view table.objects tbody tr td:first-child:has(.inspect) .objectLink{width:calc(100% - 34px)}}
+/* Indicadores e tabelas */
+body{--digits:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;--radius-panel:7px}
+aside nav button.on,body[data-page="1"] #mediaTabs .tabs button.on{color:#cec4fa}
+#view .primary article:first-child{background:var(--panel);border-color:var(--line)}
+#view .primary article b{color:var(--fg);font-family:var(--digits);font-weight:550;letter-spacing:-.045em}
+#view .primary article small.delta:is(.pos,.neg){padding:1px 7px;border-radius:20px;width:fit-content;font:500 11px/17px var(--font-ui);background:#18332b!important}
+#view .primary article small.delta.neg{background:#382126!important}
+#view table td:not(:first-child){font-variant-numeric:tabular-nums}
+@media(min-width:951px){#view .objects tbody td{height:43px;padding-block:2px}#view .objects tbody td:not(:first-child){font:13px var(--digits);text-align:right}#view .objects tbody td:first-child{background:var(--panel)}}
+@media(max-width:420px){#view .primary article>b,#view .primary article:first-child b{font-size:clamp(15px,4.6vw,19px)}}
