@@ -223,6 +223,8 @@ function render(){
  for(const tab of document.querySelectorAll(".tabs button"))tab.setAttribute("aria-pressed",tab.classList.contains("on"))
  if(refocus)$(refocus)?.focus({preventScroll:true})
  if(page!==0)decorate()
+ const bar=$(".bars button[aria-pressed=true]")
+ if(bar)readBar(bar)
  if($('#reading'))focusPoint(series.length-1)
  replaceRoute()
 }

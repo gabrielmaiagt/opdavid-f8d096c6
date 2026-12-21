@@ -112,11 +112,53 @@ function bars(){
  if(!values.some(Number.isFinite))return '<article><h3>'+(j?'Vendas':'Lucro')+' por hora</h3><p>Sem dados horários disponíveis.</p></article>'
  const high=Math.max(0,...values),low=Math.min(0,...values),range=high-low||1
  const base=100*Math.abs(low)/range
- const describe=(v,h)=>String(h).padStart(2,'0')+'h — '+(v==null?'Sem amostra':j?v+(v===1?' aprovação':' aprovações'):cash(v))
- return '<article><h3>'+(j?'Vendas por hora':'Lucro por hora')+'</h3><small class=limits>'+(j?'Máximo '+high+' vendas':cash(low)+' a '+cash(high))+'</small><div class=bars><div class=baseline style="bottom:'+base+'%"></div>'+values.map((v,h)=>'<button '+(v===null?'disabled aria-label="'+describe(v,h)+'"':'aria-label="'+describe(v,h)+'" onpointerenter="readBar(this)" onclick="readBar(this)" onfocus="readBar(this)"')+'><span style="background:'+(v<0?'#df898d':palette[j])+';height:'+Math.abs(v)*100/range+'%;bottom:'+(v<0?base+100*v/range:base)+'%"></span></button>').join('')+'</div><div class=hourLabels>'+[0,4,8,12,16,20,23].map(h=>'<span>'+h+'h</span>').join('')+'</div><output>'+describe(values[Number(samples.at(-1).hora.slice(0,2))],Number(samples.at(-1).hora.slice(0,2)))+'</output></article>'
- }).join('')+'</div>'
+
+ const last=Number(samples.at(-1).hora.slice(0,2))
+ const describe=(v,h)=>{
+  const time=String(h).padStart(2,"0")+"h"
+  const value=v==null?"Sem amostra":j?v+(v===1?" aprovação":" aprovações"):cash(v)
+  return time+" — "+value
+ }
+ const columns=values.map((v,h)=>{
+  const pos=v<0?base+100*v/range:base
+  return `<button data-hour="${h}" aria-pressed="${h===last}" tabindex="${h===last?0:-1}" aria-label="${describe(v,h)}" ${v==null?"disabled":""} onpointerenter="readBar(this)" onclick="readBar(this)" onfocus="readBar(this)" onkeydown="barKey(event)"><span style="background:${v<0?"#df898d":palette[j]};height:${Math.abs(v)*100/range}%;bottom:${pos}%"></span></button>`
+ }).join("")
+ const labels=[0,4,8,12,16,20,23].map(h=>`<span>${h}h</span>`).join("")
+ const scale=j?"Máximo "+high+(high===1?" venda":" vendas"):cash(low)+" a "+cash(high)
+ return `<article class="byHour"><h3>${j?"Vendas":"Lucro"} por hora</h3><small class="limits">${scale}</small><div class="bars"><div class="baseline" style="bottom:${base}%"></div>${columns}</div><div class="hourLabels">${labels}</div><div class="hourRead"><output>${describe(values[last],last)}</output><button onclick="moveBar(this,-1)" aria-label="Hora anterior">‹</button><button onclick="moveBar(this,1)" aria-label="Próxima hora">›</button></div></article>`
+ }).join("")+"</div>"
 }
-function readBar(el){el.closest('article').querySelector('output').textContent=el.getAttribute('aria-label')}
+function readBar(el){
+ const hour=el.dataset.hour
+ for(const chart of document.querySelectorAll(".byHour")){
+ const target=chart.querySelector(`[data-hour="${hour}"]`)
+ const old=chart.querySelector("[aria-pressed=true]")
+ if(old){old.setAttribute("aria-pressed","false");old.tabIndex=-1}
+ target.setAttribute("aria-pressed","true")
+ target.tabIndex=0
+ const available=[...chart.querySelectorAll(".bars button:enabled")]
+ const [prev,next]=chart.querySelectorAll(".hourRead button")
+ prev.disabled=!available.some(b=>+b.dataset.hour<+hour)
+ next.disabled=!available.some(b=>+b.dataset.hour>+hour)
+ if(target.disabled){
+  const fallback=available.find(b=>+b.dataset.hour>+hour)||available.at(-1)
+  if(fallback)fallback.tabIndex=0
+ }
+ chart.querySelector("output").textContent=target.getAttribute("aria-label")
+ }
+}
+function moveBar(el,direction,focus=false){
+ const chart=el.closest(".byHour")
+ const selected=Number(chart.querySelector("[aria-pressed=true]").dataset.hour)
+ const choices=[...chart.querySelectorAll(".bars button:enabled")]
+ const next=direction<0?choices.filter(b=>+b.dataset.hour<selected).at(-1):choices.find(b=>+b.dataset.hour>selected)
+ if(next){readBar(next);if(focus)next.focus({preventScroll:true})}
+}
+function barKey(event){
+ if(!["ArrowLeft","ArrowRight"].includes(event.key))return
+ event.preventDefault()
+ moveBar(event.target,event.key==="ArrowLeft"?-1:1,true)
+}
 function funnel(){
  if($('#user').value!=='Maia')return ''
  const sums={click:0,ic:0},front=totals(days.map(d=>d.resumo))
