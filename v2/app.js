@@ -177,18 +177,7 @@ function meta(pixel){
  const crumbs=parents.map((parent,i)=>`<button class="back" onclick="restoreLevel(${i})">${esc(parent.level===0?'Contas':parent.level===1?account:levels[parent.level])}</button> / `).join('')
  const trail=parents.length?`<div class="trail">${crumbs}${esc(selected||levels[l])}</div>`:selected?`<button class="back" onclick="backLevel()">‹ ${esc(selected)}</button>`:''
  return alert+'<div class=tabs>'+tabs+'</div>'+trail+(help?'<details class=help><summary>Sobre este nível</summary><p>'+help+'</p></details>':'')+table('Nome|Lucro|ROI|Gasto|Aprovadas|Receita|Status|CPA|Upsells|Valor UP|ROI front|Orç. atual (moeda da conta)|ROAS líquido|CPM|CTR %|CPC|IC|CPI|Impressões|Cliques|Margem',groups.map((r,i)=>{
- let name=l===0?esc(r.conta):l===3?esc(r.nome):compactName(r)
- if(l===2){
- const ids=r.sets.filter(Boolean).join(", ")||"ID indisponível"
-  const suffix=r.sets.filter(Boolean).map(x=>"…"+String(x).slice(-6)).join(", ")
- name+=`<small class="assigned"><span class="wideName">${esc(ids)}</span><span class="shortName">${esc(suffix||ids)}</span></small>`
- }
- if(l===3){
- const tag=r.partial?"Parcial":r.estimated?"Rateio":""
- const accountLabel=String(r.conta||"").replace(/^GM /,"").replace(/ (USD|BRL)$/,"")
- name+=`<small class="assigned">${esc([accountLabel,tag].filter(Boolean).join(" / "))}</small>`
- }
- return [`<button onclick="${l===3?"adDetail":"drill"}(${i})">${name}</button>`,cash(r.lucro),num(r.roi),r.partial?'—':cash(r.gasto),r.vendas??"—",cash(r.fat),badge(rowStatus(r)),cash(r.cpa),r.up_v??"—",cash(r.up_f),num(r.gasto?(r.fat-r.up_f)/r.gasto:null),num(r.budget),num(r.roi),cash(r.cpm),num(r.ctr),cash(r.cpc),r.ic??"—",cash(r.ic&&r.gasto!=null?r.gasto/r.ic:null),r.imp??"—",r.click??"—",r.fat?num(100*r.lucro/r.fat)+"%":"—"]
+ return ['',cash(r.lucro),num(r.roi),r.partial?'—':cash(r.gasto),r.vendas??"—",cash(r.fat),badge(rowStatus(r)),cash(r.cpa),r.up_v??"—",cash(r.up_f),num(r.gasto?(r.fat-r.up_f)/r.gasto:null),num(r.budget),num(r.roi),cash(r.cpm),num(r.ctr),cash(r.cpc),r.ic??"—",cash(r.ic&&r.gasto!=null?r.gasto/r.ic:null),r.imp??"—",r.click??"—",r.fat?num(100*r.lucro/r.fat)+"%":"—"]
  }))
 }
 function filterControls(){

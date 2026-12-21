@@ -9,7 +9,7 @@ function journal(){
  return '<div class=tools><input type=search placeholder="Buscar anotação" aria-label="Buscar anotação" oninput="findRows(this.value)"><select aria-label="Tipo de anotação" id=journalType onchange="findRows(this.previousElementSibling.value)"><option value="">Todos os tipos</option><option value=lesson>Aprendizados</option><option value=action>Operação</option></select></div><p class=emptySearch hidden>Nenhuma anotação corresponde aos filtros.</p>'+days.slice().reverse().map(({d})=>{
  const short=d.slice(8)+'/'+d.slice(5,7)
  const entries=[...(notes[d]||[]),...(notes.aprendizados||[]).filter(r=>r[0].startsWith(short)).map(([h,s])=>[h.slice(-5),s,true])].sort(([a],[b])=>b.localeCompare(a))
- return '<article class=journal><h3>'+short+' / Operação David</h3>'+entries.map(([h,s,lesson])=>{
+ return '<article class=journal><h3>'+short+' · '+entries.length+' registros</h3>'+entries.map(([h,s,lesson])=>{
  const body=esc(s),caption=lesson?'Aprendizado':'Operação'
  return '<div class=entry data-type='+(lesson?"lesson":"action")+'><time>'+esc(h)+'</time><div><small>'+caption+'</small>'+(body.length>155?'<details><summary>'+esc(s.slice(0,120).replace(/\s+\S*$/,''))+'…</summary><p>'+body+'</p></details>':'<p>'+body+'</p>')+'</div></div>'
  }).join('')+(entries.length?'':'<p>Nenhuma anotação neste dia.</p>')+'</article>'
@@ -28,12 +28,14 @@ function findRows(v){
  if(!row.hidden)visible++
  }
  count+=visible
+ const title=section.querySelector("h3");title.textContent=title.textContent.split(" · ")[0]+" · "+visible+" registros"
  section.hidden=Boolean(term||type)&&!visible
  }
  $(".emptySearch").hidden=Boolean(count||(!term&&!type))
  return
  }
  const q=v.trim().toLowerCase(),status=$('#statusFilter')?.value||''
+ if(page===2) $(".orderStrip").hidden=!!q
  if(page===1){gridView.q=v;gridView.status=status}
  document.querySelectorAll('#view tbody tr:has(td),.entry').forEach(row=>row.hidden=!(row.textContent.toLowerCase()+' '+(row.dataset.search||'')).includes(q)||(status&&row.querySelector('.state,.badge')?.textContent!==status)||(page===1&&showProfit&&!(groups[+row.dataset.index]?.lucro>0))||(page===1&&showSpent&&!(groups[+row.dataset.index]?.gasto>0)))
  const t=$('#view table');if(t){const count=t.querySelectorAll('tbody tr:not([hidden]):has(td)').length;($(".gridContext small")||$(".tools small")).textContent=page===1?count+' de '+groups.length+' '+levels[level].toLowerCase():count+' registros';$('.emptySearch').hidden=!!count;if(page===1)sumVisible(t)}
@@ -79,6 +81,10 @@ function decorate(){
  if(value)row.cells[i].classList.add(value<0?'neg':'pos')
  })
  })
+ if(page===3)for(const row of rows){
+  const cell=row.cells[3],v=Number(cell.textContent)
+  if(v)cell.innerHTML='<span class="gapTag '+(v>0?'over':'under')+'">'+esc(cell.textContent)+'</span>'
+ }
  t.className=['','objects','orders','compare'][page]
  if(page===1){
  const btn=document.createElement('button')
@@ -121,7 +127,7 @@ function breakdown(){
 }
 function compareSummary(){
  const covered=groups.filter(r=>r.pixel!=null),pixel=covered.reduce((a,r)=>a+r.pixel,0),front=covered.reduce((a,r)=>a+r.vendas-r.up_v,0)
- return covered.length?'<section class=mini>'+[['Pixel',pixel],['Fronts',front],['Diferença',pixel-front],['Com cobertura',covered.length+' / '+groups.length]].map(([k,v])=>'<article><small>'+k+'</small><b>'+v+'</b></article>').join('')+'</section>':'<p>Sem cobertura do pixel neste período.</p>'
+ return covered.length?'<section class=mini>'+[['Pixel',pixel],['Fronts',front],['Diferença',(pixel>front?'+':'')+(pixel-front)],['Com cobertura',covered.length+' / '+groups.length]].map(([k,v])=>'<article><small>'+k+'</small><b>'+v+'</b></article>').join('')+'</section>':'<p>Sem cobertura do pixel neste período.</p>'
 }
 function compactName(r){
  const ca=r.conta?.match(/CA[\d-]+/)?.[0]||r.conta

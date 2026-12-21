@@ -115,7 +115,7 @@ function gridTools(t,rows,cols){
   tr.cells[1].textContent=signed(r.lucro)
   tr.cells[2].textContent=r.roi==null?'—':num(r.roi)+'×'
   tr.cells[2].className=amountTone(r.roi,'roi')
-  tr.cells[3].textContent=num(r.gasto)
+  tr.cells[3].textContent=r.partial?'—':num(r.gasto)
   tr.cells[5].textContent=num(r.fat)
   tr.cells[11].textContent=budget(r)
   tr.dataset.search=[r.nome,r.conta,r.campanha,r.campanha_id,r.id,...r.sets].join(' ').toLowerCase()

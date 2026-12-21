@@ -1,8 +1,3 @@
-function secondary(t){
- const arpu=uniqueCount&&!kind&&!filterAccount?t.fat/uniqueCount:null
- const rows=[['Imposto Meta',cash(t.imposto)],...(t.taxas?[['Taxas',cash(t.taxas)]]:[]),['ARPU diário',cash(arpu)]]
- return '<section class=secondary>'+rows.map(([k,v])=>'<article title="'+(k.startsWith('ARPU')?'Receita por comprador único aprovado. Disponível por dia, com upsell e sem filtros.':k)+'"><small>'+k+'</small><b>'+v+'</b></article>').join('')+'</section>'
-}
 const datesBR=d=>d.split('-').reverse().join('/')
 // Net values may include fractional cents after currency conversion.
 function orderNet(rows){
@@ -64,7 +59,9 @@ function sales(){
  const sort=`<select id=orderSort aria-label="Ordenar grupos de pedidos" onchange="sortOrders(this.selectedIndex)">${["Mais recentes","Mais antigos","Maior valor do grupo","Menor valor do grupo"].map((v,i)=>`<option ${i===orderSort?"selected":""}>${v}</option>`).join("")}</select>`
  const stage=orderStage?`<div class="excluded">${orderStage==="up"?"Upsells aprovados":"Fronts pendentes"} · ${visible.length}<button onclick="chooseStatus(statusFilter)">Ver todos os tipos</button></div>`:""
  const pendingNote=orderStage==="front"&&!productFilter&&visible.length!==t.pendentes?`<p>O Resumo informa ${t.pendentes} pendentes. A lista tem ${visible.length} fronts pendentes com detalhe disponível.</p>`:""
- return `<div class="orderControls">${controls}${sort}</div>`+stage+pendingNote+delta+table('Pedido|Data BRT|Produto|Status|Valor líquido|País|Campanha',sorted.map(r=>['<button class=detail data-group="'+esc(r.group)+'" onclick="showOrder(this.dataset.group)">'+(r.up?'↳ ':'')+esc(r.group)+' ›</button>',`<button class="orderDate" data-group="${esc(r.group)}" onclick="showOrder(this.dataset.group)">${datesBR(r.day)} ${esc(r.time)}</button>`,(r.up?'<span class=violet>Upsell recuperado / </span>':'')+esc(r.product),badge(r.paid?'Aprovado':'Pendente'),cash(r.value),esc(r.country),esc(r.campaign)]))
+ const approved=visible.filter(r=>r.paid)
+ const strip=`<div class="orderStrip"><div>Grupos <b>${byGroup.size}</b></div><div>Aprovadas <b>${approved.length}</b></div><div>Líquido aprovado <b>${cash(orderNet(approved))}</b></div></div>`
+ return strip+`<div class="orderControls">${controls}${sort}</div>`+stage+pendingNote+delta +table('Pedido|Data BRT|Produto|Status|Valor líquido|País|Campanha',sorted.map(r=>['<button class=detail data-group="'+esc(r.group)+'" onclick="showOrder(this.dataset.group)">'+(r.up?'↳ ':'')+esc(r.group)+' ›</button>',`<button class="orderDate" data-group="${esc(r.group)}" onclick="showOrder(this.dataset.group)">${datesBR(r.day)} ${esc(r.time)}</button>`,(r.up?'<span class=violet>Upsell recuperado / </span>':'')+esc(r.product),badge(r.paid?'Aprovado':'Pendente'),cash(r.value),esc(r.country),esc(r.campaign)]))
 }
 
 function weekdaySales(){
