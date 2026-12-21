@@ -67,8 +67,11 @@ async function openCountries(el){
  const target=el.querySelector('.countryBody'),bag=days,end=bag.at(-1).d
  const addDays=(d,n)=>new Date(Date.parse(d)+n*86400000).toISOString().slice(0,10)
  const u=$('#user').value.toLowerCase()
- const week=Array.from({length:7},(_,i)=>addDays(end,-i))
- const history=await Promise.all(week.map(d=>bag.find(x=>x.d===d)||get(u+'/'+d).catch(()=>({}))))
+ target.textContent='Carregando…'
+ const index=await get('index').catch(()=>null)
+ if(!index?.[u]){target.textContent='Índice de dias indisponível. Reabra para tentar novamente.';return}
+ const week=index[u].filter(d=>d>=addDays(end,-6)&&d<=end)
+ const history=(await Promise.all(week.map(d=>bag.find(x=>x.d===d)||get(u+'/'+d).catch(()=>null)))).filter(x=>x?.paises)
  target.innerHTML=countrySection(bag,end,history)
  target.querySelectorAll('th[data-order]').forEach(th=>{
   th.onclick=()=>{
@@ -205,7 +208,7 @@ function countrySection(bag,end,history){
  const week=group(history)
  const n=sum(week).f
  const note=week.filter(r=>r.f).slice(0,3).map(r=>esc(r.label)+' '+pct(r,n)+' das fronts, upsell por front '+ratio(r)).join(' · ')
- return box('Países','<div class="countries">'+(rows.length?grid(rows,true):'<small>Sem registros.</small>')+(note?'<small>Últimos 7 dias: '+note+'</small>':'')+'</div>')
+ return box('Países','<div class="countries">'+(rows.length?grid(rows,true):'<small>Sem registros.</small>')+(note?'<small>Últimos 7 dias · '+history.length+' de 7 dias disponíveis · '+note+'</small>':'')+'</div>')
 }
 document.addEventListener('toggle',e=>{
  if(e.target.matches('.countries details'))e.target.closest('.t').nextElementSibling.hidden=!e.target.open

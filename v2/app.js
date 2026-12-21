@@ -69,7 +69,7 @@ async function load(restore=null){
  if(failed.has('metrics'))for(const d of all)d.metrics={}
  const last=dates.length===1&&from===to?new Date(Date.parse(from)-86400000).toISOString().slice(0,10):null
  let prev=null,label='',priorSeries=[]
- if(last)try{
+ if(last&&index.includes(last))try{
  const prior=upDay({...await get(u+'/'+last),horas:await get(u+'/horas/'+last).catch(()=>[])},include)
  priorSeries=prior.horas
  if(from===today){
