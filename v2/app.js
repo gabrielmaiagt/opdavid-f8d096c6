@@ -34,12 +34,6 @@ async function load(){
  go(page)
  }catch(e){if(id===seq)$('#view').textContent='Falha ao carregar. Tente atualizar a página.'}
 }
-function graph(){
- let pts=days.length>1?days.map(x=>({...x.resumo,hora:x.d.slice(5)})):days[0].horas
- if(!pts.length)return ''
- let vals=pts.flatMap(p=>[p.gasto,p.lucro]),min=Math.min(0,...vals),max=Math.max(1,...vals),x=i=>65+810*i/Math.max(1,pts.length-1),y=v=>213-190*(v-min)/(max-min)
- return '<article style="overflow:auto"><h3><span class=pos>— Lucro</span>　<span style="color:#a5b8d1">— Gasto</span> · '+(days.length>1?'por dia':'acumulado por hora')+'</h3><svg viewBox="0 0 910 250" fill="#a7bac5" font-size="13">'+[max,0,...min?[min]:[]].map(v=>'<text y="'+y(v)+'">'+Math.round(v)+'</text><path stroke="#ffffff25" d="M60 '+y(v)+'h830"/>').join('')+['lucro','gasto'].map((k,j)=>'<polyline fill="none" stroke-width="2" stroke="'+(j?'#a5b8d1':'#74d4bb')+'" points="'+pts.map((p,i)=>x(i)+','+y(p[k])).join(' ')+'"/>').join('')+pts.map((p,i)=>'<rect fill="transparent" x="'+(x(i)-10)+'" width="22" height="220"><title>'+esc(p.hora)+' · Lucro '+cash(p.lucro)+' · Gasto '+cash(p.gasto)+'</title></rect>'+(i%Math.ceil(pts.length/8)?'':'<text text-anchor="middle" x="'+x(i)+'" y="240">'+esc(p.hora.slice(0,5))+'</text>')).join('')+'</svg></article>'
-}
 function dashboard(t){
  let cards=[['Faturamento líquido',cash(t.fat)],['Gasto com anúncios',cash(t.gasto)],['ROI',num(t.roi)],['Lucro',cash(t.lucro)],['ROAS líquido',num(t.roi)],['Margem',t.fat?num(100*t.lucro/t.fat)+'%':'—'],['Aprovadas',t.vendas],['Pendentes',t.pendentes],['CPA',cash(t.cpa)],['Ticket médio',cash(t.ticket)],['Fronts',t.vendas-t.up_v],['Upsell recuperado',t.up_v+' · '+cash(t.up_f)]]
  const show=previous&&!filterAccount&&!kind
@@ -50,12 +44,12 @@ function dashboard(t){
  const diff=cur-base
  const color=k==='gasto'||!diff?'':diff>0?'pos':'neg'
  const amount=base?num(Math.abs(diff/base)*100)+'%':k==='roi'?num(Math.abs(diff)):cash(Math.abs(diff))
- return '<small class="delta '+color+'">'+(diff>0?'↑ ':diff<0?'↓ ':'')+amount+' <span>'+comparison.toLowerCase()+'</span></small>'
+ return '<small class="delta '+color+'">'+(diff>0?'↑ ':diff<0?'↓ ':'')+amount+'</small>'
  }
  const card=i=>'<article><small>'+cards[i][0]+'</small><b class="'+(i===3&&t.lucro<0?'neg':'')+'">'+cards[i][1]+'</b>'+change(i)+'</article>'
  const pct=t.vendas?100*(t.vendas-t.up_v)/t.vendas:0
  const ring='<article class=donut><small>Vendas aprovadas</small><div class=ring style="background:conic-gradient(#74d4bb '+pct+'%, '+(t.vendas?'#a5b8d1':'#263946')+' 0)"><div><small>Total</small><b>'+t.vendas+'</b></div></div><div class=legend><span class=pos>● '+(t.vendas-t.up_v)+' front</span><span class=violet>● '+t.up_v+' up</span></div></article>'
- return '<section>'+[0,1,2,3].map(card).join('')+ring+[7,5,8,11,4,9].map(card).join('')+'</section>'+graph()+breakdown()+'<p>ROI da V1 e ROAS líquido = faturamento líquido ÷ gasto. Impostos '+cash(t.imposto)+' · Taxas '+cash(t.taxas)+'. ARPU indisponível sem contagem de usuários.</p>'
+ return (show?'<p class=compareNote>Variação em relação a '+comparison.toLowerCase()+'</p>':'')+'<section>'+[0,1,2,3].map(card).join('')+ring+[7,5,8,11,4,9].map(card).join('')+'</section>'+funnel()+bars()+graph()+breakdown()+'<p>ROI e ROAS líquido = faturamento líquido ÷ gasto. Impostos '+cash(t.imposto)+' · Taxas '+cash(t.taxas)+'. ARPU indisponível sem contagem de usuários.</p>'
 }
 let groups=[]
 function drill(i){let r=groups[i];account=r.conta;if(level===1)campaign=r.campanha_id;level++;render()}
@@ -63,7 +57,7 @@ function details(r,l){
  const m=days.flatMap(d=>Object.entries(d.metrics).filter(([id,x])=>l===3?id===r.id:l?x.c===r.campanha_id:d.campanhas.some(z=>z.conta===r.conta&&z.campanha_id===x.c))).map(([,x])=>x)
  const sum=k=>m.length?m.reduce((s,x)=>s+x[k],0):null
  const imp=sum('imp'),click=sum('click')
- return {pixel:sum('pixel'),ic:sum('ic'),ctr:imp?100*click/imp:null,cpm:imp?1000*r.gasto/imp:null,cpc:click?r.gasto/click:null,budget:l===1?m.at(-1)?.budget:null,sets:[...new Set(m.map(x=>x.s))]}
+ return {imp,click,pixel:sum('pixel'),ic:sum('ic'),ctr:imp?100*click/imp:null,cpm:imp?1000*r.gasto/imp:null,cpc:click?r.gasto/click:null,budget:l===1?m.at(-1)?.budget:null,sets:[...new Set(m.map(x=>x.s))]}
 }
 function meta(pixel){
  const l=pixel?1:level,key=['contas','campanhas','campanhas','anuncios'][l]
@@ -79,11 +73,11 @@ function meta(pixel){
  if(pixel)return compareSummary()+'<p>Compras atribuídas pela Meta × fronts aprovados. O pixel pode incluir upsells. Traço indica falta de cobertura.</p>'+table('Campanha|Pixel|Fronts UTMify|Upsells|Diferença',groups.map(r=>[esc(r.campanha),r.pixel??'—',r.vendas-r.up_v,r.up_v,r.pixel==null?'—':r.pixel-r.vendas+r.up_v]))
  const gap=totals(days.map(x=>x.resumo)).gasto-totals(groups).gasto
  const alert=!account&&l<2&&Math.abs(gap)>.05?'<p class=notice>'+cash(gap)+' de diferença entre o resumo e o gasto detalhado.</p>':''
- return alert+'<div class=tabs>'+['Contas','Campanhas','Conjuntos','Anúncios'].map((k,i)=>'<button class="'+(l===i?'on':'')+'" onclick="level='+i+';campaign=account=\'\';render()">'+k+'</button>').join('')+'</div><p>'+esc(account||'')+' '+(l===2?'Conjuntos por campanha. Quando há mais de um, o financeiro é consolidado.':l===3?'Anúncios sem valor na V1 mostram o gasto Meta na moeda da conta.':'')+'</p>'+table('Nome|Lucro|ROI|Gasto|Aprovadas|Receita|Status|CPA|Upsells|Valor UP|ROI front|Orç. atual (moeda da conta)|ROAS líquido|CPM|CTR %|CPC|IC',groups.map((r,i)=>{
+ return alert+'<div class=tabs>'+['Contas','Campanhas','Conjuntos','Anúncios'].map((k,i)=>'<button class="'+(l===i?'on':'')+'" onclick="level='+i+';campaign=account=\'\';render()">'+k+'</button>').join('')+'</div><p>'+esc(account||'')+' '+(l===2?'Conjuntos por campanha. Quando há mais de um, o financeiro é consolidado.':l===3?'Anúncios sem valor na V1 mostram o gasto Meta na moeda da conta.':'')+'</p>'+table('Nome|Lucro|ROI|Gasto|Aprovadas|Receita|Status|CPA|Upsells|Valor UP|ROI front|Orç. atual (moeda da conta)|ROAS líquido|CPM|CTR %|CPC|IC|CPI|Impressões|Cliques|Margem',groups.map((r,i)=>{
  let name=esc([r.conta,r.campanha,(r.sets.join(", ")||"Agrupado")+" · "+r.campanha,r.nome][l])
  if(l===1)name=compactName(r)
  const native=esc(r.conta?.match(/BRL|USD/)?.[0]||'')+' '+num(r.native)
- return [l===3?name:'<button onclick="drill('+i+')">'+name+' ›</button>',cash(r.lucro),num(r.roi),r.partial?native:cash(r.gasto),r.vendas??"—",cash(r.fat),badge(r.status),cash(r.cpa),r.up_v??"—",cash(r.up_f),num(r.gasto?(r.fat-r.up_f)/r.gasto:null),num(r.budget),num(r.roi),cash(r.cpm),num(r.ctr),cash(r.cpc),r.ic??"—"]
+ return [l===3?name:'<button onclick="drill('+i+')">'+name+' ›</button>',cash(r.lucro),num(r.roi),r.partial?native:cash(r.gasto),r.vendas??"—",cash(r.fat),badge(r.status),cash(r.cpa),r.up_v??"—",cash(r.up_f),num(r.gasto?(r.fat-r.up_f)/r.gasto:null),num(r.budget),num(r.roi),cash(r.cpm),num(r.ctr),cash(r.cpc),r.ic??"—",cash(r.ic&&r.gasto!=null?r.gasto/r.ic:null),r.imp??"—",r.click??"—",r.fat?num(100*r.lucro/r.fat)+"%":"—"]
  }))
 }
 function filterControls(){
@@ -109,6 +103,7 @@ function render(){
  let t=totals(days.map(d=>d.resumo))
  $('#view').dataset.page=page;$('#view').innerHTML=!days.length?'Escolha outro período.':[()=>dashboard(t),()=>meta(false),()=>sales(),()=>meta(true),journal][page]()
  decorate()
+ if($('#reading'))focusPoint(series.length-1)
 }
 function badge(s){return '<span class="badge '+(/^(ACTIVE|Aprovado|Ativa)$/i.test(s)?'good':'')+'">'+esc(s)+'</span>'}
 let statusFilter='Todos'

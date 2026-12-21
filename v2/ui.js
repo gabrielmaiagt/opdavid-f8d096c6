@@ -13,8 +13,8 @@ function journal(){
  }).join('')
 }
 function findRows(v){
- const q=v.trim().toLowerCase()
- document.querySelectorAll('#view tr:has(td),.entry').forEach(row=>row.hidden=!row.textContent.toLowerCase().includes(q))
+ const q=v.trim().toLowerCase(),status=$('#statusFilter')?.value||''
+ document.querySelectorAll('#view tr:has(td),.entry').forEach(row=>row.hidden=!row.textContent.toLowerCase().includes(q)||(status&&row.querySelector('.badge')?.textContent!==status))
 }
 function orderBy(el){
  const idx=el.cellIndex,t=el.closest('table'),dir=el.dataset.dir==='-1'?1:-1
@@ -33,6 +33,10 @@ function decorate(){
  const t=$('#view table')
  if(!t)return
  t.closest('.scroll').before(Object.assign(document.createElement('div'),{className:'tools',innerHTML:'<input type=search placeholder="Pesquisar na tabela" oninput="findRows(this.value)"><small>'+ (t.rows.length-1)+' registros</small>'}))
+ if(page===1){
+ const states=[...new Set([...t.querySelectorAll('.badge')].map(x=>x.textContent))]
+ $('.tools input').insertAdjacentHTML('afterend','<select id=statusFilter aria-label="Status" onchange="findRows(document.querySelector(\'.tools input\').value)"><option value="">Status</option>'+states.map(s=>'<option>'+esc(s)+'</option>').join('')+'</select>')
+ }
  const cols=[...t.rows[0].cells]
  cols.forEach((c,i)=>{
  if(page!==2){
@@ -41,7 +45,7 @@ function decorate(){
  for(let j=1;j<t.rows.length;j++){
  const td=t.rows[j].cells[i]
  td.dataset.label=c.textContent
- if(c.textContent==='Lucro'||c.textContent==='ROI'){const val=Number(td.textContent.replace('$ ','').replaceAll('.','').replace(',','.'));if(Number.isFinite(val))td.classList.add((c.textContent==='ROI'?val<1.5:val<0)?'neg':val===0?'zero':'pos')}
+ if(c.textContent==='Lucro'){const val=Number(td.textContent.replace('$ ','').replaceAll('.','').replace(',','.'));if(Number.isFinite(val))td.classList.add((c.textContent==='ROI'?val<1.5:val<0)?'neg':val===0?'zero':'pos')}
  }
  })
  t.className=['','objects','orders','compare'][page]
@@ -67,7 +71,7 @@ function compactName(r){
  const ca=r.conta?.match(/CA[\d-]+/)?.[0]||r.conta
  const leva=r.campanha?.match(/LEVA\s*\d+|VENCEDORES|AQUECIMENTO/i)?.[0]
  if(!leva)return esc(r.campanha)
- return '<span class=wideName>'+esc(r.campanha)+'</span><span class=shortName>'+esc(ca)+' / '+esc(leva.replace(/LEVA\s*/i,'L').replace(/VENCEDORES/i,'Venc.').replace(/AQUECIMENTO/i,'Aquec.'))+'<small>'+esc(r.estrutura)+'</small></span>'
+ return '<span class=wideName>'+esc(r.campanha)+'</span><span class=shortName>'+esc(ca)+' / '+esc(leva.replace(/LEVA\s*/i,'L').replace(/VENCEDORES/i,'Venc.').replace(/AQUECIMENTO/i,'Aquec.'))+'<small>'+esc(r.estrutura)+' '+esc((r.campanha.match(/\d\d\/\d\d/)||[''])[0])+'</small></span>'
 }
 function adRows(d){
  const ads=new Map(d.anuncios.map(a=>[a.id,a]))
