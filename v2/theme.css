@@ -277,3 +277,4 @@ article:has(.orderLink:is(:hover,:focus-visible)){border-color:#60827f}
 @media(max-width:360px){.orderLink:before{right:9px}.orderLink{padding-right:8px}}
 .secondary{grid-template-columns:repeat(2,minmax(0,1fr))}.secondary:has(article:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}.donut .orderLink:after{z-index:1}.ring svg{pointer-events:none}
 @media(max-width:600px){.secondary:has(article:nth-child(3)){grid-template-columns:repeat(2,minmax(0,1fr))}.secondary article:nth-child(3){grid-column:1/-1}}
+.objects .assigned{font-size:11px;line-height:1.4;margin-top:2px;overflow-wrap:anywhere}dialog{overflow-wrap:anywhere}@media(max-width:420px){.cellStats b{font-size:17px}.objects .assigned{font-size:10px}}

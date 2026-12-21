@@ -165,13 +165,21 @@ function meta(pixel){
  groups.forEach(r=>{Object.assign(r,details(r,l,buckets));if(r.partial)for(const k of ["gasto","lucro","roi","cpm","cpc","cpa"])r[k]=null})
  if(pixel)return comparePage()
  const alert='<details id=reconcile hidden></details>'
- const help=l===2?'Cada linha mostra uma campanha e os IDs dos conjuntos encontrados. Custos e vendas ficam consolidados quando há mais de um conjunto.':l!==3?'':$('#user').value==='Maia'?'A V1 traz alguns anúncios com gasto. Para os demais, o saldo de gasto e imposto é distribuído em proporção ao gasto Meta. Essas linhas recebem a indicação Rateio.':$('#user').value==='Abade'?'A fonte inclui somente parte dos anúncios.':'Sem custos individuais de anúncios neste dashboard. Os totais do resumo incluem todo o gasto.'
+ const help=l===2?'Cada linha mostra uma campanha. No celular, os IDs dos conjuntos aparecem pelos seis últimos dígitos. O detalhe do anúncio mostra o ID completo. Custos e vendas ficam consolidados quando há mais de um conjunto.':l!==3?'':$('#user').value==='Maia'?'A V1 traz alguns anúncios com gasto. Para os demais, o saldo de gasto e imposto é distribuído em proporção ao gasto Meta. Essas linhas recebem a indicação Rateio.':$('#user').value==='Abade'?'A fonte inclui somente parte dos anúncios.':'Sem custos individuais de anúncios neste dashboard. Os totais do resumo incluem todo o gasto.'
  const selected=campaign?days.flatMap(d=>d.campanhas).find(c=>c.campanha_id===campaign)?.campanha:account
  return alert+'<div class=tabs>'+['Contas','Campanhas','Conjuntos','Anúncios'].map((k,i)=>'<button class="'+(l===i?'on':'')+'" onclick="level='+i+';campaign=account=\'\';render()">'+k+'</button>').join('')+'</div>'+(selected?'<button class="back" onclick="backLevel()">‹ '+esc(selected)+'</button>':'')+(help?'<details class=help><summary>Sobre este nível</summary><p>'+help+'</p></details>':'')+table('Nome|Lucro|ROI|Gasto|Aprovadas|Receita|Status|CPA|Upsells|Valor UP|ROI front|Orç. atual (moeda da conta)|ROAS líquido|CPM|CTR %|CPC|IC|CPI|Impressões|Cliques|Margem',groups.map((r,i)=>{
- let name=esc([r.conta,r.campanha,(r.sets.join(", ")||"Agrupado")+" · "+r.campanha,r.nome][l])
- if(l===1)name=compactName(r)
- if(l===3&&r.estimated)name+='<small class=assigned>Rateio</small>'
- return [l===3?name:'<button onclick="drill('+i+')">'+name+'</button>',cash(r.lucro),num(r.roi),r.partial?'—':cash(r.gasto),r.vendas??"—",cash(r.fat),badge(r.status),cash(r.cpa),r.up_v??"—",cash(r.up_f),num(r.gasto?(r.fat-r.up_f)/r.gasto:null),num(r.budget),num(r.roi),cash(r.cpm),num(r.ctr),cash(r.cpc),r.ic??"—",cash(r.ic&&r.gasto!=null?r.gasto/r.ic:null),r.imp??"—",r.click??"—",r.fat?num(100*r.lucro/r.fat)+"%":"—"]
+ let name=l===0?esc(r.conta):l===3?esc(r.nome):compactName(r)
+ if(l===2){
+ const ids=r.sets.filter(Boolean).join(", ")||"ID indisponível"
+  const suffix=r.sets.filter(Boolean).map(x=>"…"+String(x).slice(-6)).join(", ")
+ name+=`<small class="assigned"><span class="wideName">${esc(ids)}</span><span class="shortName">${esc(suffix||ids)}</span></small>`
+ }
+ if(l===3){
+ const tag=r.partial?"Parcial":r.estimated?"Rateio":""
+ const accountLabel=String(r.conta||"").replace(/^GM /,"").replace(/ (USD|BRL)$/,"")
+ name+=`<small class="assigned">${esc([accountLabel,tag].filter(Boolean).join(" / "))}</small>`
+ }
+ return [`<button onclick="${l===3?"adDetail":"drill"}(${i})">${name}</button>`,cash(r.lucro),num(r.roi),r.partial?'—':cash(r.gasto),r.vendas??"—",cash(r.fat),badge(r.status),cash(r.cpa),r.up_v??"—",cash(r.up_f),num(r.gasto?(r.fat-r.up_f)/r.gasto:null),num(r.budget),num(r.roi),cash(r.cpm),num(r.ctr),cash(r.cpc),r.ic??"—",cash(r.ic&&r.gasto!=null?r.gasto/r.ic:null),r.imp??"—",r.click??"—",r.fat?num(100*r.lucro/r.fat)+"%":"—"]
  }))
 }
 function filterControls(){

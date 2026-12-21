@@ -312,3 +312,19 @@ function fitCampaignRows(){
  if(height>180&&height<bounds.height-1)box.style.height=Math.ceil(height)+"px"
 }
 window.addEventListener("resize",fitCampaignRows)
+
+function adDetail(index){
+ const row=groups[index]
+ if(!row||level!==3)return
+ const drawer=$("#drawer")
+ const source=row.partial?"O detalhamento do custo não está disponível para todo o período.":row.estimated?"Gasto e imposto incluem rateio do saldo da campanha pelo gasto da Meta.":"Valores publicados no detalhamento dos anúncios."
+ const stats=[["Lucro",cash(row.lucro)],["ROI",num(row.roi)],["Gasto",cash(row.gasto)],["Receita",cash(row.fat)],["Fronts",row.vendas-row.up_v],["Upsells",row.up_v],["Valor de upsell",cash(row.up_f)],["CPA",cash(row.cpa)],["Cliques",row.click],["Compras no pixel",row.pixel]]
+ drawer.innerHTML=`<form method="dialog"><button>Fechar ×</button></form>
+ <h2 id="drawerTitle">${esc(row.nome)}</h2>
+ <p>${esc(row.conta)}</p><h3>${esc(row.campanha)}</h3>
+ <small>${esc($("#info").textContent)} / ${include?"Com upsell":"Sem upsell"}</small>
+ <div class="cellStats">${stats.map(([label,v])=>`<div><small>${label}</small><b>${esc(v)}</b></div>`).join("")}</div>
+ <p>${source}</p><details class="help"><summary>Identificadores da Meta</summary>
+ <p>Campanha ${esc(row.campanha_id)}</p><p>Conjunto ${esc(row.sets.filter(Boolean).join(", ")||"—")}</p><p>Anúncio ${esc(row.id)}</p></details>`
+ drawer.showModal()
+}
