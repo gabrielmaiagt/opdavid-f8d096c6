@@ -123,9 +123,9 @@ function bars(){
   const pos=v<0?base+100*v/range:base
   return `<button data-hour="${h}" aria-pressed="${h===last}" tabindex="${h===last?0:-1}" aria-label="${describe(v,h)}" ${v==null?"disabled":""} onpointerenter="readBar(this)" onclick="readBar(this)" onfocus="readBar(this)" onkeydown="barKey(event)"><span style="background:${v<0?"#df898d":palette[j]};height:${Math.abs(v)*100/range}%;bottom:${pos}%"></span></button>`
  }).join("")
- const labels=[0,4,8,12,16,20,23].map(h=>`<span>${h}h</span>`).join("")
+ const labels=[0,4,8,12,16,20,23].map(h=>`<span data-tick="${h}" style="left:${(h+.5)*100/24}%">${h}h</span>`).join("")
  const scale=j?"Máximo "+high+(high===1?" venda":" vendas"):cash(low)+" a "+cash(high)
- return `<article class="byHour"><h3>${j?"Vendas":"Lucro"} por hora</h3><small class="limits">${scale}</small><div class="bars"><div class="baseline" style="bottom:${base}%"></div>${columns}</div><div class="hourLabels">${labels}</div><div class="hourRead"><output>${describe(values[last],last)}</output><button onclick="moveBar(this,-1)" aria-label="Hora anterior">‹</button><button onclick="moveBar(this,1)" aria-label="Próxima hora">›</button></div></article>`
+ return `<article class="byHour"><h3>${j?"Vendas":"Lucro"} por hora</h3><div class="hourScale"><small class="limits">${scale}</small><small class="clockNow"></small></div><div class="bars"><div class="timeMark" aria-hidden="true" hidden></div><div class="baseline"  style="bottom:${base}%"></div>${columns}</div><div class="hourLabels">${labels}</div><div class="hourRead"><output>${describe(values[last],last)}</output><button onclick="moveBar(this,-1)" aria-label="Hora anterior">‹</button><button onclick="moveBar(this,1)" aria-label="Próxima hora">›</button></div></article>`
  }).join("")+"</div>"
 }
 function readBar(el){
@@ -176,3 +176,27 @@ function funnel(){
  const note=sums.ic?"Cliques e inícios de checkout (ICs) vêm da Meta.":"A fonte não diferencia zero de ausência de eventos de início de checkout (ICs)."
  return `<article><h3>Funil de conversão da Meta</h3><div class="funnel" style="grid-template-columns:repeat(${stages.length},1fr)">${labels}</div><small>Percentuais sobre cliques. ${note} Vendas da UTMify.</small></article>`
 }
+
+// Local display clock only. Values still come from the last published sample.
+function markCurrentHour(now=new Date()){
+ const plots=document.querySelectorAll(".byHour")
+ if(!plots.length)return
+ const zone={timeZone:"America/Sao_Paulo"}
+ const today=now.toLocaleDateString("sv-SE",zone)===days[0]?.d
+ const time=now.toLocaleTimeString("pt-BR",{...zone,hour:"2-digit",minute:"2-digit",hourCycle:"h23"})
+ const [h,m]=time.split(":").map(Number)
+ for(const chart of plots){
+ const marker=chart.querySelector(".timeMark")
+ marker.hidden=!today
+ marker.style.left=(h+m/60)*100/24+"%"
+ chart.querySelector(".clockNow").textContent=today?"Agora "+time:""
+ for(const tick of chart.querySelectorAll("[data-tick]"))tick.classList.toggle("future",today&&+tick.dataset.tick>h)
+ for(const button of chart.querySelectorAll("[data-hour]")){
+ const next=today&&+button.dataset.hour>h
+ button.classList.toggle("future",next)
+ if(button.disabled)button.setAttribute("aria-label",button.dataset.hour.padStart(2,"0")+"h — "+(next?"Hora futura":"Sem amostra"))
+ }
+ }
+}
+setInterval(()=>{if(!document.hidden)markCurrentHour()},60000)
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)markCurrentHour()})

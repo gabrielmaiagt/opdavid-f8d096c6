@@ -224,7 +224,7 @@ function render(){
  if(refocus)$(refocus)?.focus({preventScroll:true})
  if(page!==0)decorate()
  const bar=$(".bars button[aria-pressed=true]")
- if(bar)readBar(bar)
+ if(bar){markCurrentHour();readBar(bar)}
  if($('#reading'))focusPoint(series.length-1)
  replaceRoute()
 }
