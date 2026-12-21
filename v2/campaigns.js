@@ -1,7 +1,7 @@
 const levels=['Contas','Campanhas','Conjuntos','Anúncios']
 const levelIcons=['M3 6h18v14H3z M8 6V3h8v3 M3 11h18','M3 6h7l2 2h9v12H3z','M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z','M3 4h18v16H3z M4 17l5-5 4 4 3-3 5 5 M15 8h2']
 function strokeIcon(path){
- return '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>'
+ return '<svg class="icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>'
 }
 const freshView=()=>({q:'',status:'',sort:3,dir:-1,top:0,left:0})
 let selectedSet=null
@@ -73,7 +73,7 @@ function openObject(i,force=false){
  if(!force)return enterLevel(i)
  const box=$('#drawer')
  const facts=[['Lucro',cash(r.lucro)],['ROI',num(r.roi)],['Gasto',cash(r.gasto)],['Receita',cash(r.fat)],['Fronts',r.vendas-r.up_v],['Upsells',r.up_v],['Valor UP',cash(r.up_f)],['CPA',cash(r.cpa)],['Orçamento atual',budget(r)],['Cliques',r.click],['ICs',r.ic||'—'],['CPM',cash(r.cpm)]]
- box.innerHTML='<form method=dialog><button>Fechar ×</button></form><small>'+levels[level]+' / '+rowStatus(r)+'</small><h2 id=drawerTitle>'+esc(level?r.campanha:r.conta)+'</h2><p>'+esc(level===2?r.sets.join(', '):level?r.campanha_id:'')+'</p><button class=nextLevel>Ver '+levels[level+1].toLowerCase()+' →</button><div class=cellStats>'+facts.map(([k,v])=>'<div><small>'+k+'</small><b>'+esc(v)+'</b></div>').join('')+'</div><small>'+esc($('#info').textContent)+' · '+(include?'Com':'Sem')+' upsell</small>'
+ box.innerHTML='<form method=dialog><button>Fechar '+glyph('close')+'</button></form><small>'+levels[level]+' / '+rowStatus(r)+'</small><h2 id=drawerTitle>'+esc(level?r.campanha:r.conta)+'</h2><p>'+esc(level===2?r.sets.join(', '):level?r.campanha_id:'')+'</p><button class=nextLevel>Ver '+levels[level+1].toLowerCase()+' '+glyph('right')+'</button><div class=cellStats>'+facts.map(([k,v])=>'<div><small>'+k+'</small><b>'+esc(v)+'</b></div>').join('')+'</div><small>'+esc($('#info').textContent)+' · '+(include?'Com':'Sem')+' upsell</small>'
  box.querySelector('.nextLevel').onclick=()=>{box.close();enterLevel(i)}
  box.showModal()
 }
@@ -124,7 +124,7 @@ function gridTools(t,rows,cols){
   const r=groups[i],name=gridName(r),s=rowStatus(r)
   const state='<span class="state '+(s==='Ativa'?'active':s==='Pausada'?'paused':'unknown')+'" title="Somente leitura">'+s+'</span>'
   const detail='<span class="objectTitle"><strong>'+esc(name[0])+'</strong><small>'+esc(name[1])+'</small></span>'
-  tr.cells[0].innerHTML=state+'<button class=objectLink onclick="openObject('+i+')">'+detail+'</button>'+(level<3?'<button class=inspect aria-label="Detalhes" onclick="openObject('+i+',true)">···</button>':'')
+  tr.cells[0].innerHTML=state+'<button class=objectLink onclick="openObject('+i+')">'+detail+'</button>'+(level<3?'<button class=inspect aria-label="Detalhes" onclick="openObject('+i+',true)">'+glyph('more')+'</button>':'')
   tr.cells[1].textContent=signed(r.lucro)
   tr.cells[2].textContent=r.roi==null?'—':num(r.roi)+'×'
   tr.cells[2].className=amountTone(r.roi,'roi')

@@ -268,3 +268,24 @@ aside nav button.on,body[data-page="1"] #mediaTabs .tabs button.on{color:#cec4fa
 @media(min-width:951px){#view .objects tbody td{height:43px;padding-block:2px}#view .objects tbody td:not(:first-child){font:13px var(--digits);text-align:right}#view .objects tbody td:first-child{background:var(--panel)}}
 @media(max-width:420px){#view .primary article>b,#view .primary article:first-child b{font-size:clamp(15px,4.6vw,19px)}}
 .forecast:not([hidden]){display:block;color:var(--muted);margin-top:6px;font-size:12px}
+
+/* Navegação e leitura */
+svg.icon{width:16px;height:16px;vertical-align:-3px;stroke-width:1.65}
+button .icon,a .icon{pointer-events:none}
+nav button.on{background:#23212e}
+aside strong{letter-spacing:-.7px;font-weight:650}
+#view article.history{background:#121215}
+#view .history .key button{font-weight:500}
+#view .history #reading{font:12px/1.6 var(--digits);color:#c8c8d0}
+#view .objects .state{color:var(--muted)}
+#view .objects .state:before{display:none}
+#view .objects .inspect{color:var(--muted)}
+#view .objects tbody tr:hover td{background:#202024}
+#view .objects .objectTitle small{color:#9999a5}
+@media(min-width:1100px){
+ #view .primary{grid-template-columns:1.2fr .8fr 1fr 1fr;gap:12px}
+ #view .primary article{padding:17px 18px}
+ #view .primary article>b{font-size:clamp(19px,1.8vw,29px)}
+ #view .primary article:first-child b{font-size:clamp(22px,2vw,32px)}
+ #view .primary article small.delta{margin-top:2px}
+}

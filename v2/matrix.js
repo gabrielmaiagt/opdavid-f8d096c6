@@ -33,7 +33,7 @@ function cellInfo(id){
  if(!map.has(key))map.set(key,[])
  map.get(key).push(r)
  }
- drawer.innerHTML='<form method=dialog><button>Fechar ×</button></form><h2 id=drawerTitle>'+esc(label)+'</h2><div class=cellStats>'+figures.map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('')+'</div><h3>Campanhas</h3>'+[...map.values()].map(list=>[list.at(-1),totals(list)]).sort((a,b)=>b[1].lucro-a[1].lucro).map(([c,v])=>'<article><div>'+esc(c.campanha)+'</div><p>'+esc(c.conta)+' / '+esc(c.status)+'</p><span class="'+(v.lucro<0?'neg':v.lucro>0?'pos':'')+'">'+cash(v.lucro)+'</span> de lucro / ROI '+num(v.roi)+'</article>').join('')
+ drawer.innerHTML='<form method=dialog><button>Fechar '+glyph('close')+'</button></form><h2 id=drawerTitle>'+esc(label)+'</h2><div class=cellStats>'+figures.map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('')+'</div><h3>Campanhas</h3>'+[...map.values()].map(list=>[list.at(-1),totals(list)]).sort((a,b)=>b[1].lucro-a[1].lucro).map(([c,v])=>'<article><div>'+esc(c.campanha)+'</div><p>'+esc(c.conta)+' / '+esc(c.status)+'</p><span class="'+(v.lucro<0?'neg':v.lucro>0?'pos':'')+'">'+cash(v.lucro)+'</span> de lucro / ROI '+num(v.roi)+'</article>').join('')
  drawer.showModal()
 }
 function repaintMatrix(){

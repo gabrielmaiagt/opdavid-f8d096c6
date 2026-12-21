@@ -4,7 +4,17 @@ const paths=[
 'M4 7h16l1 14H3L4 7 M8 9V6a4 4 0 0 1 8 0v3',
 'M3 20V4 M3 20h18 M7 16l4-6 4 3 6-9',
 'M12 4H4v16h16v-8 M9 15l1-4 9-9 3 3-9 9z']
-function icon(i){return '<svg class=icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7"><path d="'+paths[i]+'"/></svg>'}
+function icon(i){return strokeIcon(paths[i])}
+const glyphs={
+ refresh:'M20 10a8 8 0 1 0 0 5 M20 4v6h-6',
+ clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M12 7v5l3 2',
+ external:'M6 18 18 6M7 6h11v11',
+ close:'M6 6l12 12M18 6 6 18',
+ more:'M5 12h.1M12 12h.1M19 12h.1',
+ right:'M4 12h16m-6-6 6 6-6 6',
+ left:'M15 6l-6 6 6 6'
+}
+function glyph(name){return strokeIcon(glyphs[name])}
 function journal(){
  return '<div class=tools><input type=search placeholder="Buscar anotação" aria-label="Buscar anotação" oninput="findRows(this.value)"><select aria-label="Tipo de anotação" id=journalType onchange="findRows(this.previousElementSibling.value)"><option value="">Todos os tipos</option><option value=lesson>Aprendizados</option><option value=action>Operação</option></select></div><p class=emptySearch hidden>Nenhuma anotação corresponde aos filtros.</p>'+days.slice().reverse().map(({d})=>{
  const short=d.slice(8)+'/'+d.slice(5,7)
@@ -24,6 +34,9 @@ function journal(){
  }).join('')
 }
 let showSpent=false,showProfit=false
+function matchesMetrics(r,profit,spent){
+ return (!profit||r?.lucro>0)&&(!spent||r?.gasto>0)
+}
 function findRows(v){
  if(page===4){
  const normalize=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim()
@@ -45,7 +58,7 @@ function findRows(v){
  const q=v.trim().toLowerCase(),status=$('#statusFilter')?.value||''
  if(page===2)return filterOrderGroups(q)
  if(page===1){gridView.q=v;gridView.status=status}
- document.querySelectorAll('#view tbody tr:has(td),.entry').forEach(row=>row.hidden=!(row.textContent.toLowerCase()+' '+(row.dataset.search||'')).includes(q)||(status&&row.querySelector('.state,.badge')?.textContent!==status)||(page===1&&showProfit&&!(groups[+row.dataset.index]?.lucro>0))||(page===1&&showSpent&&!(groups[+row.dataset.index]?.gasto>0)))
+ document.querySelectorAll('#view tbody tr:has(td),.entry').forEach(row=>row.hidden=!(row.textContent.toLowerCase()+' '+(row.dataset.search||'')).includes(q)||(status&&row.querySelector('.state,.badge')?.textContent!==status)||(page===1&&!matchesMetrics(groups[+row.dataset.index],showProfit,showSpent)))
  const t=$('#view table');if(t){const count=t.querySelectorAll('tbody tr:not([hidden]):has(td)').length;($(".gridContext small")||$(".tools small")).textContent=page===1?count+(count===groups.length?'':' de '+groups.length)+' '+levels[level].toLowerCase():count+' registros';$('.emptySearch').hidden=!!count;if(page===1)sumVisible(t)}
 }
 function orderBy(el){
@@ -185,19 +198,23 @@ function adRows(d){
 function columnPrefs(){
  try{return JSON.parse(localStorage.getItem('dashV2.columns'))||['CPA','Upsells','Valor UP','ROI front','Orç. atual (moeda da conta)','ROAS líquido','CPM','CTR %','CPC','IC','CPI','Impressões','Cliques','Margem']}catch{return []}
 }
+function hiddenColumns(cols,hidden){
+ const excluded=new Set(hidden)
+ return cols.map((key,i)=>i===6||i>0&&excluded.has(key))
+}
 function applyColumns(t){
  const hidden=columnPrefs()
  const cols=[...t.rows[0].cells].map(x=>x.textContent)
- const selected=cols.map((key,i)=>i>0&&hidden.includes(key))
+ const selected=hiddenColumns(cols,hidden)
  for(const row of t.rows)for(const cell of row.cells){
- const inactive=cell.cellIndex===6||selected[cell.cellIndex]
+ const inactive=selected[cell.cellIndex]
  if(cell.hidden!==inactive)cell.hidden=inactive
  }
 }
 function chooseColumns(t){
  const drawer=$('#drawer')
  const cols=[...t.rows[0].cells].slice(1)
- drawer.innerHTML='<form method=dialog><button>Fechar ×</button></form><h2 id=drawerTitle>Colunas da Meta</h2><div class=presets><button data-set=profit>Lucro</button><button data-set=traffic>Tráfego</button><button data-set=up>Upsell</button></div><input id=columnSearch type=search placeholder="Buscar métrica" aria-label="Buscar métrica"><div class=preferences>'+cols.map((c,i)=>'<label><input type=checkbox data-col="'+i+'" '+(c.hidden?'':'checked')+'>'+esc(c.textContent)+'</label>').join('')+'</div><div class=columnActions><button id=restore>Mostrar todas</button><button id=apply>Aplicar</button></div>'
+ drawer.innerHTML='<form method=dialog><button>Fechar '+glyph('close')+'</button></form><h2 id=drawerTitle>Colunas da Meta</h2><div class=presets><button data-set=profit>Lucro</button><button data-set=traffic>Tráfego</button><button data-set=up>Upsell</button></div><input id=columnSearch type=search placeholder="Buscar métrica" aria-label="Buscar métrica"><div class=preferences>'+cols.map((c,i)=>'<label><input type=checkbox data-col="'+i+'" '+(c.hidden?'':'checked')+'>'+esc(c.textContent)+'</label>').join('')+'</div><div class=columnActions><button id=restore>Mostrar todas</button><button id=apply>Aplicar</button></div>'
 
  const boxes=[...drawer.querySelectorAll(".preferences input")]
  boxes[5].disabled=true
@@ -345,7 +362,7 @@ function adDetail(index){
  const drawer=$("#drawer")
  const source=row.partial?"O detalhamento do custo não está disponível para todo o período.":row.estimated?"Gasto e imposto incluem rateio do saldo da campanha pelo gasto da Meta.":"Valores publicados no detalhamento dos anúncios."
  const stats=[["Lucro",cash(row.lucro)],["ROI",num(row.roi)],["Gasto",cash(row.gasto)],["Receita",cash(row.fat)],["Fronts",row.vendas-row.up_v],["Upsells",row.up_v],["Valor de upsell",cash(row.up_f)],["CPA",cash(row.cpa)],["Cliques",row.click],["Compras no pixel",row.pixel]]
- drawer.innerHTML=`<form method="dialog"><button>Fechar ×</button></form>
+ drawer.innerHTML=`<form method="dialog"><button>Fechar ${glyph('close')}</button></form>
  <h2 id="drawerTitle">${esc(row.nome)}</h2>
  <p>${esc(row.conta)}</p><h3>${esc(row.campanha)}</h3>
  <small>${esc($("#info").textContent)} / ${include?"Com upsell":"Sem upsell"}</small>

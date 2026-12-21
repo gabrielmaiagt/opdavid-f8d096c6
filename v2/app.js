@@ -1,3 +1,4 @@
+for(const el of document.querySelectorAll('[data-icon]'))el.outerHTML=glyph(el.dataset.icon)
 const $=s=>document.querySelector(s),pages=['Resumo','Meta','Vendas','Vendas Meta','Anotações'],esc=v=>String(v??'—').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const num=v=>v==null?'—':v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}),cash=v=>v==null?'—':'$ '+num(v)
 const table=(heads,rows)=>rows.length?'<div class=scroll><table><tr>'+heads.split('|').map(x=>(x==='Aprovadas'?'<th class=approved aria-label=Aprovadas title=Aprovadas>':'<th>')+x+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table></div>':'<p>Sem registros no período.</p>'
@@ -195,10 +196,13 @@ function meta(pixel){
  const selected=selectedSet?'Conjunto …'+selectedSet.slice(-6):campaign?days.flatMap(d=>d.campanhas).find(c=>c.campanha_id===campaign)?.campanha:account
  const tabs=levels.map((k,i)=>`<button class="${l===i?'on':''}" onclick="jumpLevel(${i})">${strokeIcon(levelIcons[i])}${k}</button>`).join('')
  const crumbs=parents.map((parent,i)=>`<button class="back" onclick="restoreLevel(${i})">${esc(parent.level===0?'Contas':parent.level===1?account:levels[parent.level])}</button> / `).join('')
- const trail=parents.length?`<div class="trail">${crumbs}${esc(selected||levels[l])}</div>`:selected?`<button class="back" onclick="backLevel()">‹ ${esc(selected)}</button>`:''
+ const trail=parents.length?`<div class="trail">${crumbs}${esc(selected||levels[l])}</div>`:selected?`<button class="back" onclick="backLevel()">${glyph('left')} ${esc(selected)}</button>`:''
  return alert+'<div class=tabs>'+tabs+'</div>'+trail+(help?'<details class=help><summary>Sobre este nível</summary><p>'+help+'</p></details>':'')+table('Nome|Lucro|ROI|Gasto|Aprovadas|Receita|Status|CPA|Upsells|Valor UP|ROI front|Orç. atual (moeda da conta)|ROAS líquido|CPM|CTR %|CPC|IC|CPI|Impressões|Cliques|Margem',groups.map((r,i)=>{
  return ['',cash(r.lucro),num(r.roi),r.partial?'—':cash(r.gasto),r.vendas??"—",cash(r.fat),badge(rowStatus(r)),cash(r.cpa),r.up_v??"—",cash(r.up_f),num(r.gasto?(r.fat-r.up_f)/r.gasto:null),num(r.budget),num(r.roi),cash(r.cpm),num(r.ctr),cash(r.cpc),r.ic??"—",cash(r.ic&&r.gasto!=null?r.gasto/r.ic:null),r.imp??"—",r.click??"—",r.fat?num(100*r.lucro/r.fat)+"%":"—"]
  }))
+}
+function keepCampaign(x,acct,type){
+ return (!acct||x.conta===acct)&&(!type||x.tipo===type)
 }
 function filterControls(){
  const names=[...new Set(source.flatMap(d=>d.contas.map(c=>c.conta)))].sort()
@@ -210,7 +214,7 @@ function filterControls(){
  $('#crumb').textContent='Dashboard / '+$('#user').value
  $('#sync').textContent=!source.at(-1)?.atualizado_em?'Sem atualização':'Dados até '+new Date(source.at(-1).atualizado_em).toLocaleTimeString('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit'})+' BRT'
  days=page>1||!kind&&!filterAccount?source:source.map(d=>{
- const keep=x=>(!filterAccount||x.conta===filterAccount)&&(!kind||x.tipo===kind)
+ const keep=x=>keepCampaign(x,filterAccount,kind)
  const campanhas=d.campanhas.filter(keep),anuncios=d.anuncios.filter(keep)
  const contas=d.contas.filter(x=>campanhas.some(c=>c.conta===x.conta)).map(x=>({...x,...totals(campanhas.filter(c=>c.conta===x.conta))}))
  return {...d,campanhas,anuncios,contas,resumo:totals(campanhas),horas:[]}
@@ -243,6 +247,9 @@ function render(){
  for(const tab of document.querySelectorAll(".tabs button"))tab.setAttribute("aria-pressed",tab.classList.contains("on"))
  if(refocus)$(refocus)?.focus({preventScroll:true})
  if(page!==0)decorate()
+ if(page===1&&days.length&&!$('.objects')){
+  $('#view').insertAdjacentHTML('beforeend','<button class="clearGrid" onclick="clearGrid()">Limpar filtros</button>')
+ }
  const bar=$(".bars button[aria-pressed=true]")
  if(bar){markCurrentHour();readBar(bar)}
  if($('#reading'))focusPoint(series.length-1)
