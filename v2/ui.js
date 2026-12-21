@@ -38,7 +38,7 @@ function findRows(v){
  if(page===2) $(".orderStrip").hidden=!!q
  if(page===1){gridView.q=v;gridView.status=status}
  document.querySelectorAll('#view tbody tr:has(td),.entry').forEach(row=>row.hidden=!(row.textContent.toLowerCase()+' '+(row.dataset.search||'')).includes(q)||(status&&row.querySelector('.state,.badge')?.textContent!==status)||(page===1&&showProfit&&!(groups[+row.dataset.index]?.lucro>0))||(page===1&&showSpent&&!(groups[+row.dataset.index]?.gasto>0)))
- const t=$('#view table');if(t){const count=t.querySelectorAll('tbody tr:not([hidden]):has(td)').length;($(".gridContext small")||$(".tools small")).textContent=page===1?count+' de '+groups.length+' '+levels[level].toLowerCase():count+' registros';$('.emptySearch').hidden=!!count;if(page===1)sumVisible(t)}
+ const t=$('#view table');if(t){const count=t.querySelectorAll('tbody tr:not([hidden]):has(td)').length;($(".gridContext small")||$(".tools small")).textContent=page===1?count+(count===groups.length?'':' de '+groups.length)+' '+levels[level].toLowerCase():count+' registros';$('.emptySearch').hidden=!!count;if(page===1)sumVisible(t)}
 }
 function orderBy(el){
  const idx=el.cellIndex,t=el.closest('table'),dir=el.dataset.dir==='-1'?1:-1
@@ -89,7 +89,7 @@ function decorate(){
  if(page===1){
  const btn=document.createElement('button')
  btn.className='config'
- btn.textContent='Colunas'
+ btn.innerHTML=strokeIcon('M3 4h18v16H3z M9 4v16 M15 4v16')+'Colunas'
  btn.onclick=()=>chooseColumns(t)
  $('.tools').append(btn)
  const cost=document.createElement('label')

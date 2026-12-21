@@ -69,6 +69,7 @@ function openObject(i,force=false){
 function gridTools(t,rows,cols){
  const tools=$('.tools'),input=tools.querySelector('input'),status=$('#statusFilter')
  input.placeholder='Buscar por nome ou ID'
+ input.insertAdjacentHTML("beforebegin",strokeIcon("M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6"))
  const filters=$('#filters')
  const more=document.createElement('button')
  more.className='moreFilters'
@@ -78,6 +79,7 @@ function gridTools(t,rows,cols){
  const options=document.createElement('div')
  options.className='gridOptions'
  const acct=filters.firstElementChild
+ acct.querySelector("option").textContent="Todas as contas"
  options.append(acct,status,tools.querySelector('.quickFilters'))
  tools.append(more,tools.querySelector('.config'))
  tools.after(options)

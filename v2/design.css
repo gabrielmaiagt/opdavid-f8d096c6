@@ -12,10 +12,10 @@ body[data-page="1"] :is(.top,#openFilters,#filters:empty),.preferences label:has
 body[data-page="1"] header{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:0 0 14px}
 body[data-page="1"] header h1{margin:0 auto 0 0}
 body[data-page="1"] header a{order:5}
-body #view[data-page="1"] .tabs{display:flex;gap:16px;margin:0 0 12px;border-bottom:1px solid var(--line)}
-body #view[data-page="1"] .tabs button{display:flex;align-items:center;gap:7px;padding:10px 5px;border:0;border-radius:0;background:transparent;box-shadow:none;color:var(--muted)}
-body #view[data-page="1"] .tabs button.on{box-shadow:inset 0 -2px var(--mint);color:var(--mint)}
-body #view[data-page="1"] .tabs svg,.moreFilters svg{width:16px;height:16px;margin:0}
+body[data-page="1"] #mediaTabs .tabs{display:flex;gap:16px;margin:0 0 12px;border-bottom:1px solid var(--line)}
+body[data-page="1"] #mediaTabs .tabs button{display:flex;align-items:center;gap:7px;padding:10px 5px;border:0;border-radius:0;background:transparent;box-shadow:none;color:var(--muted)}
+body[data-page="1"] #mediaTabs .tabs button.on{box-shadow:inset 0 -2px var(--mint);color:var(--mint)}
+body[data-page="1"] #mediaTabs .tabs svg,.moreFilters svg{width:16px;height:16px;margin:0}
 .campaignBar,.gridExtra,.gridContext,.moreFilters,.gridOptions label,.trail{display:flex;gap:8px;align-items:center}
 .campaignBar{flex-wrap:wrap}
 #view .campaignBar :is(.tools,.gridOptions){display:contents}
@@ -48,8 +48,8 @@ body #view[data-page="1"] .tabs svg,.moreFilters svg{width:16px;height:16px;marg
 @media(max-width:950px){
 body[data-page="1"] header{gap:6px;margin-bottom:6px}
 body[data-page="1"] header #sync{margin:0 auto 0 0}
-body #view[data-page="1"] .tabs{gap:0;justify-content:space-between}
-body #view[data-page="1"] .tabs button{flex-direction:column;font-size:12px;gap:3px;padding:6px 2px}
+body[data-page="1"] #mediaTabs .tabs{gap:0;justify-content:space-between}
+body[data-page="1"] #mediaTabs .tabs button{flex-direction:column;font-size:12px;gap:3px;padding:6px 2px}
 #view .campaignBar :is(.config,.gridOptions:not(.expanded)){display:none}
 #view .campaignBar .gridOptions.expanded{display:flex;flex-wrap:wrap;order:4;width:100%;gap:6px}
 #view .campaignBar :is(input[type=search],button,select){min-height:44px}
@@ -68,7 +68,7 @@ body #view[data-page="1"] .tabs button{flex-direction:column;font-size:12px;gap:
 #view table.objects tfoot tr>td:first-child:nth-child(1){padding-top:6px}
 }
 body[data-page="1"] main{padding-top:16px} @media(max-width:600px){body[data-page="1"] header #sync{order:2;width:55%}body[data-page="1"] header button{order:3}body[data-page="1"] main{padding-top:10px}}
-@media(max-width:950px){body #view[data-page="1"] table.objects thead tr>th:first-child:nth-child(1){display:none!important}} body #view[data-page="1"] .tabs button{background:none!important;border-radius:0!important;justify-content:center}
+@media(max-width:950px){body #view[data-page="1"] table.objects thead tr>th:first-child:nth-child(1){display:none!important}} body[data-page="1"] #mediaTabs .tabs button{background:none!important;border-radius:0!important;justify-content:center}
 
 #view .primary,#view .auxiliary{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,2fr) repeat(2,minmax(0,3fr));gap:16px;margin:0 0 16px}
 #view .auxiliary{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:16px}
@@ -132,3 +132,67 @@ body #view[data-page="1"] table.objects tbody tr>th:first-child:nth-child(1){dis
 }
 .orderStrip[hidden]{display:none} #view .auxiliary article:nth-child(6){grid-column:span 2} @media(max-width:1080px){#view .auxiliary article:nth-child(4){grid-column:span 2} #view .auxiliary article:nth-child(6){grid-column:auto}}
 @media(min-width:1081px){#view .auxiliary article:nth-child(4)>b{font-size:clamp(16px,1.45vw,24px)}}
+
+/* Campanhas · controles e navegação */
+#view .campaignBar{position:relative;gap:10px}
+.campaignBar .tools>svg{position:absolute;left:12px;top:12px;width:16px;height:16px;color:var(--muted);pointer-events:none}
+#view .campaignBar input[type=search]{padding-left:36px;background:var(--surface-inset)}
+#view .campaignBar :is(input[type=search],button,select){height:40px;border-radius:6px}
+#view .campaignBar :is(.config,.moreFilters){align-items:center;gap:7px;background:var(--panel);border:1px solid var(--line)}
+#view .campaignBar .config svg{vertical-align:middle;margin-right:6px;width:16px}
+#view .campaignBar .spent{cursor:pointer;font-size:13px;color:var(--muted)}
+#view .campaignBar .spent:has(:checked){color:var(--mint)}
+#view .campaignBar .spent input{accent-color:var(--mint);width:15px;height:15px}
+#view .campaignBar .moreFilters[aria-expanded=true]{background:var(--accent-soft);color:var(--mint)}
+#view .gridContext{margin:12px 0}
+#view .objects tbody tr:focus-within td{background:#20303a}
+#view .objects tbody tr:focus-within td:first-child{box-shadow:inset 3px 0 var(--mint)}
+body :is(input,select,button,summary,th):focus-visible{outline:2px solid var(--mint);outline-offset:-2px}
+@media(hover:hover){
+#view .campaignBar :is(button,select):hover,#view .objects .inspect:hover{background:#263441;color:var(--fg)}
+#view .objects .objectLink:hover strong{color:var(--mint)}
+}
+@media(min-width:951px){
+body[data-page="1"] #mediaTabs .tabs{gap:0}
+body[data-page="1"] #mediaTabs .tabs button{flex:0 1 auto;padding:12px 22px;justify-content:flex-start;background:transparent!important}
+body[data-page="1"] #mediaTabs .tabs button.on{background:#192a2b!important;border-radius:6px 6px 0 0!important}
+body[data-page="1"] #mediaTabs .tabs button:hover{color:var(--mint)}
+#view .objects .inspect{font-weight:700;letter-spacing:1px;border-radius:5px;height:32px}
+}
+@media(max-width:950px){
+body[data-page="1"] header{margin:0}
+body[data-page="1"] #info{margin:5px 0 10px}
+body[data-page="1"] #mediaTabs .tabs{margin-bottom:10px}
+body[data-page="1"] #mediaTabs .tabs button{background:transparent!important;flex:1}
+body[data-page="1"] #mediaTabs .tabs button.on{background:var(--accent-soft)!important}
+#view .campaignBar .tools>svg{top:14px}
+#view .gridContext{margin:8px 0}
+#view .objects tbody tr:active td{background:#23333e}
+#view table.objects tbody tr:first-child th:nth-child(n+2){padding:9px 0}
+#view .objects .objectTitle strong{font-size:15px}
+}
+body #view[data-page="1"] .campaignBar .tools input[type=search]{padding-left:36px!important}
+@media(min-width:951px){
+body #view[data-page="1"] .campaignBar .config{display:flex!important;width:auto!important;white-space:nowrap;gap:0}
+body[data-page="1"] #mediaTabs .tabs button:nth-child(n){display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important}
+body[data-page="1"] #mediaTabs .tabs button svg{position:static!important;display:inline-block!important;transform:none!important;margin:0!important}
+}
+body[data-page="1"] #mediaTabs .tabs button{min-height:44px;gap:8px}
+@media(min-width:951px){
+body[data-page="1"] header #sync{margin-left:0}
+body[data-page="1"] header #period{margin-left:auto}
+body[data-page="1"] #mediaTabs .tabs button{height:44px;flex:1}
+#view .campaignBar .quickFilters label.spent{display:flex;align-items:center;gap:6px;height:40px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+#view .campaignBar .quickFilters label.spent:has(:checked){background:var(--accent-soft);border-color:#43675f}
+}
+@media(max-width:600px){
+body[data-page="1"]:has(.objects) #info{display:none}
+body[data-page="1"] #mediaTabs .tabs button{gap:3px;min-height:44px;flex-direction:column}
+body[data-page="1"] header h1{font-size:18px}
+body[data-page="1"] header #period{width:94px;min-width:0}
+body[data-page="1"] header #sync{width:auto;order:1;font-size:11px;margin:0}
+body[data-page="1"] header button{font-size:0;width:32px;padding:0}
+body[data-page="1"] header button:before{content:"↻";font-size:20px}
+#view .objects .objectLink{height:39px}
+#view table.objects tbody tr td:nth-child(n+2){padding:1px 0 7px}
+}
