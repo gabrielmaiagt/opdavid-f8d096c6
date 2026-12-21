@@ -4,9 +4,13 @@ function secondary(t){
  return '<section class=secondary>'+rows.map(([k,v])=>'<article title="'+(k.startsWith('ARPU')?'Receita por comprador único aprovado. Disponível por dia, com upsell e sem filtros.':k)+'"><small>'+k+'</small><b>'+v+'</b></article>').join('')+'</section>'
 }
 const datesBR=d=>d.split('-').reverse().join('/')
+// Net values may include fractional cents after currency conversion.
+function orderNet(rows){
+ return r2(rows.reduce((sum,row)=>sum+row.value,0))
+}
 function linkedOrders(id){return allOrders.filter(x=>x.group===id&&(include||!x.up)).sort((a,b)=>(a.day+a.time).localeCompare(b.day+b.time))}
 function showOrder(id){
- const list=linkedOrders(id),front=list.find(x=>!x.up),total=list.filter(x=>x.paid).reduce((a,x)=>a+x.value,0)
+ const list=linkedOrders(id),front=list.find(x=>!x.up),total=orderNet(list.filter(x=>x.paid))
  const drawer=$('#drawer')
  drawer.innerHTML='<form method=dialog><button aria-label="Fechar">Fechar ×</button></form><h2 id=drawerTitle>Pedido '+esc(id)+'</h2><small>Valor aprovado do grupo</small><b>'+cash(total)+'</b>'+(list.some(x=>!orders.includes(x))?'<p>Inclui pedidos vinculados fora do período selecionado.</p>':'')+list.map(r=>'<article><small>'+datesBR(r.day)+' às '+r.time+' BRT</small><h3>'+esc(r.product)+'</h3>'+badge(r.paid?'Aprovado':'Pendente')+'　'+cash(r.value)+'<p>'+(r.up?'Upsell recuperado':'Front')+' / '+esc(r.country)+'</p></article>').join('')+'<h3>Campanha de origem</h3><p>'+esc(front?.campaign||list[0].campaign)+'</p>'+(list.some(x=>x.up)?'<p>O upsell sem UTM foi vinculado ao último front aprovado do mesmo comprador nas 48 horas anteriores.</p>':'')
  drawer.showModal()
@@ -37,7 +41,7 @@ function sortOrders(i){
  }
 }
 function sales(){
- const paid=orders.filter(r=>r.paid),sum=paid.reduce((s,r)=>s+Math.round(r.value*100),0)/100,t=totals(days.map(d=>d.resumo))
+ const paid=orders.filter(r=>r.paid),sum=orderNet(paid),t=totals(days.map(d=>d.resumo))
  const products=[...new Set(orders.map(r=>r.product))].sort()
  const visible=orders.filter(r=>(!orderStage||r.up===(orderStage==="up"))&&(!productFilter||r.product===productFilter)&&(statusFilter==='Todos'||(statusFilter==='Upsells'?r.up:statusFilter==='Aprovados'?r.paid:!r.paid)))
  const byGroup=new Map()
@@ -47,7 +51,7 @@ function sales(){
  }
  const key=x=>x.day+x.time
  const latest=list=>list.map(key).sort().at(-1)
- const amount=list=>list.reduce((sum,r)=>sum+Math.round(r.value*100),0)
+ const amount=orderNet
  const compare=(a,b)=>{
  const newest=latest(b).localeCompare(latest(a))
  if(orderSort<2)return orderSort?-newest:newest
@@ -56,7 +60,7 @@ function sales(){
  const sorted=[...byGroup.values()].sort(compare).flatMap(list=>list.sort((a,b)=>Number(a.up)-Number(b.up)||key(a).localeCompare(key(b))))
  const controls='<div class=tabs>'+['Todos','Aprovados','Pendentes',...(include?['Upsells']:[])].map(k=>'<button data-v="'+k+'" onclick="chooseStatus(this.dataset.v)" class="'+(k===statusFilter?'on':'')+'">'+k+'</button>').join('')+'</div><select aria-label="Produto" onchange="productFilter=this.value;render()"><option value="">Todos os produtos</option>'+products.map(p=>'<option '+(p===productFilter?'selected':'')+'>'+esc(p)+'</option>').join('')+'</select>'
  const gap=r2(sum-t.fat)
- const delta=gap||paid.length!==t.vendas?`<details class="help orderAudit"><summary>Pedidos e Resumo · diferença de ${cash(gap)}${paid.length===t.vendas?"":" e "+(paid.length-t.vendas)+" aprovações"}</summary><p>Comparação do período inteiro, sem os filtros da lista. O Resumo usa o faturamento da Dash V1 para calcular lucro e ROI. A lista soma os valores líquidos de cada pedido aprovado.</p><dl><dt>Pedidos (${paid.length})</dt><dd>${cash(sum)}</dd><dt>Resumo (${t.vendas})</dt><dd>${cash(t.fat)}</dd><dt>Pedidos menos Resumo</dt><dd>${cash(gap)}</dd></dl></details>`:""
+ const delta=gap||paid.length!==t.vendas?`<details class="help orderAudit"><summary>Pedidos e Resumo · diferença de ${cash(gap)}${paid.length===t.vendas?"":" e "+(paid.length-t.vendas)+" aprovações"}</summary><p>Comparação do período inteiro, sem os filtros da lista. O Resumo usa o faturamento da Dash V1 para calcular lucro e ROI. A lista soma os valores líquidos dos pedidos aprovados e arredonda o total no fim. Os valores exibidos em cada linha já estão arredondados.</p><dl><dt>Pedidos (${paid.length})</dt><dd>${cash(sum)}</dd><dt>Resumo (${t.vendas})</dt><dd>${cash(t.fat)}</dd><dt>Pedidos menos Resumo</dt><dd>${cash(gap)}</dd></dl></details>`:""
  const sort=`<select id=orderSort aria-label="Ordenar grupos de pedidos" onchange="sortOrders(this.selectedIndex)">${["Mais recentes","Mais antigos","Maior valor do grupo","Menor valor do grupo"].map((v,i)=>`<option ${i===orderSort?"selected":""}>${v}</option>`).join("")}</select>`
  const stage=orderStage?`<div class="excluded">${orderStage==="up"?"Upsells aprovados":"Fronts pendentes"} · ${visible.length}<button onclick="chooseStatus(statusFilter)">Ver todos os tipos</button></div>`:""
  const pendingNote=orderStage==="front"&&!productFilter&&visible.length!==t.pendentes?`<p>O Resumo informa ${t.pendentes} pendentes. A lista tem ${visible.length} fronts pendentes com detalhe disponível.</p>`:""
