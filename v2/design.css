@@ -237,3 +237,22 @@ body{--digits:var(--font-ui);font-variant-numeric:tabular-nums}
 #view .orders .badge{font-size:11px}
 #view[data-page="2"] .tools input{min-width:0}
 }
+
+#view .journal .entry h4{font-weight:600;font-size:14px;margin:0 0 5px}
+#view .entry.repeated time{visibility:hidden}
+#view .entry.repeated small{display:none}
+#view .journal .entry.repeated{border-top:0;padding-top:3px}
+#view .journal details summary{color:#c3cedb;cursor:pointer}
+#view .journal details summary:hover{color:var(--mint)}
+#view .history .compareToggle[aria-pressed=false]{opacity:1;color:var(--muted);background:none}
+@media(max-width:600px){
+#view .history h3{margin-right:114px}
+#view .orders tr:not([hidden]):has(td).continuation{padding-left:22px}
+#view .orders tr:has(+tr.continuation){box-shadow:inset 3px 0 #a99cde}
+}
+@media(min-width:951px){
+#view[data-page="3"] table.compare tr>:first-child{width:45%;min-width:270px;max-width:none}
+#view .compare .wideName{display:none}
+#view .compare .shortName{display:block;font-size:14px;font-weight:600}
+#view .compare .shortName small{display:block;color:var(--muted);font-weight:400;font-size:12px}
+}

@@ -9,9 +9,17 @@ function journal(){
  return '<div class=tools><input type=search placeholder="Buscar anotação" aria-label="Buscar anotação" oninput="findRows(this.value)"><select aria-label="Tipo de anotação" id=journalType onchange="findRows(this.previousElementSibling.value)"><option value="">Todos os tipos</option><option value=lesson>Aprendizados</option><option value=action>Operação</option></select></div><p class=emptySearch hidden>Nenhuma anotação corresponde aos filtros.</p>'+days.slice().reverse().map(({d})=>{
  const short=d.slice(8)+'/'+d.slice(5,7)
  const entries=[...(notes[d]||[]),...(notes.aprendizados||[]).filter(r=>r[0].startsWith(short)).map(([h,s])=>[h.slice(-5),s,true])].sort(([a],[b])=>b.localeCompare(a))
- return '<article class=journal><h3>'+short+' · '+entries.length+' registros</h3>'+entries.map(([h,s,lesson])=>{
- const body=esc(s),caption=lesson?'Aprendizado':'Operação'
- return '<div class=entry data-type='+(lesson?"lesson":"action")+'><time>'+esc(h)+'</time><div><small>'+caption+'</small>'+(body.length>155?'<details><summary>'+esc(s.slice(0,120).replace(/\s+\S*$/,''))+'…</summary><p>'+body+'</p></details>':'<p>'+body+'</p>')+'</div></div>'
+ return '<article class=journal><h3>'+short+' · '+entries.length+' registros</h3>'+entries.map(([h,s,lesson],i)=>{
+ const same=i>0&&entries[i-1][0]===h&&!!entries[i-1][2]===!!lesson
+ const caption=lesson?'Aprendizado':'Operação'
+ const decision=s.match(/(CA[\d-]+) - (LEVA \d+).*?decisão de \d\d:\d\d \(([^)]+)\)/i)
+ const action=decision||s.match(/(CA[\d-]+) - (LEVA \d+).*?\d\d\/\d\d (.{2,85}?) — /i)
+ const title=action?action[1]+' · '+action[2]+' · '+action[3]:null
+ const detail=title?s.split(/ — (?:depois da mudança: )?/).slice(1).join(' — '):s
+ const lead=detail.split(/\.\s/)[0]
+ const preview=lead.length>155?lead.slice(0,150).replace(/\s+\S*$/,'')+'…':lead
+ const body=(title?'<h4>'+esc(title)+'</h4>':'')+(s.length>155||title?'<details><summary>'+esc(preview||'Ver registro')+'</summary><p>'+esc(s)+'</p></details>':'<p>'+esc(s)+'</p>')
+ return '<div class="entry '+(same?'repeated':'')+'" data-type='+(lesson?"lesson":"action")+'><time>'+esc(h)+'</time><div><small>'+caption+'</small>'+body+'</div></div>'
  }).join('')+(entries.length?'':'<p>Nenhuma anotação neste dia.</p>')+'</article>'
  }).join('')
 }
@@ -22,10 +30,10 @@ function findRows(v){
  const term=normalize(v),type=$("#journalType").value
  let count=0
  for(const section of document.querySelectorAll(".journal")){
- let visible=0
+ let visible=0,lastKey=""
  for(const row of section.querySelectorAll(".entry")){
  row.hidden=Boolean(type&&row.dataset.type!==type)||!normalize(row.textContent).includes(term)
- if(!row.hidden)visible++
+ if(!row.hidden){const key=row.dataset.type+row.querySelector("time").textContent;row.classList.toggle("repeated",lastKey===key);lastKey=key;visible++}
  }
  count+=visible
  const title=section.querySelector("h3");title.textContent=title.textContent.split(" · ")[0]+" · "+visible+" registros"
@@ -134,7 +142,7 @@ function breakdown(){
 }
 function compareSummary(){
  const covered=groups.filter(r=>r.pixel!=null),pixel=covered.reduce((a,r)=>a+r.pixel,0),front=covered.reduce((a,r)=>a+r.vendas-r.up_v,0)
- return covered.length?'<section class=mini>'+[['Pixel',pixel],['Fronts',front],['Diferença',(pixel>front?'+':'')+(pixel-front)],['Com cobertura',covered.length+' / '+groups.length]].map(([k,v])=>'<article><small>'+k+'</small><b>'+v+'</b></article>').join('')+'</section>':'<p>Sem cobertura do pixel neste período.</p>'
+ return covered.length?'<section class=mini>'+[['Pixel',pixel],['Fronts',front],['Diferença',(pixel>front?'+':'')+(pixel-front)],['Campanhas com pixel',covered.length+' / '+groups.length]].map(([k,v])=>'<article><small>'+k+'</small><b>'+v+'</b></article>').join('')+'</section>':'<p>Sem cobertura do pixel neste período.</p>'
 }
 function compactName(r){
  const ca=r.conta?.match(/CA[\d-]+/)?.[0]||r.conta

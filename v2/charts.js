@@ -92,7 +92,7 @@ function graph(){
  const j=chartKeys.indexOf(k)
  return '<button style="color:'+palette[j]+'" aria-pressed="true" onclick="toggleCurve(this,'+j+')">'+chartLabels[j]+'</button>'
  }).join('')
- const compareKey=comparePath?'<button class=compareToggle aria-label="Comparar lucro com o dia anterior" title="Lucro do dia anterior" aria-pressed="true" onclick="toggleCurve(this,3)">Comparar</button>':''
+ const compareKey=comparePath?'<button class=compareToggle aria-label="Comparar lucro com o dia anterior" title="Lucro do dia anterior" aria-pressed="true" onclick="toggleCurve(this,3)">Lucro anterior</button>':''
  const missing=chartKeys.filter(k=>series.some(p=>!Number.isFinite(p[k]))).map(k=>chartLabels[chartKeys.indexOf(k)].toLowerCase())
  const note=missing.length?'<p class=chartMissing>Há horários sem dados de '+missing.join(' e ')+'. As linhas mostram apenas os valores disponíveis.</p>':''
  const scale=ticks.map(v=>'<text x="42" y="'+(y(v)+4)+'" text-anchor="end">'+Math.round(v).toLocaleString('pt-BR')+'</text><path stroke="'+(v===0?"#74859a":"#303a46")+'" d="M48 '+y(v)+'H'+width+'"/>').join('')
