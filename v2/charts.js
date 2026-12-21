@@ -125,7 +125,7 @@ function bars(){
  }).join("")
  const labels=[0,4,8,12,16,20,23].map(h=>`<span data-tick="${h}" style="left:${(h+.5)*100/24}%">${h}h</span>`).join("")
  const scale=j?"Máximo "+high+(high===1?" venda":" vendas"):cash(low)+" a "+cash(high)
- return `<article class="byHour"><h3>${j?"Vendas":"Lucro"} por hora</h3><div class="hourScale"><small class="limits">${scale}</small><small class="clockNow"></small></div><div class="bars"><div class="timeMark" aria-hidden="true" hidden></div><div class="baseline"  style="bottom:${base}%"></div>${columns}</div><div class="hourLabels">${labels}</div><div class="hourRead"><output>${describe(values[last],last)}</output><button onclick="moveBar(this,-1)" aria-label="Hora anterior">‹</button><button onclick="moveBar(this,1)" aria-label="Próxima hora">›</button></div></article>`
+ return `<article class="byHour"><h3>${j?"Vendas":"Lucro"} por hora</h3><div class="hourScale"><small class="limits">${scale}</small><small class="clockNow"></small></div><div class="bars"><div class="timeMark" aria-hidden="true" hidden></div><div class="baseline"  style="bottom:${base}%"></div>${columns}</div><div class="hourLabels">${labels}</div><small class="futureKey" hidden></small><div class="hourRead"><output>${describe(values[last],last)}</output><button onclick="moveBar(this,-1)" aria-label="Hora anterior">‹</button><button onclick="moveBar(this,1)" aria-label="Próxima hora">›</button></div></article>`
  }).join("")+"</div>"
 }
 function readBar(el){
@@ -187,6 +187,9 @@ function markCurrentHour(now=new Date()){
  const [h,m]=time.split(":").map(Number)
  for(const chart of plots){
  const marker=chart.querySelector(".timeMark")
+ const legend=chart.querySelector(".futureKey")
+ legend.hidden=!today||h===23
+ legend.textContent="Horas futuras a partir das "+String(h+1).padStart(2,"0")+"h"
  marker.hidden=!today
  marker.style.left=(h+m/60)*100/24+"%"
  chart.querySelector(".clockNow").textContent=today?"Agora "+time:""

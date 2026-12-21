@@ -286,3 +286,5 @@ article:has(.orderLink:is(:hover,:focus-visible)){border-color:#60827f}
 .bars button.future{background:#11171e;border-radius:0;pointer-events:none}
 .hourLabels{position:relative;height:18px}.hourLabels span{position:absolute;transform:translateX(-50%)}.hourLabels span.future{color:#8795a4}
 .hourLabels span:first-child{left:0!important;transform:none}.hourLabels span:last-child{left:auto!important;right:0;transform:none}
+@media(max-width:950px){nav{grid-template-columns:minmax(max-content,1.1fr) minmax(max-content,.8fr) minmax(max-content,.9fr) minmax(max-content,1.1fr) minmax(max-content,1.1fr)}nav button:first-child{min-width:56px}nav button span{display:block;min-width:max-content;flex-shrink:0}}
+.bars button.future,.futureKey:before{background:repeating-linear-gradient(135deg,#202a35 0 4px,#354454 4px 5px)}.futureKey:not([hidden]){display:flex;align-items:center;gap:7px;font-size:12px;color:#c7d5e2;margin-top:6px}.futureKey:before{content:"";width:18px;height:11px;border:1px solid #738596;border-radius:2px}.hourLabels span.future{color:#a5b5c6}.hourLabels,.hourScale small{color:#cedbe7}
