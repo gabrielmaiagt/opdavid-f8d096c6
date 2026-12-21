@@ -71,7 +71,7 @@ function decorate(){
  cost.className='spent'
  cost.innerHTML='<input id=spent type=checkbox '+(showSpent?'checked':'')+'>Com gasto'
  $('.tools small').before(cost)
- $('#spent').onchange=()=>{showSpent=$('#spent').checked;findRows($('.tools input').value)}
+ $('#spent').onchange=()=>{showSpent=$('#spent').checked;replaceRoute();findRows($('.tools input').value)}
  rows.forEach((row,i)=>row.dataset.index=i)
  if(showSpent)findRows('');else sumVisible(t)
  }

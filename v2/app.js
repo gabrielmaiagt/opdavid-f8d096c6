@@ -1,4 +1,4 @@
-const $=s=>document.querySelector(s),pages=['Dashboard','Meta','Vendas','Vendas Meta','Anotações'],esc=v=>String(v??'—').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const $=s=>document.querySelector(s),pages=['Resumo','Meta','Vendas','Vendas Meta','Anotações'],esc=v=>String(v??'—').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const num=v=>v==null?'—':v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}),cash=v=>v==null?'—':'$ '+num(v)
 const table=(heads,rows)=>rows.length?'<div class=scroll><table><tr>'+heads.split('|').map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table></div>':'<p>Sem registros no período.</p>'
 const get=async p=>{let r=await fetch('../data/'+p+'.json',{cache:'no-store'});if(!r.ok)throw Error(p);return r.json()}
@@ -7,7 +7,7 @@ let previous=null,comparison=''
 let filterAccount='',kind='',include=true,source=[]
 let page=0,level=0,account='',campaign='',seq=0,days=[],notes={},orders=[]
 function go(i){if(i===3)pixelMode='Com atividade';page=i;level=i===1?1:0;account=campaign='';render()}
-async function load(){
+async function load(restore=null){
  let id=++seq,u=$('#user').value.toLowerCase(),i=$('#period').selectedIndex
  $('#date').hidden=![5,6].includes(i)
  $('#endDate').hidden=i!==6
@@ -46,7 +46,14 @@ async function load(){
  uniqueCount=all.length===1&&include&&orders.filter(x=>x.paid).length===all[0].resumo.vendas?counts[dates[0]]:null
  productFilter='';statusFilter='Todos'
  $('#info').textContent=dates.length?(i===0?'Hoje, ':i===1?'Ontem, ':'')+datesBR(dates[0]).slice(0,5)+(dates.length>1?' a '+datesBR(dates.at(-1)).slice(0,5)+' ('+dates.length+' dias disponíveis)':'')+'  /  BRT  /  USD':'Sem dados publicados'
- go(page)
+ if(restore&&restore.route){
+ level=restore.level
+ account=restore.account||''
+ campaign=restore.campaign||''
+ if(account&&!source.some(d=>d.contas.some(r=>r.conta===account)))account=''
+ if(campaign&&!source.some(d=>d.campanhas.some(r=>r.campanha_id===campaign)))campaign=''
+ render()
+ }else go(page)
  }catch(e){if(id===seq){$('#view').innerHTML='<article>Não foi possível carregar os dados. <button onclick="load()">Tentar de novo</button></article>';$('#sync').textContent='Atualização interrompida'}}
 }
 function dashboard(t){
@@ -123,7 +130,7 @@ function filterControls(){
  $('#filters').innerHTML=page<2?select('Conta de anúncio','filterAccount',filterAccount,names)+select('Tipo de campanha','kind',kind,['Venda','Aquecimento'])+'<label>Atribuição<select onchange="include=!this.selectedIndex;load()"><option>Com upsell</option><option '+(!include?'selected':'')+'>Sem upsell</option></select></label>':''
  $('#openFilters').hidden=page>1
  $('#openFilters').textContent=['Filtros',filterAccount,kind,include?'Com upsell':'Sem upsell'].filter(Boolean).join('  /  ')
- $('#crumb').textContent='Dashboards　 /　 '+$('#user').value+'　 /　 '+pages[page]
+ $('#crumb').textContent='Dashboard / '+$('#user').value
  $('#sync').textContent=!source.at(-1)?.atualizado_em?'Sem atualização':'Dados até '+new Date(source.at(-1).atualizado_em).toLocaleTimeString('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit'})+' BRT'
  days=page>1||!kind&&!filterAccount?source:source.map(d=>{
  const keep=x=>(!filterAccount||x.conta===filterAccount)&&(!kind||x.tipo===kind)
@@ -136,15 +143,19 @@ function render(){
  filterControls()
  document.body.dataset.page=page
  $('#mediaTabs').replaceChildren()
- $('nav').innerHTML=pages.map((k,i)=>'<button onclick="go('+i+')" class="'+(page===i?'on':'')+'">'+icon(i)+'<span>'+k+'</span>'+'</button>').join('')
+ $('nav').innerHTML=pages.map((k,i)=>'<button onclick="navigatePage('+i+')" class="'+(page===i?'on':'')+'">'+icon(i)+'<span>'+k+'</span>'+'</button>').join('')
  $('h1').textContent=pages[page]
  let t=totals(days.map(d=>d.resumo))
  $('#view').dataset.page=page;$('#view').innerHTML=!days.length?'Escolha outro período.':[()=>dashboard(t),()=>meta(false),()=>sales(),()=>meta(true),journal][page]()
  if(page===1&&$('#view .tabs'))$('#mediaTabs').append($('#view .tabs'))
  if(page!==0)decorate()
  if($('#reading'))focusPoint(series.length-1)
+ replaceRoute()
 }
 function badge(s){return '<span class="badge '+(/^(ACTIVE|Aprovado|Ativa)$/i.test(s)?'good':'')+'">'+esc(s)+'</span>'}
 let statusFilter='Todos'
-document.querySelectorAll('select,input').forEach(el=>el.onchange=load)
-load()
+document.querySelectorAll('select,input').forEach(el=>el.onchange=()=>{
+ if(el.id==='user'){filterAccount=kind='';matrixBM='';showSpent=false}
+ load()
+})
+startRoute()
