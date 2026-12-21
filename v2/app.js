@@ -69,7 +69,7 @@ function meta(pixel){
 function filterControls(){
  const names=[...new Set(source.flatMap(d=>d.contas.map(c=>c.conta)))].sort()
  if(!names.includes(filterAccount))filterAccount=''
- const select=(title,key,value,items)=>'<label>'+title+'<select onchange="'+key+'=this.value;level=0;campaign=account=\\'\\';render()"><option value="">Todos</option>'+items.map(x=>'<option '+(x===value?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select></label>'
+ const select=(title,key,value,items)=>'<label>'+title+'<select onchange="'+key+'=this.value;level=0;campaign=account=\'\';render()"><option value="">Todos</option>'+items.map(x=>'<option '+(x===value?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select></label>'
  $('#filters').innerHTML=page<2?select('Conta de anúncio','filterAccount',filterAccount,names)+select('Tipo de campanha','kind',kind,['Venda','Aquecimento'])+'<label>Atribuição<select onchange="include=!this.selectedIndex;load()"><option>Com upsell</option><option '+(!include?'selected':'')+'>Sem upsell</option></select></label>':''
  $('#crumb').textContent='Dashboards　 /　 '+$('#user').value+'　 /　 '+pages[page]
  $('#sync').textContent='Dados até '+new Date(source.at(-1)?.atualizado_em||Date.now()).toLocaleTimeString('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit'})+' BRT'
