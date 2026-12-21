@@ -1,14 +1,14 @@
 {
   "subidas": [],
   "resumo": {
-    "gasto": 0,
+    "gasto": 0.01,
     "vendas": 0,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 0,
     "fat": 0,
-    "lucro": 0,
-    "roi": null
+    "lucro": -0.01,
+    "roi": 0
   },
   "contas": [
     {
@@ -325,14 +325,14 @@
       "dsl": 6590.13,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 0,
+      "gasto": 0.01,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": 0,
-      "roi": null
+      "lucro": -0.01,
+      "roi": 0
     },
     {
       "conta": "GM CA7-2 USD",
@@ -1120,14 +1120,14 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 0,
+      "gasto": 0.01,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": 0,
-      "roi": null
+      "lucro": -0.01,
+      "roi": 0
     },
     {
       "tipo": "Aquecimento",
@@ -2818,8 +2818,8 @@
       "campanha_id": "52609334654557",
       "total_ads": 15,
       "rejeitados": 0,
-      "status": "PAUSED",
-      "status_utmify": "PAUSED",
+      "status": "ACTIVE",
+      "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
       "gasto": 0,
@@ -3073,10 +3073,10 @@
   "reprovados_utmify": [],
   "paises": {},
   "fontes": {
-    "conta": "2026-12-21T03:02:06.108Z",
-    "campanha": "2026-12-21T03:02:06.108Z",
-    "anuncio": "2026-12-21T03:02:06.108Z",
-    "meta": "2026-12-21T03:02:06.108Z"
+    "conta": "2026-12-21T03:11:07.935Z",
+    "campanha": "2026-12-21T03:11:07.935Z",
+    "anuncio": "2026-12-21T03:11:07.935Z",
+    "meta": "2026-12-21T03:11:07.935Z"
   },
   "gasto_brt": {
     "contas": [
@@ -3104,12 +3104,12 @@
       {
         "conta": "GM CA7 BRL",
         "fuso": "America/Los_Angeles",
-        "original": 0,
+        "original": 0.05,
         "moeda": "BRL",
         "utmify": 0
       }
     ],
     "usd_por_brl": 0.1762895354062176
   },
-  "atualizado_em": "2026-12-21T03:02:06.125Z"
+  "atualizado_em": "2026-12-21T03:11:07.942Z"
 }
