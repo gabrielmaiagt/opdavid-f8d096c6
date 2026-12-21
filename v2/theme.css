@@ -223,3 +223,10 @@ body[data-page="1"] #openFilters{border-radius:0 0 5px 5px;margin:0}
 .spent input[type=checkbox]{flex:none}
 .spent{min-height:26px}
 @media(min-width:951px){#view[data-page="1"] .tools input[type=search]{width:min(30%,340px)}}
+
+.key{gap:8px;flex-wrap:wrap}
+.key button{padding:4px 6px;font-size:13px}
+.key button:before{content:'';display:inline-block;width:14px;height:2px;vertical-align:middle;margin-right:6px;background:currentColor}
+.key button[aria-pressed=false]{text-decoration:line-through;opacity:.68}
+.limits{font-size:12px}
+.bars{margin-top:12px}
