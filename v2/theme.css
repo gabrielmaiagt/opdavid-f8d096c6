@@ -235,3 +235,4 @@ body[data-page="1"] #openFilters{border-radius:0 0 5px 5px;margin:0}
 .unavailable{justify-content:space-between;border-left:2px solid #c5aa77}
 .unavailable button,#view>article>button{color:var(--mint);border:1px solid var(--line)}
 @media(max-width:390px){.unavailable{align-items:start;flex-direction:column}}
+@media(max-width:600px){.objects th.approved{font-size:0}.objects th.approved:before{content:"Aprov.";font-size:11px}.objects td,.objects th{padding-inline:5px}.funnel small{color:#bbcad8}}
