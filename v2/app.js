@@ -81,7 +81,11 @@ async function load(restore=null){
  previous=prev?totals([prev]):null;comparison=label
  source=all;days=all;notes=n;allOrders=o;orders=o.filter(r=>dates.includes(r.day)&&(include||!r.up))
  uniqueCount=all.length===1&&include&&orders.filter(x=>x.paid).length===all[0].resumo.vendas?counts[dates[0]]:null
- productFilter='';statusFilter='Todos'
+ productFilter=""
+ statusFilter=restore?.statusFilter||"Todos"
+ orderStage=restore?.orderStage||""
+ if(!include&&orderStage==="up")orderStage=""
+ if(!include&&statusFilter==="Upsells")statusFilter="Todos"
  $('#info').textContent=dates.length?(i===0?'Hoje, ':i===1?'Ontem, ':'')+datesBR(dates[0]).slice(0,5)+(dates.length>1?' a '+datesBR(dates.at(-1)).slice(0,5)+' ('+dates.length+' dias disponíveis)':'')+'  /  BRT  /  USD':'Sem dados publicados'
  if(restore&&restore.route){
  level=restore.level
@@ -94,7 +98,7 @@ async function load(restore=null){
  }catch(e){if(id===seq){loadState='error';$('#view').removeAttribute('aria-busy');$('#view').innerHTML=retryMessage('os dados');$('#sync').textContent='Atualização interrompida'}}
 }
 function dashboard(t){
- let cards=[['Faturamento líquido',cash(t.fat)],['Gasto com anúncios',cash(t.gasto)],['ROI',num(t.roi)],['Lucro',cash(t.lucro)],['ROAS líquido',num(t.roi)],['Margem',t.fat?num(100*t.lucro/t.fat)+'%':'—'],['Aprovadas',t.vendas],['Pendentes',t.pendentes],['CPA',cash(t.cpa)],['Ticket médio',cash(t.ticket)],['Fronts',t.vendas-t.up_v],['Upsell recuperado',t.up_v+' · '+cash(t.up_f)]]
+ let cards=[['Faturamento líquido',cash(t.fat)],['Gasto com anúncios',cash(t.gasto)],['ROI',num(t.roi)],['Lucro',cash(t.lucro)],['ROAS líquido',num(t.roi)],['Margem',t.fat?num(100*t.lucro/t.fat)+'%':'—'],['Aprovadas',t.vendas],[orderLink('Fronts pendentes','pending'),t.pendentes],['CPA',cash(t.cpa)],['Ticket médio',cash(t.ticket)],['Fronts',t.vendas-t.up_v],[orderLink('Upsell recuperado','up'),t.up_v+' · '+cash(t.up_f)]]
  const show=previous&&!filterAccount&&!kind
  function change(i){
  if(!show||i>3)return ''
@@ -107,7 +111,7 @@ function dashboard(t){
  }
  const card=i=>'<article><small>'+cards[i][0]+'</small><b class="'+(i===3&&t.lucro<0?'neg':'')+'">'+cards[i][1]+'</b>'+change(i)+'</article>'
  const pct=t.vendas?100*(t.vendas-t.up_v)/t.vendas:0
- const ring='<article class=donut><small>Vendas aprovadas</small><div class=ring style="background:conic-gradient(#74d4bb '+pct+'%, '+(t.vendas?'#a5b8d1':'#263946')+' 0)"><div><small>Total</small><b>'+t.vendas+'</b></div></div><div class=legend><span class=pos>● '+(t.vendas-t.up_v)+' front</span><span class=violet>● '+t.up_v+' up</span></div></article>'
+ const ring='<article class=donut><small>'+orderLink('Vendas aprovadas','paid')+'</small><div class=ring style="background:conic-gradient(#74d4bb '+pct+'%, '+(t.vendas?'#a5b8d1':'#263946')+' 0)"><div><small>Total</small><b>'+t.vendas+'</b></div></div><div class=legend><span class=pos>● '+(t.vendas-t.up_v)+' front</span><span class=violet>● '+t.up_v+' up</span></div></article>'
  if(show){
  const sync=$("#sync")
  sync.title="Variação em relação a "+comparison.toLowerCase()

@@ -7,12 +7,14 @@ function currentRoute(){
  if(idx>0)params.set('periodo',periodNames[idx])
  if(idx===5||idx===6)params.set('de',$('#date').value)
  if(idx===6)params.set('ate',$('#endDate').value)
+ if(page===2&&statusFilter!=="Todos")params.set("status",statusFilter)
+ if(page===2&&orderStage)params.set("tipo",orderStage)
  if(!include)params.set('upsell','0')
  if(page===1&&level!==1)params.set('nivel',String(level))
  return '#'+routeNames[page]+(params.size?'?'+params:'')
 }
 function replaceRoute(){
- const state={route:true,level,account,campaign,kind,filterAccount,showSpent,showProfit}
+ const state={route:true,level,account,campaign,kind,filterAccount,showSpent,showProfit,statusFilter,orderStage}
  const route=currentRoute()
  document.title=pages[page]+' — '+$('#user').value+' | Dash V2'
  const target=route==='#resumo'&&!location.hash?location.pathname+location.search:route
@@ -42,6 +44,8 @@ function startRoute(){
  showProfit=!!previous.showProfit
  const level=page===1?(['0','1','2','3'].includes(params.get('nivel'))?Number(params.get('nivel')):1):0
  if($('#drawer').open)$('#drawer').close()
- return load({...previous,route:true,level})
+ const statusFilter=["Aprovados","Pendentes","Upsells"].find(x=>page===2&&x===params.get("status"))||"Todos"
+ const orderStage=statusFilter==="Pendentes"&&params.get("tipo")==="front"?"front":statusFilter==="Aprovados"&&params.get("tipo")==="up"?"up":""
+ return load({...previous,route:true,level,statusFilter,orderStage})
 }
 window.addEventListener('popstate',startRoute)

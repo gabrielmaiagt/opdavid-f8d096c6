@@ -11,7 +11,22 @@ function showOrder(id){
  drawer.innerHTML='<form method=dialog><button aria-label="Fechar">Fechar ×</button></form><h2 id=drawerTitle>Pedido '+esc(id)+'</h2><small>Valor aprovado do grupo</small><b>'+cash(total)+'</b>'+(list.some(x=>!orders.includes(x))?'<p>Inclui pedidos vinculados fora do período selecionado.</p>':'')+list.map(r=>'<article><small>'+datesBR(r.day)+' às '+r.time+' BRT</small><h3>'+esc(r.product)+'</h3>'+badge(r.paid?'Aprovado':'Pendente')+'　'+cash(r.value)+'<p>'+(r.up?'Upsell recuperado':'Front')+' / '+esc(r.country)+'</p></article>').join('')+'<h3>Campanha de origem</h3><p>'+esc(front?.campaign||list[0].campaign)+'</p>'+(list.some(x=>x.up)?'<p>O upsell sem UTM foi vinculado ao último front aprovado do mesmo comprador nas 48 horas anteriores.</p>':'')
  drawer.showModal()
 }
-let orderSort=0
+let orderSort=0,orderStage=""
+function openOrders(mode){
+ productFilter=""
+ statusFilter=mode==="pending"?"Pendentes":"Aprovados"
+ orderStage=mode==="pending"?"front":mode==="up"?"up":""
+ navigatePage(2)
+}
+function orderLink(label,mode){
+ if(filterAccount||kind||missing.has("orders")||(!include&&mode==="up"))return label
+ return `<button class="orderLink" data-orders="${mode}" onclick="openOrders(this.dataset.orders)">${label}</button>`
+}
+function chooseStatus(next){
+ orderStage=""
+ statusFilter=next
+ render()
+}
 function sortOrders(i){
  const search=$(".tools input")?.value
  orderSort=i
@@ -24,7 +39,7 @@ function sortOrders(i){
 function sales(){
  const paid=orders.filter(r=>r.paid),sum=paid.reduce((s,r)=>s+Math.round(r.value*100),0)/100,t=totals(days.map(d=>d.resumo))
  const products=[...new Set(orders.map(r=>r.product))].sort()
- const visible=orders.filter(r=>(!productFilter||r.product===productFilter)&&(statusFilter==='Todos'||(statusFilter==='Upsells'?r.up:statusFilter==='Aprovados'?r.paid:!r.paid)))
+ const visible=orders.filter(r=>(!orderStage||r.up===(orderStage==="up"))&&(!productFilter||r.product===productFilter)&&(statusFilter==='Todos'||(statusFilter==='Upsells'?r.up:statusFilter==='Aprovados'?r.paid:!r.paid)))
  const byGroup=new Map()
  for(const row of visible){
  if(!byGroup.has(row.group))byGroup.set(row.group,[])
@@ -39,11 +54,13 @@ function sales(){
  return (amount(b)-amount(a))*(orderSort===2?1:-1)||newest
  }
  const sorted=[...byGroup.values()].sort(compare).flatMap(list=>list.sort((a,b)=>Number(a.up)-Number(b.up)||key(a).localeCompare(key(b))))
- const controls='<div class=tabs>'+['Todos','Aprovados','Pendentes',...(include?['Upsells']:[])].map(k=>'<button data-v="'+k+'" onclick="statusFilter=this.dataset.v;render()" class="'+(k===statusFilter?'on':'')+'">'+k+'</button>').join('')+'</div><select aria-label="Produto" onchange="productFilter=this.value;render()"><option value="">Todos os produtos</option>'+products.map(p=>'<option '+(p===productFilter?'selected':'')+'>'+esc(p)+'</option>').join('')+'</select>'
+ const controls='<div class=tabs>'+['Todos','Aprovados','Pendentes',...(include?['Upsells']:[])].map(k=>'<button data-v="'+k+'" onclick="chooseStatus(this.dataset.v)" class="'+(k===statusFilter?'on':'')+'">'+k+'</button>').join('')+'</div><select aria-label="Produto" onchange="productFilter=this.value;render()"><option value="">Todos os produtos</option>'+products.map(p=>'<option '+(p===productFilter?'selected':'')+'>'+esc(p)+'</option>').join('')+'</select>'
  const gap=r2(sum-t.fat)
  const delta=gap||paid.length!==t.vendas?`<details class="help orderAudit"><summary>Pedidos e Resumo · diferença de ${cash(gap)}${paid.length===t.vendas?"":" e "+(paid.length-t.vendas)+" aprovações"}</summary><p>Comparação do período inteiro, sem os filtros da lista. O Resumo usa o faturamento da Dash V1 para calcular lucro e ROI. A lista soma os valores líquidos de cada pedido aprovado.</p><dl><dt>Pedidos (${paid.length})</dt><dd>${cash(sum)}</dd><dt>Resumo (${t.vendas})</dt><dd>${cash(t.fat)}</dd><dt>Pedidos menos Resumo</dt><dd>${cash(gap)}</dd></dl></details>`:""
  const sort=`<select id=orderSort aria-label="Ordenar grupos de pedidos" onchange="sortOrders(this.selectedIndex)">${["Mais recentes","Mais antigos","Maior valor do grupo","Menor valor do grupo"].map((v,i)=>`<option ${i===orderSort?"selected":""}>${v}</option>`).join("")}</select>`
- return `<div class="orderControls">${controls}${sort}</div>`+delta+table('Pedido|Data BRT|Produto|Status|Valor líquido|País|Campanha',sorted.map(r=>['<button class=detail data-group="'+esc(r.group)+'" onclick="showOrder(this.dataset.group)">'+(r.up?'↳ ':'')+esc(r.group)+' ›</button>',`<button class="orderDate" data-group="${esc(r.group)}" onclick="showOrder(this.dataset.group)">${datesBR(r.day)} ${esc(r.time)}</button>`,(r.up?'<span class=violet>Upsell recuperado / </span>':'')+esc(r.product),badge(r.paid?'Aprovado':'Pendente'),cash(r.value),esc(r.country),esc(r.campaign)]))
+ const stage=orderStage?`<div class="excluded">${orderStage==="up"?"Upsells aprovados":"Fronts pendentes"} · ${visible.length}<button onclick="chooseStatus(statusFilter)">Ver todos os tipos</button></div>`:""
+ const pendingNote=orderStage==="front"&&!productFilter&&visible.length!==t.pendentes?`<p>O Resumo informa ${t.pendentes} pendentes. A lista tem ${visible.length} fronts pendentes com detalhe disponível.</p>`:""
+ return `<div class="orderControls">${controls}${sort}</div>`+stage+pendingNote+delta+table('Pedido|Data BRT|Produto|Status|Valor líquido|País|Campanha',sorted.map(r=>['<button class=detail data-group="'+esc(r.group)+'" onclick="showOrder(this.dataset.group)">'+(r.up?'↳ ':'')+esc(r.group)+' ›</button>',`<button class="orderDate" data-group="${esc(r.group)}" onclick="showOrder(this.dataset.group)">${datesBR(r.day)} ${esc(r.time)}</button>`,(r.up?'<span class=violet>Upsell recuperado / </span>':'')+esc(r.product),badge(r.paid?'Aprovado':'Pendente'),cash(r.value),esc(r.country),esc(r.campaign)]))
 }
 
 function weekdaySales(){
