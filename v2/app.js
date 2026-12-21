@@ -113,7 +113,7 @@ function dashboard(t){
  sync.title="Variação em relação a "+comparison.toLowerCase()
  sync.textContent=sync.textContent.replace("Dados até ","Até ")+" · vs. "+comparison.toLowerCase()
  }else $("#sync").removeAttribute("title")
- return '<section>'+[0,1,2,3].map(card).join('')+ring+[7,5,8,11,4,9].map(card).join('')+'</section>'+secondary(t)+funnel()+bars()+graph()+matrix()+rankings()+breakdown()+'<p>ROI e ROAS líquido = faturamento líquido ÷ gasto. Impostos '+cash(t.imposto)+' · Taxas '+cash(t.taxas)+'.</p>'
+ return '<section>'+[0,1,2,3].map(card).join('')+ring+[7,5,8,11,4,9].map(card).join('')+'</section>'+secondary(t)+funnel()+bars()+graph()+matrix()+rankings()+breakdown()+timezoneDetails()+'<p>ROI e ROAS líquido = faturamento líquido ÷ gasto. Impostos '+cash(t.imposto)+' · Taxas '+cash(t.taxas)+'.</p>'
 }
 let groups=[]
 function backLevel(){
@@ -207,3 +207,19 @@ document.querySelectorAll('select,input').forEach(el=>el.onchange=()=>{
  load()
 })
 startRoute()
+
+function timezoneDetails(){
+ if(kind)return ""
+ const rows=[]
+ for(const day of days){
+  for(const item of day.gasto_brt?.contas||[]){
+   if(filterAccount&&item.conta!==filterAccount)continue
+   const account=day.contas.find(c=>c.conta===item.conta)
+   if(!account||!Number.isFinite(item.utmify)||!Number.isFinite(account.gasto))continue
+   if(!account.gasto&&!item.utmify)continue
+   rows.push([datesBR(day.d),esc(item.conta),cash(account.gasto),cash(item.utmify),cash(account.gasto-item.utmify),esc(item.fuso)])
+  }
+ }
+ if(!rows.length)return ""
+ return `<details class="help zone"><summary>Gasto por fuso horário</summary><p>O resumo usa o dia de São Paulo. Para as contas abaixo, o painel agrupa o gasto por hora da Meta. A diferença já está incluída no resumo. Valores em US$.</p>${table("Data|Conta|São Paulo|UTMify|Diferença|Fuso da conta",rows)}</details>`
+}
