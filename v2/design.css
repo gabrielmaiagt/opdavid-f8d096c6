@@ -256,3 +256,4 @@ body{--digits:var(--font-ui);font-variant-numeric:tabular-nums}
 #view .compare .shortName{display:block;font-size:14px;font-weight:600}
 #view .compare .shortName small{display:block;color:var(--muted);font-weight:400;font-size:12px}
 }
+@media(max-width:950px){#view table.objects tbody tr td:first-child .inspect{display:inline-block!important;width:30px}#view table.objects tbody tr td:first-child:has(.inspect) .objectLink{width:calc(100% - 34px)}}

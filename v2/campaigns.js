@@ -10,7 +10,15 @@ function gridSnapshot(){
  return {level,account,campaign,gridView:{...gridView,top:box?.scrollTop||0,left:box?.scrollLeft||0},showSpent,showProfit,kind,filterAccount}
 }
 function jumpLevel(next){
- parents=[];gridView=freshView();level=next;account=campaign='';render()
+ if(next===level)return
+ const previous=parents.findIndex(p=>p.level===next)
+ if(previous>=0)return restoreLevel(previous)
+ parents=parents.filter(p=>p.level<next)
+ if(next<2)campaign=""
+ if(next===0)account=""
+ gridView=freshView()
+ level=next
+ render()
 }
 function enterLevel(i){
  const r=groups[i]
@@ -18,7 +26,7 @@ function enterLevel(i){
  history.replaceState({...history.state,grid:gridSnapshot(),parents:parents.slice(0,-1)},'')
  history.pushState(null,'',location.href)
  account=r.conta
- if(level===1)campaign=r.campanha_id
+ if(level>=1)campaign=r.campanha_id
  gridView=freshView();level++;render()
 }
 function restoreLevel(i){
@@ -59,7 +67,7 @@ function budget(r){
 function openObject(i,force=false){
  const r=groups[i]
  if(level===3)return adDetail(i)
- if(!force&&innerWidth>950)return enterLevel(i)
+ if(!force)return enterLevel(i)
  const box=$('#drawer')
  const facts=[['Lucro',cash(r.lucro)],['ROI',num(r.roi)],['Gasto',cash(r.gasto)],['Receita',cash(r.fat)],['Fronts',r.vendas-r.up_v],['Upsells',r.up_v],['Valor UP',cash(r.up_f)],['CPA',cash(r.cpa)],['Orçamento atual',budget(r)],['Cliques',r.click],['ICs',r.ic||'—'],['CPM',cash(r.cpm)]]
  box.innerHTML='<form method=dialog><button>Fechar ×</button></form><small>'+levels[level]+' / '+rowStatus(r)+'</small><h2 id=drawerTitle>'+esc(level?r.campanha:r.conta)+'</h2><p>'+esc(level===2?r.sets.join(', '):level?r.campanha_id:'')+'</p><button class=nextLevel>Ver '+levels[level+1].toLowerCase()+' →</button><div class=cellStats>'+facts.map(([k,v])=>'<div><small>'+k+'</small><b>'+esc(v)+'</b></div>').join('')+'</div><small>'+esc($('#info').textContent)+' · '+(include?'Com':'Sem')+' upsell</small>'
