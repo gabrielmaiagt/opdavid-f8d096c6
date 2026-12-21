@@ -4,7 +4,7 @@ function secondary(t){
  return '<section class=secondary>'+rows.map(([k,v])=>'<article title="'+(k.startsWith('ARPU')?'Receita por comprador único aprovado. Disponível por dia, com upsell e sem filtros.':k)+'"><small>'+k+'</small><b>'+v+'</b></article>').join('')+'</section>'
 }
 const datesBR=d=>d.split('-').reverse().join('/')
-function linkedOrders(id){return allOrders.filter(x=>x.group===id).sort((a,b)=>(a.day+a.time).localeCompare(b.day+b.time))}
+function linkedOrders(id){return allOrders.filter(x=>x.group===id&&(include||!x.up)).sort((a,b)=>(a.day+a.time).localeCompare(b.day+b.time))}
 function showOrder(id){
  const list=linkedOrders(id),front=list.find(x=>!x.up),total=list.filter(x=>x.paid).reduce((a,x)=>a+x.value,0)
  const drawer=$('#drawer')
@@ -39,7 +39,7 @@ function sales(){
  return (amount(b)-amount(a))*(orderSort===2?1:-1)||newest
  }
  const sorted=[...byGroup.values()].sort(compare).flatMap(list=>list.sort((a,b)=>Number(a.up)-Number(b.up)||key(a).localeCompare(key(b))))
- const controls='<div class=tabs>'+['Todos','Aprovados','Pendentes','Upsells'].map(k=>'<button data-v="'+k+'" onclick="statusFilter=this.dataset.v;render()" class="'+(k===statusFilter?'on':'')+'">'+k+'</button>').join('')+'</div><select aria-label="Produto" onchange="productFilter=this.value;render()"><option value="">Todos os produtos</option>'+products.map(p=>'<option '+(p===productFilter?'selected':'')+'>'+esc(p)+'</option>').join('')+'</select>'
+ const controls='<div class=tabs>'+['Todos','Aprovados','Pendentes',...(include?['Upsells']:[])].map(k=>'<button data-v="'+k+'" onclick="statusFilter=this.dataset.v;render()" class="'+(k===statusFilter?'on':'')+'">'+k+'</button>').join('')+'</div><select aria-label="Produto" onchange="productFilter=this.value;render()"><option value="">Todos os produtos</option>'+products.map(p=>'<option '+(p===productFilter?'selected':'')+'>'+esc(p)+'</option>').join('')+'</select>'
  const delta=Math.abs(sum-t.fat)>.005?'<p>Pedidos aprovados '+cash(sum)+' / Resumo '+cash(t.fat)+' / Diferença entre fontes '+cash(sum-t.fat)+'</p>':''
  const sort=`<select id=orderSort aria-label="Ordenar grupos de pedidos" onchange="sortOrders(this.selectedIndex)">${["Mais recentes","Mais antigos","Maior valor do grupo","Menor valor do grupo"].map((v,i)=>`<option ${i===orderSort?"selected":""}>${v}</option>`).join("")}</select>`
  return `<div class="orderControls">${controls}${sort}</div>`+delta+table('Pedido|Data BRT|Produto|Status|Valor líquido|País|Campanha',sorted.map(r=>['<button class=detail data-group="'+esc(r.group)+'" onclick="showOrder(this.dataset.group)">'+(r.up?'↳ ':'')+esc(r.group)+' ›</button>',`<button class="orderDate" data-group="${esc(r.group)}" onclick="showOrder(this.dataset.group)">${datesBR(r.day)} ${esc(r.time)}</button>`,(r.up?'<span class=violet>Upsell recuperado / </span>':'')+esc(r.product),badge(r.paid?'Aprovado':'Pendente'),cash(r.value),esc(r.country),esc(r.campaign)]))

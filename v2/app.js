@@ -79,7 +79,7 @@ async function load(restore=null){
  if(seq!==id)return
  loadState='ready';missing=failed;$('#view').removeAttribute('aria-busy')
  previous=prev?totals([prev]):null;comparison=label
- source=all;days=all;notes=n;allOrders=o;orders=o.filter(r=>dates.includes(r.day))
+ source=all;days=all;notes=n;allOrders=o;orders=o.filter(r=>dates.includes(r.day)&&(include||!r.up))
  uniqueCount=all.length===1&&include&&orders.filter(x=>x.paid).length===all[0].resumo.vendas?counts[dates[0]]:null
  productFilter='';statusFilter='Todos'
  $('#info').textContent=dates.length?(i===0?'Hoje, ':i===1?'Ontem, ':'')+datesBR(dates[0]).slice(0,5)+(dates.length>1?' a '+datesBR(dates.at(-1)).slice(0,5)+' ('+dates.length+' dias disponíveis)':'')+'  /  BRT  /  USD':'Sem dados publicados'
@@ -196,6 +196,9 @@ function render(){
  if(warning){
  if((page===2&&missing.has('orders'))||(page===4&&missing.has('notes'))||(page===3&&missing.has('metrics')))$('#view').replaceChildren()
  $('#view').insertAdjacentHTML('afterbegin',warning)
+ }
+ if((page===2||page===3)&&!include&&days.length){
+ $("#view").insertAdjacentHTML("afterbegin",`<div class="excluded">Sem upsell recuperado <button onclick="include=true;load()">Incluir upsell</button></div>`)
  }
  if(page===1&&$('#view .tabs'))$('#mediaTabs').append($('#view .tabs'))
  $("nav .on")?.setAttribute("aria-current","page")

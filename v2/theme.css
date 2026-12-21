@@ -267,3 +267,4 @@ header:has(#endDate:not([hidden])) label{display:block}
 @media(max-width:600px){.matrix td:first-child,.matrix th:first-child{min-width:86px;max-width:86px;padding-inline:4px}}
 .quickFilters{display:flex;gap:16px}.quickFilters .spent{font-size:12px}@media(max-width:950px){.quickFilters{grid-area:2/1/3/3;gap:12px}#view[data-page="1"] .tools small{grid-area:2/3/3/4}}@media(min-width:951px){.orders th:nth-child(3),.orders th:last-child{text-align:left}.orders td:nth-child(2),.orders th:nth-child(2){text-align:left}.orders .badge:not(.good){color:#e9c17e;background:#372e22}}
 :focus-visible{outline:2px solid #91deca;outline-offset:2px}.scroll :focus-visible{outline-offset:-2px}th:focus-visible{color:var(--fg);background:#314352}
+.excluded{display:flex;align-items:center;gap:8px;justify-content:space-between;color:var(--muted);font-size:12px;margin:8px 0}.excluded button{padding:5px 8px;color:var(--mint);border-color:var(--line)}
