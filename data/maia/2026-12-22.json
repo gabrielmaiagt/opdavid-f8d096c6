@@ -1,13 +1,13 @@
 {
   "subidas": [],
   "resumo": {
-    "gasto": 370.41,
+    "gasto": 370.01,
     "vendas": 7,
-    "imposto": 10.72,
+    "imposto": 10.67,
     "taxas": 0,
     "pendentes": 12,
     "fat": 380.46,
-    "lucro": -0.67,
+    "lucro": -0.22,
     "roi": 1.03,
     "upsell": {
       "vendas": 3,
@@ -335,13 +335,13 @@
       "limite": "R$ 7.361,83",
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 58.64,
+      "gasto": 58.24,
       "vendas": 0,
-      "imposto": 7.13,
+      "imposto": 7.08,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -65.77,
+      "lucro": -65.32,
       "roi": 0,
       "status_meta": 1,
       "dsl": 7361.83
@@ -2888,13 +2888,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 15.99,
+      "gasto": 16.02,
       "vendas": 0,
-      "imposto": 1.94,
+      "imposto": 1.95,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -17.93,
+      "lucro": -17.97,
       "roi": 0
     },
     {
@@ -2911,13 +2911,13 @@
       "status_utmify": "PAUSED",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 26.72,
+      "gasto": 26.43,
       "vendas": 0,
-      "imposto": 3.25,
+      "imposto": 3.21,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -29.97,
+      "lucro": -29.64,
       "roi": 0
     },
     {
@@ -2957,13 +2957,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 15.93,
+      "gasto": 15.79,
       "vendas": 0,
-      "imposto": 1.94,
+      "imposto": 1.92,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -17.87,
+      "lucro": -17.71,
       "roi": 0
     },
     {
@@ -3430,12 +3430,12 @@
     }
   },
   "fontes": {
-    "conta": "2026-12-22T12:37:07.120Z",
-    "campanha": "2026-12-22T12:37:07.120Z",
-    "anuncio": "2026-12-22T12:37:07.120Z",
-    "meta": "2026-12-22T12:37:07.120Z"
+    "conta": "2026-12-22T12:41:12.587Z",
+    "campanha": "2026-12-22T12:41:12.587Z",
+    "anuncio": "2026-12-22T12:41:12.587Z",
+    "meta": "2026-12-22T12:41:12.587Z"
   },
-  "atualizado_em": "2026-12-22T12:37:12.742Z",
+  "atualizado_em": "2026-12-22T12:41:12.595Z",
   "gasto_brt": {
     "contas": [
       {
@@ -3462,12 +3462,12 @@
       {
         "conta": "GM CA7 BRL",
         "fuso": "America/Los_Angeles",
-        "original": 344.38,
+        "original": 345.72,
         "moeda": "BRL",
         "utmify": 21.15
       }
     ],
-    "usd_por_brl": 0.17028985507246377
+    "usd_por_brl": 0.16847220009558705
   },
   "upsell_pendente": {
     "vendas": 9,
