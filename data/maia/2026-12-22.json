@@ -34,13 +34,13 @@
     }
   ],
   "resumo": {
-    "gasto": 590.6,
+    "gasto": 590.58,
     "vendas": 14,
     "imposto": 15.75,
     "taxas": 0,
     "pendentes": 16,
     "fat": 777.8,
-    "lucro": 171.45,
+    "lucro": 171.47,
     "roi": 1.32,
     "upsell": {
       "vendas": 6,
@@ -155,7 +155,7 @@
       "fat": 120.95,
       "lucro": 51.84,
       "roi": 1.75,
-      "status_meta": 3,
+      "status_meta": 1,
       "dsl": 548.3,
       "upsell": {
         "vendas": 1,
@@ -312,7 +312,7 @@
       "fat": 448.11,
       "lucro": 172.21,
       "roi": 1.62,
-      "status_meta": 3,
+      "status_meta": 1,
       "dsl": 949.47,
       "upsell": {
         "vendas": 3,
@@ -376,13 +376,13 @@
       "limite": "R$ 7.361,83",
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 90.21,
+      "gasto": 90.19,
       "vendas": 1,
       "imposto": 10.97,
       "taxas": 0,
       "pendentes": 3,
       "fat": 34.18,
-      "lucro": -67,
+      "lucro": -66.98,
       "roi": 0.38,
       "status_meta": 1,
       "dsl": 7361.83
@@ -2941,13 +2941,13 @@
       "status_utmify": "PAUSED",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 30.33,
+      "gasto": 30.32,
       "vendas": 0,
       "imposto": 3.69,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -34.02,
+      "lucro": -34.01,
       "roi": 0
     },
     {
@@ -2964,13 +2964,13 @@
       "status_utmify": "PAUSED",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 29.79,
+      "gasto": 29.77,
       "vendas": 1,
       "imposto": 3.62,
       "taxas": 0,
       "pendentes": 3,
       "fat": 34.18,
-      "lucro": 0.77,
+      "lucro": 0.79,
       "roi": 1.15
     },
     {
@@ -3006,17 +3006,17 @@
       "campanha_id": "52609334291757",
       "total_ads": 15,
       "rejeitados": 1,
-      "status": "ACTIVE",
-      "status_utmify": "ACTIVE",
+      "status": "PAUSED",
+      "status_utmify": "PAUSED",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 30.09,
+      "gasto": 30.1,
       "vendas": 0,
       "imposto": 3.66,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -33.75,
+      "lucro": -33.76,
       "roi": 0
     },
     {
@@ -3385,13 +3385,13 @@
       "campanha_id": "52609723089757",
       "id": "52609723108957",
       "status": "CAMPAIGN_PAUSED",
-      "gasto": 14.3,
+      "gasto": 14.29,
       "vendas": 1,
       "imposto": 1.74,
       "taxas": 0,
       "pendentes": 3,
       "fat": 34.18,
-      "lucro": 18.14,
+      "lucro": 18.15,
       "roi": 2.39
     }
   ],
@@ -3569,12 +3569,12 @@
     }
   },
   "fontes": {
-    "conta": "2026-12-22T23:00:42.664Z",
-    "campanha": "2026-12-22T23:00:42.664Z",
-    "anuncio": "2026-12-22T23:00:42.664Z",
-    "meta": "2026-12-22T23:00:42.664Z"
+    "conta": "2026-12-22T23:05:40.254Z",
+    "campanha": "2026-12-22T23:05:40.254Z",
+    "anuncio": "2026-12-22T23:05:40.254Z",
+    "meta": "2026-12-22T23:05:40.254Z"
   },
-  "atualizado_em": "2026-12-22T23:00:47.190Z",
+  "atualizado_em": "2026-12-22T23:05:46.251Z",
   "gasto_brt": {
     "contas": [
       {
@@ -3601,12 +3601,12 @@
       {
         "conta": "GM CA7 BRL",
         "fuso": "America/Los_Angeles",
-        "original": 512.48,
+        "original": 512.56,
         "moeda": "BRL",
         "utmify": 49.28
       }
     ],
-    "usd_por_brl": 0.1760188591634818
+    "usd_por_brl": 0.1759685770398143
   },
   "nota": "Parcial de 22/12 às 17h41 de Brasília. UTMify MCP, só Meta rastreada. Faturamento, lucro e ROI incluem upsells vinculados. Nas três duplicadas de 22/12, 3 recusas em 34 anúncios. CA1 L14 teve 1/12 (CTV6 sem motivo informado pela API), CA7 L16 teve 2/14 (CTV5 e CTV9 por Spam) e CA5-3 L10 teve 0/8.",
   "upsell_pendente": {
