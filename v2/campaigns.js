@@ -152,9 +152,11 @@ function gridTools(t,rows,cols){
   cols[idx].dataset.dir=String(-dir);orderBy(cols[idx])
  }
  line.append(sortMenu)
+ if(currentMaia()){const hint=document.createElement("span");hint.className="macHint";hint.textContent="Edição só no Mac";line.append(hint)}
+
  const label=['Conta','Campanha','Conjunto','Anúncio'][level]
  cols[0].innerHTML='<span>Status</span>'+label
- cols[0].title='Status somente leitura'
+ cols[0].title=currentMaia()?'Alterações com confirmação no Mac':'Status somente leitura'
  if(groups.length&&groups.every(r=>!r.status||r.status==='Com pedido'))summary.textContent+=' · Status Meta indisponível'
 
  rows.forEach((tr,i)=>{
@@ -176,9 +178,11 @@ function gridTools(t,rows,cols){
    button.onclick=()=>openObject(i,true)
    tr.cells[1].replaceChildren(button)
   }
+  campaignControls(tr,r)
   tr.dataset.search=[r.nome,r.conta,r.campanha,r.campanha_id,r.id,...r.sets].join(' ').toLowerCase()
-  tr.onclick=e=>{if(innerWidth<=950&&!e.target.closest('button'))openObject(i,true)}
+  tr.onclick=e=>{if(innerWidth<=950&&!e.target.closest('button,input'))openObject(i,true)}
  })
+ checkBridge()
  cols[7].title=include?'Receita com upsells recuperados':'Receita sem upsells recuperados'
  cols[4].title='Gasto em US$'
  {

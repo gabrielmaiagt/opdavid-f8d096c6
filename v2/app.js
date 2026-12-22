@@ -213,6 +213,7 @@ function meta(pixel){
  const buckets=indexMetrics(l)
  groups.forEach(r=>{Object.assign(r,details(r,l,buckets));if(r.partial)for(const k of ["gasto","lucro","roi","cpm","cpc","cpa"])r[k]=null})
  if(l===1&&!pixel){
+  groups.forEach(applyVerified)
   for(const r of groups){
    const history=days.flatMap(d=>d.budgetLog?.get(String(r.campanha_id))||[])
    if(!history.length)continue
