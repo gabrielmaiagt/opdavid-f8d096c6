@@ -1,25 +1,85 @@
 {
   "resumo": {
-    "gasto": 0,
+    "gasto": 10.93,
     "vendas": 0,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 0,
     "fat": 0,
-    "lucro": 0,
-    "roi": null
+    "lucro": -10.93,
+    "roi": 0
   },
-  "contas": [],
-  "campanhas": [],
+  "contas": [
+    {
+      "conta": "CA3",
+      "gasto": 8.84,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -8.84,
+      "roi": 0
+    },
+    {
+      "conta": "Sem conta",
+      "gasto": 0.53,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -0.53,
+      "roi": 0
+    }
+  ],
+  "campanhas": [
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "CA3",
+      "leva": "LEVA 12",
+      "estrutura": "CBO",
+      "campanha": "David - CA3 - LEVA 12 - CBO EUA - 16/12/2026",
+      "campanha_id": "120251436979860207",
+      "quantidade": 1,
+      "gasto": 8.84,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -8.84,
+      "roi": 0
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "Sem conta",
+      "leva": "LEVA 11",
+      "estrutura": "CBO",
+      "campanha": "David - Teste 01 - 1 - LEVA 11 - CBO EUA - 16/12/2026",
+      "campanha_id": "120273092594000362",
+      "quantidade": 1,
+      "gasto": 0.53,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -0.53,
+      "roi": 0
+    }
+  ],
   "anuncios": [],
   "reprovados": [],
   "reprovados_utmify": [],
   "nota": "David · US$ · só vendas pela UTM (utmCampaign com \"david\"), gasto Meta da dash David",
   "paises": {},
-  "atualizado_em": "2026-12-22T03:06:13.935Z",
+  "atualizado_em": "2026-12-22T03:11:35.039Z",
   "fontes": {
-    "conta": "2026-12-22T03:06:13.935Z",
-    "campanha": "2026-12-22T03:06:13.935Z",
-    "anuncio": "2026-12-22T03:06:13.935Z"
+    "conta": "2026-12-22T03:11:35.039Z",
+    "campanha": "2026-12-22T03:11:35.039Z",
+    "anuncio": "2026-12-22T03:11:35.039Z"
   }
 }
