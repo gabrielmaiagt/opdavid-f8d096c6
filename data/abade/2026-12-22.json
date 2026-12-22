@@ -418,39 +418,20 @@
       "nome": "Abade CTV1 21.12.26",
       "conta": "CA2",
       "tipo": "Venda",
-      "leva": "LEVA 20",
-      "estrutura": "CBO",
-      "campanha": "Abade - CA2 - Leva 20 - CBO - WW - 21.12",
-      "campanha_id": "120247669755530609",
-      "id": "120247669763850609",
-      "status": "ACTIVE",
-      "gasto": 4.36,
-      "vendas": 0,
-      "imposto": 0.53,
-      "taxas": 0,
-      "pendentes": 1,
-      "fat": 0,
-      "lucro": -4.89,
-      "roi": 0
-    },
-    {
-      "nome": "Abade CTV1 21.12.26",
-      "conta": "CA2",
-      "tipo": "Venda",
       "leva": "LEVA 21",
       "estrutura": "CBO",
       "campanha": "Abade - CA2 - Leva 21 - CBO - WW - 21.12",
       "campanha_id": "120247669793900609",
       "id": "120247669794800609",
       "status": "ACTIVE",
-      "gasto": 14.29,
+      "gasto": 14.78,
       "vendas": 2,
-      "imposto": 1.74,
+      "imposto": 1.8,
       "taxas": 0,
       "pendentes": 0,
       "fat": 104.44,
-      "lucro": 88.41,
-      "roi": 7.31,
+      "lucro": 87.86,
+      "roi": 7.07,
       "upsell": {
         "vendas": 1,
         "fat": 53.1
@@ -466,33 +447,14 @@
       "campanha_id": "120247693874530609",
       "id": "120247694925620609",
       "status": "ACTIVE",
-      "gasto": 30.29,
+      "gasto": 31.22,
       "vendas": 1,
-      "imposto": 3.68,
+      "imposto": 3.79,
       "taxas": 0,
       "pendentes": 0,
       "fat": 34.18,
-      "lucro": 0.21,
-      "roi": 1.13
-    },
-    {
-      "nome": "Abade CTV1 22.12.26 C2",
-      "conta": "CA2",
-      "tipo": "Venda",
-      "leva": "LEVA 21",
-      "estrutura": "CBO",
-      "campanha": "Abade - CA2 - Leva 21 - CBO - WW - 22.12 C2",
-      "campanha_id": "120247693944330609",
-      "id": "120247695293940609",
-      "status": "ACTIVE",
-      "gasto": 23.92,
-      "vendas": 0,
-      "imposto": 2.91,
-      "taxas": 0,
-      "pendentes": 3,
-      "fat": 0,
-      "lucro": -26.83,
-      "roi": 0
+      "lucro": -0.83,
+      "roi": 1.09
     },
     {
       "nome": "Abade CTV1 22.12.26 C3",
@@ -514,25 +476,6 @@
       "roi": 6.8
     },
     {
-      "nome": "Abade CTV2 21.12.26",
-      "conta": "CA3",
-      "tipo": "Venda",
-      "leva": "LEVA 10",
-      "estrutura": "CBO",
-      "campanha": "Abade - CA3 - Leva 10 - CBO - WW - 21.12 v2",
-      "campanha_id": "120249698955950125",
-      "id": "120249698956690125",
-      "status": "ACTIVE",
-      "gasto": 5.42,
-      "vendas": 0,
-      "imposto": 0.66,
-      "taxas": 0,
-      "pendentes": 1,
-      "fat": 0,
-      "lucro": -6.08,
-      "roi": 0
-    },
-    {
       "nome": "Abade CTV2 22.12.26 C1",
       "conta": "CA2",
       "tipo": "Venda",
@@ -548,31 +491,12 @@
       "taxas": 0,
       "pendentes": 0,
       "fat": 87.28,
-      "lucro": 81.54,
+      "lucro": 81.53,
       "roi": 17.05,
       "upsell": {
         "vendas": 1,
         "fat": 53.1
       }
-    },
-    {
-      "nome": "Abade CTV6 21.12.26",
-      "conta": "CA3",
-      "tipo": "Venda",
-      "leva": "LEVA 10",
-      "estrutura": "CBO",
-      "campanha": "Abade - CA3 - Leva 10 - CBO - WW - 21.12 v2",
-      "campanha_id": "120249698955950125",
-      "id": "120249698958450125",
-      "status": "ACTIVE",
-      "gasto": 18.48,
-      "vendas": 0,
-      "imposto": 2.25,
-      "taxas": 0,
-      "pendentes": 1,
-      "fat": 0,
-      "lucro": -20.73,
-      "roi": 0
     },
     {
       "nome": "Abade CTV7 21.12.26",
@@ -584,33 +508,14 @@
       "campanha_id": "120253165976300371",
       "id": "120253165987080371",
       "status": "ACTIVE",
-      "gasto": 23.76,
+      "gasto": 24.08,
       "vendas": 1,
-      "imposto": 2.89,
+      "imposto": 2.93,
       "taxas": 0,
       "pendentes": 0,
       "fat": 34.18,
-      "lucro": 7.53,
-      "roi": 1.44
-    },
-    {
-      "nome": "Abade CTV7 21.12.26",
-      "conta": "CA3",
-      "tipo": "Venda",
-      "leva": "LEVA 10",
-      "estrutura": "CBO",
-      "campanha": "Abade - CA3 - Leva 10 - CBO - WW - 21.12 v2",
-      "campanha_id": "120249698955950125",
-      "id": "120249698958850125",
-      "status": "ACTIVE",
-      "gasto": 12.82,
-      "vendas": 0,
-      "imposto": 1.56,
-      "taxas": 0,
-      "pendentes": 8,
-      "fat": 0,
-      "lucro": -14.38,
-      "roi": 0
+      "lucro": 7.17,
+      "roi": 1.42
     },
     {
       "nome": "Abade CTV9 22.12.26 C2",
@@ -622,14 +527,14 @@
       "campanha_id": "120247693944330609",
       "id": "120247695289570609",
       "status": "ACTIVE",
-      "gasto": 5.97,
+      "gasto": 6,
       "vendas": 1,
       "imposto": 0.73,
       "taxas": 0,
       "pendentes": 0,
       "fat": 87.28,
-      "lucro": 80.58,
-      "roi": 14.62,
+      "lucro": 80.55,
+      "roi": 14.55,
       "upsell": {
         "vendas": 1,
         "fat": 53.1
@@ -676,9 +581,9 @@
     }
   },
   "fontes": {
-    "conta": "2026-12-22T07:53:53.811Z",
+    "conta": "2026-12-22T08:01:10.385Z",
     "campanha": "2026-12-22T07:53:53.811Z",
-    "anuncio": "2026-12-22T07:53:53.811Z"
+    "anuncio": "2026-12-22T08:01:10.385Z"
   },
   "atualizado_em": "2026-12-22T07:53:53.812Z",
   "reprovados": [],
@@ -700,5 +605,8 @@
       "vendas": 1,
       "fat": 53.1
     }
-  }
+  },
+  "niveis_pendentes": [
+    "campaign"
+  ]
 }
