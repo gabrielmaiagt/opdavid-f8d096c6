@@ -1,13 +1,13 @@
 {
   "subidas": [],
   "resumo": {
-    "gasto": 56.92,
+    "gasto": 56.5,
     "vendas": 0,
-    "imposto": 3.45,
+    "imposto": 3.32,
     "taxas": 0,
     "pendentes": 1,
     "fat": 0,
-    "lucro": -60.37,
+    "lucro": -59.82,
     "roi": 0
   },
   "contas": [
@@ -82,7 +82,7 @@
     {
       "conta": "GM CA2-2 USD",
       "moeda": "USD",
-      "limite": "US$ 261,54",
+      "limite": "US$ 491,66",
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
       "gasto": 1.13,
@@ -94,7 +94,7 @@
       "lucro": -1.13,
       "roi": 0,
       "status_meta": 1,
-      "dsl": 261.54
+      "dsl": 491.66
     },
     {
       "conta": "GM CA2-3 USD",
@@ -255,13 +255,13 @@
       "limite": "US$ 949,47",
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 12.42,
+      "gasto": 13.01,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -12.42,
+      "lucro": -13.01,
       "roi": 0,
       "status_meta": 1,
       "dsl": 949.47
@@ -323,13 +323,13 @@
       "limite": "R$ 3.556,09",
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 16.13,
+      "gasto": 15.12,
       "vendas": 0,
-      "imposto": 1.96,
+      "imposto": 1.83,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -18.09,
+      "lucro": -16.95,
       "roi": 0,
       "status_meta": 1,
       "dsl": 3556.09
@@ -2431,13 +2431,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 1.13,
+      "gasto": 1.18,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -1.13,
+      "lucro": -1.18,
       "roi": 0
     },
     {
@@ -2454,13 +2454,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 11.04,
+      "gasto": 11.38,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -11.04,
+      "lucro": -11.38,
       "roi": 0
     },
     {
@@ -2477,13 +2477,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 0.25,
+      "gasto": 0.45,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -0.25,
+      "lucro": -0.45,
       "roi": 0
     },
     {
@@ -2868,13 +2868,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 0.9,
+      "gasto": 0.8,
       "vendas": 0,
-      "imposto": 0.11,
+      "imposto": 0.1,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -1.01,
+      "lucro": -0.9,
       "roi": 0
     },
     {
@@ -2891,13 +2891,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 14.82,
+      "gasto": 13.95,
       "vendas": 0,
-      "imposto": 1.8,
+      "imposto": 1.69,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -16.62,
+      "lucro": -15.64,
       "roi": 0
     },
     {
@@ -2937,13 +2937,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 0.41,
+      "gasto": 0.37,
       "vendas": 0,
-      "imposto": 0.05,
+      "imposto": 0.04,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -0.46,
+      "lucro": -0.41,
       "roi": 0
     },
     {
@@ -3163,12 +3163,12 @@
   "reprovados_utmify": [],
   "paises": {},
   "fontes": {
-    "conta": "2026-12-22T04:05:45.667Z",
-    "campanha": "2026-12-22T04:05:45.667Z",
-    "anuncio": "2026-12-22T04:05:45.667Z",
-    "meta": "2026-12-22T04:05:45.667Z"
+    "conta": "2026-12-22T04:11:10.988Z",
+    "campanha": "2026-12-22T04:11:10.988Z",
+    "anuncio": "2026-12-22T04:11:10.988Z",
+    "meta": "2026-12-22T04:11:10.988Z"
   },
-  "atualizado_em": "2026-12-22T04:05:45.672Z",
+  "atualizado_em": "2026-12-22T04:11:11.002Z",
   "gasto_brt": {
     "contas": [
       {
@@ -3195,11 +3195,11 @@
       {
         "conta": "GM CA7 BRL",
         "fuso": "America/Los_Angeles",
-        "original": 95.85,
+        "original": 100.74,
         "moeda": "BRL",
         "utmify": 0
       }
     ],
-    "usd_por_brl": 0.16826265389876882
+    "usd_por_brl": 0.15005489813346345
   }
 }
