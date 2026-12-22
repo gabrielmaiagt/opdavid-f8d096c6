@@ -1,13 +1,13 @@
 {
   "subidas": [],
   "resumo": {
-    "gasto": 119.44,
+    "gasto": 118.72,
     "vendas": 1,
-    "imposto": 6.99,
+    "imposto": 6.89,
     "taxas": 0,
     "pendentes": 3,
     "fat": 33.1,
-    "lucro": -93.33,
+    "lucro": -92.51,
     "roi": 0.28
   },
   "contas": [
@@ -323,13 +323,13 @@
       "limite": "R$ 3.556,09",
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 30.78,
+      "gasto": 30.06,
       "vendas": 0,
-      "imposto": 3.75,
+      "imposto": 3.65,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -34.53,
+      "lucro": -33.71,
       "roi": 0,
       "status_meta": 1,
       "dsl": 3556.09
@@ -1805,7 +1805,7 @@
       "campanha": "Maia - CA2-3 - LEVA 14 - CBO 1-1-X - WW - 21/12",
       "campanha_id": "120251076448950094",
       "total_ads": 12,
-      "rejeitados": 3,
+      "rejeitados": 4,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
       "resultado": null,
@@ -2868,13 +2868,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 2.44,
+      "gasto": 2.34,
       "vendas": 0,
-      "imposto": 0.3,
+      "imposto": 0.28,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -2.74,
+      "lucro": -2.62,
       "roi": 0
     },
     {
@@ -2891,13 +2891,13 @@
       "status_utmify": "PAUSED",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 26.73,
+      "gasto": 25.75,
       "vendas": 0,
-      "imposto": 3.25,
+      "imposto": 3.13,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -29.98,
+      "lucro": -28.88,
       "roi": 0
     },
     {
@@ -2937,13 +2937,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 1.61,
+      "gasto": 1.97,
       "vendas": 0,
-      "imposto": 0.2,
+      "imposto": 0.24,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -1.81,
+      "lucro": -2.21,
       "roi": 0
     },
     {
@@ -3152,7 +3152,7 @@
       "tipo": "Venda",
       "detalhe": "LEVA 14 · CBO 1-1-X",
       "leva": "LEVA 14",
-      "quantidade": 4,
+      "quantidade": 5,
       "total": 76
     },
     {
@@ -3220,7 +3220,20 @@
       "total": 24
     }
   ],
-  "reprovados_utmify": [],
+  "reprovados_utmify": [
+    {
+      "nome": "Maia - CTV9 - 18/12/2026",
+      "conta": "GM CA2-3 USD",
+      "tipo": "Venda",
+      "objetivo": "OUTCOME_SALES",
+      "leva": "LEVA 14",
+      "estrutura": "CBO 1-1-X",
+      "campanha": "Maia - CA2-3 - LEVA 14 - CBO 1-1-X - WW - 21/12",
+      "campanha_id": "120251076448950094",
+      "id": "120251076486460094",
+      "status": "DISAPPROVED"
+    }
+  ],
   "paises": {
     "GB": {
       "f": 1,
@@ -3231,12 +3244,12 @@
     }
   },
   "fontes": {
-    "conta": "2026-12-22T04:53:13.190Z",
-    "campanha": "2026-12-22T04:53:13.190Z",
-    "anuncio": "2026-12-22T04:53:13.190Z",
-    "meta": "2026-12-22T04:53:13.190Z"
+    "conta": "2026-12-22T05:01:10.537Z",
+    "campanha": "2026-12-22T05:01:10.537Z",
+    "anuncio": "2026-12-22T05:01:10.537Z",
+    "meta": "2026-12-22T05:01:10.537Z"
   },
-  "atualizado_em": "2026-12-22T04:53:16.623Z",
+  "atualizado_em": "2026-12-22T05:01:10.545Z",
   "gasto_brt": {
     "contas": [
       {
@@ -3263,12 +3276,12 @@
       {
         "conta": "GM CA7 BRL",
         "fuso": "America/Los_Angeles",
-        "original": 174.16,
+        "original": 178.23,
         "moeda": "BRL",
         "utmify": 0
       }
     ],
-    "usd_por_brl": 0.17671241960082223
+    "usd_por_brl": 0.16863886603809403
   },
   "upsell_pendente": {
     "vendas": 1,
