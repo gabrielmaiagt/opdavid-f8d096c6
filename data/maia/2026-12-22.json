@@ -34,13 +34,13 @@
     }
   ],
   "resumo": {
-    "gasto": 589.03,
+    "gasto": 588.7,
     "vendas": 14,
-    "imposto": 15.67,
+    "imposto": 15.63,
     "taxas": 0,
     "pendentes": 16,
     "fat": 777.8,
-    "lucro": 173.1,
+    "lucro": 173.47,
     "roi": 1.32,
     "upsell": {
       "vendas": 6,
@@ -376,13 +376,13 @@
       "limite": "R$ 7.361,83",
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 89.67,
+      "gasto": 89.34,
       "vendas": 1,
-      "imposto": 10.89,
+      "imposto": 10.85,
       "taxas": 0,
       "pendentes": 3,
       "fat": 34.18,
-      "lucro": -66.38,
+      "lucro": -66.01,
       "roi": 0.38,
       "status_meta": 1,
       "dsl": 7361.83
@@ -2941,13 +2941,13 @@
       "status_utmify": "PAUSED",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 30.47,
+      "gasto": 30.22,
       "vendas": 0,
-      "imposto": 3.7,
+      "imposto": 3.67,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -34.17,
+      "lucro": -33.89,
       "roi": 0
     },
     {
@@ -2964,14 +2964,14 @@
       "status_utmify": "PAUSED",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 29.91,
+      "gasto": 29.67,
       "vendas": 1,
-      "imposto": 3.63,
+      "imposto": 3.6,
       "taxas": 0,
       "pendentes": 3,
       "fat": 34.18,
-      "lucro": 0.64,
-      "roi": 1.14
+      "lucro": 0.91,
+      "roi": 1.15
     },
     {
       "tipo": "Venda",
@@ -3010,13 +3010,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 29.29,
+      "gasto": 29.45,
       "vendas": 0,
-      "imposto": 3.56,
+      "imposto": 3.58,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -32.85,
+      "lucro": -33.03,
       "roi": 0
     },
     {
@@ -3385,14 +3385,14 @@
       "campanha_id": "52609723089757",
       "id": "52609723108957",
       "status": "CAMPAIGN_PAUSED",
-      "gasto": 14.36,
+      "gasto": 14.24,
       "vendas": 1,
-      "imposto": 1.74,
+      "imposto": 1.73,
       "taxas": 0,
       "pendentes": 3,
       "fat": 34.18,
-      "lucro": 18.08,
-      "roi": 2.38
+      "lucro": 18.21,
+      "roi": 2.4
     }
   ],
   "reprovados": [
@@ -3569,12 +3569,12 @@
     }
   },
   "fontes": {
-    "conta": "2026-12-22T22:35:35.378Z",
-    "campanha": "2026-12-22T22:35:35.378Z",
-    "anuncio": "2026-12-22T22:35:35.378Z",
-    "meta": "2026-12-22T22:35:35.378Z"
+    "conta": "2026-12-22T22:41:10.003Z",
+    "campanha": "2026-12-22T22:41:10.003Z",
+    "anuncio": "2026-12-22T22:41:10.003Z",
+    "meta": "2026-12-22T22:41:10.003Z"
   },
-  "atualizado_em": "2026-12-22T22:35:39.910Z",
+  "atualizado_em": "2026-12-22T22:41:10.009Z",
   "gasto_brt": {
     "contas": [
       {
@@ -3601,12 +3601,12 @@
       {
         "conta": "GM CA7 BRL",
         "fuso": "America/Los_Angeles",
-        "original": 507.3,
+        "original": 509.47,
         "moeda": "BRL",
         "utmify": 48.57
       }
     ],
-    "usd_por_brl": 0.17675315695622112
+    "usd_por_brl": 0.1753682842287695
   },
   "nota": "Parcial de 22/12 às 17h41 de Brasília. UTMify MCP, só Meta rastreada. Faturamento, lucro e ROI incluem upsells vinculados. Nas três duplicadas de 22/12, 3 recusas em 34 anúncios. CA1 L14 teve 1/12 (CTV6 sem motivo informado pela API), CA7 L16 teve 2/14 (CTV5 e CTV9 por Spam) e CA5-3 L10 teve 0/8.",
   "upsell_pendente": {
