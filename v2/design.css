@@ -380,3 +380,73 @@ svg.icon{display:inline-block}
 #view .objects .state:has(.powerSwitch){display:inline-flex;align-items:center;font-size:11px;line-height:13px;white-space:normal}
 @media(min-width:951px){#view .objects .state:has(.powerSwitch){width:103px}#view .objects .state:has(.powerSwitch)+.objectLink{width:calc(100% - 137px)}}
 @media(max-width:950px){#view .objects .state:has(.powerSwitch){width:109px;gap:0}}
+
+/* Navegação, filtros e grade de campanhas */
+:root{--focus:#b9aff2;--hover-row:#202027}
+button,select,a{transition:background-color .13s,color .13s,border-color .13s}
+button:enabled:active{filter:brightness(1.22)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+#view[aria-busy=true]{cursor:progress}
+.skeleton{border-radius:9px;border:1px solid var(--line);background:var(--panel);overflow:hidden;animation:breathe 1s ease-in-out infinite alternate}
+.skeleton div{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:8%;padding:18px;border-bottom:1px solid var(--line)}
+.skeleton i{display:block;height:12px;border-radius:4px;background:#303039}
+.skeleton div:nth-child(odd) i:first-child{width:75%}
+@keyframes breathe{to{opacity:.63}}
+#period,#filters select,#view .campaignBar :is(input[type=search],select,.moreFilters,.config),#view .campaignBar .quickFilters label.spent,.sortMenu{border-radius:22px}
+#view .campaignBar :is(button,select,input[type=search]):hover,#period:hover{border-color:#535364}
+#view .campaignBar .quickFilters label:has(input:checked){border-color:#515061;background:#262432;color:#d6d0fa}
+#view .gridContext .macHint{font:inherit;padding:2px 5px;color:var(--muted)}
+#view .gridContext button.macHint:hover{color:var(--fg);background:#292930}
+body[data-page="1"] #mediaTabs .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:4px;background:transparent;border:0;padding:0}
+body[data-page="1"] #mediaTabs .tabs button{border:1px solid var(--line);border-radius:7px;background:#16161c;color:#b5b5c2;min-height:42px;font-weight:550}
+body[data-page="1"] #mediaTabs .tabs button:hover{color:#ededfa;background:#22222a}
+body[data-page="1"] #mediaTabs .tabs button.on{border-radius:7px!important;border-color:#534e77;background:#27243d!important;color:#dbd5ff;box-shadow:inset 0 -2px #998bea}
+#view .objects tr[data-index] td{transition:background-color .12s}
+#view .objects tr[data-index]:hover td{background:var(--hover-row)}
+#view .objects .state:not(:has(.powerSwitch)):before{content:"";display:inline-block;width:6px;height:6px;margin:0 5px 1px 0;vertical-align:middle;background:#81818e;border:0;box-shadow:none}
+#view .objects .state.active:before{background:#6ccfaa!important}
+#view .objects .state.blocked:before{background:#e38990!important}
+#view .objects .objectLink:hover strong{text-decoration:none;color:var(--focus)}
+#view .objects .objectLink:hover{text-decoration:none}
+#view .objects .budgetEdit:enabled:hover{background:#292738;color:#d6d0fa}
+@media(min-width:951px){
+ #view .objects tr>th,#view .objects tr>td{padding-inline:11px}
+ #view .objects tr>th{position:sticky;top:0;z-index:4;background:#1e1e26;color:#aaaab9;font-size:12px}
+ #view .objects tr>th:first-child{left:0;z-index:6}
+ #view .objects tr>td:first-child{position:sticky;left:0;z-index:2;background:var(--panel)}
+ #view .objects tr>:first-child{min-width:306px;width:30%;max-width:360px;box-shadow:1px 0 var(--line)}
+ #view .objects tfoot td:first-child{bottom:0;z-index:3;background:#23232e}
+ #view .objects tbody tr>td{height:44px;padding-block:0;font-family:var(--font-ui);font-size:13px;letter-spacing:0;font-variant-numeric:tabular-nums}
+ #view .objects tbody tr>td:first-child .objectLink{height:43px}
+ #view .objects .objectTitle strong{font:600 13px/17px var(--font-ui)}
+ #view .objects .objectTitle small{font:400 11px/15px var(--font-ui)}
+ #view .objects tfoot tr td{background:#23232e;border-top-color:#454551;font:600 13px var(--font-ui)}
+ #view .objects .state:has(.powerSwitch){width:96px}
+ #view .objects .state:has(.powerSwitch)+.objectLink{width:calc(100% - 128px)}
+ #view[data-page="1"] .scroll{scrollbar-width:thin;scrollbar-color:#525260 var(--panel);overscroll-behavior-x:contain}
+}
+@media(max-width:950px){
+ #view[data-page="1"] .scroll{background:var(--bg);border:none;border-radius:0}
+ #view .objects tbody tr[data-index]:not([hidden]){background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:7px 0;align-items:center}
+ #view .objects tbody tr[data-index]:active{background:#22222a}
+ #view .objects tbody tr[data-index] td:first-child{min-height:46px;border-bottom:1px solid #282830;margin-bottom:7px}
+ #view .objects .objectLink{min-height:44px}
+ #view .objects .state{font-size:11px}
+ #view .objects .inspect{min-height:38px}
+ #view .objects tbody tr[data-index] td:not(:first-child){padding-bottom:11px;font-variant-numeric:tabular-nums}
+ #view .objects .budgetLink{min-height:30px}
+ #view .objects tbody tr:first-child,#view .objects tfoot{background:#1f1f27;border-radius:8px}
+ #view .objects tr>th{min-height:38px}
+ #view .gridContext{gap:4px;font-size:11px}
+ #view .gridContext .sortMenu{min-height:34px;font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.skeleton{animation:none}button,select,a,#view .objects tr[data-index] td{transition:none}}
+
+@media(max-width:950px){
+ #view .gridContext .macHint{font-size:10px;padding:0}
+ #view .gridContext .sortMenu{max-width:102px}
+ #view .objects tbody tr[data-index] td:first-child{min-height:42px;margin-bottom:3px}
+ #view .objects tbody tr[data-index] td:not(:first-child){padding-bottom:7px}
+ #view .objects tbody tr[data-index] td:first-child .inspect{height:40px}
+ #view .objects tbody tr[data-index] td:first-child .objectLink{min-height:42px}
+}

@@ -2,13 +2,18 @@ for(const el of document.querySelectorAll('[data-icon]'))el.outerHTML=glyph(el.d
 const $=s=>document.querySelector(s),pages=['Resumo','Meta','Vendas','Vendas Meta','Anotações'],esc=v=>String(v??'—').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const num=v=>v==null?'—':v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}),cash=v=>v==null?'—':(v<0?'−':'')+'$ '+num(Math.abs(v)),multiple=v=>v==null?'—':num(v)+'×'
 const table=(heads,rows)=>rows.length?'<div class=scroll><table><tr>'+heads.split('|').map(x=>(x==='Aprovadas'?'<th class=approved aria-label=Aprovadas title=Aprovadas>':'<th>')+x+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table></div>':'<p>Sem registros no período.</p>'
+const recentData=new Map()
 const get=async p=>{
+ const cached=recentData.get(p)
+ if(cached&&Date.now()-cached.at<20000)return cached.data
  const controller=new AbortController()
  const timeout=setTimeout(()=>controller.abort(),15000)
  try{
  const r=await fetch('../data/'+p+'.json',{cache:'no-store',signal:controller.signal})
  if(!r.ok)throw Error('Dados indisponíveis')
- return await r.json()
+ const data=await r.json()
+ recentData.set(p,{at:Date.now(),data})
+ return data
  }finally{clearTimeout(timeout)}
 }
 let missing=new Set(),loadState='loading'
@@ -38,7 +43,14 @@ async function load(restore=null){
  const failed=new Set()
  const optional=(path,key,fallback)=>get(path).catch(()=>{failed.add(key);return fallback})
  $('#view').setAttribute('aria-busy','true')
- $('#view').innerHTML='<div class=loading role=status>Carregando…</div>'
+ const panel=$('#view')
+ panel.inert=true
+ const skeleton=()=>{
+  if(id!==seq||loadState!=='loading')return
+  panel.innerHTML='<div class="skeleton" role="status" aria-label="Carregando dados">'+Array.from({length:8},()=>'<div><i></i><i></i><i></i><i></i></div>').join('')+'</div>'
+ }
+ if(!panel.childElementCount)skeleton()
+ else setTimeout(skeleton,160)
  $('#sync').textContent='Atualizando'
  $('#info').textContent=''
  if(i===5&&!$('#date').value)$('#date').value=new Date().toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'})
@@ -50,7 +62,7 @@ async function load(restore=null){
  if(i===6){
  from=$('#date').value||shift(6);to=$('#endDate').value||today
  $('#date').value=from;$('#endDate').value=to
- if(from>to){loadState='invalid';$('#view').textContent='A data inicial deve vir antes da data final.';$('#view').removeAttribute('aria-busy');$('#sync').textContent='Período inválido';return}
+ if(from>to){loadState='invalid';$('#view').textContent='A data inicial deve vir antes da data final.';$('#view').inert=false;$('#view').removeAttribute('aria-busy');$('#sync').textContent='Período inválido';return}
  }
  if(i===7){to=new Date(Date.parse(today.slice(0,8)+'01')-86400000).toISOString().slice(0,10);from=to.slice(0,8)+'01'}
  if(i===8)from=index[0]
@@ -80,7 +92,7 @@ async function load(restore=null){
  }else{prev=prior.resumo;label='Dia anterior'}
  }catch{}
  if(seq!==id)return
- loadState='ready';missing=failed;$('#view').removeAttribute('aria-busy')
+ loadState='ready';missing=failed;$('#view').inert=false;$('#view').removeAttribute('aria-busy')
  priorHours=priorSeries;previous=prev?totals([prev]):null;comparison=label
  for(const d of all){
   d.budgetLog=new Map()
@@ -106,7 +118,7 @@ async function load(restore=null){
  if(campaign&&!source.some(d=>d.campanhas.some(r=>r.campanha_id===campaign)))campaign=''
  render()
  }else go(page)
- }catch(e){if(id===seq){loadState='error';$('#view').removeAttribute('aria-busy');$('#view').innerHTML=retryMessage('os dados');$('#sync').textContent='Atualização interrompida'}}
+ }catch(e){if(id===seq){loadState='error';$('#view').inert=false;$('#view').removeAttribute('aria-busy');$('#view').innerHTML=retryMessage('os dados');$('#sync').textContent='Atualização interrompida'}}
 }
 function byType(points,type){
  return type?points.filter(p=>p.porTipo?.[type]).map(p=>({hora:p.hora,reconstruido:p.reconstruido,...p.porTipo[type]})):points

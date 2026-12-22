@@ -1,5 +1,5 @@
 // O identificador público do navegador não autoriza ações. Cada ação exige aprovação no Mac.
-const controlMac=/Mac/.test(navigator.platform)&&navigator.maxTouchPoints<2
+function controlMac(){return /Mac/.test(navigator.platform)&&navigator.maxTouchPoints<2&&!/iPhone|iPad|iPod/.test(navigator.userAgent)}
 const verifiedRows=new Map()
 let canEdit=false,editing=false,checking=false
 const controlErrors={invalid:'Valor inválido.',offline:'Ponte ou Gerenciador indisponível. Só no Mac.',pair:'Este navegador não está vinculado ao Mac.',scope:'Campanha fora das contas Maia disponíveis hoje.',limit:'Confira o limite da conta e o teto diário.',same:'Valor já aplicado.',cancel:'Alteração cancelada.',busy:'Aguarde a confirmação anterior.',refused:'A Meta recusou a alteração.',verify:'Estado não confirmado. Confira na Meta antes de tentar novamente.',changed:'A campanha mudou. Confira os valores antes de tentar de novo.'}
@@ -30,24 +30,31 @@ function applyVerified(r){
 }
 function enableControls(){
  const hint=document.querySelector(".macHint")
- if(hint)hint.hidden=canEdit
+ if(hint){
+  hint.hidden=canEdit&&controlMac()
+  hint.textContent=controlMac()?'Só no Mac · conectar':'Edição só no Mac'
+  if(controlMac()){
+   hint.title='Permita o acesso à rede local no navegador e verifique a ponte'
+   hint.onclick=async()=>{await checkBridge();if(!canEdit)controlNotice(hint.title)}
+  }
+ }
 
  for(const button of document.querySelectorAll('[data-edit]')){
-  const off=!controlMac||!canEdit||!currentMaia()
+  const off=!controlMac()||!canEdit||!currentMaia()
   button.disabled=off||editing||button.dataset.edit==='blocked'
   button.title=off?'Só no Mac com a ponte ligada · Maia hoje':button.dataset.hint
  }
 }
 async function checkBridge(){
  enableControls()
- if(!controlMac||!currentMaia()||checking)return
+ if(!controlMac()||!currentMaia()||checking)return
  checking=true
  try{await localCall({acao:'ping'});canEdit=true}catch{canEdit=false}
  finally{checking=false;enableControls()}
 }
 window.addEventListener('focus',checkBridge)
 async function submitCampaign(r,acao,valor){
- if(!currentMaia()||!canEdit||editing)return
+ if(!controlMac()||!currentMaia()||!canEdit||editing)return
  editing=true;enableControls()
  controlNotice('Confirme a alteração na janela do Mac.')
  try{

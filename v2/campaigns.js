@@ -152,7 +152,7 @@ function gridTools(t,rows,cols){
   cols[idx].dataset.dir=String(-dir);orderBy(cols[idx])
  }
  line.append(sortMenu)
- if(currentMaia()){const hint=document.createElement("span");hint.className="macHint";hint.textContent="Edição só no Mac";line.append(hint)}
+ if(currentMaia()){const hint=document.createElement(controlMac()?"button":"span");hint.className="macHint";hint.textContent="Edição só no Mac";line.append(hint)}
 
  const label=['Conta','Campanha','Conjunto','Anúncio'][level]
  cols[0].innerHTML='<span>Status</span>'+label
@@ -179,6 +179,7 @@ function gridTools(t,rows,cols){
    tr.cells[1].replaceChildren(button)
   }
   campaignControls(tr,r)
+  tr.querySelector('.objectLink').title=r.campanha||r.conta||''
   tr.dataset.search=[r.nome,r.conta,r.campanha,r.campanha_id,r.id,...r.sets].join(' ').toLowerCase()
   tr.onclick=e=>{if(innerWidth<=950&&!e.target.closest('button,input'))openObject(i,true)}
  })
