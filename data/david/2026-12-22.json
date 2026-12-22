@@ -4,7 +4,7 @@
     "vendas": 21,
     "imposto": 0,
     "taxas": 0,
-    "pendentes": 33,
+    "pendentes": 34,
     "fat": 1682.26,
     "lucro": -25.45,
     "roi": 0.9850970012472844,
@@ -43,7 +43,7 @@
       "vendas": 7,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 14,
+      "pendentes": 15,
       "fat": 459.7,
       "lucro": -11.46,
       "roi": 0.9756770523813566,
@@ -351,7 +351,7 @@
       "vendas": 1,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 1,
+      "pendentes": 2,
       "fat": 33.98,
       "lucro": -9.6,
       "roi": 0.7797154658100045
@@ -736,6 +736,42 @@
     {
       "tipo": "Venda",
       "objetivo": null,
+      "conta": "CA1",
+      "leva": "LEVA 11",
+      "estrutura": "CBO",
+      "campanha": "David - CA1 - LEVA 11 - CBO Worldwide - 21/12/2026",
+      "campanha_id": "120254501547060067",
+      "quantidade": 1,
+      "gasto": 22.5,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -22.5,
+      "roi": 0
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "CA1",
+      "leva": "LEVA 12",
+      "estrutura": "CBO",
+      "campanha": "David - CA1 - LEVA 12 - CBO Worldwide - 21/12/2026",
+      "campanha_id": "120254501547090067",
+      "quantidade": 1,
+      "gasto": 27.35,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -27.35,
+      "roi": 0
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
       "conta": "CA2",
       "leva": "LEVA 10",
       "estrutura": "CBO",
@@ -803,42 +839,6 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": -20.75,
-      "roi": 0
-    },
-    {
-      "tipo": "Venda",
-      "objetivo": null,
-      "conta": "CA1",
-      "leva": "LEVA 11",
-      "estrutura": "CBO",
-      "campanha": "David - CA1 - LEVA 11 - CBO Worldwide - 21/12/2026",
-      "campanha_id": "120254501547060067",
-      "quantidade": 1,
-      "gasto": 22.5,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": -22.5,
-      "roi": 0
-    },
-    {
-      "tipo": "Venda",
-      "objetivo": null,
-      "conta": "CA1",
-      "leva": "LEVA 12",
-      "estrutura": "CBO",
-      "campanha": "David - CA1 - LEVA 12 - CBO Worldwide - 21/12/2026",
-      "campanha_id": "120254501547090067",
-      "quantidade": 1,
-      "gasto": 27.35,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": -27.35,
       "roi": 0
     },
     {
@@ -1210,7 +1210,7 @@
       "vendas": 1,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 1,
+      "pendentes": 2,
       "fat": 33.98,
       "lucro": 0,
       "roi": null
@@ -1336,10 +1336,10 @@
       "fat": 199.02
     }
   },
-  "atualizado_em": "2026-12-22T17:07:07.144Z",
+  "atualizado_em": "2026-12-22T17:11:25.626Z",
   "fontes": {
-    "conta": "2026-12-22T17:07:07.144Z",
-    "campanha": "2026-12-22T17:07:07.144Z",
-    "anuncio": "2026-12-22T17:07:07.144Z"
+    "conta": "2026-12-22T17:11:25.626Z",
+    "campanha": "2026-12-22T17:11:25.626Z",
+    "anuncio": "2026-12-22T17:11:25.626Z"
   }
 }
