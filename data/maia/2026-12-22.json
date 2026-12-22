@@ -6,7 +6,7 @@
       "quantidade": 3
     },
     {
-      "detalhe": "01:53 · Pausadas CA1 L14 e CA7 L16 sem front no momento da decisão. No corte, CA1 já registra 1 front e 1 upsell e segue pausada."
+      "detalhe": "01:53 · Pausadas CA1 L14 e CA7 L16 sem front naquele momento. Às 17h41 ambas têm 1 front. CA1 aparece ativa sem horário de reativação confirmado e CA7 segue pausada."
     },
     {
       "detalhe": "03:20 · Pausada CA5-2 L16 de 20/12."
@@ -19,6 +19,18 @@
     },
     {
       "detalhe": "09:06 · CA5-3 L10 de 22/12 passou de US$ 150 para US$ 105 e segue ativa."
+    },
+    {
+      "detalhe": "14:05 · CA5-3 L15 de 20/12 passou de US$ 60 para US$ 42."
+    },
+    {
+      "detalhe": "15:36 · CA5-3 L10 de 19/12 passou de US$ 120 para US$ 84."
+    },
+    {
+      "detalhe": "16:05 · Pausada CA7 L16 de 20/12 sem front na janela de Brasília."
+    },
+    {
+      "detalhe": "17:05 · Ajustes bloqueados em CA1 e CA5-3 por restrição nas contas."
     }
   ],
   "resumo": {
@@ -3596,7 +3608,7 @@
     ],
     "usd_por_brl": 0.17720347155255545
   },
-  "nota": "Parcial de 22/12 às 11h41 de Brasília. UTMify MCP, só Meta rastreada. Faturamento, lucro e ROI incluem upsells vinculados. Nas três duplicadas de 22/12, 3 recusas em 34 anúncios. CA1 L14 teve 1/12 (CTV6 sem motivo informado pela API), CA7 L16 teve 2/14 (CTV5 e CTV9 por Spam) e CA5-3 L10 teve 0/8.",
+  "nota": "Parcial de 22/12 às 17h41 de Brasília. UTMify MCP, só Meta rastreada. Faturamento, lucro e ROI incluem upsells vinculados. Nas três duplicadas de 22/12, 3 recusas em 34 anúncios. CA1 L14 teve 1/12 (CTV6 sem motivo informado pela API), CA7 L16 teve 2/14 (CTV5 e CTV9 por Spam) e CA5-3 L10 teve 0/8.",
   "upsell_pendente": {
     "vendas": 16,
     "fat": 893.88
