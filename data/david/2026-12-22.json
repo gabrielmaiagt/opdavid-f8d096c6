@@ -1,26 +1,15 @@
 {
   "resumo": {
-    "gasto": 10.93,
+    "gasto": 56.64,
     "vendas": 0,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 0,
     "fat": 0,
-    "lucro": -10.93,
+    "lucro": -56.64,
     "roi": 0
   },
   "contas": [
-    {
-      "conta": "CA3",
-      "gasto": 8.84,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": -8.84,
-      "roi": 0
-    },
     {
       "conta": "Sem conta",
       "gasto": 0.53,
@@ -31,18 +20,9 @@
       "fat": 0,
       "lucro": -0.53,
       "roi": 0
-    }
-  ],
-  "campanhas": [
+    },
     {
-      "tipo": "Venda",
-      "objetivo": null,
       "conta": "CA3",
-      "leva": "LEVA 12",
-      "estrutura": "CBO",
-      "campanha": "David - CA3 - LEVA 12 - CBO EUA - 16/12/2026",
-      "campanha_id": "120251436979860207",
-      "quantidade": 1,
       "gasto": 8.84,
       "vendas": 0,
       "imposto": 0,
@@ -51,7 +31,9 @@
       "fat": 0,
       "lucro": -8.84,
       "roi": 0
-    },
+    }
+  ],
+  "campanhas": [
     {
       "tipo": "Venda",
       "objetivo": null,
@@ -69,6 +51,24 @@
       "fat": 0,
       "lucro": -0.53,
       "roi": 0
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "CA3",
+      "leva": "LEVA 12",
+      "estrutura": "CBO",
+      "campanha": "David - CA3 - LEVA 12 - CBO EUA - 16/12/2026",
+      "campanha_id": "120251436979860207",
+      "quantidade": 1,
+      "gasto": 8.84,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -8.84,
+      "roi": 0
     }
   ],
   "anuncios": [],
@@ -76,10 +76,10 @@
   "reprovados_utmify": [],
   "nota": "David · US$ · só vendas pela UTM (utmCampaign com \"david\"), gasto Meta da dash David",
   "paises": {},
-  "atualizado_em": "2026-12-22T03:11:35.039Z",
+  "atualizado_em": "2026-12-22T03:20:59.918Z",
   "fontes": {
-    "conta": "2026-12-22T03:11:35.039Z",
-    "campanha": "2026-12-22T03:11:35.039Z",
-    "anuncio": "2026-12-22T03:11:35.039Z"
+    "conta": "2026-12-22T03:20:59.918Z",
+    "campanha": "2026-12-22T03:20:59.918Z",
+    "anuncio": "2026-12-22T03:20:59.918Z"
   }
 }

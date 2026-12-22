@@ -1,14 +1,14 @@
 {
   "subidas": [],
   "resumo": {
-    "gasto": 0,
+    "gasto": 0.59,
     "vendas": 0,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 0,
     "fat": 0,
-    "lucro": 0,
-    "roi": null
+    "lucro": -0.59,
+    "roi": 0
   },
   "contas": [
     {
@@ -102,14 +102,14 @@
       "limite": "US$ 627,60",
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 0,
+      "gasto": 0.59,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": 0,
-      "roi": null,
+      "lucro": -0.59,
+      "roi": 0,
       "status_meta": 1,
       "dsl": 627.6
     },
@@ -1810,14 +1810,14 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 0,
+      "gasto": 0.59,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": 0,
-      "roi": null
+      "lucro": -0.59,
+      "roi": 0
     },
     {
       "tipo": "Venda",
@@ -3142,11 +3142,11 @@
   "reprovados_utmify": [],
   "paises": {},
   "fontes": {
-    "conta": "2026-12-22T03:11:10.408Z",
-    "campanha": "2026-12-22T03:11:10.408Z",
-    "anuncio": "2026-12-22T03:11:10.408Z",
-    "meta": "2026-12-22T03:11:10.408Z"
+    "conta": "2026-12-22T03:20:49.627Z",
+    "campanha": "2026-12-22T03:20:49.627Z",
+    "anuncio": "2026-12-22T03:20:49.627Z",
+    "meta": "2026-12-22T03:20:49.627Z"
   },
   "aviso_gasto": "gasto LA pode estar incompleto",
-  "atualizado_em": "2026-12-22T03:11:10.420Z"
+  "atualizado_em": "2026-12-22T03:20:49.635Z"
 }
