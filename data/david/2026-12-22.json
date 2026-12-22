@@ -1,16 +1,16 @@
 {
   "resumo": {
     "gasto": 1107.36,
-    "vendas": 12,
+    "vendas": 13,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 25,
-    "fat": 973.18,
-    "lucro": -134.18,
-    "roi": 0.8788289264557145,
+    "fat": 1060.46,
+    "lucro": -46.9,
+    "roi": 0.9576470163271205,
     "upsell": {
-      "vendas": 9,
-      "fat": 597.06
+      "vendas": 10,
+      "fat": 650.16
     }
   },
   "contas": [
@@ -40,13 +40,17 @@
       "status": "Conta do David",
       "status_utmify": null,
       "gasto": 238.74,
-      "vendas": 1,
+      "vendas": 2,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 10,
-      "fat": 34.18,
-      "lucro": -204.56,
-      "roi": 0.1431683002429421
+      "fat": 121.46,
+      "lucro": -117.28,
+      "roi": 0.5087542933735444,
+      "upsell": {
+        "vendas": 1,
+        "fat": 53.1
+      }
     },
     {
       "conta": "CA3",
@@ -238,6 +242,31 @@
       "fat": 34.18,
       "lucro": 17.65,
       "roi": 2.0677555958862675
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "CA2",
+      "leva": "LEVA 12",
+      "estrutura": "CBO",
+      "campanha": "David - 40$ - CA2 - LEVA 12 - CBO EUA - 22/12/2026",
+      "campanha_id": "120250655270280641",
+      "status": "Com pedido",
+      "status_utmify": null,
+      "resultado": null,
+      "quantidade": 1,
+      "gasto": 31.45,
+      "vendas": 1,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 87.28,
+      "lucro": 55.83,
+      "roi": 2.775198728139905,
+      "upsell": {
+        "vendas": 1,
+        "fat": 53.1
+      }
     },
     {
       "tipo": "Venda",
@@ -644,24 +673,6 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": -26.06,
-      "roi": 0
-    },
-    {
-      "tipo": "Venda",
-      "objetivo": null,
-      "conta": "CA2",
-      "leva": "LEVA 12",
-      "estrutura": "CBO",
-      "campanha": "David - 40$ - CA2 - LEVA 12 - CBO EUA - 22/12/2026",
-      "campanha_id": "120250655270280641",
-      "quantidade": 1,
-      "gasto": 31.45,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": -31.45,
       "roi": 0
     },
     {
@@ -1095,25 +1106,49 @@
       "fat": 34.18,
       "lucro": 0,
       "roi": null
+    },
+    {
+      "nome": "CTV13 - 16/12/2026",
+      "conta": "CA2",
+      "tipo": "Venda",
+      "objetivo": null,
+      "leva": "LEVA 12",
+      "estrutura": "CBO",
+      "campanha": "David - 40$ - CA2 - LEVA 12 - CBO EUA - 22/12/2026",
+      "campanha_id": "David - 40$ - CA2 - LEVA 12 - CBO EUA - 22/12/2026",
+      "id": "David - 40$ - CA2 - LEVA 12 - CBO EUA - 22/12/2026|CTV13 - 16/12/2026",
+      "status": null,
+      "gasto": 0,
+      "vendas": 1,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 87.28,
+      "lucro": 53.1,
+      "roi": null,
+      "upsell": {
+        "vendas": 1,
+        "fat": 53.1
+      }
     }
   ],
   "reprovados": [],
   "reprovados_utmify": [],
   "nota": "David · US$ · só vendas pela UTM (utmCampaign com \"david\"), gasto Meta da dash David",
   "paises": {
+    "US": {
+      "f": 11,
+      "u": 10,
+      "a": 7,
+      "b": 3,
+      "cents": 102612
+    },
     "NG": {
       "f": 1,
       "u": 0,
       "a": 0,
       "b": 0,
       "cents": 1716
-    },
-    "US": {
-      "f": 10,
-      "u": 9,
-      "a": 6,
-      "b": 3,
-      "cents": 93884
     },
     "AU": {
       "f": 1,
@@ -1128,6 +1163,10 @@
     "fat": 1008.91
   },
   "upsell_horas": {
+    "10": {
+      "vendas": 1,
+      "fat": 53.1
+    },
     "09": {
       "vendas": 3,
       "fat": 199.02
@@ -1141,10 +1180,10 @@
       "fat": 199.02
     }
   },
-  "atualizado_em": "2026-12-22T13:51:22.387Z",
+  "atualizado_em": "2026-12-22T14:00:58.003Z",
   "fontes": {
-    "conta": "2026-12-22T13:51:22.387Z",
-    "campanha": "2026-12-22T13:51:22.387Z",
-    "anuncio": "2026-12-22T13:51:22.387Z"
+    "conta": "2026-12-22T14:00:58.003Z",
+    "campanha": "2026-12-22T14:00:58.003Z",
+    "anuncio": "2026-12-22T14:00:58.003Z"
   }
 }
