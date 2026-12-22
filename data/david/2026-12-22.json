@@ -803,42 +803,6 @@
     {
       "tipo": "Venda",
       "objetivo": null,
-      "conta": "CA1",
-      "leva": "LEVA 11",
-      "estrutura": "CBO",
-      "campanha": "David - CA1 - LEVA 11 - CBO Worldwide - 21/12/2026",
-      "campanha_id": "120254501547060067",
-      "quantidade": 1,
-      "gasto": 22.84,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": -22.84,
-      "roi": 0
-    },
-    {
-      "tipo": "Venda",
-      "objetivo": null,
-      "conta": "CA1",
-      "leva": "LEVA 12",
-      "estrutura": "CBO",
-      "campanha": "David - CA1 - LEVA 12 - CBO Worldwide - 21/12/2026",
-      "campanha_id": "120254501547090067",
-      "quantidade": 1,
-      "gasto": 27.4,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": -27.4,
-      "roi": 0
-    },
-    {
-      "tipo": "Venda",
-      "objetivo": null,
       "conta": "CA2",
       "leva": "LEVA 10",
       "estrutura": "CBO",
@@ -906,6 +870,42 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": -21.67,
+      "roi": 0
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "CA1",
+      "leva": "LEVA 11",
+      "estrutura": "CBO",
+      "campanha": "David - CA1 - LEVA 11 - CBO Worldwide - 21/12/2026",
+      "campanha_id": "120254501547060067",
+      "quantidade": 1,
+      "gasto": 22.84,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -22.84,
+      "roi": 0
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "CA1",
+      "leva": "LEVA 12",
+      "estrutura": "CBO",
+      "campanha": "David - CA1 - LEVA 12 - CBO Worldwide - 21/12/2026",
+      "campanha_id": "120254501547090067",
+      "quantidade": 1,
+      "gasto": 27.4,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -27.4,
       "roi": 0
     },
     {
@@ -1742,10 +1742,10 @@
       "fat": 199.02
     }
   },
-  "atualizado_em": "2026-12-22T22:07:18.269Z",
+  "atualizado_em": "2026-12-22T22:08:49.725Z",
   "fontes": {
-    "conta": "2026-12-22T22:07:18.269Z",
-    "campanha": "2026-12-22T22:07:18.269Z",
-    "anuncio": "2026-12-22T22:07:18.269Z"
+    "conta": "2026-12-22T22:08:49.725Z",
+    "campanha": "2026-12-22T22:08:49.725Z",
+    "anuncio": "2026-12-22T22:08:49.725Z"
   }
 }
