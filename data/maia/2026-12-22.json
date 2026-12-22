@@ -1,5 +1,26 @@
 {
-  "subidas": [],
+  "subidas": [
+    {
+      "detalhe": "00:06 · Confirmadas as duplicadas CBO 1-1-X WW com início à meia-noite. CA1 L14 e CA7 L16 a R$ 825 cada e CA5-3 L10 a US$ 150.",
+      "estrutura": "CBO 1-1-X",
+      "quantidade": 3
+    },
+    {
+      "detalhe": "01:53 · Pausadas CA1 L14 e CA7 L16 sem front no momento da decisão. No corte, CA1 já registra 1 front e 1 upsell e segue pausada."
+    },
+    {
+      "detalhe": "03:20 · Pausada CA5-2 L16 de 20/12."
+    },
+    {
+      "detalhe": "04:52 · CA2-3 L14 de 21/12 passou de US$ 49 para US$ 34,30."
+    },
+    {
+      "detalhe": "05:36 · Pausada CA5-2 L10 de 19/12."
+    },
+    {
+      "detalhe": "09:06 · CA5-3 L10 de 22/12 passou de US$ 150 para US$ 105 e segue ativa."
+    }
+  ],
   "resumo": {
     "gasto": 409.61,
     "vendas": 9,
@@ -3377,7 +3398,8 @@
       "detalhe": "LEVA 14 · CBO 1-1-X",
       "leva": "LEVA 14",
       "quantidade": 5,
-      "total": 76
+      "total": 76,
+      "motivo": "Lote de 22/12 · CA1 CTV6 sem motivo na API"
     },
     {
       "fonte": "meta",
@@ -3409,7 +3431,8 @@
       "detalhe": "LEVA 16 · CBO 1-1-X",
       "leva": "LEVA 16",
       "quantidade": 5,
-      "total": 83
+      "total": 83,
+      "motivo": "Lote de 22/12 · CA7 CTV5 e CTV9 por Spam"
     },
     {
       "fonte": "meta",
@@ -3545,5 +3568,6 @@
       "vendas": 1,
       "fat": 53.1
     }
-  }
+  },
+  "nota": "Parcial de 22/12 às 11h41 de Brasília. UTMify MCP, só Meta rastreada. Faturamento, lucro e ROI incluem upsells vinculados. Nas três duplicadas de 22/12, 3 recusas em 34 anúncios. CA1 L14 teve 1/12 (CTV6 sem motivo informado pela API), CA7 L16 teve 2/14 (CTV5 e CTV9 por Spam) e CA5-3 L10 teve 0/8."
 }
