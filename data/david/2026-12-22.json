@@ -1,13 +1,17 @@
 {
   "resumo": {
     "gasto": 237.47,
-    "vendas": 2,
+    "vendas": 3,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 6,
-    "fat": 51.34,
-    "lucro": -186.13,
-    "roi": 0.21619572998694572
+    "fat": 284.54,
+    "lucro": 47.07,
+    "roi": 1.1982145113066915,
+    "upsell": {
+      "vendas": 3,
+      "fat": 199.02
+    }
   },
   "contas": [
     {
@@ -42,14 +46,22 @@
     },
     {
       "conta": "Sem conta",
+      "moeda": null,
+      "limite": null,
+      "status": "Conta do David",
+      "status_utmify": null,
       "gasto": 33.92,
-      "vendas": 0,
+      "vendas": 1,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
-      "fat": 0,
-      "lucro": -33.92,
-      "roi": 0
+      "fat": 233.2,
+      "lucro": 199.28,
+      "roi": 6.874999999999999,
+      "upsell": {
+        "vendas": 3,
+        "fat": 199.02
+      }
     },
     {
       "conta": "CA2",
@@ -126,6 +138,31 @@
       "fat": 17.16,
       "lucro": 5.91,
       "roi": 1.5253333333333334
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "Sem conta",
+      "leva": "LEVA 10",
+      "estrutura": "CBO",
+      "campanha": "David - Teste 01 - 1 - LEVA 10 - CBO Worldwide - 17/12/2026",
+      "campanha_id": "120273124796020362",
+      "status": "Com pedido",
+      "status_utmify": null,
+      "resultado": null,
+      "quantidade": 1,
+      "gasto": 11.06,
+      "vendas": 1,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 233.2,
+      "lucro": 222.14,
+      "roi": 21.084990958408678,
+      "upsell": {
+        "vendas": 3,
+        "fat": 199.02
+      }
     },
     {
       "tipo": "Venda",
@@ -256,24 +293,6 @@
     {
       "tipo": "Venda",
       "objetivo": null,
-      "conta": "Sem conta",
-      "leva": "LEVA 10",
-      "estrutura": "CBO",
-      "campanha": "David - Teste 01 - 1 - LEVA 10 - CBO Worldwide - 17/12/2026",
-      "campanha_id": "120273124796020362",
-      "quantidade": 1,
-      "gasto": 11.06,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": -11.06,
-      "roi": 0
-    },
-    {
-      "tipo": "Venda",
-      "objetivo": null,
       "conta": "CA2",
       "leva": "LEVA 13",
       "estrutura": "CBO",
@@ -366,6 +385,30 @@
       "roi": null
     },
     {
+      "nome": "CTV8 - 16/12/2026 — Cópia",
+      "conta": "Sem conta",
+      "tipo": "Venda",
+      "objetivo": null,
+      "leva": "LEVA 10",
+      "estrutura": "CBO",
+      "campanha": "David - Teste 01 - 1 - LEVA 10 - CBO Worldwide - 17/12/2026",
+      "campanha_id": "David - Teste 01 - 1 - LEVA 10 - CBO Worldwide - 17/12/2026",
+      "id": "David - Teste 01 - 1 - LEVA 10 - CBO Worldwide - 17/12/2026|CTV8 - 16/12/2026 — Cópia",
+      "status": null,
+      "gasto": 0,
+      "vendas": 1,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 233.2,
+      "lucro": 199.02,
+      "roi": null,
+      "upsell": {
+        "vendas": 3,
+        "fat": 199.02
+      }
+    },
+    {
       "nome": "CTV8 - 16/12/2026",
       "conta": "CA3",
       "tipo": "Venda",
@@ -390,29 +433,35 @@
   "reprovados_utmify": [],
   "nota": "David · US$ · só vendas pela UTM (utmCampaign com \"david\"), gasto Meta da dash David",
   "paises": {
+    "US": {
+      "f": 2,
+      "u": 3,
+      "a": 2,
+      "b": 1,
+      "cents": 26737
+    },
     "AU": {
       "f": 1,
       "u": 0,
       "a": 0,
       "b": 0,
       "cents": 1716
-    },
-    "US": {
-      "f": 1,
-      "u": 0,
-      "a": 0,
-      "b": 0,
-      "cents": 3418
     }
   },
   "upsell_pendente": {
     "vendas": 2,
     "fat": 106.2
   },
-  "atualizado_em": "2026-12-22T04:31:37.263Z",
+  "upsell_horas": {
+    "01": {
+      "vendas": 3,
+      "fat": 199.02
+    }
+  },
+  "atualizado_em": "2026-12-22T04:40:53.560Z",
   "fontes": {
-    "conta": "2026-12-22T04:31:37.263Z",
-    "campanha": "2026-12-22T04:31:37.263Z",
-    "anuncio": "2026-12-22T04:31:37.263Z"
+    "conta": "2026-12-22T04:40:53.560Z",
+    "campanha": "2026-12-22T04:40:53.560Z",
+    "anuncio": "2026-12-22T04:40:53.560Z"
   }
 }
