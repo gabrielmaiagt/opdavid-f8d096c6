@@ -22,14 +22,14 @@
     }
   ],
   "resumo": {
-    "gasto": 436.25,
-    "vendas": 11,
-    "imposto": 13.03,
+    "gasto": 436.05,
+    "vendas": 12,
+    "imposto": 13,
     "taxas": 0,
     "pendentes": 14,
-    "fat": 622.87,
-    "lucro": 173.59,
-    "roi": 1.43,
+    "fat": 657.05,
+    "lucro": 208,
+    "roi": 1.51,
     "upsell": {
       "vendas": 5,
       "fat": 265.19
@@ -364,14 +364,14 @@
       "limite": "R$ 7.361,83",
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 75.14,
-      "vendas": 0,
-      "imposto": 9.14,
+      "gasto": 74.94,
+      "vendas": 1,
+      "imposto": 9.11,
       "taxas": 0,
       "pendentes": 1,
-      "fat": 0,
-      "lucro": -84.28,
-      "roi": 0,
+      "fat": 34.18,
+      "lucro": -49.87,
+      "roi": 0.46,
       "status_meta": 1,
       "dsl": 7361.83
     },
@@ -2925,13 +2925,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 25.8,
+      "gasto": 25.84,
       "vendas": 0,
       "imposto": 3.14,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -28.94,
+      "lucro": -28.98,
       "roi": 0
     },
     {
@@ -2948,14 +2948,14 @@
       "status_utmify": "PAUSED",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 28.3,
-      "vendas": 0,
-      "imposto": 3.44,
+      "gasto": 28.16,
+      "vendas": 1,
+      "imposto": 3.42,
       "taxas": 0,
       "pendentes": 1,
-      "fat": 0,
-      "lucro": -31.74,
-      "roi": 0
+      "fat": 34.18,
+      "lucro": 2.6,
+      "roi": 1.21
     },
     {
       "tipo": "Venda",
@@ -2994,13 +2994,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 21.04,
+      "gasto": 20.94,
       "vendas": 0,
-      "imposto": 2.56,
+      "imposto": 2.55,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -23.6,
+      "lucro": -23.49,
       "roi": 0
     },
     {
@@ -3366,12 +3366,12 @@
       "id": "52609723089757|Maia - CTV15 - 18/12/2026",
       "status": "sem gasto hoje",
       "gasto": 0,
-      "vendas": 0,
+      "vendas": 1,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 1,
-      "fat": 0,
-      "lucro": 0,
+      "fat": 34.18,
+      "lucro": 34.18,
       "roi": null
     }
   ],
@@ -3512,19 +3512,19 @@
     }
   ],
   "paises": {
+    "US": {
+      "f": 8,
+      "u": 2,
+      "a": 2,
+      "b": 0,
+      "cents": 36262
+    },
     "AU": {
       "f": 1,
       "u": 1,
       "a": 1,
       "b": 0,
       "cents": 8677
-    },
-    "US": {
-      "f": 7,
-      "u": 2,
-      "a": 2,
-      "b": 0,
-      "cents": 32844
     },
     "MY": {
       "f": 1,
@@ -3549,12 +3549,12 @@
     }
   },
   "fontes": {
-    "conta": "2026-12-22T15:36:17.354Z",
-    "campanha": "2026-12-22T15:36:17.354Z",
-    "anuncio": "2026-12-22T15:36:17.354Z",
-    "meta": "2026-12-22T15:36:17.354Z"
+    "conta": "2026-12-22T15:41:25.565Z",
+    "campanha": "2026-12-22T15:41:25.565Z",
+    "anuncio": "2026-12-22T15:41:25.565Z",
+    "meta": "2026-12-22T15:41:25.565Z"
   },
-  "atualizado_em": "2026-12-22T15:36:22.684Z",
+  "atualizado_em": "2026-12-22T15:41:25.585Z",
   "gasto_brt": {
     "contas": [
       {
@@ -3581,12 +3581,12 @@
       {
         "conta": "GM CA7 BRL",
         "fuso": "America/Los_Angeles",
-        "original": 426.63,
+        "original": 427.64,
         "moeda": "BRL",
         "utmify": 35.69
       }
     ],
-    "usd_por_brl": 0.17611645694547248
+    "usd_por_brl": 0.17524305214573307
   },
   "nota": "Parcial de 22/12 às 11h41 de Brasília. UTMify MCP, só Meta rastreada. Faturamento, lucro e ROI incluem upsells vinculados. Nas três duplicadas de 22/12, 3 recusas em 34 anúncios. CA1 L14 teve 1/12 (CTV6 sem motivo informado pela API), CA7 L16 teve 2/14 (CTV5 e CTV9 por Spam) e CA5-3 L10 teve 0/8.",
   "upsell_pendente": {
