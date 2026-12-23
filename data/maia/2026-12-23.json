@@ -3504,13 +3504,13 @@
       "campanha_id": "52609954362157",
       "id": "52609954760757",
       "status": "ACTIVE",
-      "gasto": 18.57,
+      "gasto": 18.56,
       "vendas": 0,
       "imposto": 2.26,
       "taxas": 0,
       "pendentes": 1,
       "fat": 0,
-      "lucro": -20.83,
+      "lucro": -20.82,
       "roi": 0
     },
     {
@@ -3976,13 +3976,13 @@
       "campanha_id": "52609914894357",
       "id": "52609914970957",
       "status": "ACTIVE",
-      "gasto": 30.86,
+      "gasto": 30.87,
       "vendas": 2,
       "imposto": 3.75,
       "taxas": 0,
       "pendentes": 1,
       "fat": 67.96,
-      "lucro": 33.35,
+      "lucro": 33.34,
       "roi": 2.2
     },
     {
@@ -3996,13 +3996,13 @@
       "campanha_id": "52609913236757",
       "id": "52609913488157",
       "status": "CAMPAIGN_PAUSED",
-      "gasto": 13.95,
+      "gasto": 13.94,
       "vendas": 1,
-      "imposto": 1.7,
+      "imposto": 1.69,
       "taxas": 0,
       "pendentes": 1,
       "fat": 33.88,
-      "lucro": 18.23,
+      "lucro": 18.25,
       "roi": 2.43
     },
     {
@@ -4256,10 +4256,10 @@
     }
   },
   "fontes": {
-    "conta": "2026-12-23T18:36:45.759Z",
-    "campanha": "2026-12-23T18:36:45.759Z",
-    "anuncio": "2026-12-23T18:36:45.759Z",
-    "meta": "2026-12-23T18:36:45.759Z"
+    "conta": "2026-12-23T18:40:33.859Z",
+    "campanha": "2026-12-23T18:40:33.859Z",
+    "anuncio": "2026-12-23T18:40:33.859Z",
+    "meta": "2026-12-23T18:40:33.859Z"
   },
   "gasto_brt": {
     "contas": [
@@ -4287,14 +4287,14 @@
       {
         "conta": "GM CA7 BRL",
         "fuso": "America/Los_Angeles",
-        "original": 4420.22,
+        "original": 4420.23,
         "moeda": "BRL",
         "utmify": 503.01
       }
     ],
-    "usd_por_brl": 0.1766658237451005
+    "usd_por_brl": 0.1766652032663096
   },
-  "atualizado_em": "2026-12-23T18:36:47.525Z",
+  "atualizado_em": "2026-12-23T18:40:36.818Z",
   "nota": "Parcial de 23/12 às 11h40 de Brasília. Meta rastreada na UTMify com upsells vinculados. Consulta por campanha às 11h43 retornou 20 fronts Maia e 10 Abade. Mantidos os 21 e 10 do sync. CTV5 da L20 WW recusado em CA1 e CA7. A Meta não informou o motivo nas duas consultas de revisão e problemas.",
   "upsell_pendente": {
     "vendas": 18,
