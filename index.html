@@ -80,7 +80,7 @@ th[aria-sort=descending]::after{content:' ↓';color:#62ffc6;opacity:1}
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 6-3 6-3 8h18c0-2-3-2-3-8M10 21h4M12 3V2"/></svg>
 </button>
 </small></div></div>
-<div class="manager" role="group" aria-label="Gestor"><button onclick="choose(0)">Maia</button><button onclick="choose(1)">Abade</button><button onclick="choose(2)">David</button></div><nav><button onclick="view(0)">Resumo</button><button onclick="view(1)">Completo</button></nav><span class="tag">US$ · UTMify</span></header>
+<div class="manager" role="group" aria-label="Gestor"><button onclick="choose(0)">Maia</button><button onclick="choose(1)">Abade</button><button onclick="choose(2)">David</button><button onclick="choose(3)">TikTok</button></div><nav><button onclick="view(0)">Resumo</button><button onclick="view(1)">Completo</button></nav><span class="tag">US$ · UTMify</span></header>
 <style>
 #bell{position:relative;border:0;background:none;color:var(--m);vertical-align:middle;padding:0;width:24px;min-height:20px;line-height:0}
 #bell::before{content:"";position:absolute;inset:-8px -3px}
@@ -171,11 +171,14 @@ th[aria-sort=descending]::after{content:' ↓';color:#62ffc6;opacity:1}
 <section id="padroes"></section>
 </main>
 <script>
-let dashboards=[{},{},{}]; const $=s=>document.querySelector(s)
+let dashboards=[{},{},{},{}]; const $=s=>document.querySelector(s)
 let days={},dates=[],i=-1,full=0,abade=false,david=false,gestor=0
+let managerPicked=false
 function choose(n){
+ managerPicked=true
  gestor=n;abade=n!==0;david=n===2
- days=filteredDays(dashboards[n])
+ document.querySelectorAll('.types,.ups,header nav,#padroes').forEach(el=>el.style.display=n===3?'none':'')
+ days=n===3?dashboards[n]:filteredDays(dashboards[n])
  dates=Object.keys(days)
  if(nav.kind==='day'&&nav.date&&!dates.includes(nav.date))nav.date=dates.at(-1)||null
  try{localStorage.setItem('radar.manager',String(n))}catch{}
@@ -241,7 +244,7 @@ function orderColumn(e){
 }
 document.addEventListener('click',orderColumn)
 document.addEventListener('keydown',orderColumn)
-</script><script src="painel.js?v=horas2"></script><script>
+</script><script src="painel.js?v=horas3"></script><script>
 const short=d=>d.slice(5).split('-').reverse().join('/')
 const METRIC=['gasto','fat','lucro','vendas','imposto','taxas','pendentes','up_v','up_f']
 let nav={kind:'hoje',date:null},calOpen=false,calMonth=today.slice(0,7),campRaw=[]
@@ -399,6 +402,12 @@ function render(){
   $('#panel').innerHTML=`<div class="intro row"><h1>${full?'Completo':'Resumo'} · ${rangeTitle(start,end)}</h1></div>`+box('Período','Nenhum fechamento nestas datas.')
   return
  }
+ if(gestor===3){
+  i=dates.indexOf(bag.at(-1).date)
+  $('#fresh').textContent='UTMify · BRT'
+  $('#panel').innerHTML=tikTokView(bag)
+  return
+ }
  const len=diffDays(start,end)+1
  const prevB={start:addDays(start,-len),end:addDays(start,-1)}
  const prevRows=dates.filter(t=>t>=prevB.start&&t<=prevB.end).map(t=>days[t].resumo)
@@ -441,7 +450,7 @@ function render(){
  (david?dview():full?curve+box('Campanhas',table(c.map(x=>upTag({...x,status:situation(x)},'campanha')),'campanha conta leva estrutura'+sales+' resultado status'))+countries+box('Contas',accountList(rows=>table(rows,'conta moeda limite'+sales+' status')))+box('Anúncios vencedores',table(ads.map(upTag),'nome conta leva'+sales))+(!abade?box('Reprovados',table(r,'nome conta leva quantidade total detalhe'))+box('Movimentações',table(u,'estrutura quantidade detalhe'))+(d.registro?'<section><details><summary>Registro original</summary>'+d.registro+'</details></section>':''):''):summary)
  document.querySelectorAll('.plot canvas').forEach(el=>observer.observe(el))
 }
-setInterval(()=>{$('#fresh').textContent=freshness()},60000)
+setInterval(()=>{if(gestor!==3)$('#fresh').textContent=freshness()},60000)
 document.addEventListener('click',e=>{
  const t=e.target.closest('[data-act]')
  if(!t||t.disabled)return
@@ -487,7 +496,7 @@ document.addEventListener('keydown',e=>{
  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault(); move(e.key==='ArrowLeft'?-1:1)}
 })
 let saved=0
-try{saved=[0,1,2].find(n=>localStorage.getItem('radar.manager')===String(n))??0}catch{}
+try{saved=[0,1,2,3].find(n=>localStorage.getItem('radar.manager')===String(n))??0}catch{}
 const get=p=>fetch('data/'+p+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)
 let stamp='',lessons=[]
 async function load(){
@@ -495,7 +504,7 @@ async function load(){
  const index=await get('index.json')
  if(!index){if(!stamp)$('#panel').textContent='Não consegui carregar os dados';return}
  const events=await get('eventos.json')||{}
- const out=await Promise.all(['maia','abade','david'].map(async g=>{
+ const out=await Promise.all(['maia','abade','david','tiktok'].map(async g=>{
   const days={}
   await Promise.all((index[g]||[]).map(async date=>{
    const [d,h]=await Promise.all([get(g+'/'+date+'.json'),get(g+'/horas/'+date+'.json')])
@@ -514,7 +523,7 @@ async function load(){
  if(next===stamp)return
  const first=!stamp
  stamp=next;dashboards=out
- choose(first?saved:gestor)
+ choose(first&&!managerPicked?saved:gestor)
 }
 load()
 setInterval(load,120000)

@@ -73,16 +73,16 @@ async function load(restore=null){
  get(u+'/'+d),dates.length===1?optional(u+'/horas/'+d,'hours',[]):[],
  u==='maia'?optional('v2/meta-'+d,'metrics',{}):{}
  ])
- return {...upDay({...raw,horas},include),d,metrics}
+ return u==='tiktok'?{...raw,d,contas:[],campanhas:[]}: {...upDay({...raw,horas},include),d,metrics}
  })),
- optional('eventos','notes',{}),optional('v2/'+u,'orders',[]),optional('v2/'+u+'-counts','counts',{}),
- u==='maia'?{}:optional('v2/orcamentos-'+u,'budgets',{})
+ optional('eventos','notes',{}),u==='tiktok'?[]:optional('v2/'+u,'orders',[]),u==='tiktok'?{}:optional('v2/'+u+'-counts','counts',{}),
+ u==='maia'||u==='tiktok'?{}:optional('v2/orcamentos-'+u,'budgets',{})
  ])
  if(id!==seq)return
  if(failed.has('metrics'))for(const d of all)d.metrics={}
  const last=dates.length===1&&from===to?new Date(Date.parse(from)-86400000).toISOString().slice(0,10):null
  let prev=null,label='',priorSeries=[]
- if(last&&index.includes(last))try{
+ if(u!=='tiktok'&&last&&index.includes(last))try{
  const prior=upDay({...await get(u+'/'+last),horas:await get(u+'/horas/'+last).catch(()=>[])},include)
  priorSeries=prior.horas
  if(from===today){
@@ -277,15 +277,25 @@ function filterControls(){
 }
 function render(){
  if(loadState!=='ready')return
+ const tt=$('#user').value==='TikTok'
+ $('#openFilters').style.display=tt?'none':''
+ $('#filters').style.display=tt?'none':''
+ if(tt)page=0
  const current=document.activeElement
  const refocus=current.closest("nav")?"nav .on":current.closest(".tabs")?".tabs .on":null
  filterControls()
  document.body.dataset.page=page
  $('#mediaTabs').replaceChildren()
- $('nav').innerHTML=pages.map((k,i)=>'<button onclick="navigatePage('+i+')" class="'+(page===i?'on':'')+'">'+icon(i)+'<span>'+k+'</span>'+'</button>').join('')
- $('h1').textContent=page===1?'Meta Ads':pages[page]
+ $('nav').innerHTML=(tt?['Vendas']:pages).map((k,i)=>'<button onclick="navigatePage('+i+')" class="'+(page===i?'on':'')+'">'+icon(i)+'<span>'+k+'</span>'+'</button>').join('')
+ $('h1').textContent=tt?'TikTok':page===1?'Meta Ads':pages[page]
  const host=page===1?$('header'):$('.top')
  host.append($('#sync'),$('main button[title="Atualizar dados publicados"]'))
+ if(tt){
+  $('#view').dataset.page=0
+  $('#view').innerHTML=days.length?tikTokView(days):'<article>Sem dados para o período selecionado.</article>'
+  replaceRoute()
+  return
+ }
  let t=totals(days.map(d=>d.resumo))
  $('#view').dataset.page=page;$('#view').innerHTML=!days.length?'<article>Sem dados para o período selecionado. <button onclick="document.getElementById(&quot;period&quot;).selectedIndex=0;load()">Ver hoje</button></article>':[()=>dashboard(t),()=>meta(false),()=>sales(),()=>meta(true),journal][page]()
  const warning=errorForPage()

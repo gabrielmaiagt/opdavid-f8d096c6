@@ -32,7 +32,7 @@ function startRoute(){
  const [path,query]=location.hash.slice(1).split('?')
  const params=new URLSearchParams(query)
  const user=params.get('painel')
- $('#user').selectedIndex=Math.max(0,['maia','abade','david'].indexOf(user))
+ $('#user').selectedIndex=Math.max(0,['maia','abade','david','tiktok'].indexOf(user))
  $('#period').selectedIndex=Math.max(0,periodNames.indexOf(params.get('periodo')))
  $('#date').value=params.get('de')||''
  $('#endDate').value=params.get('ate')||''
