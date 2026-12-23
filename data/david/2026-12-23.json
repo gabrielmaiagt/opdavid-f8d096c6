@@ -20,14 +20,14 @@
       "limite": null,
       "status": "Conta do David",
       "status_utmify": null,
-      "gasto": 11.35,
+      "gasto": 14.5,
       "vendas": 1,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 214.28,
-      "lucro": 202.93,
-      "roi": 18.879295154185023,
+      "lucro": 199.78,
+      "roi": 14.777931034482759,
       "upsell": {
         "vendas": 3,
         "fat": 197.27
@@ -45,17 +45,6 @@
       "roi": 0
     },
     {
-      "conta": "CA1",
-      "gasto": 41.26,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": -41.26,
-      "roi": 0
-    },
-    {
       "conta": "CA2",
       "gasto": 2.6,
       "vendas": 0,
@@ -64,6 +53,17 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": -2.6,
+      "roi": 0
+    },
+    {
+      "conta": "CA1",
+      "gasto": 41.26,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -41.26,
       "roi": 0
     }
   ],
@@ -92,60 +92,6 @@
         "vendas": 3,
         "fat": 197.27
       }
-    },
-    {
-      "tipo": "Venda",
-      "objetivo": null,
-      "conta": "Sem conta",
-      "leva": "LEVA 12",
-      "estrutura": "CBO",
-      "campanha": "David - Teste 01 - 1 - LEVA 12 - CBO Worldwide - 17/12/2026",
-      "campanha_id": "120273124824280362",
-      "quantidade": 1,
-      "gasto": 3.85,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": -3.85,
-      "roi": 0
-    },
-    {
-      "tipo": "Venda",
-      "objetivo": null,
-      "conta": "Sem conta",
-      "leva": "LEVA 10",
-      "estrutura": "CBO",
-      "campanha": "David - Teste 01 - 1 - LEVA 10 - CBO Worldwide - 17/12/2026",
-      "campanha_id": "120273124796020362",
-      "quantidade": 1,
-      "gasto": 2.18,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": -2.18,
-      "roi": 0
-    },
-    {
-      "tipo": "Venda",
-      "objetivo": null,
-      "conta": "Sem conta",
-      "leva": "LEVA 11",
-      "estrutura": "CBO",
-      "campanha": "David - Teste 01 - 1 - LEVA 11 - CBO EUA - 16/12/2026",
-      "campanha_id": "120273092594000362",
-      "quantidade": 1,
-      "gasto": 5.32,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": -5.32,
-      "roi": 0
     },
     {
       "tipo": "Venda",
@@ -199,6 +145,24 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": -5.55,
+      "roi": 0
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "CA2",
+      "leva": "LEVA 10",
+      "estrutura": "CBO",
+      "campanha": "David - 50$ - CA2 - LEVA 10 - CBO EUA - 14/12/2026",
+      "campanha_id": "120250548982280641",
+      "quantidade": 1,
+      "gasto": 2.6,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -2.6,
       "roi": 0
     },
     {
@@ -312,19 +276,55 @@
     {
       "tipo": "Venda",
       "objetivo": null,
-      "conta": "CA2",
-      "leva": "LEVA 10",
+      "conta": "Sem conta",
+      "leva": "LEVA 12",
       "estrutura": "CBO",
-      "campanha": "David - 50$ - CA2 - LEVA 10 - CBO EUA - 14/12/2026",
-      "campanha_id": "120250548982280641",
+      "campanha": "David - Teste 01 - 1 - LEVA 12 - CBO Worldwide - 17/12/2026",
+      "campanha_id": "120273124824280362",
       "quantidade": 1,
-      "gasto": 2.6,
+      "gasto": 4.41,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -2.6,
+      "lucro": -4.41,
+      "roi": 0
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "Sem conta",
+      "leva": "LEVA 10",
+      "estrutura": "CBO",
+      "campanha": "David - Teste 01 - 1 - LEVA 10 - CBO Worldwide - 17/12/2026",
+      "campanha_id": "120273124796020362",
+      "quantidade": 1,
+      "gasto": 2.64,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -2.64,
+      "roi": 0
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "Sem conta",
+      "leva": "LEVA 11",
+      "estrutura": "CBO",
+      "campanha": "David - Teste 01 - 1 - LEVA 11 - CBO EUA - 16/12/2026",
+      "campanha_id": "120273092594000362",
+      "quantidade": 1,
+      "gasto": 7.45,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -7.45,
       "roi": 0
     }
   ],
@@ -372,10 +372,10 @@
       "fat": 197.27
     }
   },
-  "atualizado_em": "2026-12-23T03:55:10.195Z",
+  "atualizado_em": "2026-12-23T03:57:05.378Z",
   "fontes": {
-    "conta": "2026-12-23T03:55:10.195Z",
-    "campanha": "2026-12-23T03:55:10.195Z",
-    "anuncio": "2026-12-23T03:55:10.195Z"
+    "conta": "2026-12-23T03:57:05.378Z",
+    "campanha": "2026-12-23T03:57:05.378Z",
+    "anuncio": "2026-12-23T03:57:05.378Z"
   }
 }

@@ -1,13 +1,13 @@
 {
   "resumo": {
-    "gasto": 18.53,
+    "gasto": 18.59,
     "vendas": 2,
-    "imposto": 2.25,
+    "imposto": 2.26,
     "taxas": 0,
-    "pendentes": 2,
+    "pendentes": 3,
     "fat": 50.89,
-    "lucro": 30.11,
-    "roi": 2.75
+    "lucro": 30.04,
+    "roi": 2.74
   },
   "contas": [
     {
@@ -35,7 +35,7 @@
       "vendas": 2,
       "imposto": 1.64,
       "taxas": 0,
-      "pendentes": 2,
+      "pendentes": 3,
       "fat": 50.89,
       "lucro": 35.74,
       "roi": 3.77
@@ -106,13 +106,13 @@
       "limite": null,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 0.4,
+      "gasto": 0.46,
       "vendas": 0,
-      "imposto": 0.05,
+      "imposto": 0.06,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -0.45,
+      "lucro": -0.52,
       "roi": 0
     },
     {
@@ -243,13 +243,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 0.4,
+      "gasto": 0.46,
       "vendas": 0,
-      "imposto": 0.05,
+      "imposto": 0.06,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -0.45,
+      "lucro": -0.52,
       "roi": 0
     },
     {
@@ -287,7 +287,7 @@
       "vendas": 1,
       "imposto": 0.5,
       "taxas": 0,
-      "pendentes": 2,
+      "pendentes": 3,
       "fat": 17.01,
       "lucro": 12.36,
       "roi": 4.1
@@ -504,27 +504,27 @@
       "campanha_id": "120247669793900609",
       "id": "120247669794800609",
       "status": "ACTIVE",
-      "gasto": 1.39,
+      "gasto": 2.17,
       "vendas": 1,
-      "imposto": 0.17,
+      "imposto": 0.26,
       "taxas": 0,
       "pendentes": 0,
       "fat": 17.01,
-      "lucro": 15.45,
-      "roi": 12.24
+      "lucro": 14.58,
+      "roi": 7.84
     },
     {
       "nome": "Abade CTV4 21.12.26",
       "conta": "CA2",
       "id": "120247669795960609",
       "status": "ACTIVE",
-      "gasto": 2.22,
+      "gasto": 2.23,
       "vendas": 0,
       "imposto": 0.27,
       "taxas": 0,
       "pendentes": 1,
       "fat": 0,
-      "lucro": -2.49,
+      "lucro": -2.5,
       "roi": 0,
       "tipo": "Venda",
       "leva": "LEVA 21",
@@ -546,7 +546,7 @@
       "vendas": 0,
       "imposto": 0.03,
       "taxas": 0,
-      "pendentes": 1,
+      "pendentes": 2,
       "fat": 0,
       "lucro": -0.24,
       "roi": 0
@@ -561,14 +561,14 @@
       "campanha_id": "120247669755530609",
       "id": "120247669781520609",
       "status": "ACTIVE",
-      "gasto": 1.29,
+      "gasto": 1.59,
       "vendas": 1,
-      "imposto": 0.16,
+      "imposto": 0.19,
       "taxas": 0,
       "pendentes": 0,
       "fat": 33.88,
-      "lucro": 32.43,
-      "roi": 26.26
+      "lucro": 32.1,
+      "roi": 21.31
     }
   ],
   "paises": {
@@ -588,9 +588,9 @@
     }
   },
   "fontes": {
-    "conta": "2026-12-23T03:55:00.070Z",
-    "campanha": "2026-12-23T03:55:00.070Z",
-    "anuncio": "2026-12-23T03:55:00.070Z"
+    "conta": "2026-12-23T03:56:56.174Z",
+    "campanha": "2026-12-23T03:56:56.174Z",
+    "anuncio": "2026-12-23T03:56:56.174Z"
   },
-  "atualizado_em": "2026-12-23T03:55:00.070Z"
+  "atualizado_em": "2026-12-23T03:56:56.175Z"
 }
