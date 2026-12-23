@@ -4,7 +4,7 @@
     "vendas": 5,
     "imposto": 0,
     "taxas": 0,
-    "pendentes": 1,
+    "pendentes": 2,
     "fat": 661.99,
     "lucro": 333.41,
     "roi": 2.014699616531743,
@@ -24,7 +24,7 @@
       "vendas": 1,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 0,
+      "pendentes": 1,
       "fat": 231.33,
       "lucro": 32.67,
       "roi": 1.164451827242525,
@@ -80,6 +80,27 @@
     }
   ],
   "campanhas": [
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "CA1",
+      "leva": "LEVA 10",
+      "estrutura": "CBO",
+      "campanha": "David - CA1 - LEVA 10 - CBO Worldwide - 21/12/2026",
+      "campanha_id": "120254501547050067",
+      "status": "Com pedido",
+      "status_utmify": null,
+      "resultado": null,
+      "quantidade": 1,
+      "gasto": 65.82,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 1,
+      "fat": 0,
+      "lucro": -65.82,
+      "roi": 0
+    },
     {
       "tipo": "Venda",
       "objetivo": null,
@@ -345,24 +366,6 @@
       "tipo": "Venda",
       "objetivo": null,
       "conta": "CA1",
-      "leva": "LEVA 10",
-      "estrutura": "CBO",
-      "campanha": "David - CA1 - LEVA 10 - CBO Worldwide - 21/12/2026",
-      "campanha_id": "120254501547050067",
-      "quantidade": 1,
-      "gasto": 65.82,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": -65.82,
-      "roi": 0
-    },
-    {
-      "tipo": "Venda",
-      "objetivo": null,
-      "conta": "CA1",
       "leva": "LEVA 11",
       "estrutura": "CBO",
       "campanha": "David - 50$ - CA1 - LEVA 11 - CBO EUA - 14/12/2026",
@@ -566,8 +569,8 @@
     }
   },
   "upsell_pendente": {
-    "vendas": 1,
-    "fat": 82.63
+    "vendas": 3,
+    "fat": 188.05
   },
   "upsell_horas": {
     "02": {
@@ -583,10 +586,10 @@
       "fat": 197.27
     }
   },
-  "atualizado_em": "2026-12-23T05:24:18.335Z",
+  "atualizado_em": "2026-12-23T05:30:50.138Z",
   "fontes": {
-    "conta": "2026-12-23T05:24:18.335Z",
-    "campanha": "2026-12-23T05:24:18.335Z",
-    "anuncio": "2026-12-23T05:24:18.335Z"
+    "conta": "2026-12-23T05:30:50.138Z",
+    "campanha": "2026-12-23T05:30:50.138Z",
+    "anuncio": "2026-12-23T05:30:50.138Z"
   }
 }
