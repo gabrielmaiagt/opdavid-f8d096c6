@@ -1,6 +1,6 @@
 for(const el of document.querySelectorAll('[data-icon]'))el.outerHTML=glyph(el.dataset.icon)
 const $=s=>document.querySelector(s),pages=['Resumo','Meta','Vendas','Vendas Meta','Anotações'],esc=v=>String(v??'—').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
-const num=v=>v==null?'—':v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}),cash=v=>v==null?'—':(v<0?'−':'')+'$ '+num(Math.abs(v)),multiple=v=>v==null?'—':num(v)+'×'
+const num=v=>v==null?'—':v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}),cash=moedaPainel.money,multiple=v=>v==null?'—':num(v)+'×'
 const table=(heads,rows)=>rows.length?'<div class=scroll><table><tr>'+heads.split('|').map(x=>(x==='Aprovadas'?'<th class=approved aria-label=Aprovadas title=Aprovadas>':'<th>')+x+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table></div>':'<p>Sem registros no período.</p>'
 const recentData=new Map()
 const get=async p=>{
@@ -58,7 +58,7 @@ async function load(restore=null){
  const today=new Date().toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'})
  const shift=n=>new Date(Date.parse(today)-86400000*n).toISOString().slice(0,10)
  let from=[today,shift(1),shift(6),shift(29),today.slice(0,8)+'01',$('#date').value][i],to=i===5||i===1?from:today
- const index=(await get('index'))[u];if(id!==seq)return
+ const [indexData]=await Promise.all([get('index'),moedaPainel.refresh(()=>get('cambio'))]);const index=indexData[u];if(id!==seq)return
  if(i===6){
  from=$('#date').value||shift(6);to=$('#endDate').value||today
  $('#date').value=from;$('#endDate').value=to
@@ -108,7 +108,7 @@ async function load(restore=null){
  orderStage=restore?.orderStage||""
  if(!include&&orderStage==="up")orderStage=""
  if(!include&&statusFilter==="Upsells")statusFilter="Todos"
- $('#info').textContent=dates.length?(i===0?'Hoje, ':i===1?'Ontem, ':'')+datesBR(dates[0]).slice(0,5)+(dates.length>1?' a '+datesBR(dates.at(-1)).slice(0,5)+' ('+dates.length+' dias disponíveis)':'')+'  /  BRT  /  USD':'Sem dados publicados'
+ $('#info').textContent=dates.length?(i===0?'Hoje, ':i===1?'Ontem, ':'')+datesBR(dates[0]).slice(0,5)+(dates.length>1?' a '+datesBR(dates.at(-1)).slice(0,5)+' ('+dates.length+' dias disponíveis)':'')+'  /  BRT  /  '+moedaPainel.code:'Sem dados publicados'
  if(restore&&restore.route){
  level=restore.level;parents=restore.parents||[];gridView=restore.grid?.gridView||freshView()
  account=restore.account||''
@@ -326,6 +326,10 @@ document.querySelectorAll('select,input').forEach(el=>el.onchange=()=>{
  if(el.id==='user'){filterAccount=kind='';matrixBM='';showSpent=showProfit=false}
  load()
 })
+moedaPainel.mount(()=>{
+ $('#info').textContent=$('#info').textContent.replace(/(USD|BRL)$/,moedaPainel.code)
+ render()
+})
 startRoute()
 
 function timezoneDetails(){
@@ -341,5 +345,5 @@ function timezoneDetails(){
   }
  }
  if(!rows.length)return ""
- return `<details class="help zone"><summary>Gasto por fuso horário</summary><p>O resumo usa o dia de São Paulo. Para as contas abaixo, o painel agrupa o gasto por hora da Meta. A diferença já está incluída no resumo. Valores em US$.</p>${table("Data|Conta|São Paulo|UTMify|Diferença|Fuso da conta",rows)}</details>`
+ return `<details class="help zone"><summary>Gasto por fuso horário</summary><p>O resumo usa o dia de São Paulo. Para as contas abaixo, o painel agrupa o gasto por hora da Meta. A diferença já está incluída no resumo. Valores em ${moedaPainel.label()}.</p>${table("Data|Conta|São Paulo|UTMify|Diferença|Fuso da conta",rows)}</details>`
 }

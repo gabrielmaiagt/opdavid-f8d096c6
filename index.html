@@ -76,11 +76,11 @@ th[aria-sort=descending]::after{content:' ↓';color:#62ffc6;opacity:1}
 .warm summary{cursor:pointer;white-space:normal;max-width:min(100%,84vw);font-size:13px}
 .countries small{display:block;margin-top:12px;line-height:1.5}.countries td:first-child,.countries th:first-child{min-width:116px;position:sticky;left:0;background:var(--card,#101a21)}
 </style>
-<main><header><div class="brand"><img alt="" src="icon-192.png"><div>Chat Radar<small><span id="fresh"></span><button id="bell" aria-label="Notificações" aria-haspopup="dialog">
+<link rel="stylesheet" href="moeda.css?v=1"><script src="moeda.js?v=1"></script><main><header><div class="brand"><img alt="" src="icon-192.png"><div>Chat Radar<small><span id="fresh"></span><button id="bell" aria-label="Notificações" aria-haspopup="dialog">
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 6-3 6-3 8h18c0-2-3-2-3-8M10 21h4M12 3V2"/></svg>
 </button>
 </small></div></div>
-<div class="manager" role="group" aria-label="Gestor"><button onclick="choose(0)">Maia</button><button onclick="choose(1)">Abade</button><button onclick="choose(2)">David</button><button onclick="choose(3)">TikTok</button></div><nav><button onclick="view(0)">Resumo</button><button onclick="view(1)">Completo</button></nav><span class="tag">US$ · UTMify</span></header>
+<div class="manager" role="group" aria-label="Gestor"><button onclick="choose(0)">Maia</button><button onclick="choose(1)">Abade</button><button onclick="choose(2)">David</button><button onclick="choose(3)">TikTok</button></div><nav><button onclick="view(0)">Resumo</button><button onclick="view(1)">Completo</button></nav><span class="tag">UTMify</span></header>
 <style>
 #bell{position:relative;border:0;background:none;color:var(--m);vertical-align:middle;padding:0;width:24px;min-height:20px;line-height:0}
 #bell::before{content:"";position:absolute;inset:-8px -3px}
@@ -161,7 +161,7 @@ th[aria-sort=descending]::after{content:' ↓';color:#62ffc6;opacity:1}
  }
 })()
 </script>
-
+<button id="fxSwitch" type="button"></button>
 <div class="manager types" role="group" aria-label="Tipo de campanha"><button>Tudo</button><button>Venda</button><button>Aquecimento</button></div>
 <div class="manager ups" role="group" aria-label="Upsell recuperado"><button>Com upsell</button><button>Sem upsell</button></div>
 <div class="periods" role="tablist" aria-label="Período"><button type="button" role="tab" data-act="kind" data-k="hoje">Hoje</button><button type="button" role="tab" data-act="kind" data-k="ontem">Ontem</button><button type="button" role="tab" data-act="kind" data-k="7">7 dias</button><button type="button" role="tab" data-act="kind" data-k="30">30 dias</button><button type="button" role="tab" data-act="kind" data-k="mes">Mês</button></div>
@@ -194,10 +194,10 @@ function choose(n){
 const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo'}).format(new Date())
 const esc=s=>String(s??'—').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const fmt=n=>n==null?'—':n.toLocaleString('pt-BR',{maximumFractionDigits:2})
-const money=n=>n==null?'—':'$'+fmt(n), tone=n=>n>0?'positive':n<0?'negative':''
+const money=moedaPainel.money, tone=n=>n>0?'positive':n<0?'negative':''
 const roi=n=>n==null?'—':fmt(n)+'×'
 const labels={vendas_base:'Venda principal',up_v:'Upsell',cpa:'CPA',ticket:'Ticket médio',imposto:'Imposto',campanha:'Campanha',gasto:'Gasto',fat:'Faturamento',vendas:'Vendas',lucro:'Lucro',pendentes:'Pendentes',roi:'ROI',conta:'Conta',estrutura:'Estrutura',leva:'Leva',status:'Situação',nome:'Anúncio',resultado:'Resultado',limite:'Limite diário',moeda:'Moeda',detalhe:'Detalhe',quantidade:'Qtd.',total:'Total'}
-const val=(r,k)=>['gasto','fat','lucro','imposto','cpa','ticket'].includes(k)?money(r[k]):k==='roi'?roi(r[k]):esc(r[k])
+const val=(r,k)=>k==='limite'&&r.dsl!=null?money(r.dsl,r.moeda):['limite','detalhe','resultado'].includes(k)?esc(moedaPainel.text(r[k])):['gasto','fat','lucro','imposto','cpa','ticket'].includes(k)?money(r[k]):k==='roi'?roi(r[k]):esc(r[k])
 const box=(title,body)=>`<section><h2>${title}</h2>${body||'<small>Sem registros.</small>'}</section>`
 function table(rows,fields,plain=false){
  if(!plain&&rows.length&&(fields.startsWith('campanha ')||fields.startsWith('nome conta leva')&&fields.includes(' vendas')))return sortable(rows,fields)
@@ -219,8 +219,8 @@ function sortable(rows,fields){
  const lines=list.map(r=>{
   const attrs=['vendas','fat','lucro','gasto','roi'].map(k=>'data-'+k+'="'+(r[k]??'')+'"').join(' ')
   if(r.items){
-   const value=r.gasto.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})
-   return `<tr ${attrs}><td colspan="${keys.length}"><details class="warm"><summary>Aquecimento · ${esc(r.conta)} · ${r.items.length} ${r.items.length===1?'campanha':'campanhas'} · $${value}</summary>${table(r.items,fields,true)}</details></td></tr>`
+   const value=money(r.gasto)
+   return `<tr ${attrs}><td colspan="${keys.length}"><details class="warm"><summary>Aquecimento · ${esc(r.conta)} · ${r.items.length} ${r.items.length===1?'campanha':'campanhas'} · ${value}</summary>${table(r.items,fields,true)}</details></td></tr>`
   }
   return '<tr '+attrs+'>'+keys.map(k=>`<td class="${k==='lucro'?tone(r[k]):k==='roi'?tone(r[k]-1):''}">${val(r,k)}</td>`).join('')+'</tr>'
  }).join('')
@@ -244,7 +244,7 @@ function orderColumn(e){
 }
 document.addEventListener('click',orderColumn)
 document.addEventListener('keydown',orderColumn)
-</script><script src="painel.js?v=horas4"></script><script>
+</script><script src="painel.js?v=fx1"></script><script>
 const short=d=>d.slice(5).split('-').reverse().join('/')
 const METRIC=['gasto','fat','lucro','vendas','imposto','taxas','pendentes','up_v','up_f']
 let nav={kind:'hoje',date:null},calOpen=false,calMonth=today.slice(0,7),campRaw=[]
@@ -263,7 +263,7 @@ function addDays(iso,n){
 function diffDays(a,b){return Math.round((Date.parse(b)-Date.parse(a))/86400000)}
 function tiny(n){
  if(n==null||!Number.isFinite(+n))return ''
- n=+n
+ n=moedaPainel.convert(+n)
  if(!n)return '0'
  const v=Math.abs(n), digits=v>=10?0:1
  return (n>0?'+':'−')+v.toLocaleString('pt-BR',{maximumFractionDigits:digits})
@@ -429,7 +429,7 @@ function render(){
  const spanDates=bag.map(x=>x.date)
  const metrics=(david?['vendas','pendentes','fat','ticket','up_f','gasto','lucro','roi','cpa']:['lucro','fat','gasto','imposto','vendas','roi','cpa','ticket']).map(k=>{
  const delta=prev?.[k]!=null&&s[k]!=null?s[k]-prev[k]:null
- return `<section class="${k==='lucro'||(david&&k==='vendas')?'hero':''}"><small>${k==='imposto'?'Imposto Meta':k==='up_f'?'Upsell recuperado':labels[k]}</small><strong class="${k==='lucro'?tone(s[k]):k==='roi'&&s[k]!=null?tone(s[k]-1):''}">${k==='up_f'?money(s.up_f)+' <small>('+fmt(s.up_v)+')</small>':k==='pendentes'?fmt(s.pendentes):val(s,k)}</strong>${!david&&k==="gasto"&&tipo==="Tudo"?splitSpend(campRaw):""}${k==='fat'&&s.up_f?`<small class="up">inclui upsell recuperado ${money(s.up_f)} (${fmt(s.up_v)})</small>`:''}${k==='vendas'&&s.up_v?`<small class="up">${vup(s)} · inclui ${fmt(s.up_v)} upsell recuperado</small>`:''}${k==='imposto'&&s.gasto&&s.imposto!=null?`<small>${fmt(100*s.imposto/s.gasto)}% do gasto</small>`:''}${delta==null?'':`<small class="${['gasto','imposto'].includes(k)?'':tone(k==='cpa'?-delta:delta)}" title="${vsHint}">${delta>0?'▲':delta<0?'▼':'='} ${['imposto','cpa','ticket','fat','up_f'].includes(k)?money(Math.abs(delta)):fmt(Math.abs(delta))} ${vsLabel}</small>`}</section>`
+ return `<section class="${k==='lucro'||(david&&k==='vendas')?'hero':''}"><small>${k==='imposto'?'Imposto Meta':k==='up_f'?'Upsell recuperado':labels[k]}</small><strong class="${k==='lucro'?tone(s[k]):k==='roi'&&s[k]!=null?tone(s[k]-1):''}">${k==='up_f'?money(s.up_f)+' <small>('+fmt(s.up_v)+')</small>':k==='pendentes'?fmt(s.pendentes):val(s,k)}</strong>${!david&&k==="gasto"&&tipo==="Tudo"?splitSpend(campRaw):""}${k==='fat'&&s.up_f?`<small class="up">inclui upsell recuperado ${money(s.up_f)} (${fmt(s.up_v)})</small>`:''}${k==='vendas'&&s.up_v?`<small class="up">${vup(s)} · inclui ${fmt(s.up_v)} upsell recuperado</small>`:''}${k==='imposto'&&s.gasto&&s.imposto!=null?`<small>${fmt(100*s.imposto/s.gasto)}% do gasto</small>`:''}${delta==null?'':`<small class="${['gasto','imposto'].includes(k)?'':tone(k==='cpa'?-delta:delta)}" title="${vsHint}">${delta>0?'▲':delta<0?'▼':'='} ${['imposto','cpa','ticket','fat','up_f','gasto','lucro'].includes(k)?money(Math.abs(delta)):fmt(Math.abs(delta))} ${vsLabel}</small>`}</section>`
  }).join('')
  const byBatch=groups(c,'leva'),byType=groups(c,'estrutura')
  const pending=u.filter(x=>x.estrutura&&!byType.some(t=>t.name===x.estrutura)).map(x=>`<div class="item row"><b>${esc(x.estrutura)}</b><small>${fmt(x.quantidade)} · Sem resultado</small></div>`).join('')
@@ -447,8 +447,8 @@ function render(){
  const dview=()=>(single?hourly(d.horas,date):curve)+'<div class="grid">'+box('Levas · vendas',table(byBatch.map(g=>({...totals(c.filter(x=>(x.leva??'—')===g.name)),leva:g.name})).sort((a,b)=>b.fat-a.fat),'leva'+dsales))+box('Contas · vendas',table([...a].sort((x,y)=>y.fat-x.fat),'conta'+dsales))+'</div>'+box('Campanhas',table([...c].sort((x,y)=>y.fat-x.fat).map(x=>upTag(x,'campanha')),'campanha conta leva estrutura'+dsales+' gasto lucro roi cpa'))+countries+box('Anúncios com venda',table([...ads].sort((x,y)=>y.fat-x.fat).map(upTag),'nome conta leva'+dsales))
  const cover=bag.length===len?'':`<small style="font-size:13px;font-weight:450">${bag.length} de ${len} dias</small>`
  $('#panel').innerHTML=`${bag.some(x=>x.aviso_gasto)?'<p role="alert">gasto LA pode estar incompleto</p>':''}<div class="intro row"><h1>${full?'Completo':'Resumo'} · ${rangeTitle(start,end)}${cover}</h1><details class="tax"><summary>ⓘ Fontes</summary>
- <small>${esc(source)}. ${david?'Ticket = faturamento por venda. Pendentes = pedidos aguardando pagamento.':'O lucro já desconta o imposto da Meta. Faturamento e ROI usam a receita antes desse imposto. CPA = gasto por venda. Ticket = faturamento por venda.'} ${s.taxas?'Outras taxas de '+money(s.taxas)+' já descontadas.':''} ${abade?'':'US$ 1 = R$ '+fmt(5.5)+'. * Pausa pela regra estimada pelo gasto e pelas vendas.'}${single||david?'':' Totais do período: ROI e CPA saem da soma.'}</small></details></div><div class="grid metrics">${metrics}</div>`+
- (david?dview():full?curve+box('Campanhas',table(c.map(x=>upTag({...x,status:situation(x)},'campanha')),'campanha conta leva estrutura'+sales+' resultado status'))+countries+box('Contas',accountList(rows=>table(rows,'conta moeda limite'+sales+' status')))+box('Anúncios vencedores',table(ads.map(upTag),'nome conta leva'+sales))+(!abade?box('Reprovados',table(r,'nome conta leva quantidade total detalhe'))+box('Movimentações',table(u,'estrutura quantidade detalhe'))+(d.registro?'<section><details><summary>Registro original</summary>'+d.registro+'</details></section>':''):''):summary)
+ <small>${esc(source.replaceAll('US$',()=>moedaPainel.label()))}. ${david?'Ticket = faturamento por venda. Pendentes = pedidos aguardando pagamento.':'O lucro já desconta o imposto da Meta. Faturamento e ROI usam a receita antes desse imposto. CPA = gasto por venda. Ticket = faturamento por venda.'} ${s.taxas?'Outras taxas de '+money(s.taxas)+' já descontadas.':''} ${abade?'':'* Pausa pela regra estimada pelo gasto e pelas vendas.'}${single||david?'':' Totais do período: ROI e CPA saem da soma.'}</small></details></div><div class="grid metrics">${metrics}</div>`+
+ (david?dview():full?curve+box('Campanhas',table(c.map(x=>upTag({...x,status:situation(x)},'campanha')),'campanha conta leva estrutura'+sales+' resultado status'))+countries+box('Contas',accountList(rows=>table(rows,'conta moeda limite'+sales+' status')))+box('Anúncios vencedores',table(ads.map(upTag),'nome conta leva'+sales))+(!abade?box('Reprovados',table(r,'nome conta leva quantidade total detalhe'))+box('Movimentações',table(u,'estrutura quantidade detalhe'))+(d.registro?'<section><details><summary>Registro original</summary>' +moedaPainel.text(d.registro)+'</details></section>':''):''):summary)
  document.querySelectorAll('.plot canvas').forEach(el=>observer.observe(el))
 }
 setInterval(()=>{if(gestor!==3)$('#fresh').textContent=freshness()},60000)
@@ -499,9 +499,14 @@ document.addEventListener('keydown',e=>{
 let saved=0
 try{saved=[0,1,2,3].find(n=>localStorage.getItem('radar.manager')===String(n))??0}catch{}
 const get=p=>fetch('data/'+p+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)
-let stamp='',lessons=[]
+let stamp='',lessons=[],patterns
+moedaPainel.mount(()=>{
+ if(stamp)render()
+ if(patterns)mostrarPadroes(patterns)
+})
 async function load(){
- get("analise-horarios.json").then(a=>a&&mostrarPadroes(a))
+ await moedaPainel.refresh(()=>get('cambio.json'))
+ get("analise-horarios.json").then(a=>{if(a)mostrarPadroes(patterns=a)})
  const index=await get('index.json')
  if(!index){if(!stamp)$('#panel').textContent='Não consegui carregar os dados';return}
  const events=await get('eventos.json')||{}
@@ -520,7 +525,7 @@ async function load(){
   return Object.fromEntries(Object.keys(days).sort().map(k=>[k,days[k]]))
  }))
  lessons=events.aprendizados||[]
- const next=JSON.stringify([out,lessons])
+ const next=JSON.stringify([out,lessons,moedaPainel.rate])
  if(next===stamp)return
  const first=!stamp
  stamp=next;dashboards=out

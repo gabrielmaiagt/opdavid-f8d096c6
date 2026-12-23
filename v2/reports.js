@@ -45,11 +45,11 @@ function extraReports(){
  const last=new Map(accounts.map(a=>[a.conta,a]))
  const accountsTable=tableBlock('Contas e limites','Conta|Moeda|Limite|Status'+head,group(accounts,'conta').map(r=>{
   const a=last.get(r.label)
-  return [esc(r.label),esc(a.moeda),esc(a.limite),esc(rowStatus({...a,accountStatus:a.status_meta})),...metrics(r)]
+  return [esc(r.label),esc(a.moeda),a.dsl!=null?cash(a.dsl,a.moeda):esc(moedaPainel.text(a.limite)),esc(rowStatus({...a,accountStatus:a.status_meta})),...metrics(r)]
  }))
- const items=(key,title)=>tableBlock(title,'Data|Nome|Quantidade|Detalhe',days.flatMap(d=>(d[key]||[]).filter(x=>!filterAccount||x.conta===filterAccount).filter(x=>!kind||!x.tipo||x.tipo===kind).map(x=>[esc(d.d),esc(x.nome||x.estrutura||x.conta),esc(x.quantidade),esc(x.detalhe)])))
+ const items=(key,title)=>tableBlock(title,'Data|Nome|Quantidade|Detalhe',days.flatMap(d=>(d[key]||[]).filter(x=>!filterAccount||x.conta===filterAccount).filter(x=>!kind||!x.tipo||x.tipo===kind).map(x=>[esc(d.d),esc(x.nome||x.estrutura||x.conta),esc(x.quantidade),esc(moedaPainel.text(x.detalhe))])))
  const ads=group(days.flatMap(d=>d.anuncios),'nome').filter(r=>r.vendas)
- const notes=days.map(d=>d.registro?'<details><summary>Registro de '+esc(d.d)+'</summary><p>'+esc(d.registro)+'</p></details>':'').join('')
+ const notes=days.map(d=>d.registro?'<details><summary>Registro de '+esc(d.d)+'</summary><p>'+esc(moedaPainel.text(d.registro))+'</p></details>':'').join('')
  const label=$('#user').value
  const sourceLabel=label==='David'?'Receita atribuída a David na UTMify. Gasto da conta David.':label+' · UTMify e Meta.'
  return '<article class="reports"><h3>Detalhes do período</h3>'+part+
@@ -98,7 +98,7 @@ function mostrarPadroes(a){
  <strong style="color:#62ffc6">${a.resumo}</strong>
  <p>Maior ROI em 3 horas consecutivas com pelo menos 5 fronts. Gasto estimado pela variação dos acumulados, incluindo aquecimento. ROI e CPA usam só períodos com gasto informado de Maia e Abade. David entra no volume.</p>
  <select aria-label="Gestor ou corte histórico"></select><div class="serie"></div>
- <p>Média diária e participação em fronts. Taxa = upsells por 100 fronts. Ticket = receita líquida por front, incluindo upsells. Cada pedido conta na hora do pedido pago. Valores em US$.</p>
+ <p>Média diária e participação em fronts. Taxa = upsells por 100 fronts. Ticket = receita líquida por front, incluindo upsells. Cada pedido conta na hora do pedido pago. Valores em ${moedaPainel.label()}.</p>
  <h3>Fronts por dia da semana e hora · Total</h3><div class="mapa" style="overflow:auto"></div>${leituraHoraria(a)}`
  const sel=root.querySelector('select')
  options.forEach(label=>sel.add(new Option(label,label)))
@@ -140,7 +140,7 @@ function leituraHoraria(a){
  }
  const fracas=t.filter(r=>r.roi!=null&&r.roi<1)
  const extras=t.filter(r=>r.front>=5).sort((x,y)=>y.taxa-x.taxa)[0]
- const venda=r=>r.front?fmt(r.taxa)+' upsells a cada 100 fronts e ticket de US$ '+fmt(r.ticket):'sem base pra calcular taxa e ticket'
+ const venda=r=>r.front?fmt(r.taxa)+' upsells a cada 100 fronts e ticket de '+moedaPainel.money(r.ticket):'sem base pra calcular taxa e ticket'
  const acao=r=>{
   if(r.roi==null)return 'segurar até entrar o gasto'
   if((r.frontCoberto||0)<5)return r.roi<1?'segurar e revisar o gasto antes de cortar':'segurar até ter mais vendas com gasto'
@@ -155,7 +155,7 @@ function leituraHoraria(a){
  return `<article style="max-width:78ch;margin:32px auto 0;white-space:normal;text-align:left">
  <h2>Como usar esses horários na prática</h2>
  <h3>Onde sobra dinheiro e onde sai mais venda</h3>
- <p>${lucro?`Das ${lucro.periodo}, o melhor bloco de três horas devolveu US$ ${fmt(lucro.roi)} por dólar de anúncio, com ${lucro.n} vendas iniciais (fronts) com gasto registrado. ${lucro.roi>1?'Sobrou US$ '+fmt(lucro.roi-1)+' por dólar antes dos demais custos.':'Até o melhor bloco ficou no empate ou abaixo.'} Olhando hora por hora, deu ${lucro.rs.map(r=>hora(r.hora)+' com '+roi(r)).join(', ')}. Confira cada hora antes de subir a verba.`:'Ainda falta gasto ou volume pra comparar blocos de três horas.'}</p>
+ <p>${lucro?`Das ${lucro.periodo}, o melhor bloco de três horas teve ROI de ${fmt(lucro.roi)}×, com ${lucro.n} vendas iniciais (fronts) com gasto registrado. ${lucro.roi>1?'A margem sobre o gasto foi de '+fmt(100*(lucro.roi-1))+'% antes dos demais custos.':'Até o melhor bloco ficou no empate ou abaixo.'} Olhando hora por hora, deu ${lucro.rs.map(r=>hora(r.hora)+' com '+roi(r)).join(', ')}. Confira cada hora antes de subir a verba.`:'Ainda falta gasto ou volume pra comparar blocos de três horas.'}</p>
  <p>${total?`Das ${volume.periodo}, a oferta somou ${volume.v} dos ${total} fronts (${fmt(volume.v*100/total)}%). É o maior volume em três horas, contando também o David. O pico isolado foi às ${picos(t)}. Esse número mostra quando mais gente comprou. Pra saber se compensa pagar por mais tráfego, confira o retorno sobre o gasto do mesmo período.`:'Ainda não entrou nenhum front.'}</p>
  <h3>Quando segurar a verba</h3>
  <p>${fracas.length?'Às '+fracas.map(r=>hora(r.hora)).join(', ')+', a receita com gasto registrado ficou abaixo do investimento. Aumentar a verba pode ampliar a perda.':'Nenhuma hora com ROI calculável ficou abaixo de 1×.'} Um ROI zero pode coexistir com vendas de outros gestores ou dias sem gasto informado.</p>
@@ -194,7 +194,7 @@ function countrySection(bag,end,history){
  const pct=(r,n)=>n?Math.round(100*r.f/n)+'%':'—'
  const ratio=r=>r.f?(r.u/r.f).toFixed(2).replace('.',','):'—'
  function grid(list,fold){
-  const labels=['País','Fronts','% das fronts','Upsells','Upsell por front','Action Plan / Blueprint','Fat. (US$)','Fat. por front']
+  const labels=['País','Fronts','% das fronts','Upsells','Upsell por front','Action Plan / Blueprint','Fat. ('+moedaPainel.label()+')','Fat. por front']
   const head=labels.map((v,i)=>`<th data-order="p${i}" tabindex="0" aria-sort="${i===1?'descending':'none'}">${v}</th>`).join('')
   function line(r,other=false){
    const values=[r.label,r.f,pct(r,total),r.u,ratio(r),r.a+' / '+r.b,money(r.cents/100),r.f?money(r.cents/100/r.f):'—']

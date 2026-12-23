@@ -65,7 +65,7 @@ async function submitCampaign(r,acao,valor){
    gridView=gridSnapshot().gridView
    render()
   }
-  controlNotice('Meta confirmou · '+(live.status==='ACTIVE'?'Ativa':'Pausada')+' · '+(live.currency==='BRL'?'R$ ':'$ ')+num(live.budget/100)+'/dia')
+  controlNotice('Meta confirmou · '+(live.status==='ACTIVE'?'Ativa':'Pausada')+' · '+cash(live.budget/100,live.currency)+'/dia')
  }catch(e){
   if(!controlErrors[e.message])canEdit=false
   controlNotice(controlErrors[e.message]||'Sem confirmação. Confira na Meta antes de tentar novamente.')
@@ -110,7 +110,7 @@ function campaignControls(tr,r){
    if(cents!==Math.round(r.budget*100))submitCampaign(r,'orcamento',cents)
   }
   cell.replaceChildren(input);input.focus();input.select()
-  controlNotice(code+' por dia · Enter para confirmar ou Esc para cancelar')
+  controlNotice('Digite na moeda da conta · '+code+' por dia · Enter para confirmar ou Esc para cancelar')
  }
  cell.replaceChildren(edit)
 }

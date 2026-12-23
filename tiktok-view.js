@@ -1,7 +1,7 @@
 function tikTokView(list){
  const sum=rows=>rows.reduce((a,r)=>{for(const k in a)a[k]+=r[k]||0;return a},{front:0,upsell:0,pendentes:0,fat:0})
  const total=sum(list.map(x=>x.resumo))
- const usd=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'USD'})
+ const usd=moedaPainel.money
  const block=(k,title)=>{
   const map=new Map()
   for(const day of list)for(const [name,row] of Object.entries(day.grupos[k])){

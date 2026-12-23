@@ -74,7 +74,7 @@ function amountTone(v,k){
 }
 function budget(r){
  const currency=r.budgetCurrency||r.conta?.match(/(BRL|USD)$/)?.[0]
- return r.budget==null||!currency?'—':currency==='USD'?cash(r.budget):'R$ '+num(r.budget)
+ return r.budget==null||!currency?'—':cash(r.budget,currency)
 }
 function budgetHistory(r){
  if(!r.budgetHistory?.length)return ''
@@ -86,7 +86,7 @@ function budgetHistory(r){
   const status=e.effective||e.status
   return (entry?'<li class=budgetDay>Entrada · '+esc(day.split('-').reverse().join('/'))+'</li>':'')+'<li><time>'+esc(e.hora.slice(0,5))+'</time><b>'+cash(e.value)+'</b><span>'+esc(statusLabel[status]||status)+'</span></li>'
  }).join('')
- return '<section class="budgetHistory"><h3>Orçamento diário · USD</h3><small>Primeira observação e mudanças · Brasília</small><ol>'+items+'</ol></section>'
+ return '<section class="budgetHistory"><h3>Orçamento diário · '+moedaPainel.code+'</h3><small>Primeira observação e mudanças · Brasília</small><ol>'+items+'</ol></section>'
 }
 function openObject(i,force=false){
  const r=groups[i]
@@ -185,7 +185,7 @@ function gridTools(t,rows,cols){
  })
  checkBridge()
  cols[7].title=include?'Receita com upsells recuperados':'Receita sem upsells recuperados'
- cols[4].title='Gasto em US$'
+ cols[4].title='Gasto em '+moedaPainel.label()
  {
   const c=cols[gridView.sort]
   c.dataset.dir=String(-gridView.dir);orderBy(c)

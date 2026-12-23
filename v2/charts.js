@@ -104,10 +104,10 @@ function graph(){
  const compareKey=comparePath?'<button class=compareToggle aria-label="Comparar lucro com o dia anterior" title="Lucro do dia anterior" aria-pressed="true" onclick="toggleCurve(this,3)">Lucro anterior</button>':''
  const missing=chartKeys.filter(k=>series.some(p=>!Number.isFinite(p[k]))).map(k=>chartLabels[chartKeys.indexOf(k)].toLowerCase())
  const note=missing.length?'<p class=chartMissing>Há horários sem dados de '+missing.join(' e ')+'. As linhas mostram apenas os valores disponíveis.</p>':''
- const scale=ticks.map(v=>'<text x="42" y="'+(y(v)+4)+'" text-anchor="end">'+Math.round(v).toLocaleString('pt-BR')+'</text><path stroke="'+(v===0?"#74859a":"#303a46")+'" d="M48 '+y(v)+'H'+width+'"/>').join('')
+ const scale=ticks.map(v=>'<text x="42" y="'+(y(v)+4)+'" text-anchor="end">'+Math.round(moedaPainel.convert(v)).toLocaleString('pt-BR')+'</text><path stroke="'+(v===0?"#74859a":"#303a46")+'" d="M48 '+y(v)+'H'+width+'"/>').join('')
  const times=labels.map(i=>'<text x="'+axis[i]+'" y="'+(height-4)+'" text-anchor="middle">'+esc(series[i].label)+'</text>').join('')
  return '<article class=history><h3>'+(daily?'Evolução diária':'Acumulado por hora')+'</h3><div class=key>'+controls+compareKey+'</div>'+
- '<svg id=historyPlot tabindex=0 role="slider" aria-label="Histórico em dólares" aria-valuemin="0" aria-valuemax="'+(series.length-1)+'" width="'+width+'" height="'+height+'" viewBox="0 0 '+width+' '+height+'" onkeydown="stepPoint(event)" onpointermove="pointAt(event)" onpointerdown="pointAt(event)">'+scale+comparePath+curves+times+
+ '<svg id=historyPlot tabindex=0 role="slider" aria-label="Histórico em ' + moedaPainel.code + '" aria-valuemin="0" aria-valuemax="'+(series.length-1)+'" width="'+width+'" height="'+height+'" viewBox="0 0 '+width+' '+height+'" onkeydown="stepPoint(event)" onpointermove="pointAt(event)" onpointerdown="pointAt(event)">'+scale+comparePath+curves+times+
  '<g id=marker><path d="M0 12V'+(height-24)+'" stroke="#93a6b7" stroke-dasharray="3 3"/></g></svg><output id=reading></output>'+projection+note+'</article>'
 }
 function bars(){

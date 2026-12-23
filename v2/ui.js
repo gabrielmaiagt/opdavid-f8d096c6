@@ -21,6 +21,7 @@ function journal(){
  const short=d.slice(8)+'/'+d.slice(5,7)
  const entries=[...(notes[d]||[]),...(notes.aprendizados||[]).filter(r=>r[0].startsWith(short)).map(([h,s])=>[h.slice(-5),s,true])].sort(([a],[b])=>b.localeCompare(a))
  return '<article class=journal><h3>'+short+' · '+entries.length+' registros</h3>'+entries.map(([h,s,lesson],i)=>{
+ s=moedaPainel.text(s)
  const same=i>0&&entries[i-1][0]===h&&!!entries[i-1][2]===!!lesson
  const caption=lesson?'Aprendizado':'Operação'
  const decision=s.match(/(CA[\d-]+) - (LEVA \d+).*?decisão de \d\d:\d\d \(([^)]+)\)/i)

@@ -1,7 +1,7 @@
 function tikTokView(list){
  const sum=rows=>rows.reduce((a,r)=>{for(const k in a)a[k]+=r[k]||0;return a},{front:0,upsell:0,pendentes:0,fat:0})
  const total=sum(list.map(x=>x.resumo))
- const usd=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'USD'})
+ const usd=moedaPainel.money
  const block=(k,title)=>{
   const map=new Map()
   for(const day of list)for(const [name,row] of Object.entries(day.grupos[k])){
@@ -199,10 +199,10 @@ function matrix(c,accounts){
 }
 function accountRows(rows){
  return rows.map(r=>{
-  const spent=r.gasto*(r.moeda==='BRL'?5.5:1)
+  const spent=r.gasto*(r.moeda==='BRL'?moedaPainel.rate:1)
   const limit=r.dsl??Number(r.limite?.replace(/[^0-9,]/g,'').replace(',','.'))
   const pct=100*spent/limit
-  const bar=viewSingle&&limit>0&&Number.isFinite(pct)?`<div class="track"><div style="width:${Math.min(100,pct)}%;${pct>90?'background:#ff8290':''}"></div></div><small class="${pct>90?'negative':''}">${pct>90?'⚠ ':''}${fmt(pct)}% · ${r.moeda} ${fmt(spent)} de ${fmt(limit)}</small>`:''
+  const bar=viewSingle&&limit>0&&Number.isFinite(pct)?`<div class="track"><div style="width:${Math.min(100,pct)}%;${pct>90?'background:#ff8290':''}"></div></div><small class="${pct>90?'negative':''}">${pct>90?'⚠ ':''}${fmt(pct)}% · ${money(r.gasto)} de ${money(limit,r.moeda)}</small>`:''
   return `<div class="item"><div class="row"><b>${esc(r.conta)}</b><b class="${tone(r.lucro)}">${money(r.lucro)}</b></div><small>Gasto ${money(r.gasto)} · ${vup(r)} vendas</small>${bar}</div>`
  }).join('')
 }
@@ -307,7 +307,8 @@ function drawArea(canvas){
  const nums=rows.flatMap(r=>canvas.id==='salesHours'?[keys.reduce((a,k)=>a+(Number.isFinite(r[k])?r[k]:0),0)]:keys.map(k=>r[k])).filter(Number.isFinite)
  const lo=Math.min(0,...nums),hi=Math.max(0,...nums)||(lo?0:1)
  const top=12,bottom=h-28,right=w-30
- const left=Math.max(46,...[lo,hi].map(v=>ctx.measureText(fmt(v)).width+14))
+ const axis=v=>fmt(canvas.id==='salesHours'?v:moedaPainel.convert(v))
+ const left=Math.max(46,...[lo,hi].map(v=>ctx.measureText(axis(v)).width+14))
  const start=rows[0].t,span=rows.at(-1).t-start
  const bars=canvas.id==='salesHours',step=(right-left)/rows.length
  const x=r=>canvas.id!=='daily'?left+step*(r.t+.5):left+(right-left)*(span?(r.t-start)/span:.5)
@@ -315,7 +316,7 @@ function drawArea(canvas){
  ctx.fillStyle='#a7bac5'
  ctx.textAlign='right'
  for(const v of [0,hi,hi/2,lo,lo/2].filter(v=>!bars||Number.isInteger(v)).filter((v,j,a)=>a.slice(0,j).every(u=>Math.abs(y(v)-y(u))>18))){
-  ctx.fillText(fmt(v),left-9,y(v)+4)
+  ctx.fillText(axis(v),left-9,y(v)+4)
   ctx.fillStyle=v===0?'#ffffff44':'#ffffff13'
   ctx.fillRect(left,y(v),right-left,1)
   ctx.fillStyle='#a7bac5'
@@ -409,10 +410,10 @@ function drawArea(canvas){
 }
 document.addEventListener('pointerdown',e=>document.querySelectorAll('.plot div').forEach(t=>t.hidden=true),true)
 function renderLessons(items){
- return items.map(([date,lesson,evidence,confidence])=>`<div class="event"><time>${esc(date)}</time><div><span class="lessonBadge">Confiança ${esc(confidence)}</span><p>${esc(lesson)}</p><small>Evidência: ${esc(evidence)}</small></div></div>`).join('')||'ainda sem aprendizados'
+ return items.map(([date,lesson,evidence,confidence])=>`<div class="event"><time>${esc(date)}</time><div><span class="lessonBadge">Confiança ${esc(moedaPainel.text(confidence))}</span><p>${esc(moedaPainel.text(lesson))}</p><small>Evidência: ${esc(moedaPainel.text(evidence))}</small></div></div>`).join('')||'ainda sem aprendizados'
 }
 function timeline(events,rows){
- return (events||[]).map(([time,event,state])=>`<div class="event ${state||''}"><time>${esc(time)}</time><div>${state==='aguardando'?'<span class="lessonBadge">aguardando</span> ':''}${esc(event)}</div></div>`).join('')+(rows.length?`<details><summary>Movimentações do fechamento</summary>${rows.map(r=>'<div class="item">'+esc(r.detalhe)+'</div>').join('')}</details>`:'')
+ return (events||[]).map(([time,event,state])=>`<div class="event ${state||''}"><time>${esc(time)}</time><div>${state==='aguardando'?'<span class="lessonBadge">aguardando</span> ':''}${esc(moedaPainel.text(event))}</div></div>`).join('')+(rows.length?`<details><summary>Movimentações do fechamento</summary>${rows.map(r=>'<div class="item">'+esc(moedaPainel.text(r.detalhe))+'</div>').join('')}</details>`:'')
 }
 function freshness(){
  const d=days[dates[i]],stamp=d?.atualizado_em
@@ -497,7 +498,7 @@ function mostrarPadroes(a){
  <strong style="color:#62ffc6">${a.resumo}</strong>
  <p>Maior ROI em 3 horas consecutivas com pelo menos 5 fronts. Gasto estimado pela variação dos acumulados, incluindo aquecimento. ROI e CPA usam só períodos com gasto informado de Maia e Abade. David entra no volume.</p>
  <select aria-label="Gestor ou corte histórico"></select><div class="serie"></div>
- <p>Média diária e participação em fronts. Taxa = upsells por 100 fronts. Ticket = receita líquida por front, incluindo upsells. Cada pedido conta na hora do pedido pago. Valores em US$.</p>
+ <p>Média diária e participação em fronts. Taxa = upsells por 100 fronts. Ticket = receita líquida por front, incluindo upsells. Cada pedido conta na hora do pedido pago. Valores em ${moedaPainel.label()}.</p>
  <h3>Fronts por dia da semana e hora · Total</h3><div class="mapa" style="overflow:auto"></div>${leituraHoraria(a)}`
  const sel=root.querySelector('select')
  options.forEach(label=>sel.add(new Option(label,label)))
@@ -512,7 +513,7 @@ function mostrarPadroes(a){
   root.querySelector('.serie').innerHTML='<div style="overflow:auto;margin-top:12px">'+table(headers,series.map(x=>{
    const row=[x.front,x.upsell,x.taxa,x.ticket,x.media,x.percentual,x.receita]
    if(paid)row.push(x.gasto,x.roi,x.cpa)
-   return `<tr><th style="color:${x.sinal==='Pico'?'#62ffc6':x.sinal?'#ffb677':'inherit'}">${x.hora}h ${x.sinal||''}</th>${row.map(v=>'<td>'+fmt(v)+'</td>').join('')}</tr>`
+   return `<tr><th style="color:${x.sinal==='Pico'?'#62ffc6':x.sinal?'#ffb677':'inherit'}">${x.hora}h ${x.sinal||''}</th>${row.map((v,i)=>'<td>'+([3,6,7,9].includes(i)?money(v):fmt(v))+'</td>').join('')}</tr>`
   }))+'</div>'
  }
  sel.onchange()
@@ -539,7 +540,7 @@ function leituraHoraria(a){
  }
  const fracas=t.filter(r=>r.roi!=null&&r.roi<1)
  const extras=t.filter(r=>r.front>=5).sort((x,y)=>y.taxa-x.taxa)[0]
- const venda=r=>r.front?fmt(r.taxa)+' upsells a cada 100 fronts e ticket de US$ '+fmt(r.ticket):'sem base pra calcular taxa e ticket'
+ const venda=r=>r.front?fmt(r.taxa)+' upsells a cada 100 fronts e ticket de '+moedaPainel.money(r.ticket):'sem base pra calcular taxa e ticket'
  const acao=r=>{
   if(r.roi==null)return 'segurar até entrar o gasto'
   if((r.frontCoberto||0)<5)return r.roi<1?'segurar e revisar o gasto antes de cortar':'segurar até ter mais vendas com gasto'
@@ -554,7 +555,7 @@ function leituraHoraria(a){
  return `<article style="max-width:78ch;margin:32px auto 0;white-space:normal;text-align:left">
  <h2>Como usar esses horários na prática</h2>
  <h3>Onde sobra dinheiro e onde sai mais venda</h3>
- <p>${lucro?`Das ${lucro.periodo}, o melhor bloco de três horas devolveu US$ ${fmt(lucro.roi)} por dólar de anúncio, com ${lucro.n} vendas iniciais (fronts) com gasto registrado. ${lucro.roi>1?'Sobrou US$ '+fmt(lucro.roi-1)+' por dólar antes dos demais custos.':'Até o melhor bloco ficou no empate ou abaixo.'} Olhando hora por hora, deu ${lucro.rs.map(r=>hora(r.hora)+' com '+roi(r)).join(', ')}. Confira cada hora antes de subir a verba.`:'Ainda falta gasto ou volume pra comparar blocos de três horas.'}</p>
+ <p>${lucro?`Das ${lucro.periodo}, o melhor bloco de três horas teve ROI de ${fmt(lucro.roi)}×, com ${lucro.n} vendas iniciais (fronts) com gasto registrado. ${lucro.roi>1?'A margem sobre o gasto foi de '+fmt(100*(lucro.roi-1))+'% antes dos demais custos.':'Até o melhor bloco ficou no empate ou abaixo.'} Olhando hora por hora, deu ${lucro.rs.map(r=>hora(r.hora)+' com '+roi(r)).join(', ')}. Confira cada hora antes de subir a verba.`:'Ainda falta gasto ou volume pra comparar blocos de três horas.'}</p>
  <p>${total?`Das ${volume.periodo}, a oferta somou ${volume.v} dos ${total} fronts (${fmt(volume.v*100/total)}%). É o maior volume em três horas, contando também o David. O pico isolado foi às ${picos(t)}. Esse número mostra quando mais gente comprou. Pra saber se compensa pagar por mais tráfego, confira o retorno sobre o gasto do mesmo período.`:'Ainda não entrou nenhum front.'}</p>
  <h3>Quando segurar a verba</h3>
  <p>${fracas.length?'Às '+fracas.map(r=>hora(r.hora)).join(', ')+', a receita com gasto registrado ficou abaixo do investimento. Aumentar a verba pode ampliar a perda.':'Nenhuma hora com ROI calculável ficou abaixo de 1×.'} Um ROI zero pode coexistir com vendas de outros gestores ou dias sem gasto informado.</p>
@@ -592,7 +593,7 @@ function countrySection(bag,end){
  const pct=(r,n)=>n?Math.round(100*r.f/n)+'%':'—'
  const ratio=r=>r.f?(r.u/r.f).toFixed(2).replace('.',','):'—'
  function grid(list,fold){
-  const labels=['País','Fronts','% das fronts','Upsells','Upsell por front','Action Plan / Blueprint','Fat. (US$)','Fat. por front']
+  const labels=['País','Fronts','% das fronts','Upsells','Upsell por front','Action Plan / Blueprint','Fat. ('+moedaPainel.label()+')','Fat. por front']
   const head=labels.map((v,i)=>`<th data-order="p${i}" tabindex="0" aria-sort="${i===1?'descending':'none'}">${v}</th>`).join('')
   function line(r,other=false){
    const values=[r.label,r.f,pct(r,total),r.u,ratio(r),r.a+' / '+r.b,money(r.cents/100),r.f?money(r.cents/100/r.f):'—']
