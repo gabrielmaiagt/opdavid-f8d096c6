@@ -936,55 +936,19 @@
     {
       "tipo": "Venda",
       "objetivo": null,
-      "conta": "CA2",
-      "leva": "LEVA 10",
-      "estrutura": "CBO",
-      "campanha": "David - CA2 - LEVA 10 - CBO EUA - 21/12/2026",
-      "campanha_id": "120250640944710641",
-      "quantidade": 1,
-      "gasto": 20.18,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": -20.18,
-      "roi": 0
-    },
-    {
-      "tipo": "Venda",
-      "objetivo": null,
-      "conta": "CA2",
+      "conta": "Sem conta",
       "leva": "LEVA 12",
       "estrutura": "CBO",
-      "campanha": "David - CA2 - LEVA 12 - CBO EUA - 21/12/2026",
-      "campanha_id": "120250640944720641",
+      "campanha": "David - Teste 01 - 1 - LEVA 12 - CBO Worldwide - 17/12/2026",
+      "campanha_id": "120273124824280362",
       "quantidade": 1,
-      "gasto": 50.78,
+      "gasto": 1.29,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -50.78,
-      "roi": 0
-    },
-    {
-      "tipo": "Venda",
-      "objetivo": null,
-      "conta": "CA2",
-      "leva": "LEVA 13",
-      "estrutura": "CBO",
-      "campanha": "David - CA2 - LEVA 13 - CBO Worldwide - 16/12/2026",
-      "campanha_id": "120250588481920641",
-      "quantidade": 1,
-      "gasto": 21.67,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": -21.67,
+      "lucro": -1.29,
       "roi": 0
     },
     {
@@ -1009,6 +973,60 @@
       "tipo": "Venda",
       "objetivo": null,
       "conta": "CA2",
+      "leva": "LEVA 13",
+      "estrutura": "CBO",
+      "campanha": "David - CA2 - LEVA 13 - CBO Worldwide - 16/12/2026",
+      "campanha_id": "120250588481920641",
+      "quantidade": 1,
+      "gasto": 21.67,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -21.67,
+      "roi": 0
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "CA2",
+      "leva": "LEVA 12",
+      "estrutura": "CBO",
+      "campanha": "David - CA2 - LEVA 12 - CBO EUA - 21/12/2026",
+      "campanha_id": "120250640944720641",
+      "quantidade": 1,
+      "gasto": 50.78,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -50.78,
+      "roi": 0
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "CA2",
+      "leva": "LEVA 10",
+      "estrutura": "CBO",
+      "campanha": "David - CA2 - LEVA 10 - CBO EUA - 21/12/2026",
+      "campanha_id": "120250640944710641",
+      "quantidade": 1,
+      "gasto": 20.18,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -20.18,
+      "roi": 0
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "CA2",
       "leva": "LEVA 10",
       "estrutura": "CBO",
       "campanha": "David - 50$ - CA2 - LEVA 10 - CBO EUA - 14/12/2026",
@@ -1021,24 +1039,6 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": -19.35,
-      "roi": 0
-    },
-    {
-      "tipo": "Venda",
-      "objetivo": null,
-      "conta": "Sem conta",
-      "leva": "LEVA 12",
-      "estrutura": "CBO",
-      "campanha": "David - Teste 01 - 1 - LEVA 12 - CBO Worldwide - 17/12/2026",
-      "campanha_id": "120273124824280362",
-      "quantidade": 1,
-      "gasto": 1.29,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": -1.29,
       "roi": 0
     },
     {
@@ -1063,24 +1063,6 @@
       "tipo": "Venda",
       "objetivo": null,
       "conta": "CA3",
-      "leva": "LEVA 12",
-      "estrutura": "CBO",
-      "campanha": "David - CA3 - LEVA 12 - CBO EUA - 16/12/2026",
-      "campanha_id": "120251436979860207",
-      "quantidade": 1,
-      "gasto": 42.67,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": -42.67,
-      "roi": 0
-    },
-    {
-      "tipo": "Venda",
-      "objetivo": null,
-      "conta": "CA3",
       "leva": "LEVA 11",
       "estrutura": "CBO",
       "campanha": "David - CA3 - LEVA 11 - CBO EUA - 16/12/2026",
@@ -1093,6 +1075,24 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": -12.13,
+      "roi": 0
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "CA3",
+      "leva": "LEVA 12",
+      "estrutura": "CBO",
+      "campanha": "David - CA3 - LEVA 12 - CBO EUA - 16/12/2026",
+      "campanha_id": "120251436979860207",
+      "quantidade": 1,
+      "gasto": 42.67,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -42.67,
       "roi": 0
     },
     {
@@ -1941,10 +1941,282 @@
       "fat": 198.42
     }
   },
-  "atualizado_em": "2026-12-23T06:11:27.552Z",
+  "atualizado_em": "2026-12-23T06:19:05.841Z",
   "fontes": {
-    "conta": "2026-12-23T06:11:27.552Z",
-    "campanha": "2026-12-23T06:11:27.552Z",
-    "anuncio": "2026-12-23T06:11:27.552Z"
+    "conta": "2026-12-23T06:19:05.841Z",
+    "campanha": "2026-12-23T06:19:05.841Z",
+    "anuncio": "2026-12-23T06:19:05.841Z"
+  },
+  "campanhas_hora": {
+    "0": [
+      {
+        "campanha": "David - CA3 - LEVA 10 - CBO Worldwide - 17/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 0
+      },
+      {
+        "campanha": "David - CA3 - LEVA 10 - CBO EUA - 21/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 0
+      }
+    ],
+    "1": [
+      {
+        "campanha": "David - Teste 01 - 1 - LEVA 10 - CBO Worldwide - 17/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 3
+      }
+    ],
+    "2": [
+      {
+        "campanha": "David - CA1 - LEVA 13 - CBO Worldwide - 16/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 0
+      }
+    ],
+    "5": [
+      {
+        "campanha": "David - 40$ - CA1 - LEVA 10 - CBO EUA - 22/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 0
+      },
+      {
+        "campanha": "David - CA3 - LEVA 10 - CBO Worldwide - 17/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 3
+      },
+      {
+        "campanha": "David - CA1 - LEVA 10 - CBO Worldwide - 21/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 0
+      }
+    ],
+    "6": [
+      {
+        "campanha": "David - 40$ - Teste 01 - 1 - LEVA 11 - CBO EUA - 22/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 0
+      }
+    ],
+    "8": [
+      {
+        "campanha": "David - CA2 - LEVA 11 - CBO EUA - 22/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 0
+      }
+    ],
+    "9": [
+      {
+        "campanha": "David - CA3 - LEVA 10 - CBO Worldwide - 17/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 0
+      },
+      {
+        "campanha": "David - 40$ - CA3 - LEVA 10 - CBO EUA - 22/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 0
+      },
+      {
+        "campanha": "David - 40$ - CA1 - LEVA 11 - CBO EUA - 22/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 3
+      }
+    ],
+    "10": [
+      {
+        "campanha": "David - 40$ - CA2 - LEVA 12 - CBO EUA - 22/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 1
+      }
+    ],
+    "11": [
+      {
+        "campanha": "David - CA3 - LEVA 10 - CBO Worldwide - 17/12/2026",
+        "front": 2,
+        "upsell": 0,
+        "recuperado": 3
+      }
+    ],
+    "12": [
+      {
+        "campanha": "David - 40$ - CA2 - LEVA 12 - CBO EUA - 22/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 1
+      },
+      {
+        "campanha": "David - CA2 - LEVA 11 - CBO EUA - 22/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 0
+      },
+      {
+        "campanha": "David - 40$ - CA2 - LEVA 10 - CBO EUA - 22/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 2
+      }
+    ],
+    "13": [
+      {
+        "campanha": "David - Teste 01 - 1 - LEVA 10 - CBO EUA - 22/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 0
+      },
+      {
+        "campanha": "David - CA2 - LEVA 12 - CBO EUA - 22/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 0
+      },
+      {
+        "campanha": "David - CA2 - LEVA 11 - CBO EUA - 22/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 0
+      }
+    ],
+    "14": [
+      {
+        "campanha": "David - CA3 - LEVA 11 - CBO EUA - 22/12/2026",
+        "front": 2,
+        "upsell": 0,
+        "recuperado": 2
+      },
+      {
+        "campanha": "David - CA1 - LEVA 10 - CBO EUA - 22/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 2
+      },
+      {
+        "campanha": "David - CA2 - LEVA 10 - CBO EUA - 22/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 2
+      },
+      {
+        "campanha": "David - Teste 01 - 1 - LEVA 12 - CBO EUA - 22/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 0
+      },
+      {
+        "campanha": "David - CA2 - LEVA 11 - CBO EUA - 22/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 0
+      },
+      {
+        "campanha": "David - CA2 - LEVA 12 - CBO EUA - 22/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 0
+      }
+    ],
+    "15": [
+      {
+        "campanha": "David - Teste 01 - 1 - LEVA 11 - CBO EUA - 22/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 1
+      },
+      {
+        "campanha": "David - Teste 01 - 1 - LEVA 12 - CBO EUA - 22/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 0
+      }
+    ],
+    "16": [
+      {
+        "campanha": "David - Teste 01 - 1 - LEVA 11 - CBO EUA - 22/12/2026",
+        "front": 2,
+        "upsell": 0,
+        "recuperado": 1
+      },
+      {
+        "campanha": "David - Teste 01 - 1 - LEVA 12 - CBO EUA - 22/12/2026",
+        "front": 2,
+        "upsell": 0,
+        "recuperado": 0
+      },
+      {
+        "campanha": "David - CA1 - LEVA 10 - CBO EUA - 22/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 0
+      },
+      {
+        "campanha": "David - CA3 - LEVA 10 - CBO Worldwide - 17/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 0
+      },
+      {
+        "campanha": "David - CA1 - LEVA 11 - CBO EUA - 22/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 0
+      },
+      {
+        "campanha": "David - CA3 - LEVA 12 - CBO EUA - 22/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 1
+      },
+      {
+        "campanha": "David - CA3 - LEVA 10 - CBO EUA - 22/12/2026",
+        "front": 2,
+        "upsell": 0,
+        "recuperado": 1
+      }
+    ],
+    "17": [
+      {
+        "campanha": "David - CA1 - LEVA 12 - CBO EUA - 22/12/2026",
+        "front": 2,
+        "upsell": 0,
+        "recuperado": 0
+      }
+    ],
+    "18": [
+      {
+        "campanha": "David - CA1 - LEVA 12 - CBO EUA - 22/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 1
+      }
+    ],
+    "22": [
+      {
+        "campanha": "David - CA3 - LEVA 12 - CBO Worldwide - 17/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 1
+      }
+    ],
+    "23": [
+      {
+        "campanha": "David - CA3 - LEVA 10 - CBO Worldwide - 17/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 0
+      }
+    ]
   }
 }

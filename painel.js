@@ -213,6 +213,7 @@ function hourly(points=[],date=dates[i]){
    const before=q>=0?totals[q][k]:0
    if(Number.isFinite(before)&&Number.isFinite(p[k]))r[k]=Math.round((p[k]-before)*100)/100
   }
+  if(tipo!=='Aquecimento')r.origens=(days[date]?.campanhas_hora?.[t]||[]).map(x=>({...x,up:x.upsell+(upsell==='Com upsell'?x.recuperado:0)})).filter(x=>x.front+x.up).sort((a,b)=>b.front+b.up-a.front-a.up)
   return r
  })
  const rebuilt=points.some(p=>p.reconstruido)
@@ -337,7 +338,8 @@ function drawArea(canvas){
   const r=rows.reduce((a,b)=>Math.abs(x(a)-pos)<Math.abs(x(b)-pos)?a:b)
   tip.innerHTML=canvas.id!=='daily'?
    '<b>'+r.label+' · '+(r.hora||'sem amostra')+'</b><br>Vendas '+(r.up_v?(r.vendas_base??'—')+' + '+r.up_v+' upsell':(r.vendas??'—'))+' · Pendentes '+(r.pendentes??'—')+
-   (['fat','gasto','lucro']).map(k=>'<br>'+labels[k]+' '+money(r[k])).join(''):
+   (['fat','gasto','lucro']).map(k=>'<br>'+labels[k]+' '+money(r[k])).join('')+
+   (bars&&r.origens?.length?'<br><b>Por hora do pedido</b>'+r.origens.map(o=>'<span>'+esc(o.campanha)+' · <b>'+[o.front&&o.front+' front',o.up&&o.up+' upsell'].filter(Boolean).join(' + ')+'</b></span>').join(''):''):
    '<b>'+esc(r.label)+'</b>'+keys.map(k=>'<br>'+labels[k]+' '+money(r[k])).join('')
   tip.hidden=false
   tip.style.left=Math.max(0,Math.min(w-tip.offsetWidth,x(r)+(x(r)>w/2?-tip.offsetWidth-8:8)))+'px'

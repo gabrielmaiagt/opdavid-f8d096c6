@@ -1673,10 +1673,468 @@
       "fat": 167.58
     }
   },
-  "atualizado_em": "2026-12-21T09:01:43.642Z",
+  "atualizado_em": "2026-12-23T06:14:29.784Z",
   "fontes": {
-    "conta": "2026-12-21T09:01:43.642Z",
-    "campanha": "2026-12-21T09:01:43.642Z",
-    "anuncio": "2026-12-21T09:01:43.642Z"
+    "conta": "2026-12-23T06:14:29.784Z",
+    "campanha": "2026-12-23T06:14:29.784Z",
+    "anuncio": "2026-12-23T06:14:29.784Z"
+  },
+  "campanhas_hora": {
+    "0": [
+      {
+        "campanha": "David - CA3 - LEVA 12 - CBO EUA - 16/12/2026",
+        "front": 2,
+        "upsell": 0,
+        "recuperado": 1
+      },
+      {
+        "campanha": "David - CA2 - LEVA 13 - CBO Worldwide - 16/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 2
+      }
+    ],
+    "1": [
+      {
+        "campanha": "David - CA3 - LEVA 12 - CBO EUA - 16/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 1
+      },
+      {
+        "campanha": "David - Teste 01 - 1 - LEVA 11 - CBO EUA - 16/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 0
+      },
+      {
+        "campanha": "David - CA2 - LEVA 13 - CBO Worldwide - 16/12/2026",
+        "front": 0,
+        "upsell": 0,
+        "recuperado": 1
+      }
+    ],
+    "2": [
+      {
+        "campanha": "David - CA3 - LEVA 10 - CBO Worldwide - 16/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 0
+      },
+      {
+        "campanha": "David - CA3 - LEVA 12 - CBO EUA - 16/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 0
+      },
+      {
+        "campanha": "David - CA2 - LEVA 11 - CBO Worldwide - 16/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 0
+      }
+    ],
+    "3": [
+      {
+        "campanha": "David - Teste 01 - 1 - LEVA 10 - CBO Worldwide - 17/12/2026",
+        "front": 2,
+        "upsell": 0,
+        "recuperado": 0
+      },
+      {
+        "campanha": "David - CA3 - LEVA 12 - CBO Worldwide - 17/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 0
+      },
+      {
+        "campanha": "David - CA3 - LEVA 12 - CBO EUA - 16/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 1
+      },
+      {
+        "campanha": "David - CA1 - LEVA 11 - CBO Worldwide - 17/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 3
+      },
+      {
+        "campanha": "David - CA2 - LEVA 11 - CBO Worldwide - 17/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 2
+      }
+    ],
+    "4": [
+      {
+        "campanha": "David - CA3 - LEVA 12 - CBO Worldwide - 17/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 1
+      },
+      {
+        "campanha": "David - CA3 - LEVA 12 - CBO Worldwide - 16/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 0
+      },
+      {
+        "campanha": "David - CA2 - LEVA 12 - CBO Worldwide - 16/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 1
+      },
+      {
+        "campanha": "David - CA3 - LEVA 12 - CBO EUA - 16/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 1
+      },
+      {
+        "campanha": "David - Teste 01 - 1 - LEVA 11 - CBO Worldwide - 17/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 0
+      }
+    ],
+    "5": [
+      {
+        "campanha": "David - CA1 - LEVA 11 - CBO Worldwide - 17/12/2026",
+        "front": 2,
+        "upsell": 0,
+        "recuperado": 4
+      },
+      {
+        "campanha": "David - Teste 01 - 1 - LEVA 11 - CBO EUA - 16/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 0
+      }
+    ],
+    "6": [
+      {
+        "campanha": "David - CA1 - LEVA 11 - CBO Worldwide - 17/12/2026",
+        "front": 0,
+        "upsell": 0,
+        "recuperado": 1
+      }
+    ],
+    "7": [
+      {
+        "campanha": "David - Teste 01 - 1 - LEVA 12 - CBO Worldwide - 17/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 1
+      },
+      {
+        "campanha": "David - Teste 01 - 1 - LEVA 11 - CBO Worldwide - 17/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 1
+      }
+    ],
+    "8": [
+      {
+        "campanha": "David - CA1 - LEVA 12 - CBO Worldwide - 17/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 1
+      },
+      {
+        "campanha": "David - CA2 - LEVA 11 - CBO Worldwide - 16/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 0
+      },
+      {
+        "campanha": "David - CA3 - LEVA 12 - CBO EUA - 16/12/2026",
+        "front": 2,
+        "upsell": 0,
+        "recuperado": 6
+      }
+    ],
+    "9": [
+      {
+        "campanha": "David - CA3 - LEVA 12 - CBO EUA - 16/12/2026",
+        "front": 3,
+        "upsell": 0,
+        "recuperado": 0
+      },
+      {
+        "campanha": "David - CA2 - LEVA 12 - CBO Worldwide - 17/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 0
+      },
+      {
+        "campanha": "David - CA1 - LEVA 10 - CBO Worldwide - 16/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 1
+      }
+    ],
+    "10": [
+      {
+        "campanha": "David - CA1 - LEVA 12 - CBO Worldwide - 17/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 0
+      },
+      {
+        "campanha": "David - CA3 - LEVA 12 - CBO EUA - 16/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 0
+      },
+      {
+        "campanha": "David - Teste 01 - 1 - LEVA 11 - CBO EUA - 16/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 1
+      }
+    ],
+    "11": [
+      {
+        "campanha": "David - Teste 01 - 1 - LEVA 10 - CBO Worldwide - 17/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 0
+      },
+      {
+        "campanha": "David - Teste 01 - 1 - LEVA 11 - CBO EUA - 16/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 1
+      },
+      {
+        "campanha": "David - CA1 - LEVA 12 - CBO Worldwide - 17/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 0
+      }
+    ],
+    "12": [
+      {
+        "campanha": "David - Teste 01 - 1 - LEVA 11 - CBO EUA - 16/12/2026",
+        "front": 2,
+        "upsell": 0,
+        "recuperado": 1
+      }
+    ],
+    "13": [
+      {
+        "campanha": "David - CA3 - LEVA 12 - CBO EUA - 16/12/2026",
+        "front": 2,
+        "upsell": 0,
+        "recuperado": 1
+      },
+      {
+        "campanha": "David - CA1 - LEVA 11 - CBO Worldwide - 17/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 0
+      }
+    ],
+    "14": [
+      {
+        "campanha": "David - Teste 01 - 1 - LEVA 12 - CBO Worldwide - 17/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 0
+      },
+      {
+        "campanha": "David - Teste 01 - 1 - LEVA 11 - CBO EUA - 16/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 0
+      }
+    ],
+    "15": [
+      {
+        "campanha": "David - CA2 - LEVA 12 - CBO Worldwide - 16/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 0
+      },
+      {
+        "campanha": "David - CA3 - LEVA 12 - CBO Worldwide - 17/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 1
+      },
+      {
+        "campanha": "David - CA2 - LEVA 10 - CBO Worldwide - 16/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 2
+      }
+    ],
+    "16": [
+      {
+        "campanha": "David - CA2 - LEVA 12 - CBO Worldwide - 17/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 1
+      },
+      {
+        "campanha": "David - Teste 01 - 1 - LEVA 11 - CBO EUA - 16/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 2
+      }
+    ],
+    "17": [
+      {
+        "campanha": "David - CA2 - LEVA 10 - CBO Worldwide - 17/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 2
+      },
+      {
+        "campanha": "David - CA3 - LEVA 12 - CBO EUA - 16/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 1
+      },
+      {
+        "campanha": "David - CA1 - LEVA 11 - CBO Worldwide - 17/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 2
+      },
+      {
+        "campanha": "David - Teste 01 - 1 - LEVA 11 - CBO Worldwide - 17/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 2
+      },
+      {
+        "campanha": "David - Teste 01 - 1 - LEVA 12 - CBO Worldwide - 17/12/2026",
+        "front": 2,
+        "upsell": 0,
+        "recuperado": 4
+      },
+      {
+        "campanha": "David - CA1 - LEVA 10 - CBO Worldwide - 17/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 0
+      }
+    ],
+    "18": [
+      {
+        "campanha": "David - Teste 01 - 1 - LEVA 10 - CBO Worldwide - 17/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 0
+      },
+      {
+        "campanha": "David - CA3 - LEVA 12 - CBO EUA - 16/12/2026",
+        "front": 0,
+        "upsell": 0,
+        "recuperado": 2
+      }
+    ],
+    "19": [
+      {
+        "campanha": "David - CA2 - LEVA 12 - CBO Worldwide - 16/12/2026",
+        "front": 2,
+        "upsell": 0,
+        "recuperado": 2
+      }
+    ],
+    "20": [
+      {
+        "campanha": "David - CA3 - LEVA 12 - CBO Worldwide - 16/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 1
+      },
+      {
+        "campanha": "David - CA1 - LEVA 13 - CBO Worldwide - 16/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 0
+      }
+    ],
+    "21": [
+      {
+        "campanha": "David - Teste 01 - 1 - LEVA 11 - CBO EUA - 16/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 0
+      },
+      {
+        "campanha": "David - CA3 - LEVA 12 - CBO EUA - 16/12/2026",
+        "front": 2,
+        "upsell": 0,
+        "recuperado": 5
+      },
+      {
+        "campanha": "David - CA1 - LEVA 13 - CBO Worldwide - 16/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 1
+      }
+    ],
+    "22": [
+      {
+        "campanha": "David - Teste 01 - 1 - LEVA 11 - CBO EUA - 16/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 3
+      },
+      {
+        "campanha": "David - CA2 - LEVA 12 - CBO Worldwide - 17/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 1
+      },
+      {
+        "campanha": "David - CA3 - LEVA 12 - CBO EUA - 16/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 0
+      },
+      {
+        "campanha": "David - CA3 - LEVA 11 - CBO Worldwide - 17/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 0
+      }
+    ],
+    "23": [
+      {
+        "campanha": "David - CA3 - LEVA 12 - CBO EUA - 16/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 0
+      },
+      {
+        "campanha": "David - CA1 - LEVA 12 - CBO Worldwide - 17/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 1
+      },
+      {
+        "campanha": "David - Teste 01 - 1 - LEVA 11 - CBO EUA - 16/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 1
+      },
+      {
+        "campanha": "David - CA3 - LEVA 12 - CBO Worldwide - 17/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 0
+      },
+      {
+        "campanha": "David - CA1 - LEVA 10 - CBO Worldwide - 16/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 0
+      }
+    ]
   }
 }
