@@ -114,17 +114,17 @@
     }
   ],
   "resumo": {
-    "gasto": 1789.41,
-    "vendas": 24,
-    "imposto": 192.79,
+    "gasto": 1806.54,
+    "vendas": 25,
+    "imposto": 194.15,
     "taxas": 0,
     "pendentes": 24,
-    "fat": 1580.4,
-    "lucro": -401.8,
-    "roi": 0.88,
+    "fat": 1667.17,
+    "lucro": -333.52,
+    "roi": 0.92,
     "upsell": {
-      "vendas": 14,
-      "fat": 816.74
+      "vendas": 15,
+      "fat": 869.53
     }
   },
   "contas": [
@@ -136,13 +136,13 @@
       "dsl": 5704.51,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 837.97,
+      "gasto": 843.31,
       "vendas": 11,
-      "imposto": 101.82,
+      "imposto": 102.47,
       "taxas": 0,
       "pendentes": 11,
       "fat": 781.47,
-      "lucro": -158.32,
+      "lucro": -164.31,
       "roi": 0.93,
       "upsell": {
         "vendas": 7,
@@ -225,14 +225,14 @@
       "dsl": 379.05,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 30.49,
+      "gasto": 30.5,
       "vendas": 1,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 86.77,
-      "lucro": 56.28,
-      "roi": 2.85,
+      "lucro": 56.27,
+      "roi": 2.84,
       "upsell": {
         "vendas": 1,
         "fat": 52.79
@@ -382,14 +382,18 @@
       "dsl": 949.47,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 172.33,
-      "vendas": 2,
+      "gasto": 178.28,
+      "vendas": 3,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 3,
-      "fat": 50.99,
-      "lucro": -121.34,
-      "roi": 0.3
+      "fat": 137.76,
+      "lucro": -40.52,
+      "roi": 0.77,
+      "upsell": {
+        "vendas": 1,
+        "fat": 52.79
+      }
     },
     {
       "conta": "GM CA6 BRL",
@@ -450,14 +454,14 @@
       "dsl": 39585.51,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 748.62,
+      "gasto": 754.45,
       "vendas": 9,
-      "imposto": 90.97,
+      "imposto": 91.68,
       "taxas": 0,
       "pendentes": 10,
       "fat": 627.29,
-      "lucro": -212.3,
-      "roi": 0.84,
+      "lucro": -218.84,
+      "roi": 0.83,
       "upsell": {
         "vendas": 6,
         "fat": 355.66
@@ -1387,14 +1391,14 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 202.52,
+      "gasto": 206.06,
       "vendas": 3,
-      "imposto": 24.61,
+      "imposto": 25.04,
       "taxas": 0,
       "pendentes": 2,
       "fat": 206.9,
-      "lucro": -20.23,
-      "roi": 1.02,
+      "lucro": -24.2,
+      "roi": 1,
       "upsell": {
         "vendas": 2,
         "fat": 105.26
@@ -1782,13 +1786,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 269.21,
+      "gasto": 269.26,
       "vendas": 4,
-      "imposto": 32.71,
+      "imposto": 32.72,
       "taxas": 0,
       "pendentes": 9,
       "fat": 438.85,
-      "lucro": 136.93,
+      "lucro": 136.87,
       "roi": 1.63,
       "upsell": {
         "vendas": 5,
@@ -1855,14 +1859,14 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 107.37,
+      "gasto": 109.12,
       "vendas": 2,
-      "imposto": 13.05,
+      "imposto": 13.26,
       "taxas": 0,
       "pendentes": 0,
       "fat": 67.96,
-      "lucro": -52.46,
-      "roi": 0.63
+      "lucro": -54.42,
+      "roi": 0.62
     },
     {
       "tipo": "Venda",
@@ -2085,14 +2089,14 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 30.49,
+      "gasto": 30.5,
       "vendas": 1,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 86.77,
-      "lucro": 56.28,
-      "roi": 2.85,
+      "lucro": 56.27,
+      "roi": 2.84,
       "upsell": {
         "vendas": 1,
         "fat": 52.79
@@ -2756,14 +2760,14 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 109.73,
+      "gasto": 114.66,
       "vendas": 2,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 3,
       "fat": 50.99,
-      "lucro": -58.74,
-      "roi": 0.46
+      "lucro": -63.67,
+      "roi": 0.44
     },
     {
       "tipo": "Venda",
@@ -2779,14 +2783,18 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 28.47,
-      "vendas": 0,
+      "gasto": 29.49,
+      "vendas": 1,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
-      "fat": 0,
-      "lucro": -28.47,
-      "roi": 0
+      "fat": 86.77,
+      "lucro": 57.28,
+      "roi": 2.94,
+      "upsell": {
+        "vendas": 1,
+        "fat": 52.79
+      }
     },
     {
       "tipo": "Venda",
@@ -2940,14 +2948,14 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 275.47,
+      "gasto": 277.86,
       "vendas": 3,
-      "imposto": 33.47,
+      "imposto": 33.76,
       "taxas": 0,
       "pendentes": 2,
       "fat": 404.87,
-      "lucro": 95.93,
-      "roi": 1.47,
+      "lucro": 93.25,
+      "roi": 1.46,
       "upsell": {
         "vendas": 5,
         "fat": 303.03
@@ -3197,14 +3205,14 @@
       "status_utmify": "PAUSED",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 182.82,
+      "gasto": 183.99,
       "vendas": 1,
-      "imposto": 22.21,
+      "imposto": 22.36,
       "taxas": 0,
       "pendentes": 3,
       "fat": 33.88,
-      "lucro": -171.15,
-      "roi": 0.19
+      "lucro": -172.47,
+      "roi": 0.18
     },
     {
       "tipo": "Venda",
@@ -3312,13 +3320,13 @@
       "status_utmify": "PAUSED",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 38.66,
+      "gasto": 38.91,
       "vendas": 0,
-      "imposto": 4.7,
+      "imposto": 4.73,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -43.36,
+      "lucro": -43.64,
       "roi": 0
     },
     {
@@ -3335,13 +3343,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 49.94,
+      "gasto": 50.26,
       "vendas": 1,
-      "imposto": 6.07,
+      "imposto": 6.11,
       "taxas": 0,
       "pendentes": 0,
       "fat": 17.06,
-      "lucro": -38.95,
+      "lucro": -39.31,
       "roi": 0.34
     },
     {
@@ -3358,13 +3366,13 @@
       "status_utmify": "PAUSED",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 34.53,
+      "gasto": 34.75,
       "vendas": 0,
-      "imposto": 4.2,
+      "imposto": 4.22,
       "taxas": 0,
       "pendentes": 1,
       "fat": 0,
-      "lucro": -38.73,
+      "lucro": -38.97,
       "roi": 0
     },
     {
@@ -3381,14 +3389,14 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 167.2,
+      "gasto": 168.68,
       "vendas": 4,
-      "imposto": 20.32,
+      "imposto": 20.5,
       "taxas": 0,
       "pendentes": 4,
       "fat": 171.48,
-      "lucro": -16.04,
-      "roi": 1.03,
+      "lucro": -17.7,
+      "roi": 1.02,
       "upsell": {
         "vendas": 1,
         "fat": 52.63
@@ -3496,13 +3504,13 @@
       "campanha_id": "52609954362157",
       "id": "52609954760757",
       "status": "ACTIVE",
-      "gasto": 17.99,
+      "gasto": 18.1,
       "vendas": 0,
-      "imposto": 2.19,
+      "imposto": 2.2,
       "taxas": 0,
       "pendentes": 1,
       "fat": 0,
-      "lucro": -20.18,
+      "lucro": -20.3,
       "roi": 0
     },
     {
@@ -3536,13 +3544,13 @@
       "campanha_id": "120252611974460183",
       "id": "120252611974930183",
       "status": "ACTIVE",
-      "gasto": 24.76,
+      "gasto": 24.79,
       "vendas": 1,
       "imposto": 3.01,
       "taxas": 0,
       "pendentes": 0,
       "fat": 33.98,
-      "lucro": 6.21,
+      "lucro": 6.18,
       "roi": 1.37
     },
     {
@@ -3556,13 +3564,13 @@
       "campanha_id": "52609914894357",
       "id": "52609914903957",
       "status": "ACTIVE",
-      "gasto": 45.54,
+      "gasto": 46.04,
       "vendas": 1,
-      "imposto": 5.53,
+      "imposto": 5.59,
       "taxas": 0,
       "pendentes": 0,
       "fat": 17.01,
-      "lucro": -34.06,
+      "lucro": -34.62,
       "roi": 0.37
     },
     {
@@ -3576,14 +3584,14 @@
       "campanha_id": "120252611832360183",
       "id": "120252611847160183",
       "status": "ACTIVE",
-      "gasto": 79.2,
+      "gasto": 81.45,
       "vendas": 1,
-      "imposto": 9.62,
+      "imposto": 9.9,
       "taxas": 0,
       "pendentes": 1,
       "fat": 33.88,
-      "lucro": -54.94,
-      "roi": 0.43
+      "lucro": -57.47,
+      "roi": 0.42
     },
     {
       "nome": "Maia - CTV2 - 17/12/2026",
@@ -3616,14 +3624,14 @@
       "campanha_id": "52609954362157",
       "id": "52609955327357",
       "status": "ACTIVE",
-      "gasto": 70.18,
+      "gasto": 70.91,
       "vendas": 1,
-      "imposto": 8.53,
+      "imposto": 8.62,
       "taxas": 0,
       "pendentes": 1,
       "fat": 231.33,
-      "lucro": 152.62,
-      "roi": 3.3,
+      "lucro": 151.8,
+      "roi": 3.26,
       "upsell": {
         "vendas": 3,
         "fat": 197.45
@@ -3640,13 +3648,13 @@
       "campanha_id": "52609913236757",
       "id": "52609913308957",
       "status": "CAMPAIGN_PAUSED",
-      "gasto": 25.61,
+      "gasto": 25.76,
       "vendas": 0,
-      "imposto": 3.11,
+      "imposto": 3.13,
       "taxas": 0,
       "pendentes": 2,
       "fat": 0,
-      "lucro": -28.72,
+      "lucro": -28.89,
       "roi": 0
     },
     {
@@ -3660,14 +3668,14 @@
       "campanha_id": "52609914894357",
       "id": "52609914914157",
       "status": "ACTIVE",
-      "gasto": 32.26,
+      "gasto": 32.48,
       "vendas": 1,
-      "imposto": 3.92,
+      "imposto": 3.95,
       "taxas": 0,
       "pendentes": 1,
       "fat": 86.51,
-      "lucro": 50.33,
-      "roi": 2.68,
+      "lucro": 50.08,
+      "roi": 2.66,
       "upsell": {
         "vendas": 1,
         "fat": 52.63
@@ -3708,13 +3716,13 @@
       "campanha_id": "52609916673757",
       "id": "52609916707157",
       "status": "CAMPAIGN_PAUSED",
-      "gasto": 12.86,
+      "gasto": 12.94,
       "vendas": 0,
-      "imposto": 1.56,
+      "imposto": 1.57,
       "taxas": 0,
       "pendentes": 1,
       "fat": 0,
-      "lucro": -14.42,
+      "lucro": -14.51,
       "roi": 0
     },
     {
@@ -3796,14 +3804,14 @@
       "campanha_id": "52609954362157",
       "id": "52609955261957",
       "status": "ACTIVE",
-      "gasto": 33.27,
+      "gasto": 33.76,
       "vendas": 1,
-      "imposto": 4.04,
+      "imposto": 4.1,
       "taxas": 0,
       "pendentes": 0,
       "fat": 86.77,
-      "lucro": 49.46,
-      "roi": 2.61,
+      "lucro": 48.91,
+      "roi": 2.57,
       "upsell": {
         "vendas": 1,
         "fat": 52.79
@@ -3820,14 +3828,14 @@
       "campanha_id": "120252611832360183",
       "id": "120252611834520183",
       "status": "ACTIVE",
-      "gasto": 49.62,
+      "gasto": 50.91,
       "vendas": 1,
-      "imposto": 6.03,
+      "imposto": 6.19,
       "taxas": 0,
       "pendentes": 0,
       "fat": 86.51,
-      "lucro": 30.86,
-      "roi": 1.74,
+      "lucro": 29.41,
+      "roi": 1.7,
       "upsell": {
         "vendas": 1,
         "fat": 52.63
@@ -3864,14 +3872,14 @@
       "campanha_id": "120251840987930552",
       "id": "120251841077750552",
       "status": "ACTIVE",
-      "gasto": 21.62,
+      "gasto": 21.85,
       "vendas": 1,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 17.01,
-      "lucro": -4.61,
-      "roi": 0.79
+      "lucro": -4.84,
+      "roi": 0.78
     },
     {
       "nome": "Maia - CTV7 - 23/12/2026",
@@ -3884,13 +3892,13 @@
       "campanha_id": "120252612058570183",
       "id": "120252612062960183",
       "status": "ACTIVE",
-      "gasto": 41.09,
+      "gasto": 41.14,
       "vendas": 1,
-      "imposto": 4.99,
+      "imposto": 5,
       "taxas": 0,
       "pendentes": 0,
       "fat": 33.98,
-      "lucro": -12.1,
+      "lucro": -12.16,
       "roi": 0.83
     },
     {
@@ -3904,14 +3912,14 @@
       "campanha_id": "52609954362157",
       "id": "52609955299957",
       "status": "ACTIVE",
-      "gasto": 23.03,
+      "gasto": 23.23,
       "vendas": 1,
-      "imposto": 2.8,
+      "imposto": 2.82,
       "taxas": 0,
       "pendentes": 0,
       "fat": 86.77,
-      "lucro": 60.94,
-      "roi": 3.77,
+      "lucro": 60.72,
+      "roi": 3.74,
       "upsell": {
         "vendas": 1,
         "fat": 52.79
@@ -3928,13 +3936,13 @@
       "campanha_id": "120252612058570183",
       "id": "120252612064120183",
       "status": "ACTIVE",
-      "gasto": 118.09,
+      "gasto": 118.21,
       "vendas": 0,
-      "imposto": 14.35,
+      "imposto": 14.36,
       "taxas": 0,
       "pendentes": 6,
       "fat": 0,
-      "lucro": -132.44,
+      "lucro": -132.57,
       "roi": 0
     },
     {
@@ -3948,14 +3956,14 @@
       "campanha_id": "52609914584957",
       "id": "52609914639557",
       "status": "ACTIVE",
-      "gasto": 13.76,
+      "gasto": 13.86,
       "vendas": 1,
-      "imposto": 1.67,
+      "imposto": 1.68,
       "taxas": 0,
       "pendentes": 0,
       "fat": 17.06,
-      "lucro": 1.63,
-      "roi": 1.24
+      "lucro": 1.52,
+      "roi": 1.23
     },
     {
       "nome": "Maia - CTV9 - 23/12/2026",
@@ -3968,14 +3976,14 @@
       "campanha_id": "52609914894357",
       "id": "52609914970957",
       "status": "ACTIVE",
-      "gasto": 27.92,
+      "gasto": 28.29,
       "vendas": 2,
-      "imposto": 3.39,
+      "imposto": 3.44,
       "taxas": 0,
       "pendentes": 1,
       "fat": 67.96,
-      "lucro": 36.65,
-      "roi": 2.43
+      "lucro": 36.23,
+      "roi": 2.4
     },
     {
       "nome": "Maia - CTV12 - 18/12/2026",
@@ -3988,14 +3996,14 @@
       "campanha_id": "52609913236757",
       "id": "52609913488157",
       "status": "CAMPAIGN_PAUSED",
-      "gasto": 13.83,
+      "gasto": 13.92,
       "vendas": 1,
-      "imposto": 1.68,
+      "imposto": 1.69,
       "taxas": 0,
       "pendentes": 1,
       "fat": 33.88,
-      "lucro": 18.37,
-      "roi": 2.45
+      "lucro": 18.27,
+      "roi": 2.43
     },
     {
       "nome": "Maia - CTV14 - 18/12/2026",
@@ -4016,6 +4024,30 @@
       "fat": 86.77,
       "lucro": 75.63,
       "roi": 7.79,
+      "upsell": {
+        "vendas": 1,
+        "fat": 52.79
+      }
+    },
+    {
+      "nome": "Maia - CTV14 - 18/12/2026",
+      "conta": "GM CA5-3 USD",
+      "tipo": "Venda",
+      "objetivo": "OUTCOME_SALES",
+      "leva": "LEVA 15",
+      "estrutura": "CBO 1-1-X",
+      "campanha": "Maia - CA5-3 - LEVA 15 - CBO 1-1-X - WW - 20/12",
+      "campanha_id": "120251827309550552",
+      "id": "120251827363710552",
+      "status": "ACTIVE",
+      "gasto": 27.43,
+      "vendas": 1,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 86.77,
+      "lucro": 59.34,
+      "roi": 3.16,
       "upsell": {
         "vendas": 1,
         "fat": 52.79
@@ -4052,13 +4084,13 @@
       "campanha_id": "52609914894357",
       "id": "52609915021557",
       "status": "ACTIVE",
-      "gasto": 2.04,
+      "gasto": 2.06,
       "vendas": 0,
       "imposto": 0.25,
       "taxas": 0,
       "pendentes": 2,
       "fat": 0,
-      "lucro": -2.29,
+      "lucro": -2.31,
       "roi": 0
     }
   ],
@@ -4195,11 +4227,11 @@
   "reprovados_utmify": [],
   "paises": {
     "AU": {
-      "f": 2,
-      "u": 4,
-      "a": 3,
+      "f": 3,
+      "u": 5,
+      "a": 4,
       "b": 1,
-      "cents": 31810
+      "cents": 40487
     },
     "GH": {
       "f": 1,
@@ -4224,10 +4256,10 @@
     }
   },
   "fontes": {
-    "conta": "2026-12-23T17:20:46.674Z",
-    "campanha": "2026-12-23T17:20:46.674Z",
-    "anuncio": "2026-12-23T17:20:46.674Z",
-    "meta": "2026-12-23T17:20:46.674Z"
+    "conta": "2026-12-23T17:30:49.843Z",
+    "campanha": "2026-12-23T17:30:49.843Z",
+    "anuncio": "2026-12-23T17:30:49.843Z",
+    "meta": "2026-12-23T17:30:49.843Z"
   },
   "gasto_brt": {
     "contas": [
@@ -4255,14 +4287,14 @@
       {
         "conta": "GM CA7 BRL",
         "fuso": "America/Los_Angeles",
-        "original": 4273.42,
+        "original": 4279.17,
         "moeda": "BRL",
-        "utmify": 473.86
+        "utmify": 477.92
       }
     ],
-    "usd_por_brl": 0.17518124045738032
+    "usd_por_brl": 0.17630740172352732
   },
-  "atualizado_em": "2026-12-23T17:20:46.684Z",
+  "atualizado_em": "2026-12-23T17:30:49.857Z",
   "nota": "Parcial de 23/12 às 11h40 de Brasília. Meta rastreada na UTMify com upsells vinculados. Consulta por campanha às 11h43 retornou 20 fronts Maia e 10 Abade. Mantidos os 21 e 10 do sync. CTV5 da L20 WW recusado em CA1 e CA7. A Meta não informou o motivo nas duas consultas de revisão e problemas.",
   "upsell_pendente": {
     "vendas": 17,
@@ -4280,6 +4312,10 @@
     "13": {
       "vendas": 2,
       "fat": 105.58
+    },
+    "14": {
+      "vendas": 1,
+      "fat": 52.79
     },
     "07": {
       "vendas": 4,
@@ -4463,6 +4499,14 @@
         "front": 1,
         "upsell": 0,
         "recuperado": 0
+      }
+    ],
+    "14": [
+      {
+        "campanha": "Maia - CA5-3 - LEVA 15 - CBO 1-1-X - WW - 20/12",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 1
       }
     ]
   }
