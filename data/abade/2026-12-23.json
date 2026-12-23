@@ -1,13 +1,13 @@
 {
   "resumo": {
     "gasto": 144.75,
-    "vendas": 4,
+    "vendas": 5,
     "imposto": 17.59,
     "taxas": 0,
     "pendentes": 3,
-    "fat": 118.75,
-    "lucro": -43.59,
-    "roi": 0.82
+    "fat": 152.73,
+    "lucro": -9.61,
+    "roi": 1.06
   },
   "contas": [
     {
@@ -17,13 +17,13 @@
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
       "gasto": 63.74,
-      "vendas": 1,
+      "vendas": 2,
       "imposto": 7.74,
       "taxas": 0,
       "pendentes": 0,
-      "fat": 33.98,
-      "lucro": -37.5,
-      "roi": 0.53
+      "fat": 67.96,
+      "lucro": -3.52,
+      "roi": 1.07
     },
     {
       "conta": "CA2",
@@ -304,13 +304,13 @@
       "resultado": null,
       "quantidade": 1,
       "gasto": 7.61,
-      "vendas": 0,
+      "vendas": 1,
       "imposto": 0.92,
       "taxas": 0,
       "pendentes": 0,
-      "fat": 0,
-      "lucro": -8.53,
-      "roi": 0
+      "fat": 33.98,
+      "lucro": 25.45,
+      "roi": 4.47
     },
     {
       "tipo": "Venda",
@@ -770,6 +770,25 @@
       "roi": 6.44
     },
     {
+      "nome": "Abade CTV8 L10 23.12.26",
+      "conta": "CA1",
+      "tipo": "Venda",
+      "leva": "LEVA 10",
+      "estrutura": "CBO 1-1-1",
+      "campanha": "Abade - CA1 - LEVA 10 CTV8 - CBO 1-1-1 - WW - 23.12",
+      "campanha_id": "120253203769800371",
+      "id": "120253203772720371",
+      "status": "ACTIVE",
+      "gasto": 7.61,
+      "vendas": 1,
+      "imposto": 0.92,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 33.98,
+      "lucro": 25.45,
+      "roi": 4.47
+    },
+    {
       "nome": "Abade CTV9 21.12.26",
       "conta": "CA2",
       "tipo": "Venda",
@@ -791,11 +810,11 @@
   ],
   "paises": {
     "US": {
-      "f": 3,
+      "f": 4,
       "u": 0,
       "a": 0,
       "b": 0,
-      "cents": 8487
+      "cents": 11885
     },
     "NZ": {
       "f": 1,
@@ -806,11 +825,11 @@
     }
   },
   "fontes": {
-    "conta": "2026-12-23T06:08:55.565Z",
-    "campanha": "2026-12-23T06:08:55.565Z",
-    "anuncio": "2026-12-23T06:08:55.565Z"
+    "conta": "2026-12-23T06:11:08.648Z",
+    "campanha": "2026-12-23T06:11:08.648Z",
+    "anuncio": "2026-12-23T06:11:08.648Z"
   },
-  "atualizado_em": "2026-12-23T06:08:55.566Z",
+  "atualizado_em": "2026-12-23T06:11:08.648Z",
   "upsell_pendente": {
     "vendas": 4,
     "fat": 210.69
