@@ -1,13 +1,13 @@
 {
   "subidas": [],
   "resumo": {
-    "gasto": 1.8,
+    "gasto": 4.22,
     "vendas": 0,
-    "imposto": 0.22,
+    "imposto": 0.51,
     "taxas": 0,
     "pendentes": 0,
     "fat": 0,
-    "lucro": -2.02,
+    "lucro": -4.73,
     "roi": 0
   },
   "contas": [
@@ -19,14 +19,14 @@
       "dsl": 4805.02,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 0,
+      "gasto": 3.06,
       "vendas": 0,
-      "imposto": 0,
+      "imposto": 0.37,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": 0,
-      "roi": null
+      "lucro": -3.43,
+      "roi": 0
     },
     {
       "conta": "GM CA1-2 USD",
@@ -325,13 +325,13 @@
       "dsl": 7361.83,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 1.8,
+      "gasto": 1.16,
       "vendas": 0,
-      "imposto": 0.22,
+      "imposto": 0.14,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -2.02,
+      "lucro": -1.3,
       "roi": 0
     },
     {
@@ -1258,14 +1258,14 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 0,
+      "gasto": 3.06,
       "vendas": 0,
-      "imposto": 0,
+      "imposto": 0.37,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": 0,
-      "roi": null
+      "lucro": -3.43,
+      "roi": 0
     },
     {
       "tipo": "Venda",
@@ -1668,6 +1668,29 @@
       "campanha_id": "120252611955110183",
       "total_ads": 15,
       "rejeitados": 1,
+      "status": "ACTIVE",
+      "status_utmify": "ACTIVE",
+      "resultado": null,
+      "quantidade": 1,
+      "gasto": 0,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": 0,
+      "roi": null
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": "OUTCOME_SALES",
+      "conta": "GM CA1 BRL",
+      "leva": "LEVA 21",
+      "estrutura": "CBO 1-1-X",
+      "campanha": "Maia - CA1 - LEVA 21 - CBO 1-1-X - EUA - 23/12",
+      "campanha_id": "120252612095420183",
+      "total_ads": 15,
+      "rejeitados": 0,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
       "resultado": null,
@@ -3006,13 +3029,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 1.8,
+      "gasto": 1.04,
       "vendas": 0,
-      "imposto": 0.22,
+      "imposto": 0.13,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -2.02,
+      "lucro": -1.17,
       "roi": 0
     },
     {
@@ -3144,14 +3167,14 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 0,
+      "gasto": 0.11,
       "vendas": 0,
-      "imposto": 0,
+      "imposto": 0.01,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": 0,
-      "roi": null
+      "lucro": -0.12,
+      "roi": 0
     },
     {
       "tipo": "Venda",
@@ -3190,14 +3213,14 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 0,
+      "gasto": 0.01,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": 0,
-      "roi": null
+      "lucro": -0.01,
+      "roi": 0
     },
     {
       "tipo": "Venda",
@@ -3403,10 +3426,10 @@
   "reprovados_utmify": [],
   "paises": {},
   "fontes": {
-    "conta": "2026-12-23T03:09:20.664Z",
-    "campanha": "2026-12-23T03:09:20.664Z",
-    "anuncio": "2026-12-23T03:09:20.664Z",
-    "meta": "2026-12-23T03:09:20.664Z"
+    "conta": "2026-12-23T03:20:39.385Z",
+    "campanha": "2026-12-23T03:20:39.385Z",
+    "anuncio": "2026-12-23T03:20:39.385Z",
+    "meta": "2026-12-23T03:20:39.385Z"
   },
   "gasto_brt": {
     "contas": [
@@ -3434,12 +3457,12 @@
       {
         "conta": "GM CA7 BRL",
         "fuso": "America/Los_Angeles",
-        "original": 11.81,
+        "original": 22.52,
         "moeda": "BRL",
         "utmify": 0
       }
     ],
-    "usd_por_brl": 0.15250941791226152
+    "usd_por_brl": 0.05129924559932942
   },
-  "atualizado_em": "2026-12-23T03:09:24.442Z"
+  "atualizado_em": "2026-12-23T03:20:41.309Z"
 }

@@ -1,13 +1,13 @@
 {
   "resumo": {
-    "gasto": 0,
-    "vendas": 0,
-    "imposto": 0,
+    "gasto": 3.45,
+    "vendas": 1,
+    "imposto": 0.41,
     "taxas": 0,
     "pendentes": 0,
-    "fat": 0,
-    "lucro": 0,
-    "roi": null
+    "fat": 17.01,
+    "lucro": 13.15,
+    "roi": 4.93
   },
   "contas": [
     {
@@ -31,14 +31,14 @@
       "limite": null,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 0,
-      "vendas": 0,
-      "imposto": 0,
+      "gasto": 2.25,
+      "vendas": 1,
+      "imposto": 0.27,
       "taxas": 0,
       "pendentes": 0,
-      "fat": 0,
-      "lucro": 0,
-      "roi": null
+      "fat": 17.01,
+      "lucro": 14.49,
+      "roi": 7.56
     },
     {
       "conta": "CA3",
@@ -46,14 +46,14 @@
       "limite": null,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 0,
+      "gasto": 1.2,
       "vendas": 0,
-      "imposto": 0,
+      "imposto": 0.14,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": 0,
-      "roi": null
+      "lucro": -1.34,
+      "roi": 0
     },
     {
       "conta": "CA4",
@@ -131,13 +131,116 @@
       "roi": null
     }
   ],
-  "campanhas": [],
-  "anuncios": [],
-  "paises": {},
-  "fontes": {
-    "conta": "2026-12-23T03:01:25.143Z",
-    "campanha": "2026-12-23T03:01:25.143Z",
-    "anuncio": "2026-12-23T03:01:25.143Z"
+  "campanhas": [
+    {
+      "tipo": "Aquecimento",
+      "conta": "CA3",
+      "leva": "Aquecimento",
+      "estrutura": "Aquecimento",
+      "campanha": "New Engagement Campaign",
+      "campanha_id": "120249661817110125",
+      "status": "ACTIVE",
+      "status_utmify": "ACTIVE",
+      "resultado": null,
+      "quantidade": 1,
+      "gasto": 0.01,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -0.01,
+      "roi": 0
+    },
+    {
+      "tipo": "Venda",
+      "conta": "CA2",
+      "leva": "LEVA 21",
+      "estrutura": "CBO",
+      "campanha": "Abade - CA2 - Leva 21 - CBO - WW - 22.12 C1",
+      "campanha_id": "120247693874530609",
+      "status": "ACTIVE",
+      "status_utmify": "ACTIVE",
+      "resultado": null,
+      "quantidade": 1,
+      "gasto": 2.25,
+      "vendas": 1,
+      "imposto": 0.27,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 17.01,
+      "lucro": 14.49,
+      "roi": 7.56
+    },
+    {
+      "tipo": "Venda",
+      "conta": "CA3",
+      "leva": "LEVA 10",
+      "estrutura": "CBO",
+      "campanha": "Abade - CA3 - Leva 10 - CBO - WW - 21.12 v2",
+      "campanha_id": "120249698955950125",
+      "status": "ACTIVE",
+      "status_utmify": "ACTIVE",
+      "resultado": null,
+      "quantidade": 1,
+      "gasto": 1.19,
+      "vendas": 0,
+      "imposto": 0.14,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -1.33,
+      "roi": 0
+    }
+  ],
+  "anuncios": [
+    {
+      "nome": "Abade CTV1 21.12.26",
+      "conta": "CA2",
+      "tipo": "Venda",
+      "leva": "LEVA 21",
+      "estrutura": "CBO",
+      "campanha": "Abade - CA2 - Leva 21 - CBO - WW - 22.12 C1",
+      "campanha_id": "120247693874530609",
+      "id": "120247693874530609|Abade CTV1 21.12.26",
+      "status": "sem gasto hoje",
+      "gasto": 0,
+      "vendas": 1,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 17.01,
+      "lucro": 17.01,
+      "roi": null
+    },
+    {
+      "nome": "Abade CTV4 21.12.26",
+      "conta": "CA2",
+      "id": "120247669795960609",
+      "status": "ACTIVE",
+      "gasto": 0.25,
+      "vendas": 0,
+      "imposto": 0.03,
+      "taxas": 0,
+      "pendentes": 1,
+      "fat": 0,
+      "lucro": -0.28,
+      "roi": 0
+    }
+  ],
+  "paises": {
+    "US": {
+      "f": 1,
+      "u": 0,
+      "a": 0,
+      "b": 0,
+      "cents": 1701
+    }
   },
-  "atualizado_em": "2026-12-23T03:01:25.143Z"
+  "fontes": {
+    "conta": "2026-12-23T03:20:41.334Z",
+    "campanha": "2026-12-23T03:20:41.334Z",
+    "anuncio": "2026-12-23T03:20:41.334Z"
+  },
+  "atualizado_em": "2026-12-23T03:20:41.335Z"
 }
