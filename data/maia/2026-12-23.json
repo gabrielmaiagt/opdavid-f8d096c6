@@ -111,6 +111,23 @@
     },
     {
       "detalhe": "11:36 · CA7 - LEVA 10 WW - 23/12 R$ 825 → R$ 5.500"
+    },
+    {
+      "detalhe": "13:22 · CA7 L10 WW de 23/12 passou de R$ 5.500 para R$ 825."
+    },
+    {
+      "detalhe": "13:50 · Pausas de CA7 L16 EUA e CA1 L14 EUA de 22/12 por ROI baixo."
+    },
+    {
+      "detalhe": "16:36 · CA7 L10 WW passou de R$ 825 para R$ 2.500."
+    },
+    {
+      "detalhe": "À tarde · Duas campanhas BIDCAP WW para 24/12, CA1 TOP 10 e CA5-3 NOSSOS. Dez anúncios cada, sem recusas na consulta.",
+      "quantidade": 2,
+      "estrutura": "BIDCAP 1-1-X"
+    },
+    {
+      "detalhe": "17:34–17:35 · Ajustes manuais no V2. CA7 L10 WW para R$ 4.300, CA1 L20 EUA para R$ 3.000, CA5-3 L15 para US$ 100 e CA2-3 L14 para US$ 200. Pausas de CA5-3 L10 de 22/12 e CA1 L21 WW de 23/12."
     }
   ],
   "resumo": {
@@ -4248,7 +4265,7 @@
     {
       "fonte": "meta",
       "tipo": "Venda",
-      "detalhe": "LEVA 20 · CBO 1-1-X",
+      "detalhe": "LEVA 20 · CBO 1-1-X · CTV5 WW em CA1 e CA7. Meta sem motivo informado na API.",
       "leva": "LEVA 20",
       "quantidade": 2,
       "total": 60
@@ -4341,7 +4358,7 @@
     "usd_por_brl": 0.17666115317573652
   },
   "atualizado_em": "2026-12-23T20:41:07.736Z",
-  "nota": "Parcial de 23/12 às 11h40 de Brasília. Meta rastreada na UTMify com upsells vinculados. Consulta por campanha às 11h43 retornou 20 fronts Maia e 10 Abade. Mantidos os 21 e 10 do sync. CTV5 da L20 WW recusado em CA1 e CA7. A Meta não informou o motivo nas duas consultas de revisão e problemas.",
+  "nota": "Parcial de 23/12 às 17h41 de Brasília. Somente Meta rastreada na UTMify com upsells vinculados. A consulta por campanha às 17h42 apontou 25 fronts Maia e 16 Abade. Mantidos os 26 e 16 do sync. CTV5 L20 WW recusado em CA1 e CA7 sem motivo informado pela API.",
   "upsell_pendente": {
     "vendas": 18,
     "fat": 1005.57
