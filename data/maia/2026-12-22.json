@@ -6,7 +6,7 @@
       "quantidade": 3
     },
     {
-      "detalhe": "01:53 · Pausadas CA1 L14 e CA7 L16 sem front naquele momento. Às 17h41 ambas têm 1 front. CA1 aparece ativa sem horário de reativação confirmado e CA7 segue pausada."
+      "detalhe": "01:53 · Pausadas CA1 L14 e CA7 L16 sem front naquele momento. Às 23h41 ambas têm 1 front. CA1 aparece ativa sem horário de reativação confirmado e CA7 segue pausada."
     },
     {
       "detalhe": "03:20 · Pausada CA5-2 L16 de 20/12."
@@ -18,7 +18,7 @@
       "detalhe": "05:36 · Pausada CA5-2 L10 de 19/12."
     },
     {
-      "detalhe": "09:06 · CA5-3 L10 de 22/12 passou de US$ 150 para US$ 105 e segue ativa."
+      "detalhe": "09:06 · CA5-3 L10 de 22/12 passou de US$ 150 para US$ 105."
     },
     {
       "detalhe": "14:05 · CA5-3 L15 de 20/12 passou de US$ 60 para US$ 42."
@@ -31,6 +31,20 @@
     },
     {
       "detalhe": "17:05 · Ajustes bloqueados em CA1 e CA5-3 por restrição nas contas."
+    },
+    {
+      "detalhe": "20:04 · Pausada CA7 L17 de 20/12 sem front."
+    },
+    {
+      "detalhe": "23:07 · CA5-3 L10 WW passou de US$ 105 para US$ 1.000. Seis fronts no corte."
+    },
+    {
+      "detalhe": "23:20 · CA5-2 desativada por integridade durante L10 EUA (2/8). O perfil #78 confirma status 2 apesar do ACTIVE no sync."
+    },
+    {
+      "detalhe": "Testes EUA a R$ 825 cada na CA7 L16 (12 peças) e CA1 L10 (8) e L14 (11).",
+      "estrutura": "CBO 1-1-X",
+      "quantidade": 3
     }
   ],
   "resumo": {
@@ -3534,7 +3548,8 @@
       "detalhe": "LEVA 14 · BIDCAP 1-1-X",
       "leva": "LEVA 14",
       "quantidade": 5,
-      "total": 45
+      "total": 45,
+      "motivo": "Em 22/12 WW, CA1 CTV6 sem motivo informado"
     },
     {
       "fonte": "meta",
@@ -3542,7 +3557,8 @@
       "detalhe": "LEVA 14 · CBO 1-1-X",
       "leva": "LEVA 14",
       "quantidade": 5,
-      "total": 87
+      "total": 87,
+      "motivo": "Em 22/12 WW, CA1 CTV6 sem motivo informado"
     },
     {
       "fonte": "meta",
@@ -3566,7 +3582,8 @@
       "detalhe": "LEVA 16 · BIDCAP 1-1-X",
       "leva": "LEVA 16",
       "quantidade": 2,
-      "total": 45
+      "total": 45,
+      "motivo": "Em 22/12 WW, CA7 CTV5 e CTV9 por Spam"
     },
     {
       "fonte": "meta",
@@ -3574,7 +3591,8 @@
       "detalhe": "LEVA 16 · CBO 1-1-X",
       "leva": "LEVA 16",
       "quantidade": 5,
-      "total": 95
+      "total": 95,
+      "motivo": "Em 22/12 WW, CA7 CTV5 e CTV9 por Spam"
     },
     {
       "fonte": "meta",
@@ -3667,7 +3685,7 @@
     "meta": "2026-12-23T02:41:12.443Z"
   },
   "atualizado_em": "2026-12-23T02:41:12.453Z",
-  "nota": "Parcial de 22/12 às 17h41 de Brasília. UTMify MCP, só Meta rastreada. Faturamento, lucro e ROI incluem upsells vinculados. Nas três duplicadas de 22/12, 3 recusas em 34 anúncios. CA1 L14 teve 1/12 (CTV6 sem motivo informado pela API), CA7 L16 teve 2/14 (CTV5 e CTV9 por Spam) e CA5-3 L10 teve 0/8.",
+  "nota": "Corte às 23h41 de Brasília em 22/12. UTMify MCP, somente Meta rastreada. Faturamento, lucro e ROI incluem upsells vinculados. Pendentes de upsell do Abade vieram do cache. Das 67 peças nas campanhas de 22/12, 3 foram recusadas nas duplicadas WW (3/34). CA1 L14 teve 1/12 (CTV6 sem motivo informado pela Meta), CA7 L16 teve 2/14 (CTV5 e CTV9 por Spam) e CA5-3 L10 teve 0/8. EUA teve 0/33, incluindo duas peças na CA5-2 desativada. Os totais por leva incluem campanhas anteriores.",
   "gasto_brt": {
     "contas": [
       {
