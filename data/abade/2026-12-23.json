@@ -1,13 +1,13 @@
 {
   "resumo": {
-    "gasto": 243.69,
+    "gasto": 247.62,
     "vendas": 6,
-    "imposto": 29.6,
+    "imposto": 30.08,
     "taxas": 0,
     "pendentes": 11,
     "fat": 169.79,
-    "lucro": -103.5,
-    "roi": 0.7
+    "lucro": -107.91,
+    "roi": 0.69
   },
   "contas": [
     {
@@ -46,14 +46,14 @@
       "limite": null,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 32.73,
+      "gasto": 36.66,
       "vendas": 1,
-      "imposto": 3.97,
+      "imposto": 4.45,
       "taxas": 0,
       "pendentes": 2,
       "fat": 33.88,
-      "lucro": -2.82,
-      "roi": 1.04
+      "lucro": -7.23,
+      "roi": 0.92
     },
     {
       "conta": "CA4",
@@ -503,14 +503,14 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 32.12,
+      "gasto": 36.05,
       "vendas": 1,
-      "imposto": 3.9,
+      "imposto": 4.38,
       "taxas": 0,
       "pendentes": 2,
       "fat": 33.88,
-      "lucro": -2.14,
-      "roi": 1.05
+      "lucro": -6.55,
+      "roi": 0.94
     },
     {
       "tipo": "Venda",
@@ -684,14 +684,14 @@
       "campanha_id": "120247669793900609",
       "id": "120247669794800609",
       "status": "ACTIVE",
-      "gasto": 11.29,
+      "gasto": 11.34,
       "vendas": 1,
-      "imposto": 1.37,
+      "imposto": 1.38,
       "taxas": 0,
       "pendentes": 0,
       "fat": 17.01,
-      "lucro": 4.35,
-      "roi": 1.51
+      "lucro": 4.29,
+      "roi": 1.5
     },
     {
       "nome": "Abade CTV2 L21 23.12.26",
@@ -717,13 +717,13 @@
       "conta": "CA2",
       "id": "120247669795960609",
       "status": "ACTIVE",
-      "gasto": 9,
+      "gasto": 9.18,
       "vendas": 0,
-      "imposto": 1.09,
+      "imposto": 1.12,
       "taxas": 0,
       "pendentes": 1,
       "fat": 0,
-      "lucro": -10.09,
+      "lucro": -10.3,
       "roi": 0,
       "tipo": "Venda",
       "leva": "LEVA 21",
@@ -760,14 +760,14 @@
       "campanha_id": "120249698955950125",
       "id": "120249698958850125",
       "status": "ACTIVE",
-      "gasto": 9.82,
+      "gasto": 13.48,
       "vendas": 1,
-      "imposto": 1.19,
+      "imposto": 1.64,
       "taxas": 0,
       "pendentes": 2,
       "fat": 33.88,
-      "lucro": 22.87,
-      "roi": 3.45
+      "lucro": 18.76,
+      "roi": 2.51
     },
     {
       "nome": "Abade CTV8 L10 23.12.26",
@@ -863,11 +863,11 @@
     }
   },
   "fontes": {
-    "conta": "2026-12-23T07:20:42.820Z",
-    "campanha": "2026-12-23T07:20:42.820Z",
-    "anuncio": "2026-12-23T07:20:42.820Z"
+    "conta": "2026-12-23T07:26:20.332Z",
+    "campanha": "2026-12-23T07:26:20.332Z",
+    "anuncio": "2026-12-23T07:26:20.332Z"
   },
-  "atualizado_em": "2026-12-23T07:20:42.821Z",
+  "atualizado_em": "2026-12-23T07:26:20.334Z",
   "upsell_pendente": {
     "vendas": 5,
     "fat": 263.33
