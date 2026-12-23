@@ -3539,7 +3539,7 @@
       "campanha": "Maia - CA7 - LEVA 20 CTV9 - CBO 1-1-1 - WW - 23/12",
       "campanha_id": "52610100305157",
       "total_ads": 1,
-      "rejeitados": 0,
+      "rejeitados": 1,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
       "resultado": null,
@@ -4559,6 +4559,14 @@
       "leva": "LEVA 24",
       "quantidade": 24,
       "total": 24
+    },
+    {
+      "fonte": "meta",
+      "tipo": "Venda",
+      "detalhe": "LEVA 20 · CBO 1-1-1",
+      "leva": "LEVA 20",
+      "quantidade": 1,
+      "total": 1
     }
   ],
   "reprovados_utmify": [],
@@ -4593,10 +4601,10 @@
     }
   },
   "fontes": {
-    "conta": "2026-12-23T21:09:51.859Z",
-    "campanha": "2026-12-23T21:09:51.859Z",
-    "anuncio": "2026-12-23T21:09:51.859Z",
-    "meta": "2026-12-23T21:09:51.859Z"
+    "conta": "2026-12-23T21:11:02.866Z",
+    "campanha": "2026-12-23T21:11:02.866Z",
+    "anuncio": "2026-12-23T21:11:02.866Z",
+    "meta": "2026-12-23T21:11:02.866Z"
   },
   "gasto_brt": {
     "contas": [
@@ -4631,7 +4639,7 @@
     ],
     "usd_por_brl": 0.17532465397098915
   },
-  "atualizado_em": "2026-12-23T21:09:54.267Z",
+  "atualizado_em": "2026-12-23T21:11:02.874Z",
   "nota": "Parcial de 23/12 às 17h41 de Brasília. Somente Meta rastreada na UTMify com upsells vinculados. A consulta por campanha às 17h42 apontou 25 fronts Maia e 16 Abade. Mantidos os 26 e 16 do sync. CTV5 L20 WW recusado em CA1 e CA7 sem motivo informado pela API.",
   "upsell_pendente": {
     "vendas": 19,
