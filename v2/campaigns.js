@@ -72,8 +72,27 @@ function amountTone(v,k){
  if(v==null)return ''
  return k==='roi'?(v<1.5?'neg':v>=2?'pos':'warn'):v<0?'neg':v>0?'pos':''
 }
+function budgetUnit(r){
+ return r.budgetCurrency||r.conta?.match(/(BRL|USD)$/)?.[0]
+}
+function activeBudget(rows){
+ const active=rows.filter(r=>/^(ACTIVE|Ativa)$/i.test(r.status)&&!r.parentPaused&&!r.allRejected&&(r.accountStatus==null||Number(r.accountStatus)===1))
+ const known=active.filter(r=>Number.isFinite(r.budget)&&budgetUnit(r))
+ const cents=known.reduce((sum,r)=>sum+Math.round(moedaPainel.convert(r.budget,budgetUnit(r))*100),0)
+ const missing=active.length-known.length
+ return {value:missing&&!known.length?'—':cash(cents/100,moedaPainel.code)+(missing?' *':''),title:'Soma das ativas · '+known.length+' campanhas'+(missing?' · parcial, '+missing+' sem orçamento disponível':'')}
+}
+function accountLimit(r){
+ const account=source.at(-1)?.contas.find(a=>a.conta===r.conta)
+ if(!(account?.dsl>0)||!account.moeda)return '—'
+ const amount=cash(account.dsl,account.moeda)
+ const today=new Date().toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'})
+ if(source.at(-1).d!==today||!Number.isFinite(account.gasto))return amount
+ const pct=100*account.gasto*(account.moeda==='BRL'?moedaPainel.rate:1)/account.dsl
+ return amount+'<small style="display:block;font-size:11px;color:'+(pct>=80?'#ffad68':'inherit')+'">'+Math.round(pct)+'% usado</small>'
+}
 function budget(r){
- const currency=r.budgetCurrency||r.conta?.match(/(BRL|USD)$/)?.[0]
+ const currency=budgetUnit(r)
  return r.budget==null||!currency?'—':cash(r.budget,currency)
 }
 function budgetHistory(r){

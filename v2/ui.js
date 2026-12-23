@@ -81,7 +81,7 @@ function orderBy(el){
  if(page===1){gridView.sort=idx;gridView.dir=dir}
  const rows=Array.from(t.tBodies[0].rows).filter(row=>row.cells[0]?.tagName==='TD')
  const values=new Map(rows.map(row=>{
-  const text=row.cells[idx].textContent.trim()
+  const text=(row.cells[idx].querySelector('small')&&idx===21?row.cells[idx].firstChild.textContent:row.cells[idx].textContent).trim()
   if(!idx)return [row,row.querySelector('.objectTitle')?.textContent||text]
   if(!text||/^[—–-]$/.test(text))return [row,null]
   const n=Number(text.replace(/−/g,'-').replace(/(?:USD|BRL|US|R|[$%×\s])/g,'').replaceAll('.','').replace(',','.'))
@@ -316,8 +316,11 @@ function sumVisible(t){
  const budgetValue=values.splice(11,1)[0]
  values.splice(1,0,budgetValue)
  ;[values[6],values[7]]=[values[7],values[6]]
+ const daily=level===1?activeBudget(list):null
+ if(daily){values[1]=daily.value;values.push('—')}
  const footer=t.tFoot||t.createTFoot()
  footer.innerHTML='<tr>'+values.map(x=>'<td>'+x+'</td>').join('')+'</tr>'
+ if(daily)footer.rows[0].cells[1].title=daily.title
  footer.rows[0].cells[2].className=full?amountTone(v.lucro):''
  footer.rows[0].cells[3].className=full?amountTone(v.roi,'roi'):''
  footer.hidden=!list.length

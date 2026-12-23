@@ -225,6 +225,7 @@ function meta(pixel){
  const buckets=indexMetrics(l)
  groups.forEach(r=>{Object.assign(r,details(r,l,buckets));if(r.partial)for(const k of ["gasto","lucro","roi","cpm","cpc","cpa"])r[k]=null})
  if(l===1&&!pixel){
+  for(const r of groups)if(r.dailyNative>0){r.budget=r.dailyNative;r.budgetCurrency=latestAccounts.get(r.conta)?.moeda}
   groups.forEach(applyVerified)
   for(const r of groups){
    const history=days.flatMap(d=>d.budgetLog?.get(String(r.campanha_id))||[])
@@ -252,8 +253,8 @@ function meta(pixel){
  const tabs=levels.map((k,i)=>`<button class="${l===i?'on':''}" onclick="jumpLevel(${i})">${strokeIcon(levelIcons[i])}${k}</button>`).join('')
  const crumbs=parents.map((parent,i)=>`<button class="back" onclick="restoreLevel(${i})">${esc(parent.level===0?'Contas':parent.level===1?account:levels[parent.level])}</button> / `).join('')
  const trail=parents.length?`<div class="trail">${crumbs}${esc(selected||levels[l])}</div>`:selected?`<button class="back" onclick="backLevel()">${glyph('left')} ${esc(selected)}</button>`:''
- return alert+'<div class=tabs>'+tabs+'</div>'+trail+(help?'<details class=help><summary>Sobre este nível</summary><p>'+help+'</p></details>':'')+table('Nome|Orçamento|Lucro|ROI|Gasto|Aprovadas|Status|Receita|CPA|Upsells|Valor UP|ROI front|ROAS líquido|CPM|CTR %|CPC|IC|CPI|Impressões|Cliques|Margem',groups.map((r,i)=>{
- return ['',budget(r),signed(r.lucro),multiple(r.roi),r.partial?'—':cash(r.gasto),r.vendas??"—",badge(rowStatus(r)),cash(r.fat),cash(r.cpa),r.up_v??"—",cash(r.up_f),multiple(r.gasto?(r.fat-r.up_f)/r.gasto:null),multiple(r.roi),cash(r.cpm),num(r.ctr),cash(r.cpc),r.ic??"—",cash(r.ic&&r.gasto!=null?r.gasto/r.ic:null),r.imp??"—",r.click??"—",r.fat?num(100*r.lucro/r.fat)+"%":"—"]
+ return alert+'<div class=tabs>'+tabs+'</div>'+trail+(help?'<details class=help><summary>Sobre este nível</summary><p>'+help+'</p></details>':'')+table('Nome|Orçamento|Lucro|ROI|Gasto|Aprovadas|Status|Receita|CPA|Upsells|Valor UP|ROI front|ROAS líquido|CPM|CTR %|CPC|IC|CPI|Impressões|Cliques|Margem'+(l===1?'|Limite diário':''),groups.map((r,i)=>{
+ return ['',budget(r),signed(r.lucro),multiple(r.roi),r.partial?'—':cash(r.gasto),r.vendas??"—",badge(rowStatus(r)),cash(r.fat),cash(r.cpa),r.up_v??"—",cash(r.up_f),multiple(r.gasto?(r.fat-r.up_f)/r.gasto:null),multiple(r.roi),cash(r.cpm),num(r.ctr),cash(r.cpc),r.ic??"—",cash(r.ic&&r.gasto!=null?r.gasto/r.ic:null),r.imp??"—",r.click??"—",r.fat?num(100*r.lucro/r.fat)+"%":"—",...(l===1?[accountLimit(r)]:[])]
  }))
 }
 function keepCampaign(x,acct,type){
