@@ -1,13 +1,13 @@
 {
   "resumo": {
-    "gasto": 1253.78,
+    "gasto": 1254.26,
     "vendas": 25,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 17,
     "fat": 1644.64,
-    "lucro": 390.86,
-    "roi": 1.3117452822664264,
+    "lucro": 390.38,
+    "roi": 1.3112432828919045,
     "upsell": {
       "vendas": 15,
       "fat": 897.61
@@ -54,14 +54,14 @@
       "limite": null,
       "status": "Conta do David",
       "status_utmify": null,
-      "gasto": 315.64,
+      "gasto": 316.65,
       "vendas": 7,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 8,
       "fat": 318.54,
-      "lucro": 2.9,
-      "roi": 1.0091876821695605,
+      "lucro": 1.89,
+      "roi": 1.0059687351965894,
       "upsell": {
         "vendas": 2,
         "fat": 114.82
@@ -73,14 +73,14 @@
       "limite": null,
       "status": "Conta do David",
       "status_utmify": null,
-      "gasto": 85.82,
+      "gasto": 86.15,
       "vendas": 4,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 4,
       "fat": 303.35,
-      "lucro": 217.53,
-      "roi": 3.534723840596598,
+      "lucro": 217.2,
+      "roi": 3.5211839814277424,
       "upsell": {
         "vendas": 3,
         "fat": 167.43
@@ -171,14 +171,14 @@
       "status_utmify": null,
       "resultado": null,
       "quantidade": 1,
-      "gasto": 173.09,
+      "gasto": 174.1,
       "vendas": 5,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 7,
       "fat": 250.78,
-      "lucro": 77.69,
-      "roi": 1.4488416430758564,
+      "lucro": 76.68,
+      "roi": 1.440436530729466,
       "upsell": {
         "vendas": 2,
         "fat": 114.82
@@ -238,14 +238,14 @@
       "status_utmify": null,
       "resultado": null,
       "quantidade": 1,
-      "gasto": 33.16,
+      "gasto": 33.49,
       "vendas": 1,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 2,
       "fat": 33.98,
-      "lucro": 0.82,
-      "roi": 1.0247285886610373
+      "lucro": 0.49,
+      "roi": 1.0146312332039413
     },
     {
       "tipo": "Venda",
@@ -296,6 +296,60 @@
         "vendas": 2,
         "fat": 114.64
       }
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "CA3",
+      "leva": "LEVA 12",
+      "estrutura": "CBO",
+      "campanha": "David - CA3 - LEVA 12 - CBO Worldwide - 17/12/2026",
+      "campanha_id": "120251465938800207",
+      "quantidade": 1,
+      "gasto": 26.78,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -26.78,
+      "roi": 0
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "CA3",
+      "leva": "LEVA 10",
+      "estrutura": "CBO",
+      "campanha": "David - CA3 - LEVA 10 - CBO Worldwide - 17/12/2026",
+      "campanha_id": "120251465921560207",
+      "quantidade": 1,
+      "gasto": 0,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": 0,
+      "roi": null
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "CA3",
+      "leva": "LEVA 12",
+      "estrutura": "CBO",
+      "campanha": "David - CA3 - LEVA 12 - CBO EUA - 12/12/2026 — Cópia",
+      "campanha_id": "120251393350140207",
+      "quantidade": 1,
+      "gasto": 32.38,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -32.38,
+      "roi": 0
     },
     {
       "tipo": "Venda",
@@ -475,60 +529,6 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": -19.25,
-      "roi": 0
-    },
-    {
-      "tipo": "Venda",
-      "objetivo": null,
-      "conta": "CA3",
-      "leva": "LEVA 12",
-      "estrutura": "CBO",
-      "campanha": "David - CA3 - LEVA 12 - CBO Worldwide - 17/12/2026",
-      "campanha_id": "120251465938800207",
-      "quantidade": 1,
-      "gasto": 26.78,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": -26.78,
-      "roi": 0
-    },
-    {
-      "tipo": "Venda",
-      "objetivo": null,
-      "conta": "CA3",
-      "leva": "LEVA 10",
-      "estrutura": "CBO",
-      "campanha": "David - CA3 - LEVA 10 - CBO Worldwide - 17/12/2026",
-      "campanha_id": "120251465921560207",
-      "quantidade": 1,
-      "gasto": 0,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": 0,
-      "roi": null
-    },
-    {
-      "tipo": "Venda",
-      "objetivo": null,
-      "conta": "CA3",
-      "leva": "LEVA 12",
-      "estrutura": "CBO",
-      "campanha": "David - CA3 - LEVA 12 - CBO EUA - 12/12/2026 — Cópia",
-      "campanha_id": "120251393350140207",
-      "quantidade": 1,
-      "gasto": 32.38,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": -32.38,
       "roi": 0
     },
     {
@@ -956,11 +956,11 @@
       "fat": 197.45
     }
   },
-  "atualizado_em": "2026-12-23T12:10:54.668Z",
+  "atualizado_em": "2026-12-23T12:20:55.776Z",
   "fontes": {
-    "conta": "2026-12-23T12:10:54.668Z",
-    "campanha": "2026-12-23T12:10:54.668Z",
-    "anuncio": "2026-12-23T12:10:54.668Z"
+    "conta": "2026-12-23T12:20:55.776Z",
+    "campanha": "2026-12-23T12:20:55.776Z",
+    "anuncio": "2026-12-23T12:20:55.776Z"
   },
   "campanhas_hora": {
     "1": [
