@@ -1,22 +1,22 @@
 {
   "subidas": [],
   "resumo": {
-    "gasto": 0,
+    "gasto": 1.8,
     "vendas": 0,
-    "imposto": 0,
+    "imposto": 0.22,
     "taxas": 0,
     "pendentes": 0,
     "fat": 0,
-    "lucro": 0,
-    "roi": null
+    "lucro": -2.02,
+    "roi": 0
   },
   "contas": [
     {
       "conta": "GM CA1 BRL",
       "moeda": "BRL",
-      "limite": "R$ 5.786,14",
+      "limite": "R$ 4.805,02",
       "status_meta": 1,
-      "dsl": 5786.14,
+      "dsl": 4805.02,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
       "gasto": 0,
@@ -167,9 +167,9 @@
     {
       "conta": "GM CA4 BRL",
       "moeda": "BRL",
-      "limite": "R$ 285,82",
+      "limite": "R$ 285,23",
       "status_meta": 2,
-      "dsl": 285.82,
+      "dsl": 285.23,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
       "gasto": 0,
@@ -325,14 +325,14 @@
       "dsl": 7361.83,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 0,
+      "gasto": 1.8,
       "vendas": 0,
-      "imposto": 0,
+      "imposto": 0.22,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": 0,
-      "roi": null
+      "lucro": -2.02,
+      "roi": 0
     },
     {
       "conta": "GM CA7-2 USD",
@@ -1624,6 +1624,29 @@
       "rejeitados": 0,
       "status": "PAUSED",
       "status_utmify": "PAUSED",
+      "resultado": null,
+      "quantidade": 1,
+      "gasto": 0,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": 0,
+      "roi": null
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": "OUTCOME_SALES",
+      "conta": "GM CA1 BRL",
+      "leva": "LEVA 20",
+      "estrutura": "CBO 1-1-X",
+      "campanha": "Maia - CA1 - LEVA 20 - CBO 1-1-X - EUA - 23/12",
+      "campanha_id": "120252612058570183",
+      "total_ads": 15,
+      "rejeitados": 0,
+      "status": "ACTIVE",
+      "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
       "gasto": 0,
@@ -2983,14 +3006,14 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 0,
+      "gasto": 1.8,
       "vendas": 0,
-      "imposto": 0,
+      "imposto": 0.22,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": 0,
-      "roi": null
+      "lucro": -2.02,
+      "roi": 0
     },
     {
       "tipo": "Venda",
@@ -3092,7 +3115,7 @@
       "estrutura": "CBO 1-1-X",
       "campanha": "Maia - CA7 - LEVA 20 - CBO 1-1-X - EUA - 23/12",
       "campanha_id": "52609916207757",
-      "total_ads": 9,
+      "total_ads": 15,
       "rejeitados": 0,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
@@ -3117,6 +3140,29 @@
       "campanha_id": "52609914584957",
       "total_ads": 15,
       "rejeitados": 1,
+      "status": "ACTIVE",
+      "status_utmify": "ACTIVE",
+      "resultado": null,
+      "quantidade": 1,
+      "gasto": 0,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": 0,
+      "roi": null
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": "OUTCOME_SALES",
+      "conta": "GM CA7 BRL",
+      "leva": "LEVA 21",
+      "estrutura": "CBO 1-1-X",
+      "campanha": "Maia - CA7 - LEVA 21 - CBO 1-1-X - EUA - 23/12",
+      "campanha_id": "52609916673757",
+      "total_ads": 15,
+      "rejeitados": 0,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
       "resultado": null,
@@ -3335,7 +3381,7 @@
       "detalhe": "LEVA 20 · CBO 1-1-X",
       "leva": "LEVA 20",
       "quantidade": 2,
-      "total": 39
+      "total": 60
     },
     {
       "fonte": "meta",
@@ -3357,10 +3403,10 @@
   "reprovados_utmify": [],
   "paises": {},
   "fontes": {
-    "conta": "2026-12-23T03:01:23.801Z",
-    "campanha": "2026-12-23T03:01:23.801Z",
-    "anuncio": "2026-12-23T03:01:23.801Z",
-    "meta": "2026-12-23T03:01:23.801Z"
+    "conta": "2026-12-23T03:09:20.664Z",
+    "campanha": "2026-12-23T03:09:20.664Z",
+    "anuncio": "2026-12-23T03:09:20.664Z",
+    "meta": "2026-12-23T03:09:20.664Z"
   },
   "gasto_brt": {
     "contas": [
@@ -3388,12 +3434,12 @@
       {
         "conta": "GM CA7 BRL",
         "fuso": "America/Los_Angeles",
-        "original": 0,
+        "original": 11.81,
         "moeda": "BRL",
         "utmify": 0
       }
     ],
     "usd_por_brl": 0.15250941791226152
   },
-  "atualizado_em": "2026-12-23T03:01:23.806Z"
+  "atualizado_em": "2026-12-23T03:09:24.442Z"
 }
