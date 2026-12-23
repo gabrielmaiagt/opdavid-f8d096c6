@@ -267,6 +267,35 @@ function area(id,title,rows,keys,legendRow){
 const observer=new ResizeObserver(entries=>entries.forEach(({target})=>{
  if(target.isConnected&&target.clientWidth)drawArea(target)
 }))
+// Fora do card para escapar de overflow e dos contextos de empilhamento.
+const salesTip=document.createElement('div')
+salesTip.id='salesTip'
+salesTip.hidden=true
+document.body.append(salesTip)
+const hideSalesTip=()=>{salesTip.hidden=true}
+for(const event of ['scroll','resize','pointerdown','blur'])window.addEventListener(event,hideSalesTip,true)
+window.visualViewport?.addEventListener('resize',hideSalesTip)
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hideSalesTip()})
+function placeSalesTip(e,total){
+ const v=window.visualViewport
+ const x=v?.offsetLeft||0,y=v?.offsetTop||0
+ const w=v?.width||document.documentElement.clientWidth,h=v?.height||innerHeight
+ const tip=salesTip
+ tip.style.width=Math.min(360,w-24)+'px'
+ const rows=[...tip.querySelectorAll('span')]
+ const more=document.createElement('strong')
+ tip.append(more)
+ for(;;){
+  more.textContent=total>rows.length?'e mais '+(total-rows.length):''
+  if(tip.offsetHeight<=h-24||!rows.length)break
+  rows.pop().remove()
+ }
+ const clamp=(pos,start,size,box)=>Math.max(start+12,Math.min(pos,start+size-box-12))
+ const left=e.clientX+tip.offsetWidth+14<x+w?e.clientX+14:e.clientX-tip.offsetWidth-14
+ const top=e.clientY-tip.offsetHeight-16>=y+12?e.clientY-tip.offsetHeight-16:e.clientY+16
+ tip.style.left=clamp(left,x,w,tip.offsetWidth)+'px'
+ tip.style.top=clamp(top,y,h,tip.offsetHeight)+'px'
+}
 function drawArea(canvas){
  const {rows,keys,colors}=plots.get(canvas.id)
  const w=canvas.clientWidth,h=canvas.clientHeight,dpr=devicePixelRatio
@@ -362,7 +391,7 @@ function drawArea(canvas){
    ctx.restore()
   }
  }
- const tip=canvas.nextElementSibling
+ const tip=bars?salesTip:canvas.nextElementSibling
  tip.hidden=true
  canvas.onpointermove=canvas.onpointerdown=e=>{
   const pos=e.clientX-canvas.getBoundingClientRect().left
@@ -370,9 +399,10 @@ function drawArea(canvas){
   tip.innerHTML=canvas.id!=='daily'?
    '<b>'+r.label+' · '+(r.hora||'sem amostra')+'</b><br>Vendas '+(r.up_v?(r.vendas_base??'—')+' + '+r.up_v+' upsell':(r.vendas??'—'))+' · Pendentes '+(r.pendentes??'—')+
    (['fat','gasto','lucro']).map(k=>'<br>'+labels[k]+' '+money(r[k])).join('')+
-   (bars&&r.origens?.length?'<br><b>Por hora do pedido</b>'+r.origens.map(o=>'<span>'+esc(o.campanha)+' · <b>'+[o.front&&o.front+' front',o.up&&o.up+' upsell'].filter(Boolean).join(' + ')+'</b></span>').join(''):''):
+   (bars&&r.origens?.length?'<br><b>Por hora do pedido</b>'+r.origens.slice(0,5).map(o=>'<span>'+esc(o.campanha)+' · <b>'+[o.front&&o.front+' front',o.up&&o.up+' upsell'].filter(Boolean).join(' + ')+'</b></span>').join(''):''):
    '<b>'+esc(r.label)+'</b>'+keys.map(k=>'<br>'+labels[k]+' '+money(r[k])).join('')
   tip.hidden=false
+  if(bars)return placeSalesTip(e,r.origens?.length||0)
   tip.style.left=Math.max(0,Math.min(w-tip.offsetWidth,x(r)+(x(r)>w/2?-tip.offsetWidth-8:8)))+'px'
  }
  canvas.onpointerleave=e=>{if(e.pointerType!=='touch')tip.hidden=true}
