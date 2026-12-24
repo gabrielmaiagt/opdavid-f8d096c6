@@ -440,17 +440,52 @@
       "cents": 3406
     }
   },
+  "fontes": {
+    "conta": "2026-12-24T04:31:17.596Z",
+    "campanha": "2026-12-24T04:31:17.596Z",
+    "anuncio": "2026-12-24T04:30:22.577Z"
+  },
+  "atualizado_em": "2026-12-24T04:31:17.603Z",
   "upsell_pendente": {
     "vendas": 1,
     "fat": 52.92
   },
-  "fontes": {
-    "conta": "2026-12-24T04:30:22.577Z",
-    "campanha": "2026-12-24T04:30:22.577Z",
-    "anuncio": "2026-12-24T04:30:22.577Z"
+  "niveis_pendentes": [
+    "ad"
+  ],
+  "gasto_brt": {
+    "contas": [
+      {
+        "conta": "GM CA3 BRL",
+        "fuso": "America/Los_Angeles",
+        "original": 0,
+        "moeda": "BRL",
+        "utmify": 0
+      },
+      {
+        "conta": "GM CA4 BRL",
+        "fuso": "America/Los_Angeles",
+        "original": 0,
+        "moeda": "BRL",
+        "utmify": 0
+      },
+      {
+        "conta": "GM CA6 BRL",
+        "fuso": "America/Los_Angeles",
+        "original": 0,
+        "moeda": "BRL",
+        "utmify": 0
+      },
+      {
+        "conta": "GM CA7 BRL",
+        "fuso": "America/Los_Angeles",
+        "original": 0,
+        "moeda": "BRL",
+        "utmify": 0
+      }
+    ],
+    "usd_por_brl": 0.1731782664001454
   },
-  "aviso_gasto": "gasto LA pode estar incompleto",
-  "atualizado_em": "2026-12-24T04:30:22.579Z",
   "campanhas_hora": {
     "0": [
       {

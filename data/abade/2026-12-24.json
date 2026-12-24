@@ -4,13 +4,13 @@
     "vendas": 4,
     "imposto": 14.07,
     "taxas": 0,
-    "pendentes": 2,
-    "fat": 334.41,
-    "lucro": 204.34,
-    "roi": 2.88,
+    "pendentes": 1,
+    "fat": 532.26,
+    "lucro": 402.19,
+    "roi": 4.59,
     "upsell": {
-      "vendas": 3,
-      "fat": 198.33
+      "vendas": 6,
+      "fat": 396.18
     }
   },
   "contas": [
@@ -58,10 +58,14 @@
       "vendas": 1,
       "imposto": 5.92,
       "taxas": 0,
-      "pendentes": 2,
-      "fat": 33.98,
-      "lucro": -20.7,
-      "roi": 0.7
+      "pendentes": 1,
+      "fat": 231.83,
+      "lucro": 177.15,
+      "roi": 4.75,
+      "upsell": {
+        "vendas": 3,
+        "fat": 197.85
+      }
     },
     {
       "conta": "CA4",
@@ -419,10 +423,14 @@
       "vendas": 1,
       "imposto": 3.74,
       "taxas": 0,
-      "pendentes": 2,
-      "fat": 33.98,
-      "lucro": -0.58,
-      "roi": 1.1
+      "pendentes": 1,
+      "fat": 231.83,
+      "lucro": 197.27,
+      "roi": 7.52,
+      "upsell": {
+        "vendas": 3,
+        "fat": 197.85
+      }
     },
     {
       "tipo": "Venda",
@@ -583,10 +591,14 @@
       "vendas": 1,
       "imposto": 0.87,
       "taxas": 0,
-      "pendentes": 2,
-      "fat": 33.98,
-      "lucro": 25.96,
-      "roi": 4.75
+      "pendentes": 1,
+      "fat": 231.83,
+      "lucro": 223.81,
+      "roi": 32.42,
+      "upsell": {
+        "vendas": 3,
+        "fat": 197.85
+      }
     },
     {
       "nome": "Abade CTV9 21.12.26",
@@ -630,24 +642,34 @@
   "paises": {
     "US": {
       "f": 4,
-      "u": 3,
-      "a": 2,
-      "b": 1,
-      "cents": 33441
+      "u": 6,
+      "a": 4,
+      "b": 2,
+      "cents": 53226
     }
   },
+  "fontes": {
+    "conta": "2026-12-24T04:31:18.301Z",
+    "campanha": "2026-12-24T04:31:18.301Z",
+    "anuncio": "2026-12-24T04:31:18.301Z"
+  },
+  "atualizado_em": "2026-12-24T04:31:18.301Z",
+  "reprovados": [],
+  "reprovados_utmify": [],
+  "upsell_pendente": {
+    "vendas": 3,
+    "fat": 158.5
+  },
   "upsell_horas": {
+    "01": {
+      "vendas": 3,
+      "fat": 197.85
+    },
     "00": {
       "vendas": 3,
       "fat": 198.33
     }
   },
-  "fontes": {
-    "conta": "2026-12-24T04:30:24.630Z",
-    "campanha": "2026-12-24T04:30:24.630Z",
-    "anuncio": "2026-12-24T04:30:24.630Z"
-  },
-  "atualizado_em": "2026-12-24T04:30:24.630Z",
   "campanhas_hora": {
     "0": [
       {
@@ -662,7 +684,7 @@
         "campanha": "Abade - CA3 - Leva 20 - CBO 1-1-X - EUA - 24.12",
         "front": 1,
         "upsell": 0,
-        "recuperado": 0
+        "recuperado": 3
       },
       {
         "campanha": "Abade - CA5 - Leva 22 - CBO 1-1-X - EUA - 24.12",
