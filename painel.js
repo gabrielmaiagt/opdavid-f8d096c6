@@ -197,13 +197,21 @@ function matrix(c,accounts){
  }
  return box('Lucro por leva × conta',count+ctl+body)
 }
+// Aviso do topo: rola até a linha da conta (abre a lista de contas sem gasto, se preciso).
+function irConta(nome){
+ const el=[...document.querySelectorAll('[data-conta]')].find(x=>x.dataset.conta===nome)||[...document.querySelectorAll('td')].find(x=>x.textContent.trim()===nome)
+ if(!el)return
+ el.closest('details')?.setAttribute('open','')
+ el.scrollIntoView({behavior:'smooth',block:'center'})
+ el.style.outline='2px solid #f97316';setTimeout(()=>el.style.outline='',2500)
+}
 function accountRows(rows){
  return rows.map(r=>{
   const spent=r.gasto*(r.moeda==='BRL'?moedaPainel.rate:1)
   const limit=r.dsl??Number(r.limite?.replace(/[^0-9,]/g,'').replace(',','.'))
   const pct=100*spent/limit
   const bar=viewSingle&&limit>0&&Number.isFinite(pct)?`<div class="track"><div style="width:${Math.min(100,pct)}%;${pct>90?'background:#ff8290':''}"></div></div><small class="${pct>90?'negative':''}">${pct>90?'⚠ ':''}${fmt(pct)}% · ${money(r.gasto)} de ${money(limit,r.moeda)}</small>`:''
-  return `<div class="item"><div class="row"><b>${esc(r.conta)}</b><b class="${tone(r.lucro)}">${money(r.lucro)}</b></div><small>Gasto ${money(r.gasto)} · ${vup(r)} vendas</small>${bar}</div>`
+  return `<div class="item" data-conta="${esc(r.conta)}"><div class="row"><b>${esc(r.conta)} ${r.status_meta!=null&&Number(r.status_meta)!==1?contaStatus.chip(r):''}</b><b class="${tone(r.lucro)}">${money(r.lucro)}</b></div><small>Gasto ${money(r.gasto)} · ${vup(r)} vendas</small>${bar}</div>`
  }).join('')
 }
 const plots=new Map()

@@ -47,7 +47,10 @@ function clearGrid(){
  if(!include){include=true;load()}
 }
 function rowStatus(r){
- if(r.accountStatus!=null&&Number(r.accountStatus)!==1)return 'Conta desativada'
+ if(r.accountStatus!=null&&Number(r.accountStatus)!==1){
+  const c=contaStatus.of({...r.accountInfo,conta:r.conta,status_meta:r.accountStatus})
+  return c.code===2?'Conta desativada':c.tone==='muted'?'Abandonada':c.code===3?'Em cobrança':c.code===9?'Carência':c.label
+ }
  if(r.allRejected)return 'Anúncios recusados'
  if(r.parentPaused)return 'Pausada'
  if(/^ACTIVE$|^Ativa$/i.test(r.status)){
@@ -219,12 +222,14 @@ function gridTools(t,rows,cols){
 
  rows.forEach((tr,i)=>{
   const r=groups[i],name=gridName(r),s=rowStatus(r)
-  const state='<span class="state '+(['Conta desativada','Anúncios recusados','Recusada'].includes(s)?'blocked':s==='Ativa'?'active':s==='Pausada'?'paused':'unknown')+'" title="Somente leitura">'+s+'</span>'
+  const acct=r.accountStatus!=null&&Number(r.accountStatus)!==1?contaStatus.of({...r.accountInfo,conta:r.conta,status_meta:r.accountStatus}):null
+  const state='<span class="state '+(acct?.tone==='debt'?'blocked debt':acct?.tone==='muted'?'paused':['Conta desativada','Anúncios recusados','Recusada'].includes(s)?'blocked':s==='Ativa'?'active':s==='Pausada'?'paused':'unknown')+'" title="'+esc(acct?acct.label+' (status da conta na Meta)':'Somente leitura')+'">'+s+'</span>'
   const age=level===1?campaignAge(r):null
   const chips=(level?accountChip(r.conta):'')+ageChip(age)
   tr.dataset.moeda=r.conta?.match(/(USD|BRL)$/)?.[0]||''
   tr.dataset.idade=age?.key||''
   tr.dataset.ageDays=age?String(age.days):''
+  if(acct?.debt)name[1]=acct.label+(level?' · '+name[1]:'')
   const detail='<span class="objectTitle"><strong>'+esc(name[0])+'</strong>'+(chips?'<span class=chips>'+chips+'<small>'+esc(name[1])+'</small></span>':'<small>'+esc(name[1])+'</small>')+'</span>'
   tr.cells[0].innerHTML=state+'<button class=objectLink onclick="openObject('+i+')">'+detail+'</button>'+(level<3?'<button class=inspect aria-label="Detalhes" onclick="openObject('+i+',true)">'+glyph('more')+'</button>':'')
   tr.cells[2].textContent=signed(r.lucro)
@@ -266,4 +271,20 @@ function sortByAge(t,dir){
  const f=document.createDocumentFragment();rows.forEach(r=>f.append(r));t.tBodies[0].append(f)
  t.closest('.scroll').scrollTop=0
  if(typeof fitCampaignRows==='function')fitCampaignRows()
+}
+
+// Aviso do topo (contas em cobrança): abre Meta > Contas e destaca a linha.
+function irConta(nome){
+ go(1);jumpLevel(0)
+ setTimeout(()=>{
+  const row=[...document.querySelectorAll('#view tbody tr')].find(tr=>(tr.dataset.search||'').includes(nome.toLowerCase())||tr.textContent.includes(nome))
+  if(!row)return
+  row.scrollIntoView({behavior:'smooth',block:'center'})
+  row.style.outline='2px solid #f97316';setTimeout(()=>row.style.outline='',2500)
+ },300)
+}
+function debtBanner(){
+ const box=$('#debtAlert')
+ if(!box)return
+ box.innerHTML=$('#user').value==='Maia'?contaStatus.banner(source.at(-1)?.contas,'irConta'):''
 }

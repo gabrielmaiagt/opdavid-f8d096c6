@@ -76,7 +76,7 @@ th[aria-sort=descending]::after{content:' ↓';color:#62ffc6;opacity:1}
 .warm summary{cursor:pointer;white-space:normal;max-width:min(100%,84vw);font-size:13px}
 .countries small{display:block;margin-top:12px;line-height:1.5}.countries td:first-child,.countries th:first-child{min-width:116px;position:sticky;left:0;background:var(--card,#101a21)}
 </style>
-<link rel="stylesheet" href="moeda.css?v=1"><script src="moeda.js?v=1"></script><main><header><div class="brand"><img alt="" src="icon-192.png"><div>Chat Radar<small><span id="fresh"></span><button id="bell" aria-label="Notificações" aria-haspopup="dialog">
+<link rel="stylesheet" href="moeda.css?v=1"><script src="moeda.js?v=1"></script><script src="conta-status.js?v=1"></script><main><header><div class="brand"><img alt="" src="icon-192.png"><div>Chat Radar<small><span id="fresh"></span><button id="bell" aria-label="Notificações" aria-haspopup="dialog">
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 6-3 6-3 8h18c0-2-3-2-3-8M10 21h4M12 3V2"/></svg>
 </button>
 </small></div></div>
@@ -196,8 +196,8 @@ const esc=s=>String(s??'—').replaceAll('&','&amp;').replaceAll('<','&lt;').rep
 const fmt=n=>n==null?'—':n.toLocaleString('pt-BR',{maximumFractionDigits:2})
 const money=moedaPainel.money, tone=n=>n>0?'positive':n<0?'negative':''
 const roi=n=>n==null?'—':fmt(n)+'×'
-const labels={vendas_base:'Venda principal',up_v:'Upsell',cpa:'CPA',ticket:'Ticket médio',imposto:'Imposto',campanha:'Campanha',gasto:'Gasto',fat:'Faturamento',vendas:'Vendas',lucro:'Lucro',pendentes:'Pendentes',roi:'ROI',conta:'Conta',estrutura:'Estrutura',leva:'Leva',status:'Situação',nome:'Anúncio',resultado:'Resultado',limite:'Limite diário',moeda:'Moeda',detalhe:'Detalhe',quantidade:'Qtd.',total:'Total'}
-const val=(r,k)=>k==='limite'&&r.dsl!=null?money(r.dsl,r.moeda):['limite','detalhe','resultado'].includes(k)?esc(moedaPainel.text(r[k])):['gasto','fat','lucro','imposto','cpa','ticket'].includes(k)?money(r[k]):k==='roi'?roi(r[k]):esc(r[k])
+const labels={vendas_base:'Venda principal',up_v:'Upsell',cpa:'CPA',ticket:'Ticket médio',imposto:'Imposto',campanha:'Campanha',gasto:'Gasto',fat:'Faturamento',vendas:'Vendas',lucro:'Lucro',pendentes:'Pendentes',roi:'ROI',conta:'Conta',estrutura:'Estrutura',leva:'Leva',status:'Situação',situacao:'Status Meta',nome:'Anúncio',resultado:'Resultado',limite:'Limite diário',moeda:'Moeda',detalhe:'Detalhe',quantidade:'Qtd.',total:'Total'}
+const val=(r,k)=>k==='situacao'?contaStatus.chip(r):k==='limite'&&r.dsl!=null?money(r.dsl,r.moeda):['limite','detalhe','resultado'].includes(k)?esc(moedaPainel.text(r[k])):['gasto','fat','lucro','imposto','cpa','ticket'].includes(k)?money(r[k]):k==='roi'?roi(r[k]):esc(r[k])
 const box=(title,body)=>`<section><h2>${title}</h2>${body||'<small>Sem registros.</small>'}</section>`
 function table(rows,fields,plain=false){
  if(!plain&&rows.length&&(fields.startsWith('campanha ')||fields.startsWith('nome conta leva')&&fields.includes(' vendas')))return sortable(rows,fields)
@@ -314,7 +314,7 @@ function mergeAccounts(bag){
   let t=map.get(a.conta)
   if(!t){t={...a}; for(const f of METRIC)t[f]=0; map.set(a.conta,t)}
   for(const f of METRIC)t[f]=Math.round((t[f]+Number(a[f]||0))*100)/100
-  for(const f of ['limite','moeda','dsl','status','status_utmify','status_meta']) if(a[f]!=null)t[f]=a[f]
+  for(const f of ['limite','moeda','dsl','status','status_utmify','status_meta','saldo','disable_reason']) if(a[f]!=null)t[f]=a[f]
  }
  return [...map.values()].map(a=>({...a,...totals([a])}))
 }
@@ -446,9 +446,9 @@ function render(){
  const dsales=' vendas pendentes fat ticket'
  const dview=()=>(single?hourly(d.horas,date):curve)+'<div class="grid">'+box('Levas · vendas',table(byBatch.map(g=>({...totals(c.filter(x=>(x.leva??'—')===g.name)),leva:g.name})).sort((a,b)=>b.fat-a.fat),'leva'+dsales))+box('Contas · vendas',table([...a].sort((x,y)=>y.fat-x.fat),'conta'+dsales))+'</div>'+box('Campanhas',table([...c].sort((x,y)=>y.fat-x.fat).map(x=>upTag(x,'campanha')),'campanha conta leva estrutura'+dsales+' gasto lucro roi cpa'))+countries+box('Anúncios com venda',table([...ads].sort((x,y)=>y.fat-x.fat).map(upTag),'nome conta leva'+dsales))
  const cover=bag.length===len?'':`<small style="font-size:13px;font-weight:450">${bag.length} de ${len} dias</small>`
- $('#panel').innerHTML=`${bag.some(x=>x.aviso_gasto)?'<p role="alert">gasto LA pode estar incompleto</p>':''}<div class="intro row"><h1>${full?'Completo':'Resumo'} · ${rangeTitle(start,end)}${cover}</h1><details class="tax"><summary>ⓘ Fontes</summary>
+ $('#panel').innerHTML=`${!abade&&!david?contaStatus.banner(last.contas,'irConta'):''}${bag.some(x=>x.aviso_gasto)?'<p role="alert">gasto LA pode estar incompleto</p>':''}<div class="intro row"><h1>${full?'Completo':'Resumo'} · ${rangeTitle(start,end)}${cover}</h1><details class="tax"><summary>ⓘ Fontes</summary>
  <small>${esc(source.replaceAll('US$',()=>moedaPainel.label()))}. ${david?'Ticket = faturamento por venda. Pendentes = pedidos aguardando pagamento.':'O lucro já desconta o imposto da Meta. Faturamento e ROI usam a receita antes desse imposto. CPA = gasto por venda. Ticket = faturamento por venda.'} ${s.taxas?'Outras taxas de '+money(s.taxas)+' já descontadas.':''} ${abade?'':'* Pausa pela regra estimada pelo gasto e pelas vendas.'}${single||david?'':' Totais do período: ROI e CPA saem da soma.'}</small></details></div><div class="grid metrics">${metrics}</div>`+
- (david?dview():full?curve+box('Campanhas',table(c.map(x=>upTag({...x,status:situation(x)},'campanha')),'campanha conta leva estrutura'+sales+' resultado status'))+countries+box('Contas',accountList(rows=>table(rows,'conta moeda limite'+sales+' status')))+box('Anúncios vencedores',table(ads.map(upTag),'nome conta leva'+sales))+(!abade?box('Reprovados',table(r,'nome conta leva quantidade total detalhe'))+box('Movimentações',table(u,'estrutura quantidade detalhe'))+(d.registro?'<section><details><summary>Registro original</summary>' +moedaPainel.text(d.registro)+'</details></section>':''):''):summary)
+ (david?dview():full?curve+box('Campanhas',table(c.map(x=>upTag({...x,status:situation(x)},'campanha')),'campanha conta leva estrutura'+sales+' resultado status'))+countries+box('Contas',accountList(rows=>table(rows.map(x=>({...x,situacao:x.status_meta!=null?1:null})),'conta situacao moeda limite'+sales+' status')))+box('Anúncios vencedores',table(ads.map(upTag),'nome conta leva'+sales))+(!abade?box('Reprovados',table(r,'nome conta leva quantidade total detalhe'))+box('Movimentações',table(u,'estrutura quantidade detalhe'))+(d.registro?'<section><details><summary>Registro original</summary>' +moedaPainel.text(d.registro)+'</details></section>':''):''):summary)
  document.querySelectorAll('.plot canvas').forEach(el=>observer.observe(el))
 }
 setInterval(()=>{if(gestor!==3)$('#fresh').textContent=freshness()},60000)

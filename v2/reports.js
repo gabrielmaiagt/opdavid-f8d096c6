@@ -45,7 +45,7 @@ function extraReports(){
  const last=new Map(accounts.map(a=>[a.conta,a]))
  const accountsTable=tableBlock('Contas e limites','Conta|Moeda|Limite|Status'+head,group(accounts,'conta').map(r=>{
   const a=last.get(r.label)
-  return [esc(r.label),esc(a.moeda),a.dsl!=null?cash(a.dsl,a.moeda):esc(moedaPainel.text(a.limite)),esc(rowStatus({...a,accountStatus:a.status_meta})),...metrics(r)]
+  return [esc(r.label),esc(a.moeda),a.dsl!=null?cash(a.dsl,a.moeda):esc(moedaPainel.text(a.limite)),esc(rowStatus({...a,accountStatus:a.status_meta,accountInfo:{moeda:a.moeda,saldo:a.saldo}})),...metrics(r)]
  }))
  const items=(key,title)=>tableBlock(title,'Data|Nome|Quantidade|Detalhe',days.flatMap(d=>(d[key]||[]).filter(x=>!filterAccount||x.conta===filterAccount).filter(x=>!kind||!x.tipo||x.tipo===kind).map(x=>[esc(d.d),esc(x.nome||x.estrutura||x.conta),esc(x.quantidade),esc(moedaPainel.text(x.detalhe))])))
  const ads=group(days.flatMap(d=>d.anuncios),'nome').filter(r=>r.vendas)

@@ -101,7 +101,7 @@ async function load(restore=null){
    d.budgetLog.get(id).push({day:d.d,hora,value,status,effective})
   }
  }
- source=all;days=all;notes=n;allOrders=o;orders=o.filter(r=>dates.includes(r.day)&&(include||!r.up))
+ source=all;days=all;setTimeout(debtBanner);notes=n;allOrders=o;orders=o.filter(r=>dates.includes(r.day)&&(include||!r.up))
  uniqueCount=all.length===1&&include&&orders.filter(x=>x.paid).length===all[0].resumo.vendas?counts[dates[0]]:null
  productFilter=""
  statusFilter=restore?.statusFilter||"Todos"
@@ -219,6 +219,7 @@ function meta(pixel){
   const owner=latestAccounts.get(row.conta)
   const parent=l?latestCampaigns.get(row.campanha_id):null
   row.accountStatus=owner?.status_meta
+  row.accountInfo=owner?{moeda:owner.moeda,saldo:owner.saldo}:null
   row.allRejected=Number(parent?.total_ads)>0&&Number(parent.rejeitados)===Number(parent.total_ads)
   row.parentPaused=/PAUSED/i.test(parent?.status||'')
  }
