@@ -450,3 +450,15 @@ body[data-page="1"] #mediaTabs .tabs button.on{border-radius:7px!important;borde
  #view .objects tbody tr[data-index] td:first-child .inspect{height:40px}
  #view .objects tbody tr[data-index] td:first-child .objectLink{min-height:42px}
 }
+/* Conta + moeda e selo de idade na tabela de campanhas */
+#view .objects .objectTitle .chips{display:flex;gap:4px;align-items:center;margin:2px 0 1px;flex-wrap:nowrap;overflow:hidden}
+#view .objects .acctChip,#view .objects .ageChip{display:inline-flex;align-items:center;gap:4px;height:18px;padding:0 6px;border-radius:5px;font:500 11px/18px var(--font-ui);white-space:nowrap;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.04);color:#c9c9d3}
+#view .objects .acctChip b{font-weight:700;font-size:10px;letter-spacing:.04em;padding:0 4px;border-radius:3px;line-height:14px}
+#view .objects .acctChip.brl b{background:rgba(255,196,77,.16);color:#ffc44d}
+#view .objects .acctChip.usd b{background:rgba(77,200,140,.16);color:#58d39a}
+#view .objects .ageChip.nova{background:rgba(88,150,255,.14);border-color:rgba(88,150,255,.28);color:#8ab4ff}
+#view .objects .ageChip.segundo{background:rgba(88,150,255,.07);border-color:rgba(88,150,255,.18);color:#a9c4f5}
+#view .objects .ageChip.veterana{background:rgba(77,200,140,.13);border-color:rgba(77,200,140,.28);color:#6fdca8}
+#view .objects .ageChip.antiga{color:#9999a5}
+#view .gridOptions :is(.currencyFilter,.ageFilter){min-width:0}
+#view .objects .objectTitle .chips small{display:inline!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;margin-left:2px}

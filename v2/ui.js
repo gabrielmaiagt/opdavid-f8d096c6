@@ -60,7 +60,7 @@ function findRows(v){
  const q=v.trim().toLowerCase(),status=$('#statusFilter')?.value||''
  if(page===2)return filterOrderGroups(q)
  if(page===1){gridView.q=v;gridView.status=status}
- document.querySelectorAll('#view tbody tr:has(td),.entry').forEach(row=>row.hidden=!(row.textContent.toLowerCase()+' '+(row.dataset.search||'')).includes(q)||(status&&row.querySelector('.state,.badge')?.textContent!==status)||(page===1&&!matchesMetrics(groups[+row.dataset.index],showProfit,showSpent)))
+ document.querySelectorAll('#view tbody tr:has(td),.entry').forEach(row=>row.hidden=!(row.textContent.toLowerCase()+' '+(row.dataset.search||'')).includes(q)||(status&&row.querySelector('.state,.badge')?.textContent!==status)||(page===1&&!matchesMetrics(groups[+row.dataset.index],showProfit,showSpent))||(page===1&&!!gridView.moeda&&row.dataset.moeda!==gridView.moeda)||(page===1&&level===1&&!!gridView.idade&&row.dataset.idade!==gridView.idade))
  const t=$('#view table');if(t){const count=t.querySelectorAll('tbody tr:not([hidden]):has(td)').length;($(".gridContext small")||$(".tools small")).textContent=page===1?count+(count===groups.length?'':' de '+groups.length)+' '+levels[level].toLowerCase():count+' registros';$('.emptySearch').hidden=!!count;if(page===1)sumVisible(t)}
 }
 function syncMobileMetric(t,idx){

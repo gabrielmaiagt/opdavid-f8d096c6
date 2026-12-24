@@ -4,7 +4,7 @@ function strokeIcon(path){
  return '<svg class="icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>'
 }
 let sortPreference={sort:4,dir:-1}
-const freshView=()=>({q:'',status:'',...sortPreference,top:0,left:0})
+const freshView=()=>({q:'',status:'',moeda:'',idade:'',...sortPreference,top:0,left:0})
 let selectedSet=null
 let gridView=freshView(),parents=[]
 function gridSnapshot(){
@@ -66,6 +66,30 @@ function gridName(r){
  const short=leva?ca+' · '+leva[0].toUpperCase()+leva.slice(1).toLowerCase():title.replace(/^(Maia|David|Abade)\s*-\s*/i,'')
  const detail=[r.estrutura,title.match(/\b(WW|EUA|US|UK)\b/i)?.[0],title.match(/\d\d\/\d\d/)?.[0]].filter(Boolean).join('  ·  ')
  return [[r.conta,'Conta de anúncio'],[short,detail||ca],[r.setId?short+' · …'+r.setId.slice(-6):short,r.sets.length?'Conjunto '+r.sets.map(x=>'…'+String(x).slice(-6)).join(', '):'Sem ID de conjunto'],[r.nome,[ca,r.partial?'Parcial':r.estimated?'Rateio':''].filter(Boolean).join(' · ')]][level]
+}
+// Selo de idade: dias no fuso da conta (created_time da Meta já vem com o offset da conta).
+const ageInfo={nova:['Nova','Criada hoje'],segundo:['2º dia','1 dia de vida'],veterana:['Veterana','2+ dias e 3+ fronts em 3 dias'],antiga:['Antiga','2+ dias sem 3 fronts em 3 dias']}
+function campaignAge(r){
+ const created=r.criada||r.inicio
+ if(!created)return null
+ const zone=r.fuso||'America/Sao_Paulo',born=created.slice(0,10)
+ const today=new Date().toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'})
+ const ref=source.at(-1)?.d===today||!source.length?new Date().toLocaleDateString('sv-SE',{timeZone:zone}):source.at(-1).d
+ const days=Math.round((Date.parse(ref)-Date.parse(born))/86400000)
+ if(days<0)return null
+ const fronts=Number(r.fronts_3d)||0
+ const key=days===0?'nova':days===1?'segundo':fronts>=3?'veterana':'antiga'
+ return {key,days,born,fronts,zone}
+}
+function ageChip(a){
+ if(!a)return ''
+ const tip=(a.days?a.days+(a.days===1?' dia':' dias')+' rodando':'Criada hoje')+' · criada '+a.born.split('-').reverse().join('/')+' ('+a.zone.split('/')[1].replace('_',' ')+') · '+a.fronts+' fronts nos últimos 3 dias'
+ return '<span class="ageChip '+a.key+'" title="'+esc(tip)+'">'+ageInfo[a.key][0]+'</span>'
+}
+function accountChip(conta){
+ if(!conta)return ''
+ const cur=conta.match(/(USD|BRL)$/)?.[0]
+ return '<span class="acctChip '+(cur||'').toLowerCase()+'" title="Conta de anúncio'+(cur?' em '+(cur==='BRL'?'real':'dólar'):'')+'">'+esc(conta.replace(/ (USD|BRL)$/,''))+(cur?'<b>'+cur+'</b>':'')+'</span>'
 }
 function signed(v){return v==null?'—':(v>0?'+':v<0?'−':'')+cash(Math.abs(v))}
 function amountTone(v,k){
@@ -148,10 +172,24 @@ function gridTools(t,rows,cols){
  const summary=document.createElement('span')
  line.append(summary)
  bar.after(line)
- const count=()=>[filterAccount,status.value,showSpent,showProfit,kind,!include].filter(Boolean).length
+ const count=()=>[filterAccount,gridView.moeda,level===1&&gridView.idade,status.value,showSpent,showProfit,kind,!include].filter(Boolean).length
  function describe(){
   more.querySelector('span').textContent='Filtros'+(count()?' ('+count()+')':'')
-  summary.textContent=[filterAccount,status.value==='Ativa'?'Só entregando':status.value,showSpent?'Com gasto':'',showProfit?'Com lucro':'',kind,include?'Com UP':'Sem UP'].filter(Boolean).join(' · ')
+  summary.textContent=[filterAccount,gridView.moeda&&'Só '+gridView.moeda,level===1&&gridView.idade&&ageInfo[gridView.idade][0],status.value==='Ativa'?'Só entregando':status.value,showSpent?'Com gasto':'',showProfit?'Com lucro':'',kind,include?'Com UP':'Sem UP'].filter(Boolean).join(' · ')
+ }
+ const currencySel=document.createElement('select')
+ currencySel.className='currencyFilter';currencySel.setAttribute('aria-label','Moeda da conta')
+ currencySel.innerHTML='<option value="">Todas as moedas</option><option value="BRL">Só BRL (conta BR)</option><option value="USD">Só USD (dólar)</option>'
+ currencySel.value=gridView.moeda
+ currencySel.onchange=()=>{gridView.moeda=currencySel.value;findRows(input.value)}
+ acct.after(currencySel)
+ if(level===1){
+  const ageSel=document.createElement('select')
+  ageSel.className='ageFilter';ageSel.setAttribute('aria-label','Idade da campanha')
+  ageSel.innerHTML='<option value="">Todas as idades</option><option value="nova">Novas</option><option value="segundo">2º dia</option><option value="veterana">Veteranas</option><option value="antiga">Antigas</option>'
+  ageSel.value=gridView.idade
+  ageSel.onchange=()=>{gridView.idade=ageSel.value;findRows(input.value)}
+  currencySel.after(ageSel)
  }
  options.addEventListener('change',describe)
  status.value=gridView.status
@@ -164,9 +202,10 @@ function gridTools(t,rows,cols){
  const sortMenu=document.createElement('select')
  sortMenu.className='sortMenu'
  sortMenu.setAttribute('aria-label','Ordenar por')
- sortMenu.innerHTML='<option value="">Ordenar por</option>'+cols.flatMap((c,i)=>i===6||i===1&&!hasBudget?[]:[-1,1].map(dir=>'<option value="'+i+','+dir+'">'+esc(i?c.textContent:levels[level])+(dir===1?' ↑':' ↓')+'</option>')).join('')
+ sortMenu.innerHTML='<option value="">Ordenar por</option>'+cols.flatMap((c,i)=>i===6||i===1&&!hasBudget?[]:[-1,1].map(dir=>'<option value="'+i+','+dir+'">'+esc(i?c.textContent:levels[level])+(dir===1?' ↑':' ↓')+'</option>')).join('')+(level===1?'<option value="age,1">Idade ↑ (mais nova)</option><option value="age,-1">Idade ↓ (mais antiga)</option>':'')
  sortMenu.onchange=()=>{
   if(!sortMenu.value)return
+  if(sortMenu.value.startsWith('age'))return sortByAge(t,Number(sortMenu.value.split(',')[1]))
   const [idx,dir]=sortMenu.value.split(',').map(Number)
   cols[idx].dataset.dir=String(-dir);orderBy(cols[idx])
  }
@@ -181,7 +220,12 @@ function gridTools(t,rows,cols){
  rows.forEach((tr,i)=>{
   const r=groups[i],name=gridName(r),s=rowStatus(r)
   const state='<span class="state '+(['Conta desativada','Anúncios recusados','Recusada'].includes(s)?'blocked':s==='Ativa'?'active':s==='Pausada'?'paused':'unknown')+'" title="Somente leitura">'+s+'</span>'
-  const detail='<span class="objectTitle"><strong>'+esc(name[0])+'</strong><small>'+esc(name[1])+'</small></span>'
+  const age=level===1?campaignAge(r):null
+  const chips=(level?accountChip(r.conta):'')+ageChip(age)
+  tr.dataset.moeda=r.conta?.match(/(USD|BRL)$/)?.[0]||''
+  tr.dataset.idade=age?.key||''
+  tr.dataset.ageDays=age?String(age.days):''
+  const detail='<span class="objectTitle"><strong>'+esc(name[0])+'</strong>'+(chips?'<span class=chips>'+chips+'<small>'+esc(name[1])+'</small></span>':'<small>'+esc(name[1])+'</small>')+'</span>'
   tr.cells[0].innerHTML=state+'<button class=objectLink onclick="openObject('+i+')">'+detail+'</button>'+(level<3?'<button class=inspect aria-label="Detalhes" onclick="openObject('+i+',true)">'+glyph('more')+'</button>':'')
   tr.cells[2].textContent=signed(r.lucro)
   tr.cells[3].textContent=r.roi==null?'—':multiple(r.roi)
@@ -212,4 +256,14 @@ function gridTools(t,rows,cols){
  findRows(input.value)
  const box=t.parentElement
  box.scrollTop=gridView.top;box.scrollLeft=gridView.left
+}
+
+function sortByAge(t,dir){
+ const rows=Array.from(t.tBodies[0].rows).filter(row=>row.cells[0]?.tagName==='TD')
+ const v=row=>row.dataset.ageDays===''?null:Number(row.dataset.ageDays)
+ rows.sort((a,b)=>{const x=v(a),y=v(b);if(x==null||y==null)return Number(x==null)-Number(y==null);return dir*(x-y)})
+ t.querySelectorAll('th').forEach(c=>{delete c.dataset.dir;c.removeAttribute('aria-sort')})
+ const f=document.createDocumentFragment();rows.forEach(r=>f.append(r));t.tBodies[0].append(f)
+ t.closest('.scroll').scrollTop=0
+ if(typeof fitCampaignRows==='function')fitCampaignRows()
 }
