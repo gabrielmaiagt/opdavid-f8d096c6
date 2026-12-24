@@ -132,13 +132,13 @@
   ],
   "resumo": {
     "gasto": 2558.11,
-    "vendas": 34,
+    "vendas": 35,
     "imposto": 268.3,
     "taxas": 0,
     "pendentes": 35,
-    "fat": 2471.18,
-    "lucro": -355.23,
-    "roi": 0.97,
+    "fat": 2505.16,
+    "lucro": -321.25,
+    "roi": 0.98,
     "upsell": {
       "vendas": 24,
       "fat": 1368.95
@@ -472,13 +472,13 @@
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
       "gasto": 1239.3,
-      "vendas": 14,
+      "vendas": 15,
       "imposto": 150.6,
       "taxas": 0,
       "pendentes": 14,
-      "fat": 1132.73,
-      "lucro": -257.17,
-      "roi": 0.91,
+      "fat": 1166.71,
+      "lucro": -223.19,
+      "roi": 0.94,
       "upsell": {
         "vendas": 12,
         "fat": 691.2
@@ -3119,13 +3119,13 @@
       "resultado": null,
       "quantidade": 1,
       "gasto": 24.03,
-      "vendas": 1,
+      "vendas": 2,
       "imposto": 2.92,
       "taxas": 0,
       "pendentes": 2,
-      "fat": 86.77,
-      "lucro": 59.82,
-      "roi": 3.61,
+      "fat": 120.75,
+      "lucro": 93.8,
+      "roi": 5.02,
       "dailyNative": 5500,
       "upsell": {
         "vendas": 1,
@@ -4742,13 +4742,13 @@
       "id": "52610100261557",
       "status": "ACTIVE",
       "gasto": 24.03,
-      "vendas": 1,
+      "vendas": 2,
       "imposto": 2.92,
       "taxas": 0,
       "pendentes": 2,
-      "fat": 86.77,
-      "lucro": 59.82,
-      "roi": 3.61,
+      "fat": 120.75,
+      "lucro": 93.8,
+      "roi": 5.02,
       "upsell": {
         "vendas": 1,
         "fat": 52.79
@@ -4908,19 +4908,19 @@
     }
   ],
   "paises": {
+    "US": {
+      "f": 26,
+      "u": 13,
+      "a": 12,
+      "b": 1,
+      "cents": 157566
+    },
     "CA": {
       "f": 1,
       "u": 1,
       "a": 1,
       "b": 0,
       "cents": 8677
-    },
-    "US": {
-      "f": 25,
-      "u": 13,
-      "a": 12,
-      "b": 1,
-      "cents": 154168
     },
     "GH": {
       "f": 2,
@@ -4959,10 +4959,10 @@
     }
   },
   "fontes": {
-    "conta": "2026-12-24T01:51:25.130Z",
-    "campanha": "2026-12-24T01:51:25.130Z",
-    "anuncio": "2026-12-24T01:51:25.130Z",
-    "meta": "2026-12-24T01:51:25.130Z"
+    "conta": "2026-12-24T01:52:56.899Z",
+    "campanha": "2026-12-24T01:52:56.899Z",
+    "anuncio": "2026-12-24T01:52:56.899Z",
+    "meta": "2026-12-24T01:52:56.899Z"
   },
   "gasto_brt": {
     "contas": [
@@ -4997,11 +4997,11 @@
     ],
     "usd_por_brl": 0.1764681012979326
   },
-  "atualizado_em": "2026-12-24T01:51:27.804Z",
+  "atualizado_em": "2026-12-24T01:52:58.790Z",
   "nota": "Parcial de 23/12 às 17h41 de Brasília. Somente Meta rastreada na UTMify com upsells vinculados. A consulta por campanha às 17h42 apontou 25 fronts Maia e 16 Abade. Mantidos os 26 e 16 do sync. CTV5 L20 WW recusado em CA1 e CA7 sem motivo informado pela API.",
   "upsell_pendente": {
-    "vendas": 24,
-    "fat": 1379.75
+    "vendas": 26,
+    "fat": 1485.33
   },
   "upsell_horas": {
     "10": {
@@ -5279,6 +5279,12 @@
       }
     ],
     "22": [
+      {
+        "campanha": "Maia - CA7 - LEVA 10 CTV2 - CBO 1-1-1 - WW - 23/12",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 0
+      },
       {
         "campanha": "Maia - CA2-3 - LEVA 14 - CBO 1-1-X - WW - 21/12",
         "front": 1,
