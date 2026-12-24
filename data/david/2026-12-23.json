@@ -1,13 +1,13 @@
 {
   "resumo": {
-    "gasto": 1534.19,
+    "gasto": 1537.38,
     "vendas": 29,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 25,
     "fat": 1852.3,
-    "lucro": 318.11,
-    "roi": 1.20734719949941,
+    "lucro": 314.92,
+    "roi": 1.2048420039287617,
     "upsell": {
       "vendas": 17,
       "fat": 1003.19
@@ -354,6 +354,24 @@
     {
       "tipo": "Venda",
       "objetivo": null,
+      "conta": "Sem conta",
+      "leva": "Outras",
+      "estrutura": "Outra",
+      "campanha": "AQUECIMENTO BR - 21/12/2026 - $5",
+      "campanha_id": "120252657511430588",
+      "quantidade": 1,
+      "gasto": 5.34,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -5.34,
+      "roi": 0
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
       "conta": "CA1",
       "leva": "LEVA 11",
       "estrutura": "CBO",
@@ -458,24 +476,6 @@
       "fat": 0,
       "lucro": 0,
       "roi": null
-    },
-    {
-      "tipo": "Venda",
-      "objetivo": null,
-      "conta": "Sem conta",
-      "leva": "Outras",
-      "estrutura": "Outra",
-      "campanha": "AQUECIMENTO BR - 21/12/2026 - $5",
-      "campanha_id": "120252657511430588",
-      "quantidade": 1,
-      "gasto": 5.34,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": -5.34,
-      "roi": 0
     },
     {
       "tipo": "Venda",
@@ -984,11 +984,11 @@
       "fat": 197.45
     }
   },
-  "atualizado_em": "2026-12-24T00:50:46.681Z",
+  "atualizado_em": "2026-12-24T00:52:44.762Z",
   "fontes": {
-    "conta": "2026-12-24T00:50:46.681Z",
-    "campanha": "2026-12-24T00:50:46.681Z",
-    "anuncio": "2026-12-24T00:50:46.681Z"
+    "conta": "2026-12-24T00:52:44.762Z",
+    "campanha": "2026-12-24T00:52:44.762Z",
+    "anuncio": "2026-12-24T00:52:44.762Z"
   },
   "campanhas_hora": {
     "1": [
