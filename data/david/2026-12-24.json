@@ -1,13 +1,13 @@
 {
   "resumo": {
-    "gasto": 96.35,
+    "gasto": 99.89,
     "vendas": 1,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 4,
     "fat": 69.89,
-    "lucro": -26.46,
-    "roi": 0.7253762324857291,
+    "lucro": -30,
+    "roi": 0.6996696366002603,
     "upsell": {
       "vendas": 1,
       "fat": 52.79
@@ -96,24 +96,6 @@
       "tipo": "Venda",
       "objetivo": null,
       "conta": "Sem conta",
-      "leva": "LEVA 10",
-      "estrutura": "CBO",
-      "campanha": "David - Teste 01 - 1 - LEVA 10 - CBO Worldwide - 17/12/2026",
-      "campanha_id": "120273124796020362",
-      "quantidade": 1,
-      "gasto": 10.15,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": -10.15,
-      "roi": 0
-    },
-    {
-      "tipo": "Venda",
-      "objetivo": null,
-      "conta": "Sem conta",
       "leva": "Outras",
       "estrutura": "Outra",
       "campanha": "AQUECIMENTO BR - 21/12/2026 - $5",
@@ -126,6 +108,24 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": -0.27,
+      "roi": 0
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "Sem conta",
+      "leva": "LEVA 10",
+      "estrutura": "CBO",
+      "campanha": "David - Teste 01 - 1 - LEVA 10 - CBO Worldwide - 17/12/2026",
+      "campanha_id": "120273124796020362",
+      "quantidade": 1,
+      "gasto": 10.15,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -10.15,
       "roi": 0
     }
   ],
@@ -173,11 +173,11 @@
       "fat": 52.79
     }
   },
-  "atualizado_em": "2026-12-24T08:22:33.342Z",
+  "atualizado_em": "2026-12-24T08:30:28.430Z",
   "fontes": {
-    "conta": "2026-12-24T08:22:33.342Z",
-    "campanha": "2026-12-24T08:22:33.342Z",
-    "anuncio": "2026-12-24T08:22:33.342Z"
+    "conta": "2026-12-24T08:30:28.430Z",
+    "campanha": "2026-12-24T08:30:28.430Z",
+    "anuncio": "2026-12-24T08:30:28.430Z"
   },
   "campanhas_hora": {
     "3": [
