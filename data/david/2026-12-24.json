@@ -4,7 +4,7 @@
     "vendas": 7,
     "imposto": 0,
     "taxas": 0,
-    "pendentes": 15,
+    "pendentes": 17,
     "fat": 586.6,
     "lucro": 164.92,
     "roi": 1.3911022576361223,
@@ -39,7 +39,7 @@
       "vendas": 6,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 15,
+      "pendentes": 17,
       "fat": 552.62,
       "lucro": 152.36,
       "roi": 1.3806525758257133,
@@ -123,7 +123,7 @@
       "vendas": 2,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 3,
+      "pendentes": 5,
       "fat": 301.72,
       "lucro": 276.55,
       "roi": 11.987286452125547,
@@ -131,6 +131,24 @@
         "vendas": 4,
         "fat": 250.64
       }
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "CA3",
+      "leva": "LEVA 11",
+      "estrutura": "CBO",
+      "campanha": "David - CA3 - LEVA 11 - CBO EUA - 16/12/2026",
+      "campanha_id": "120251436979910207",
+      "quantidade": 1,
+      "gasto": 0,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": 0,
+      "roi": null
     },
     {
       "tipo": "Venda",
@@ -167,24 +185,6 @@
       "fat": 0,
       "lucro": -2.53,
       "roi": 0
-    },
-    {
-      "tipo": "Venda",
-      "objetivo": null,
-      "conta": "CA3",
-      "leva": "LEVA 11",
-      "estrutura": "CBO",
-      "campanha": "David - CA3 - LEVA 11 - CBO EUA - 16/12/2026",
-      "campanha_id": "120251436979910207",
-      "quantidade": 1,
-      "gasto": 0,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": 0,
-      "roi": null
     }
   ],
   "anuncios": [
@@ -267,7 +267,7 @@
       "vendas": 2,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 3,
+      "pendentes": 5,
       "fat": 301.72,
       "lucro": 250.64,
       "roi": null,
@@ -314,11 +314,11 @@
       "fat": 52.79
     }
   },
-  "atualizado_em": "2026-12-24T21:10:17.933Z",
+  "atualizado_em": "2026-12-24T21:11:22.684Z",
   "fontes": {
-    "conta": "2026-12-24T21:10:17.933Z",
-    "campanha": "2026-12-24T21:10:17.933Z",
-    "anuncio": "2026-12-24T21:10:17.933Z"
+    "conta": "2026-12-24T21:11:22.684Z",
+    "campanha": "2026-12-24T21:11:22.684Z",
+    "anuncio": "2026-12-24T21:11:22.684Z"
   },
   "campanhas_hora": {
     "3": [
