@@ -1,14 +1,14 @@
 {
   "subidas": [],
   "resumo": {
-    "gasto": 111.14,
-    "vendas": 1,
-    "imposto": 10.4,
+    "gasto": 119.83,
+    "vendas": 2,
+    "imposto": 11.46,
     "taxas": 0,
     "pendentes": 2,
-    "fat": 34.06,
-    "lucro": -87.48,
-    "roi": 0.31
+    "fat": 68.04,
+    "lucro": -63.25,
+    "roi": 0.57
   },
   "contas": [
     {
@@ -323,14 +323,14 @@
       "limite": "R$ 39.585,51",
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 16.04,
-      "vendas": 0,
-      "imposto": 1.95,
+      "gasto": 24.73,
+      "vendas": 1,
+      "imposto": 3.01,
       "taxas": 0,
       "pendentes": 0,
-      "fat": 0,
-      "lucro": -17.99,
-      "roi": 0,
+      "fat": 33.98,
+      "lucro": 6.24,
+      "roi": 1.37,
       "status_meta": 1,
       "dsl": 39585.51
     },
@@ -2953,13 +2953,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 3.11,
+      "gasto": 8.04,
       "vendas": 0,
-      "imposto": 0.38,
+      "imposto": 0.98,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -3.49,
+      "lucro": -9.02,
       "roi": 0
     },
     {
@@ -2977,13 +2977,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 2.65,
+      "gasto": 2.87,
       "vendas": 0,
-      "imposto": 0.32,
+      "imposto": 0.35,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -2.97,
+      "lucro": -3.22,
       "roi": 0
     },
     {
@@ -3169,14 +3169,14 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 10.28,
-      "vendas": 0,
-      "imposto": 1.25,
+      "gasto": 13.82,
+      "vendas": 1,
+      "imposto": 1.68,
       "taxas": 0,
       "pendentes": 0,
-      "fat": 0,
-      "lucro": -11.53,
-      "roi": 0
+      "fat": 33.98,
+      "lucro": 18.48,
+      "roi": 2.46
     },
     {
       "tipo": "Venda",
@@ -3869,6 +3869,26 @@
       "roi": null
     },
     {
+      "nome": "Maia - CTV7 - 17/12/2026",
+      "conta": "GM CA7 BRL",
+      "tipo": "Venda",
+      "objetivo": "OUTCOME_SALES",
+      "leva": "LEVA 10",
+      "estrutura": "CBO 1-1-X",
+      "campanha": "Maia - CA7 - LEVA 10 - CBO 1-1-X - WW - 23/12",
+      "campanha_id": "52609954362157",
+      "id": "52609954362157|Maia - CTV7 - 17/12/2026",
+      "status": "sem gasto hoje",
+      "gasto": 0,
+      "vendas": 1,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 33.98,
+      "lucro": 33.98,
+      "roi": null
+    },
+    {
       "nome": "Maia - CTV9 - 23/12/2026",
       "conta": "GM CA1 BRL",
       "tipo": "Venda",
@@ -4029,6 +4049,13 @@
   ],
   "reprovados_utmify": [],
   "paises": {
+    "CA": {
+      "f": 1,
+      "u": 0,
+      "a": 0,
+      "b": 0,
+      "cents": 3398
+    },
     "US": {
       "f": 1,
       "u": 0,
@@ -4038,12 +4065,12 @@
     }
   },
   "fontes": {
-    "conta": "2026-12-24T05:52:45.770Z",
-    "campanha": "2026-12-24T05:52:45.770Z",
-    "anuncio": "2026-12-24T05:52:45.770Z",
-    "meta": "2026-12-24T05:52:45.770Z"
+    "conta": "2026-12-24T06:01:04.933Z",
+    "campanha": "2026-12-24T06:01:04.933Z",
+    "anuncio": "2026-12-24T06:01:04.933Z",
+    "meta": "2026-12-24T06:01:04.933Z"
   },
-  "atualizado_em": "2026-12-24T05:52:48.954Z",
+  "atualizado_em": "2026-12-24T06:01:04.940Z",
   "gasto_brt": {
     "contas": [
       {
@@ -4070,7 +4097,7 @@
       {
         "conta": "GM CA7 BRL",
         "fuso": "America/Los_Angeles",
-        "original": 90.57,
+        "original": 139.62,
         "moeda": "BRL",
         "utmify": 0
       }
@@ -4078,13 +4105,21 @@
     "usd_por_brl": 0.17710297039792122
   },
   "upsell_pendente": {
-    "vendas": 1,
-    "fat": 52.92
+    "vendas": 2,
+    "fat": 105.84
   },
   "campanhas_hora": {
     "0": [
       {
         "campanha": "Maia - CA1 - LEVA 20 - CBO 1-1-X - EUA - 23/12",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 0
+      }
+    ],
+    "2": [
+      {
+        "campanha": "Maia - CA7 - LEVA 10 - CBO 1-1-X - WW - 23/12",
         "front": 1,
         "upsell": 0,
         "recuperado": 0

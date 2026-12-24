@@ -4,7 +4,7 @@
     "vendas": 11,
     "imposto": 38.88,
     "taxas": 0,
-    "pendentes": 9,
+    "pendentes": 11,
     "fat": 1185.27,
     "lucro": 826.35,
     "roi": 3.7,
@@ -58,7 +58,7 @@
       "vendas": 2,
       "imposto": 15.63,
       "taxas": 0,
-      "pendentes": 1,
+      "pendentes": 3,
       "fat": 301.81,
       "lucro": 157.54,
       "roi": 2.35,
@@ -531,7 +531,7 @@
       "vendas": 2,
       "imposto": 7,
       "taxas": 0,
-      "pendentes": 1,
+      "pendentes": 3,
       "fat": 301.81,
       "lucro": 237.16,
       "roi": 5.24,
@@ -897,16 +897,16 @@
     }
   },
   "fontes": {
-    "conta": "2026-12-24T05:52:48.984Z",
-    "campanha": "2026-12-24T05:52:48.984Z",
+    "conta": "2026-12-24T06:01:07.003Z",
+    "campanha": "2026-12-24T06:01:07.003Z",
     "anuncio": "2026-12-24T05:52:48.984Z"
   },
-  "atualizado_em": "2026-12-24T05:52:48.985Z",
+  "atualizado_em": "2026-12-24T06:01:07.004Z",
   "reprovados": [],
   "reprovados_utmify": [],
   "upsell_pendente": {
-    "vendas": 11,
-    "fat": 590.62
+    "vendas": 12,
+    "fat": 643.41
   },
   "upsell_horas": {
     "02": {
@@ -922,6 +922,9 @@
       "fat": 198.33
     }
   },
+  "niveis_pendentes": [
+    "ad"
+  ],
   "campanhas_hora": {
     "0": [
       {
