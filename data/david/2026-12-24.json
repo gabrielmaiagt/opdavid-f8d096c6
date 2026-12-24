@@ -1,13 +1,13 @@
 {
   "resumo": {
-    "gasto": 146.85,
+    "gasto": 146.87,
     "vendas": 2,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 4,
     "fat": 103.87,
-    "lucro": -42.98,
-    "roi": 0.7073203949608444,
+    "lucro": -43,
+    "roi": 0.7072240757132158,
     "upsell": {
       "vendas": 1,
       "fat": 52.79
@@ -50,13 +50,13 @@
     },
     {
       "conta": "Sem conta",
-      "gasto": 12.53,
+      "gasto": 12.54,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -12.53,
+      "lucro": -12.54,
       "roi": 0
     }
   ],
@@ -131,37 +131,19 @@
     {
       "tipo": "Venda",
       "objetivo": null,
-      "conta": "CA3",
-      "leva": "LEVA 11",
-      "estrutura": "CBO",
-      "campanha": "David - CA3 - LEVA 11 - CBO EUA - 16/12/2026",
-      "campanha_id": "120251436979910207",
-      "quantidade": 1,
-      "gasto": 0,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": 0,
-      "roi": null
-    },
-    {
-      "tipo": "Venda",
-      "objetivo": null,
       "conta": "Sem conta",
       "leva": "Outras",
       "estrutura": "Outra",
       "campanha": "AQUECIMENTO BR - 21/12/2026 - $5",
       "campanha_id": "120252657511430588",
       "quantidade": 1,
-      "gasto": 2.02,
+      "gasto": 2.03,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -2.02,
+      "lucro": -2.03,
       "roi": 0
     },
     {
@@ -181,6 +163,24 @@
       "fat": 0,
       "lucro": -10.51,
       "roi": 0
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "CA3",
+      "leva": "LEVA 11",
+      "estrutura": "CBO",
+      "campanha": "David - CA3 - LEVA 11 - CBO EUA - 16/12/2026",
+      "campanha_id": "120251436979910207",
+      "quantidade": 1,
+      "gasto": 0,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": 0,
+      "roi": null
     }
   ],
   "anuncios": [
@@ -258,11 +258,11 @@
       "fat": 52.79
     }
   },
-  "atualizado_em": "2026-12-24T16:41:19.256Z",
+  "atualizado_em": "2026-12-24T16:50:23.894Z",
   "fontes": {
-    "conta": "2026-12-24T16:41:19.256Z",
-    "campanha": "2026-12-24T16:41:19.256Z",
-    "anuncio": "2026-12-24T16:41:19.256Z"
+    "conta": "2026-12-24T16:50:23.894Z",
+    "campanha": "2026-12-24T16:50:23.894Z",
+    "anuncio": "2026-12-24T16:50:23.894Z"
   },
   "campanhas_hora": {
     "3": [
