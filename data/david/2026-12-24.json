@@ -131,6 +131,24 @@
     {
       "tipo": "Venda",
       "objetivo": null,
+      "conta": "CA3",
+      "leva": "LEVA 11",
+      "estrutura": "CBO",
+      "campanha": "David - CA3 - LEVA 11 - CBO EUA - 16/12/2026",
+      "campanha_id": "120251436979910207",
+      "quantidade": 1,
+      "gasto": 0,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": 0,
+      "roi": null
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
       "conta": "Sem conta",
       "leva": "Outras",
       "estrutura": "Outra",
@@ -163,24 +181,6 @@
       "fat": 0,
       "lucro": -10.51,
       "roi": 0
-    },
-    {
-      "tipo": "Venda",
-      "objetivo": null,
-      "conta": "CA3",
-      "leva": "LEVA 11",
-      "estrutura": "CBO",
-      "campanha": "David - CA3 - LEVA 11 - CBO EUA - 16/12/2026",
-      "campanha_id": "120251436979910207",
-      "quantidade": 1,
-      "gasto": 0,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": 0,
-      "roi": null
     }
   ],
   "anuncios": [
@@ -258,11 +258,11 @@
       "fat": 52.79
     }
   },
-  "atualizado_em": "2026-12-24T16:38:00.682Z",
+  "atualizado_em": "2026-12-24T16:41:19.256Z",
   "fontes": {
-    "conta": "2026-12-24T16:38:00.682Z",
-    "campanha": "2026-12-24T16:38:00.682Z",
-    "anuncio": "2026-12-24T16:38:00.682Z"
+    "conta": "2026-12-24T16:41:19.256Z",
+    "campanha": "2026-12-24T16:41:19.256Z",
+    "anuncio": "2026-12-24T16:41:19.256Z"
   },
   "campanhas_hora": {
     "3": [
