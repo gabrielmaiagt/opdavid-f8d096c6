@@ -1,12 +1,12 @@
 {
   "resumo": {
-    "gasto": 70.08,
+    "gasto": 71,
     "vendas": 0,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 4,
     "fat": 0,
-    "lucro": -70.08,
+    "lucro": -71,
     "roi": 0
   },
   "contas": [
@@ -16,24 +16,24 @@
       "limite": null,
       "status": "Conta do David",
       "status_utmify": null,
-      "gasto": 62.16,
+      "gasto": 62.51,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 4,
       "fat": 0,
-      "lucro": -62.16,
+      "lucro": -62.51,
       "roi": 0
     },
     {
       "conta": "Sem conta",
-      "gasto": 7.63,
+      "gasto": 7.64,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -7.63,
+      "lucro": -7.64,
       "roi": 0
     }
   ],
@@ -50,13 +50,13 @@
       "status_utmify": null,
       "resultado": null,
       "quantidade": 1,
-      "gasto": 62.16,
+      "gasto": 62.51,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 4,
       "fat": 0,
-      "lucro": -62.16,
+      "lucro": -62.51,
       "roi": 0
     },
     {
@@ -68,13 +68,13 @@
       "campanha": "David - Teste 01 - 1 - LEVA 10 - CBO Worldwide - 17/12/2026",
       "campanha_id": "120273124796020362",
       "quantidade": 1,
-      "gasto": 7.43,
+      "gasto": 7.44,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -7.43,
+      "lucro": -7.44,
       "roi": 0
     },
     {
@@ -101,11 +101,11 @@
   "reprovados_utmify": [],
   "nota": "David · US$ · só vendas pela UTM (utmCampaign com \"david\"), gasto Meta da dash David",
   "paises": {},
-  "atualizado_em": "2026-12-24T06:40:24.280Z",
+  "atualizado_em": "2026-12-24T06:50:41.004Z",
   "fontes": {
-    "conta": "2026-12-24T06:40:24.280Z",
-    "campanha": "2026-12-24T06:40:24.280Z",
-    "anuncio": "2026-12-24T06:40:24.280Z"
+    "conta": "2026-12-24T06:50:41.004Z",
+    "campanha": "2026-12-24T06:50:41.004Z",
+    "anuncio": "2026-12-24T06:50:41.004Z"
   },
   "campanhas_hora": {}
 }
