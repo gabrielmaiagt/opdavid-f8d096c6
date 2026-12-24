@@ -1,14 +1,14 @@
 {
   "subidas": [],
   "resumo": {
-    "gasto": 89.58,
+    "gasto": 91.26,
     "vendas": 1,
-    "imposto": 8.95,
+    "imposto": 9.15,
     "taxas": 0,
     "pendentes": 1,
     "fat": 34.06,
-    "lucro": -64.47,
-    "roi": 0.38
+    "lucro": -66.35,
+    "roi": 0.37
   },
   "contas": [
     {
@@ -323,13 +323,13 @@
       "limite": "R$ 39.585,51",
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 5.76,
+      "gasto": 7.44,
       "vendas": 0,
-      "imposto": 0.71,
+      "imposto": 0.91,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -6.47,
+      "lucro": -8.35,
       "roi": 0,
       "status_meta": 1,
       "dsl": 39585.51
@@ -2923,7 +2923,7 @@
       "campanha": "Maia - CA6-3 - LEVA 20 - CBO 1-1-X - EUA - 24/12",
       "campanha_id": "52548862362707",
       "dailyNative": 150,
-      "total_ads": 6,
+      "total_ads": 15,
       "rejeitados": 0,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
@@ -2953,13 +2953,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 2.36,
+      "gasto": 2.51,
       "vendas": 0,
-      "imposto": 0.29,
+      "imposto": 0.31,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -2.65,
+      "lucro": -2.82,
       "roi": 0
     },
     {
@@ -2977,13 +2977,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 0.8,
+      "gasto": 1.15,
       "vendas": 0,
-      "imposto": 0.1,
+      "imposto": 0.14,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -0.9,
+      "lucro": -1.29,
       "roi": 0
     },
     {
@@ -3169,13 +3169,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 2.6,
+      "gasto": 3.78,
       "vendas": 0,
-      "imposto": 0.32,
+      "imposto": 0.46,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -2.92,
+      "lucro": -4.24,
       "roi": 0
     },
     {
@@ -3876,7 +3876,7 @@
       "detalhe": "LEVA 20 · CBO 1-1-X",
       "leva": "LEVA 20",
       "quantidade": 2,
-      "total": 66
+      "total": 75
     },
     {
       "fonte": "meta",
@@ -4018,12 +4018,12 @@
     }
   },
   "fontes": {
-    "conta": "2026-12-24T05:23:34.751Z",
-    "campanha": "2026-12-24T05:23:34.751Z",
-    "anuncio": "2026-12-24T05:23:34.751Z",
-    "meta": "2026-12-24T05:23:34.751Z"
+    "conta": "2026-12-24T05:31:35.095Z",
+    "campanha": "2026-12-24T05:31:35.095Z",
+    "anuncio": "2026-12-24T05:31:35.095Z",
+    "meta": "2026-12-24T05:31:35.095Z"
   },
-  "atualizado_em": "2026-12-24T05:23:34.759Z",
+  "atualizado_em": "2026-12-24T05:31:35.103Z",
   "gasto_brt": {
     "contas": [
       {
@@ -4050,12 +4050,12 @@
       {
         "conta": "GM CA7 BRL",
         "fuso": "America/Los_Angeles",
-        "original": 32.7,
+        "original": 42.73,
         "moeda": "BRL",
         "utmify": 0
       }
     ],
-    "usd_por_brl": 0.17624431448992853
+    "usd_por_brl": 0.17410393344972785
   },
   "upsell_pendente": {
     "vendas": 1,
