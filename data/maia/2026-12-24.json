@@ -1,14 +1,14 @@
 {
   "subidas": [],
   "resumo": {
-    "gasto": 127.6,
+    "gasto": 151.01,
     "vendas": 2,
-    "imposto": 12.24,
+    "imposto": 14.42,
     "taxas": 0,
     "pendentes": 2,
     "fat": 68.04,
-    "lucro": -71.8,
-    "roi": 0.53
+    "lucro": -97.39,
+    "roi": 0.45
   },
   "contas": [
     {
@@ -17,13 +17,13 @@
       "limite": "R$ 5.704,51",
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 69.52,
+      "gasto": 69.56,
       "vendas": 1,
       "imposto": 8.45,
       "taxas": 0,
       "pendentes": 0,
       "fat": 34.06,
-      "lucro": -43.91,
+      "lucro": -43.95,
       "roi": 0.49,
       "status_meta": 3,
       "dsl": 5704.51
@@ -85,13 +85,13 @@
       "limite": "US$ 250,00",
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 2.15,
+      "gasto": 2.79,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -2.15,
+      "lucro": -2.79,
       "roi": 0,
       "status_meta": 1,
       "dsl": 250
@@ -102,13 +102,13 @@
       "limite": "US$ 250,00",
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 10.64,
+      "gasto": 14.27,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -10.64,
+      "lucro": -14.27,
       "roi": 0,
       "status_meta": 1,
       "dsl": 250
@@ -255,13 +255,13 @@
       "limite": "US$ 830,62",
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 14.1,
+      "gasto": 15.35,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 2,
       "fat": 0,
-      "lucro": -14.1,
+      "lucro": -15.35,
       "roi": 0,
       "status_meta": 1,
       "dsl": 830.62
@@ -320,19 +320,19 @@
     {
       "conta": "GM CA7 BRL",
       "moeda": "BRL",
-      "limite": "R$ 39.585,51",
+      "limite": "R$ 144.085,41",
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 31.19,
+      "gasto": 49.04,
       "vendas": 1,
-      "imposto": 3.79,
+      "imposto": 5.97,
       "taxas": 0,
       "pendentes": 0,
       "fat": 33.98,
-      "lucro": -1,
-      "roi": 1.09,
+      "lucro": -21.03,
+      "roi": 0.69,
       "status_meta": 1,
-      "dsl": 39585.51
+      "dsl": 144085.41
     },
     {
       "conta": "GM CA7-2 USD",
@@ -392,7 +392,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-17T21:37:24-0300",
+      "inicio": "2026-12-17T21:37:26-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Aquecimento",
@@ -416,7 +421,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-17T21:39:42-0300",
+      "inicio": "2026-12-17T21:39:44-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Aquecimento",
@@ -440,7 +450,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-17T14:28:58-0300",
+      "inicio": "2026-12-17T14:28:59-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Aquecimento",
@@ -464,7 +479,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-18T19:35:03-0300",
+      "inicio": "2026-12-18T19:35:04-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Aquecimento",
@@ -488,7 +508,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-18T19:35:13-0300",
+      "inicio": "2026-12-18T19:35:14-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Aquecimento",
@@ -512,7 +537,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-17T21:43:21-0300",
+      "inicio": "2026-12-17T21:43:23-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Aquecimento",
@@ -536,7 +566,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-17T21:43:47-0300",
+      "inicio": "2026-12-17T21:43:49-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Aquecimento",
@@ -560,7 +595,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-17T14:32:18-0300",
+      "inicio": "2026-12-17T14:32:20-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Aquecimento",
@@ -584,7 +624,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-18T19:35:21-0300",
+      "inicio": "2026-12-18T19:35:22-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Aquecimento",
@@ -608,7 +653,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-18T19:35:31-0300",
+      "inicio": "2026-12-18T19:35:33-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Aquecimento",
@@ -632,7 +682,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-17T16:44:09-0800",
+      "inicio": "2026-12-17T16:44:11-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Aquecimento",
@@ -656,7 +711,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-17T16:44:34-0800",
+      "inicio": "2026-12-17T16:44:36-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Aquecimento",
@@ -680,7 +740,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-17T09:32:30-0800",
+      "inicio": "2026-12-17T09:32:32-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Aquecimento",
@@ -704,7 +769,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-18T19:35:43-0300",
+      "inicio": "2026-12-18T19:35:45-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Aquecimento",
@@ -728,7 +798,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-18T19:35:54-0300",
+      "inicio": "2026-12-18T19:35:55-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Aquecimento",
@@ -752,7 +827,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-17T16:45:00-0800",
+      "inicio": "2026-12-17T16:45:02-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Aquecimento",
@@ -776,7 +856,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-17T16:45:23-0800",
+      "inicio": "2026-12-17T16:45:26-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Aquecimento",
@@ -800,7 +885,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-17T09:32:41-0800",
+      "inicio": "2026-12-17T09:32:42-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Aquecimento",
@@ -824,7 +914,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-18T19:36:04-0300",
+      "inicio": "2026-12-18T19:36:05-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Aquecimento",
@@ -848,7 +943,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-18T19:36:16-0300",
+      "inicio": "2026-12-18T19:36:18-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Aquecimento",
@@ -872,7 +972,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-17T21:45:52-0300",
+      "inicio": "2026-12-17T21:45:54-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Aquecimento",
@@ -896,7 +1001,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-17T21:46:18-0300",
+      "inicio": "2026-12-17T21:46:20-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Aquecimento",
@@ -920,7 +1030,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-17T14:32:52-0300",
+      "inicio": "2026-12-17T14:32:54-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Aquecimento",
@@ -944,7 +1059,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-18T19:36:27-0300",
+      "inicio": "2026-12-18T19:36:28-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Aquecimento",
@@ -968,7 +1088,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-18T19:36:36-0300",
+      "inicio": "2026-12-18T19:36:37-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Aquecimento",
@@ -992,7 +1117,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-17T16:46:42-0800",
+      "inicio": "2026-12-17T16:46:45-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Aquecimento",
@@ -1016,7 +1146,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-17T16:47:07-0800",
+      "inicio": "2026-12-17T16:47:09-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Aquecimento",
@@ -1040,7 +1175,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-17T09:33:03-0800",
+      "inicio": "2026-12-17T09:33:04-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Aquecimento",
@@ -1064,7 +1204,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-18T19:36:44-0300",
+      "inicio": "2026-12-18T19:36:46-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Aquecimento",
@@ -1088,7 +1233,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-18T19:36:54-0300",
+      "inicio": "2026-12-18T19:36:55-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Aquecimento",
@@ -1112,7 +1262,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-17T16:47:30-0800",
+      "inicio": "2026-12-17T16:47:32-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Aquecimento",
@@ -1136,7 +1291,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-17T16:47:55-0800",
+      "inicio": "2026-12-17T16:47:57-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Aquecimento",
@@ -1160,7 +1320,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-17T09:33:13-0800",
+      "inicio": "2026-12-17T09:33:14-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Aquecimento",
@@ -1184,7 +1349,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-18T19:37:04-0300",
+      "inicio": "2026-12-18T19:37:06-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Aquecimento",
@@ -1208,7 +1378,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-18T19:37:15-0300",
+      "inicio": "2026-12-18T19:37:16-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -1221,18 +1396,23 @@
       "status_utmify": "PAUSED",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 69.52,
+      "gasto": 69.56,
       "vendas": 1,
       "imposto": 8.45,
       "taxas": 0,
       "pendentes": 0,
       "fat": 34.06,
-      "lucro": -43.91,
+      "lucro": -43.95,
       "roi": 0.49,
       "objetivo": "OUTCOME_SALES",
       "dailyNative": 3000,
       "total_ads": 15,
-      "rejeitados": 0
+      "rejeitados": 0,
+      "criada": "2026-12-23T00:06:37-0300",
+      "inicio": "2026-12-23T00:06:38-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 1,
+      "fronts_3d": 6
     },
     {
       "tipo": "Venda",
@@ -1245,18 +1425,23 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 10.64,
+      "gasto": 14.27,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -10.64,
+      "lucro": -14.27,
       "roi": 0,
       "objetivo": "OUTCOME_SALES",
       "dailyNative": 200,
       "total_ads": 12,
-      "rejeitados": 4
+      "rejeitados": 4,
+      "criada": "2026-12-20T22:42:46-0300",
+      "inicio": "2026-12-21T00:00:00-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 7
     },
     {
       "tipo": "Venda",
@@ -1269,18 +1454,23 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 14.1,
+      "gasto": 15.35,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 1,
       "fat": 0,
-      "lucro": -14.1,
+      "lucro": -15.35,
       "roi": 0,
       "objetivo": "OUTCOME_SALES",
       "dailyNative": 100,
       "total_ads": 12,
-      "rejeitados": 1
+      "rejeitados": 1,
+      "criada": "2026-12-20T18:55:21-0300",
+      "inicio": "2026-12-20T23:30:00-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 3
     },
     {
       "tipo": "Venda",
@@ -1304,7 +1494,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-18T22:06:49-0300",
+      "inicio": "2026-12-19T00:00:00-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -1328,7 +1523,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-18T22:07:18-0300",
+      "inicio": "2026-12-19T00:00:00-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -1352,7 +1552,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-18T22:06:18-0300",
+      "inicio": "2026-12-19T00:00:00-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -1376,7 +1581,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-22T23:30:08-0300",
+      "inicio": "2026-12-22T23:30:10-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 3
     },
     {
       "tipo": "Venda",
@@ -1400,7 +1610,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-17T22:57:08-0300",
+      "inicio": "2026-12-17T23:59:00-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -1424,7 +1639,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-18T22:05:47-0300",
+      "inicio": "2026-12-19T00:00:00-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -1448,7 +1668,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-17T22:48:53-0300",
+      "inicio": "2026-12-17T23:59:00-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -1472,7 +1697,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-17T22:14:41-0300",
+      "inicio": "2026-12-17T23:59:00-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -1496,7 +1726,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-18T20:34:52-0300",
+      "inicio": "2026-12-19T00:00:00-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -1520,7 +1755,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-19T12:41:21-0300",
+      "inicio": "2026-12-20T00:00:00-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -1544,7 +1784,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-18T20:42:46-0300",
+      "inicio": "2026-12-19T00:00:00-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -1568,7 +1813,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-22T23:24:19-0300",
+      "inicio": "2026-12-22T23:24:20-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 1
     },
     {
       "tipo": "Venda",
@@ -1592,7 +1842,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-19T12:40:14-0300",
+      "inicio": "2026-12-20T00:00:00-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -1616,7 +1871,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-21T21:42:53-0300",
+      "inicio": "2026-12-22T00:00:00-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 1
     },
     {
       "tipo": "Venda",
@@ -1640,7 +1900,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-18T20:50:16-0300",
+      "inicio": "2026-12-19T00:00:00-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -1664,7 +1929,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-19T12:38:55-0300",
+      "inicio": "2026-12-20T00:00:00-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -1688,7 +1958,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-18T20:57:42-0300",
+      "inicio": "2026-12-19T00:00:00-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -1712,7 +1987,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-19T12:37:38-0300",
+      "inicio": "2026-12-20T00:00:00-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -1736,7 +2016,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-18T21:04:29-0300",
+      "inicio": "2026-12-19T00:00:00-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -1760,7 +2045,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-19T12:36:37-0300",
+      "inicio": "2026-12-20T00:00:00-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -1784,7 +2074,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-22T23:50:48-0300",
+      "inicio": "2026-12-23T00:00:00-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -1808,7 +2103,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-23T00:10:11-0300",
+      "inicio": "2026-12-23T00:10:12-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 1
     },
     {
       "tipo": "Venda",
@@ -1832,7 +2132,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-22T23:55:23-0300",
+      "inicio": "2026-12-23T00:00:00-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 2
     },
     {
       "tipo": "Venda",
@@ -1856,7 +2161,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-23T16:00:13-0300",
+      "inicio": "2026-12-24T06:00:00-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -1880,7 +2190,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-20T18:52:17-0300",
+      "inicio": "2026-12-20T23:30:00-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -1904,7 +2219,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-19T20:52:08-0300",
+      "inicio": "2026-12-20T00:00:00-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -1928,7 +2248,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-20T23:22:08-0300",
+      "inicio": "2026-12-21T00:00:00-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -1952,7 +2277,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-20T22:50:22-0300",
+      "inicio": "2026-12-21T00:00:00-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -1976,7 +2306,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-17T23:22:22-0300",
+      "inicio": "2026-12-17T23:59:00-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -2000,7 +2335,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-17T23:15:11-0300",
+      "inicio": "2026-12-17T23:59:00-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -2024,7 +2364,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-17T23:05:54-0300",
+      "inicio": "2026-12-17T23:59:00-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -2048,7 +2393,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-20T23:18:59-0300",
+      "inicio": "2026-12-21T00:00:00-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -2065,14 +2415,19 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 2.15,
+      "gasto": 2.79,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -2.15,
-      "roi": 0
+      "lucro": -2.79,
+      "roi": 0,
+      "criada": "2026-12-20T23:08:39-0300",
+      "inicio": "2026-12-21T00:00:00-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 2
     },
     {
       "tipo": "Venda",
@@ -2096,7 +2451,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-17T18:48:27-0800",
+      "inicio": "2026-12-17T18:59:00-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -2120,7 +2480,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-17T18:41:40-0800",
+      "inicio": "2026-12-17T18:59:00-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -2144,7 +2509,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-17T18:32:19-0800",
+      "inicio": "2026-12-17T18:59:00-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -2168,7 +2538,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-20T19:05:48-0300",
+      "inicio": "2026-12-20T23:30:00-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -2192,7 +2567,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-24T02:14:32-0300",
+      "inicio": "2026-12-24T06:00:00-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -2216,7 +2596,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-20T23:27:03-0300",
+      "inicio": "2026-12-21T00:00:00-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -2240,7 +2625,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-17T19:10:01-0800",
+      "inicio": "2026-12-17T19:10:02-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -2264,7 +2654,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-17T19:03:38-0800",
+      "inicio": "2026-12-17T19:03:40-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -2288,7 +2683,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-17T18:56:13-0800",
+      "inicio": "2026-12-17T18:56:15-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -2312,7 +2712,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-18T15:34:55-0800",
+      "inicio": "2026-12-18T19:00:00-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -2336,7 +2741,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-19T07:49:36-0800",
+      "inicio": "2026-12-19T19:00:00-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -2360,7 +2770,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-18T15:41:59-0800",
+      "inicio": "2026-12-18T19:00:00-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -2384,7 +2799,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-19T07:48:04-0800",
+      "inicio": "2026-12-19T19:00:00-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -2408,7 +2828,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-18T15:49:44-0800",
+      "inicio": "2026-12-18T19:00:00-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -2432,7 +2857,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-19T07:46:38-0800",
+      "inicio": "2026-12-19T19:00:00-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -2456,7 +2886,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-18T15:57:43-0800",
+      "inicio": "2026-12-18T19:00:00-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -2480,7 +2915,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-19T07:45:09-0800",
+      "inicio": "2026-12-19T19:00:00-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -2504,7 +2944,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-18T16:05:28-0800",
+      "inicio": "2026-12-18T19:00:00-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -2528,7 +2973,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-19T07:43:31-0800",
+      "inicio": "2026-12-19T19:00:00-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -2552,7 +3002,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-20T23:13:51-0300",
+      "inicio": "2026-12-21T00:00:00-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -2576,7 +3031,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-20T23:32:01-0300",
+      "inicio": "2026-12-21T00:00:00-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -2600,7 +3060,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-18T00:34:28-0300",
+      "inicio": "2026-12-18T00:34:29-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -2624,7 +3089,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-18T00:26:51-0300",
+      "inicio": "2026-12-18T00:26:52-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -2648,7 +3118,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-18T00:18:14-0300",
+      "inicio": "2026-12-18T00:18:16-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -2672,7 +3147,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-22T23:12:43-0300",
+      "inicio": "2026-12-22T23:12:45-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -2696,7 +3176,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-19T12:14:43-0300",
+      "inicio": "2026-12-19T12:14:45-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 1
     },
     {
       "tipo": "Venda",
@@ -2720,7 +3205,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-20T18:49:06-0300",
+      "inicio": "2026-12-20T23:30:00-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -2744,7 +3234,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-20T19:11:37-0300",
+      "inicio": "2026-12-20T23:30:00-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -2768,7 +3263,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-19T12:19:03-0300",
+      "inicio": "2026-12-19T12:19:05-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 2
     },
     {
       "tipo": "Venda",
@@ -2792,7 +3292,12 @@
       "pendentes": 1,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-21T21:31:43-0300",
+      "inicio": "2026-12-22T00:00:00-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 8
     },
     {
       "tipo": "Venda",
@@ -2816,7 +3321,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-23T16:01:43-0300",
+      "inicio": "2026-12-24T06:00:00-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -2840,7 +3350,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-17T20:02:24-0800",
+      "inicio": "2026-12-17T20:02:25-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -2864,7 +3379,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-17T19:55:35-0800",
+      "inicio": "2026-12-17T19:55:36-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -2888,7 +3408,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-17T19:48:12-0800",
+      "inicio": "2026-12-17T19:48:13-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -2912,7 +3437,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-20T22:55:50-0300",
+      "inicio": "2026-12-21T00:00:00-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -2936,7 +3466,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-24T02:18:45-0300",
+      "inicio": "2026-12-24T06:00:00-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -2953,14 +3488,19 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 8.54,
+      "gasto": 11.75,
       "vendas": 0,
-      "imposto": 1.04,
+      "imposto": 1.43,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -9.58,
-      "roi": 0
+      "lucro": -13.18,
+      "roi": 0,
+      "criada": "2026-12-23T16:50:11-0800",
+      "inicio": "2026-12-23T16:50:13-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -2977,14 +3517,19 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 5.78,
+      "gasto": 5.97,
       "vendas": 0,
-      "imposto": 0.7,
+      "imposto": 0.73,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -6.48,
-      "roi": 0
+      "lucro": -6.7,
+      "roi": 0,
+      "criada": "2026-12-23T16:50:31-0800",
+      "inicio": "2026-12-23T16:50:32-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -3001,14 +3546,19 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 0.69,
+      "gasto": 10.91,
       "vendas": 0,
-      "imposto": 0.08,
+      "imposto": 1.33,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -0.77,
-      "roi": 0
+      "lucro": -12.24,
+      "roi": 0,
+      "criada": "2026-12-23T13:03:27-0800",
+      "inicio": "2026-12-23T13:03:28-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 2
     },
     {
       "tipo": "Venda",
@@ -3032,7 +3582,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-18T17:05:17-0800",
+      "inicio": "2026-12-18T19:00:00-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -3056,7 +3611,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-23T13:03:17-0800",
+      "inicio": "2026-12-23T13:03:18-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -3080,7 +3640,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-23T13:03:07-0800",
+      "inicio": "2026-12-23T13:03:09-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -3104,7 +3669,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-23T13:02:57-0800",
+      "inicio": "2026-12-23T13:02:58-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -3128,7 +3698,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-23T13:02:47-0800",
+      "inicio": "2026-12-23T13:02:49-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -3152,7 +3727,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-17T20:25:28-0800",
+      "inicio": "2026-12-17T20:25:30-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -3169,14 +3749,19 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 16.18,
+      "gasto": 20.41,
       "vendas": 1,
-      "imposto": 1.97,
+      "imposto": 2.48,
       "taxas": 0,
       "pendentes": 0,
       "fat": 33.98,
-      "lucro": 15.83,
-      "roi": 2.1
+      "lucro": 11.09,
+      "roi": 1.66,
+      "criada": "2026-12-23T00:24:27-0800",
+      "inicio": "2026-12-23T01:00:00-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 1,
+      "fronts_3d": 8
     },
     {
       "tipo": "Venda",
@@ -3200,7 +3785,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-18T17:07:48-0800",
+      "inicio": "2026-12-18T19:00:00-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -3224,7 +3814,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-23T13:03:37-0800",
+      "inicio": "2026-12-23T13:03:38-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -3248,7 +3843,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-17T20:18:01-0800",
+      "inicio": "2026-12-17T20:18:03-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -3272,7 +3872,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-23T13:03:46-0800",
+      "inicio": "2026-12-23T13:03:47-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -3296,7 +3901,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-17T20:09:17-0800",
+      "inicio": "2026-12-17T20:09:18-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -3320,7 +3930,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-18T15:35:29-0800",
+      "inicio": "2026-12-18T19:00:00-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -3344,7 +3959,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-19T08:12:19-0800",
+      "inicio": "2026-12-19T19:00:00-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -3368,7 +3988,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-18T15:43:07-0800",
+      "inicio": "2026-12-18T19:00:00-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -3392,7 +4017,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-19T08:11:01-0800",
+      "inicio": "2026-12-19T19:00:00-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -3416,7 +4046,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-18T15:50:01-0800",
+      "inicio": "2026-12-18T19:00:00-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -3440,7 +4075,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-19T08:09:49-0800",
+      "inicio": "2026-12-19T19:00:00-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -3464,7 +4104,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-18T15:57:42-0800",
+      "inicio": "2026-12-18T19:00:00-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -3488,7 +4133,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-22T18:17:33-0800",
+      "inicio": "2026-12-22T18:17:36-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 1
     },
     {
       "tipo": "Venda",
@@ -3512,7 +4162,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-19T08:08:18-0800",
+      "inicio": "2026-12-19T19:00:00-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -3536,7 +4191,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-21T16:35:53-0800",
+      "inicio": "2026-12-21T19:00:00-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 1
     },
     {
       "tipo": "Venda",
@@ -3560,7 +4220,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-18T16:04:52-0800",
+      "inicio": "2026-12-18T19:00:00-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -3584,7 +4249,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-19T08:06:49-0800",
+      "inicio": "2026-12-19T19:00:00-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -3608,7 +4278,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-23T13:04:01-0800",
+      "inicio": "2026-12-23T13:04:02-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -3632,7 +4307,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-22T18:59:35-0800",
+      "inicio": "2026-12-22T19:00:00-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -3656,7 +4336,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-22T18:42:11-0800",
+      "inicio": "2026-12-22T19:00:00-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 1
     },
     {
       "tipo": "Venda",
@@ -3680,7 +4365,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-23T13:04:09-0800",
+      "inicio": "2026-12-23T13:04:10-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -3704,7 +4394,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-23T13:03:53-0800",
+      "inicio": "2026-12-23T13:03:54-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -3728,7 +4423,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-22T19:03:09-0800",
+      "inicio": "2026-12-22T19:03:10-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -3752,7 +4452,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-22T18:46:33-0800",
+      "inicio": "2026-12-22T19:00:00-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 4
     },
     {
       "tipo": "Venda",
@@ -3776,7 +4481,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-19T15:54:14-0800",
+      "inicio": "2026-12-19T19:00:00-0800",
+      "fuso": "America/Los_Angeles",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -3800,7 +4510,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-20T22:35:04-0300",
+      "inicio": "2026-12-21T00:00:00-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -3824,7 +4539,12 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": 0,
-      "roi": null
+      "roi": null,
+      "criada": "2026-12-20T18:55:22-0300",
+      "inicio": "2026-12-20T23:30:00-0300",
+      "fuso": "America/Sao_Paulo",
+      "fronts": 0,
+      "fronts_3d": 0
     }
   ],
   "anuncios": [
@@ -4065,12 +4785,12 @@
     }
   },
   "fontes": {
-    "conta": "2026-12-24T06:10:32.064Z",
-    "campanha": "2026-12-24T06:10:32.064Z",
-    "anuncio": "2026-12-24T06:10:32.064Z",
-    "meta": "2026-12-24T06:10:32.064Z"
+    "conta": "2026-12-24T06:20:14.358Z",
+    "campanha": "2026-12-24T06:20:14.358Z",
+    "anuncio": "2026-12-24T06:20:14.358Z",
+    "meta": "2026-12-24T06:20:14.358Z"
   },
-  "atualizado_em": "2026-12-24T06:10:32.071Z",
+  "atualizado_em": "2026-12-24T06:20:15.151Z",
   "gasto_brt": {
     "contas": [
       {
@@ -4097,12 +4817,12 @@
       {
         "conta": "GM CA7 BRL",
         "fuso": "America/Los_Angeles",
-        "original": 176.22,
+        "original": 276.86,
         "moeda": "BRL",
         "utmify": 0
       }
     ],
-    "usd_por_brl": 0.1770217966999389
+    "usd_por_brl": 0.17712365043797107
   },
   "upsell_pendente": {
     "vendas": 2,
