@@ -1,5 +1,50 @@
 {
-  "subidas": [],
+  "subidas": [
+    {
+      "detalhe": "02:3x · TOP 10 BIDCAP movido da CA1 BRL (pausado) pra CA3-2 USD, US$ 900, bid US$ 29, start 06h; CA1 L20 EUA pausada; duplicada em CA6-3 USD a US$ 150.",
+      "estrutura": "BIDCAP 1-1-X",
+      "quantidade": 2
+    },
+    {
+      "detalhe": "03:51 · CA7 L10 WW 23/12 R$ 3.300 → R$ 5.500 (voltou pra R$ 3.300 às 05:52)."
+    },
+    {
+      "detalhe": "04:3x · 16 países a mais excluídos em toda campanha nova (ordem do Gabriel)."
+    },
+    {
+      "detalhe": "04:52 · Isolado CA7 L10 CTV2 R$ 5.500 → R$ 220."
+    },
+    {
+      "detalhe": "06:22 · CA2-3 L14 WW 21/12 US$ 200 → US$ 250 (limite da conta)."
+    },
+    {
+      "detalhe": "11:57 · Pausadas CA6-3 L20 EUA 24/12 e CA5-3 L15 WW 20/12 sem front."
+    },
+    {
+      "detalhe": "12:20 · CA7 BRL abandonada; L10 duplicada pra CA2-2 USD a US$ 300 (8 anúncios).",
+      "estrutura": "CBO 1-1-X",
+      "quantidade": 1
+    },
+    {
+      "detalhe": "12:45 · Vencedora CA2-3 L14 subida na CA5-3 USD a US$ 250 (8 anúncios).",
+      "estrutura": "CBO 1-1-X",
+      "quantidade": 1
+    },
+    {
+      "detalhe": "13:37 · CA2-2 L22 WW 21/12 pausada sem front."
+    },
+    {
+      "detalhe": "13:4x · Gabriel: CA5-3 NOSSOS BIDCAP bid US$ 29 → US$ 32."
+    },
+    {
+      "detalhe": "14:50 · CA5-3 L14 24/12 pausada pela regra; 16:2x religada pelo Gabriel (front + 3 upsells)."
+    },
+    {
+      "detalhe": "15:0x · Subidas L11 na CA1-3 (11 anúncios) e L16 na CA4-2 (13 anúncios), US$ 150 cada.",
+      "estrutura": "CBO 1-1-X",
+      "quantidade": 2
+    }
+  ],
   "resumo": {
     "gasto": 1079.16,
     "vendas": 14,
@@ -6257,6 +6302,7 @@
       "fat": 198.18
     }
   },
+  "nota": "Fechamento parcial de 24/12 até ~17h45 de Brasília (automação das 23:40 falhou em 23/12 por limite do Codex; rodada agora com Claude, o sync segue atualizando os números). Só Meta rastreada na UTMify, com upsells vinculados. CA1 BRL e CA7 BRL em cobrança, abandonadas.",
   "campanhas_hora": {
     "0": [
       {
