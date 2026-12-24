@@ -1,12 +1,12 @@
 {
   "resumo": {
-    "gasto": 69.59,
+    "gasto": 70.08,
     "vendas": 0,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 4,
     "fat": 0,
-    "lucro": -69.59,
+    "lucro": -70.08,
     "roi": 0
   },
   "contas": [
@@ -16,24 +16,24 @@
       "limite": null,
       "status": "Conta do David",
       "status_utmify": null,
-      "gasto": 61.98,
+      "gasto": 62.16,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 4,
       "fat": 0,
-      "lucro": -61.98,
+      "lucro": -62.16,
       "roi": 0
     },
     {
       "conta": "Sem conta",
-      "gasto": 7.57,
+      "gasto": 7.63,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -7.57,
+      "lucro": -7.63,
       "roi": 0
     }
   ],
@@ -50,13 +50,31 @@
       "status_utmify": null,
       "resultado": null,
       "quantidade": 1,
-      "gasto": 61.98,
+      "gasto": 62.16,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 4,
       "fat": 0,
-      "lucro": -61.98,
+      "lucro": -62.16,
+      "roi": 0
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "Sem conta",
+      "leva": "LEVA 10",
+      "estrutura": "CBO",
+      "campanha": "David - Teste 01 - 1 - LEVA 10 - CBO Worldwide - 17/12/2026",
+      "campanha_id": "120273124796020362",
+      "quantidade": 1,
+      "gasto": 7.43,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -7.43,
       "roi": 0
     },
     {
@@ -76,24 +94,6 @@
       "fat": 0,
       "lucro": -0.2,
       "roi": 0
-    },
-    {
-      "tipo": "Venda",
-      "objetivo": null,
-      "conta": "Sem conta",
-      "leva": "LEVA 10",
-      "estrutura": "CBO",
-      "campanha": "David - Teste 01 - 1 - LEVA 10 - CBO Worldwide - 17/12/2026",
-      "campanha_id": "120273124796020362",
-      "quantidade": 1,
-      "gasto": 7.37,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": -7.37,
-      "roi": 0
     }
   ],
   "anuncios": [],
@@ -101,11 +101,11 @@
   "reprovados_utmify": [],
   "nota": "David · US$ · só vendas pela UTM (utmCampaign com \"david\"), gasto Meta da dash David",
   "paises": {},
-  "atualizado_em": "2026-12-24T06:30:40.715Z",
+  "atualizado_em": "2026-12-24T06:36:14.582Z",
   "fontes": {
-    "conta": "2026-12-24T06:30:40.715Z",
-    "campanha": "2026-12-24T06:30:40.715Z",
-    "anuncio": "2026-12-24T06:30:40.715Z"
+    "conta": "2026-12-24T06:36:14.582Z",
+    "campanha": "2026-12-24T06:36:14.582Z",
+    "anuncio": "2026-12-24T06:36:14.582Z"
   },
   "campanhas_hora": {}
 }
