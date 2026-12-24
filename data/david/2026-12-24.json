@@ -16,24 +16,24 @@
       "limite": null,
       "status": "Conta do David",
       "status_utmify": null,
-      "gasto": 26.21,
+      "gasto": 29.83,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 1,
       "fat": 0,
-      "lucro": -26.21,
+      "lucro": -29.83,
       "roi": 0
     },
     {
       "conta": "Sem conta",
-      "gasto": 2.58,
+      "gasto": 4.09,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -2.58,
+      "lucro": -4.09,
       "roi": 0
     }
   ],
@@ -50,13 +50,31 @@
       "status_utmify": null,
       "resultado": null,
       "quantidade": 1,
-      "gasto": 26.21,
+      "gasto": 29.83,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 1,
       "fat": 0,
-      "lucro": -26.21,
+      "lucro": -29.83,
+      "roi": 0
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "Sem conta",
+      "leva": "LEVA 10",
+      "estrutura": "CBO",
+      "campanha": "David - Teste 01 - 1 - LEVA 10 - CBO Worldwide - 17/12/2026",
+      "campanha_id": "120273124796020362",
+      "quantidade": 1,
+      "gasto": 3.95,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -3.95,
       "roi": 0
     },
     {
@@ -76,24 +94,6 @@
       "fat": 0,
       "lucro": -0.14,
       "roi": 0
-    },
-    {
-      "tipo": "Venda",
-      "objetivo": null,
-      "conta": "Sem conta",
-      "leva": "LEVA 10",
-      "estrutura": "CBO",
-      "campanha": "David - Teste 01 - 1 - LEVA 10 - CBO Worldwide - 17/12/2026",
-      "campanha_id": "120273124796020362",
-      "quantidade": 1,
-      "gasto": 2.44,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": -2.44,
-      "roi": 0
     }
   ],
   "anuncios": [],
@@ -101,11 +101,11 @@
   "reprovados_utmify": [],
   "nota": "David · US$ · só vendas pela UTM (utmCampaign com \"david\"), gasto Meta da dash David",
   "paises": {},
-  "atualizado_em": "2026-12-24T04:36:34.088Z",
+  "atualizado_em": "2026-12-24T04:37:26.354Z",
   "fontes": {
-    "conta": "2026-12-24T04:36:34.088Z",
-    "campanha": "2026-12-24T04:36:34.088Z",
-    "anuncio": "2026-12-24T04:36:34.088Z"
+    "conta": "2026-12-24T04:37:26.354Z",
+    "campanha": "2026-12-24T04:37:26.354Z",
+    "anuncio": "2026-12-24T04:37:26.354Z"
   },
   "campanhas_hora": {}
 }
