@@ -20,14 +20,14 @@
       "limite": null,
       "status": "Conta do David",
       "status_utmify": null,
-      "gasto": 71.87,
+      "gasto": 73.5,
       "vendas": 1,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 4,
       "fat": 69.89,
-      "lucro": -1.98,
-      "roi": 0.972450257409211,
+      "lucro": -3.61,
+      "roi": 0.9508843537414966,
       "upsell": {
         "vendas": 1,
         "fat": 52.79
@@ -35,13 +35,13 @@
     },
     {
       "conta": "Sem conta",
-      "gasto": 8.88,
+      "gasto": 9.34,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -8.88,
+      "lucro": -9.34,
       "roi": 0
     }
   ],
@@ -58,13 +58,13 @@
       "status_utmify": null,
       "resultado": null,
       "quantidade": 1,
-      "gasto": 71.87,
+      "gasto": 73.5,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 4,
       "fat": 0,
-      "lucro": -71.87,
+      "lucro": -73.5,
       "roi": 0
     },
     {
@@ -96,6 +96,24 @@
       "tipo": "Venda",
       "objetivo": null,
       "conta": "Sem conta",
+      "leva": "LEVA 10",
+      "estrutura": "CBO",
+      "campanha": "David - Teste 01 - 1 - LEVA 10 - CBO Worldwide - 17/12/2026",
+      "campanha_id": "120273124796020362",
+      "quantidade": 1,
+      "gasto": 9.12,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -9.12,
+      "roi": 0
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "Sem conta",
       "leva": "Outras",
       "estrutura": "Outra",
       "campanha": "AQUECIMENTO BR - 21/12/2026 - $5",
@@ -108,24 +126,6 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": -0.22,
-      "roi": 0
-    },
-    {
-      "tipo": "Venda",
-      "objetivo": null,
-      "conta": "Sem conta",
-      "leva": "LEVA 10",
-      "estrutura": "CBO",
-      "campanha": "David - Teste 01 - 1 - LEVA 10 - CBO Worldwide - 17/12/2026",
-      "campanha_id": "120273124796020362",
-      "quantidade": 1,
-      "gasto": 8.66,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": -8.66,
       "roi": 0
     }
   ],
@@ -173,11 +173,11 @@
       "fat": 52.79
     }
   },
-  "atualizado_em": "2026-12-24T07:30:33.397Z",
+  "atualizado_em": "2026-12-24T07:32:55.110Z",
   "fontes": {
-    "conta": "2026-12-24T07:30:33.397Z",
-    "campanha": "2026-12-24T07:30:33.397Z",
-    "anuncio": "2026-12-24T07:30:33.397Z"
+    "conta": "2026-12-24T07:32:55.110Z",
+    "campanha": "2026-12-24T07:32:55.110Z",
+    "anuncio": "2026-12-24T07:32:55.110Z"
   },
   "campanhas_hora": {
     "3": [

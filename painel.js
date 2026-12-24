@@ -574,40 +574,47 @@ function leituraHoraria(a){
  </article>`
 }
 
-// Pedidos pagos, incluindo upsells, independentemente da visualização dos KPIs.
+// Por país: gasto Meta (paises_meta, dia da conta, BRL→USD) × pedidos pagos da UTMify (paises, país do comprador).
 function countrySection(bag,end){
  const names=new Intl.DisplayNames('pt-BR',{type:'region'})
- const name=k=>({US:'EUA',GB:'Reino Unido',ZZ:'Sem país'}[k]||names.of(k))
- const sum=rows=>rows.reduce((s,r)=>{
-  for(const k of ['f','u','a','b','cents'])s[k]+=r[k]
-  return s
- },{f:0,u:0,a:0,b:0,cents:0})
+ const name=k=>({US:'EUA',GB:'Reino Unido',ZZ:'Sem país'}[k]||(()=>{try{return names.of(k)}catch{return k}})())
+ const zero=()=>({f:0,u:0,a:0,b:0,cents:0,gasto:0,imp:0,click:0})
+ const sum=rows=>rows.reduce((s,r)=>{for(const k in s)s[k]+=r[k]||0;return s},zero())
+ const hasMeta=bag.some(d=>d.paises_meta)
  function group(list){
   const by={}
-  for(const day of list)for(const [k,r] of Object.entries(day.paises||{})){
-   by[k]=sum([by[k]||sum([]),r])
+  for(const day of list){
+   for(const [k,r] of Object.entries(day.paises||{}))by[k]=sum([by[k]||zero(),r])
+   for(const [k,r] of Object.entries(day.paises_meta||{}))by[k]=sum([by[k]||zero(),r])
   }
-  return Object.entries(by).map(([k,r])=>({...r,label:name(k)})).sort((a,b)=>b.f-a.f||b.cents-a.cents)
+  return Object.entries(by).filter(([,r])=>r.gasto>=0.01||r.f||r.u||r.cents).map(([k,r])=>({...r,k,label:name(k)}))
+   .sort((a,b)=>b.gasto-a.gasto||b.f-a.f||b.cents-a.cents)
  }
  const rows=group(bag),total=sum(rows).f
  const pct=(r,n)=>n?Math.round(100*r.f/n)+'%':'—'
- const ratio=r=>r.f?(r.u/r.f).toFixed(2).replace('.',','):'—'
+ const x2=v=>v==null?'—':v.toFixed(2).replace('.',',')+'×'
+ const m=r=>({cpa:r.f&&r.gasto?r.gasto/r.f:null,roi:r.gasto?r.cents/100/r.gasto:null,cpm:r.imp?1000*r.gasto/r.imp:null,cpc:r.click?r.gasto/r.click:null})
+ const labels=['País','Gasto','Fronts','% das fronts','Upsells','Fat. ('+moedaPainel.label()+')','CPA front','ROI','CPM','CPC (link)']
+ function line(r,other=false,strong=false){
+  const k=m(r)
+  const values=[r.label,hasMeta?money(r.gasto):'—',r.f,pct(r,total),r.u,money(r.cents/100),k.cpa==null?(r.gasto>=0.01&&!r.f?'sem venda':'—'):money(k.cpa),x2(k.roi),k.cpm==null?'—':money(k.cpm),k.cpc==null?'—':money(k.cpc)]
+  const attrs=[r.label,r.gasto,r.f,r.f,r.u,r.cents,k.cpa??'',k.roi??'',k.cpm??'',k.cpc??''].map((v,i)=>`data-p${i}="${esc(String(v))}"`).join(' ')
+  const tone=k.roi==null?'':k.roi>=1.5?' class="positive"':k.roi<1?' class="negative"':''
+  return `<tr ${attrs}${strong?' style="font-weight:600"':''}>${values.map((v,i)=>'<td'+(i===7?tone:'')+'>'+(i===0&&other?'<details class="warm"><summary>'+esc(v)+'</summary></details>':esc(String(v)))+'</td>').join('')}</tr>`
+ }
  function grid(list,fold){
-  const labels=['País','Fronts','% das fronts','Upsells','Upsell por front','Action Plan / Blueprint','Fat. ('+moedaPainel.label()+')','Fat. por front']
   const head=labels.map((v,i)=>`<th data-order="p${i}" tabindex="0" aria-sort="${i===1?'descending':'none'}">${v}</th>`).join('')
-  function line(r,other=false){
-   const values=[r.label,r.f,pct(r,total),r.u,ratio(r),r.a+' / '+r.b,money(r.cents/100),r.f?money(r.cents/100/r.f):'—']
-   const attrs=[r.label,r.f,r.f,r.u,r.f?r.u/r.f:'',r.a*1e6+r.b,r.cents,r.f?r.cents/r.f:''].map((v,i)=>`data-p${i}="${esc(String(v))}"`).join(' ')
-   return `<tr ${attrs}>${values.map((v,i)=>'<td>'+(i===0&&other?'<details class="warm"><summary>'+esc(v)+'</summary></details>':esc(String(v)))+'</td>').join('')}</tr>`
-  }
-  const rest=fold?list.slice(6):[]
+  const rest=fold?list.slice(12):[]
   const foot=rest.length?`<tfoot>${line({...sum(rest),label:'Outros ('+rest.length+(rest.length===1?' país':' países')+')'},true)}</tfoot>`:''
   return '<div class="t"><table><thead><tr>'+head+'</tr></thead><tbody>'+list.slice(0,list.length-rest.length).map(r=>line(r)).join('')+'</tbody>'+foot+'</table></div>'+(rest.length?'<div hidden>'+grid(rest,false)+'</div>':'')
  }
+ const us=rows.filter(r=>r.k==='US'),world=rows.filter(r=>r.k!=='US')
+ const cmp='<div class="t"><table><thead><tr>'+labels.map(v=>'<th>'+(v==='País'?'Comparação':v)+'</th>').join('')+'</tr></thead><tbody>'+line({...sum(us),label:'EUA'},false,true)+line({...sum(world),label:'Resto do mundo ('+world.filter(r=>r.gasto>=0.01).length+' com gasto)'},false,true)+'</tbody></table></div>'
  const week=group(dates.filter(d=>d>=addDays(end,-6)&&d<=end).map(d=>days[d]))
- const n=sum(week).f
- const note=week.filter(r=>r.f).slice(0,3).map(r=>esc(r.label)+' '+pct(r,n)+' das fronts, upsell por front '+ratio(r)).join(' · ')
- return box('Países','<div class="countries">'+(rows.length?grid(rows,true):'<small>Sem registros.</small>')+(note?'<small>Últimos 7 dias: '+note+'</small>':'')+'</div>')
+ const wu=sum(week.filter(r=>r.k==='US')),ww=sum(week.filter(r=>r.k!=='US'))
+ const note=week.some(r=>r.gasto)?'EUA ROI '+x2(m(wu).roi)+' · CPA '+(m(wu).cpa==null?'—':money(m(wu).cpa))+' | Resto do mundo ROI '+x2(m(ww).roi)+' · CPA '+(m(ww).cpa==null?'—':money(m(ww).cpa)):''
+ const info='<small>Gasto da Meta por país no dia de cada conta (contas em fuso de Los Angeles fecham 5 h depois), BRL convertido em USD; inclui aquecimento. Vendas e faturamento pelo país do comprador na UTMify, com upsell recuperado.'+(hasMeta?'':' Sem gasto por país neste período.')+'</small>'
+ return box('Países','<div class="countries">'+(rows.length?cmp+grid(rows,true):'<small>Sem registros.</small>')+(note?'<small>Últimos 7 dias: '+note+'</small>':'')+info+'</div>')
 }
 document.addEventListener('toggle',e=>{
  if(e.target.matches('.countries details'))e.target.closest('.t').nextElementSibling.hidden=!e.target.open
