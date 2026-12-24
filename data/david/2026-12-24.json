@@ -1,12 +1,12 @@
 {
   "resumo": {
-    "gasto": 57.64,
+    "gasto": 63.11,
     "vendas": 0,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 4,
     "fat": 0,
-    "lucro": -57.64,
+    "lucro": -63.11,
     "roi": 0
   },
   "contas": [
@@ -16,24 +16,24 @@
       "limite": null,
       "status": "Conta do David",
       "status_utmify": null,
-      "gasto": 51.58,
+      "gasto": 55.53,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 4,
       "fat": 0,
-      "lucro": -51.58,
+      "lucro": -55.53,
       "roi": 0
     },
     {
       "conta": "Sem conta",
-      "gasto": 5.53,
+      "gasto": 6.15,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -5.53,
+      "lucro": -6.15,
       "roi": 0
     }
   ],
@@ -50,31 +50,13 @@
       "status_utmify": null,
       "resultado": null,
       "quantidade": 1,
-      "gasto": 51.58,
+      "gasto": 55.53,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 4,
       "fat": 0,
-      "lucro": -51.58,
-      "roi": 0
-    },
-    {
-      "tipo": "Venda",
-      "objetivo": null,
-      "conta": "Sem conta",
-      "leva": "LEVA 10",
-      "estrutura": "CBO",
-      "campanha": "David - Teste 01 - 1 - LEVA 10 - CBO Worldwide - 17/12/2026",
-      "campanha_id": "120273124796020362",
-      "quantidade": 1,
-      "gasto": 5.36,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": -5.36,
+      "lucro": -55.53,
       "roi": 0
     },
     {
@@ -86,13 +68,31 @@
       "campanha": "AQUECIMENTO BR - 21/12/2026 - $5",
       "campanha_id": "120252657511430588",
       "quantidade": 1,
-      "gasto": 0.17,
+      "gasto": 0.18,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -0.17,
+      "lucro": -0.18,
+      "roi": 0
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "Sem conta",
+      "leva": "LEVA 10",
+      "estrutura": "CBO",
+      "campanha": "David - Teste 01 - 1 - LEVA 10 - CBO Worldwide - 17/12/2026",
+      "campanha_id": "120273124796020362",
+      "quantidade": 1,
+      "gasto": 5.97,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -5.97,
       "roi": 0
     }
   ],
@@ -101,11 +101,11 @@
   "reprovados_utmify": [],
   "nota": "David · US$ · só vendas pela UTM (utmCampaign com \"david\"), gasto Meta da dash David",
   "paises": {},
-  "atualizado_em": "2026-12-24T05:40:30.965Z",
+  "atualizado_em": "2026-12-24T05:50:24.830Z",
   "fontes": {
-    "conta": "2026-12-24T05:40:30.965Z",
-    "campanha": "2026-12-24T05:40:30.965Z",
-    "anuncio": "2026-12-24T05:40:30.965Z"
+    "conta": "2026-12-24T05:50:24.830Z",
+    "campanha": "2026-12-24T05:50:24.830Z",
+    "anuncio": "2026-12-24T05:50:24.830Z"
   },
   "campanhas_hora": {}
 }
