@@ -1,13 +1,17 @@
 {
   "resumo": {
-    "gasto": 0,
-    "vendas": 0,
-    "imposto": 0,
+    "gasto": 1.3,
+    "vendas": 1,
+    "imposto": 0.16,
     "taxas": 0,
-    "pendentes": 2,
-    "fat": 0,
-    "lucro": 0,
-    "roi": null
+    "pendentes": 4,
+    "fat": 148.96,
+    "lucro": 147.5,
+    "roi": 114.58,
+    "upsell": {
+      "vendas": 2,
+      "fat": 114.98
+    }
   },
   "contas": [
     {
@@ -16,14 +20,14 @@
       "limite": null,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 0,
+      "gasto": 1.27,
       "vendas": 0,
-      "imposto": 0,
+      "imposto": 0.16,
       "taxas": 0,
-      "pendentes": 0,
+      "pendentes": 2,
       "fat": 0,
-      "lucro": 0,
-      "roi": null
+      "lucro": -1.43,
+      "roi": 0
     },
     {
       "conta": "CA2",
@@ -77,13 +81,17 @@
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
       "gasto": 0,
-      "vendas": 0,
+      "vendas": 1,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 2,
-      "fat": 0,
-      "lucro": 0,
-      "roi": null
+      "fat": 148.96,
+      "lucro": 148.96,
+      "roi": null,
+      "upsell": {
+        "vendas": 2,
+        "fat": 114.98
+      }
     },
     {
       "conta": "CA6",
@@ -106,14 +114,14 @@
       "limite": null,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 0,
+      "gasto": 0.03,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": 0,
-      "roi": null
+      "lucro": -0.03,
+      "roi": 0
     },
     {
       "conta": "Emanuele Oliveira",
@@ -132,6 +140,135 @@
     }
   ],
   "campanhas": [
+    {
+      "tipo": "Aquecimento",
+      "conta": "CA7",
+      "leva": "Aquecimento",
+      "estrutura": "Aquecimento",
+      "campanha": "New Engagement Campaign",
+      "campanha_id": "120254810639500209",
+      "criada": null,
+      "inicio": null,
+      "fuso": null,
+      "status": "ACTIVE",
+      "status_utmify": "ACTIVE",
+      "resultado": null,
+      "quantidade": 1,
+      "gasto": 0.03,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -0.03,
+      "roi": 0,
+      "fronts": 0,
+      "fronts_3d": 0
+    },
+    {
+      "tipo": "Venda",
+      "conta": "CA1",
+      "leva": "LEVA 10",
+      "estrutura": "CBO 1-1-1",
+      "campanha": "Abade - CA1 - LEVA 10 CTV8 - CBO 1-1-1 - WW - 23.12",
+      "campanha_id": "120253203769800371",
+      "criada": null,
+      "inicio": null,
+      "fuso": null,
+      "status": "ACTIVE",
+      "status_utmify": "ACTIVE",
+      "resultado": null,
+      "quantidade": 1,
+      "gasto": 0.05,
+      "vendas": 0,
+      "imposto": 0.01,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -0.06,
+      "roi": 0,
+      "fronts": 0,
+      "fronts_3d": 8
+    },
+    {
+      "tipo": "Venda",
+      "conta": "CA1",
+      "leva": "LEVA 21",
+      "estrutura": "CBO 1-1-1",
+      "campanha": "Abade - CA1 - LEVA 21 CTV2 - CBO 1-1-1 - EUA - 24.12",
+      "campanha_id": "120253220264280371",
+      "criada": null,
+      "inicio": null,
+      "fuso": null,
+      "status": "ACTIVE",
+      "status_utmify": "ACTIVE",
+      "resultado": null,
+      "quantidade": 1,
+      "gasto": 0.7,
+      "vendas": 0,
+      "imposto": 0.09,
+      "taxas": 0,
+      "pendentes": 2,
+      "fat": 0,
+      "lucro": -0.79,
+      "roi": 0,
+      "fronts": 0,
+      "fronts_3d": 1
+    },
+    {
+      "tipo": "Venda",
+      "conta": "CA1",
+      "leva": "LEVA 23",
+      "estrutura": "CBO 1-1-X",
+      "campanha": "Abade - CA1 - Leva 23 - CBO 1-1-X - EUA - 24.12",
+      "campanha_id": "120253221250770371",
+      "criada": null,
+      "inicio": null,
+      "fuso": null,
+      "status": "ACTIVE",
+      "status_utmify": "ACTIVE",
+      "resultado": null,
+      "quantidade": 1,
+      "gasto": 0.52,
+      "vendas": 0,
+      "imposto": 0.06,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -0.58,
+      "roi": 0,
+      "fronts": 0,
+      "fronts_3d": 4
+    },
+    {
+      "tipo": "Venda",
+      "conta": "CA5",
+      "leva": "LEVA 14",
+      "estrutura": "CBO 1-1-X",
+      "campanha": "Abade - CA5 - Leva 14 - CBO 1-1-X - EUA - 25.12",
+      "campanha_id": "120249536955940384",
+      "criada": null,
+      "inicio": null,
+      "fuso": null,
+      "status": "sem gasto hoje",
+      "status_utmify": "sem gasto hoje",
+      "resultado": null,
+      "quantidade": 1,
+      "gasto": 0,
+      "vendas": 1,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 148.96,
+      "lucro": 148.96,
+      "roi": null,
+      "fronts": 1,
+      "fronts_3d": 1,
+      "upsell": {
+        "vendas": 2,
+        "fat": 114.98
+      }
+    },
     {
       "tipo": "Venda",
       "conta": "CA5",
@@ -160,6 +297,48 @@
   ],
   "anuncios": [
     {
+      "nome": "Abade CTV1 25.12.26",
+      "conta": "CA5",
+      "tipo": "Venda",
+      "leva": "LEVA 14",
+      "estrutura": "CBO 1-1-X",
+      "campanha": "Abade - CA5 - Leva 14 - CBO 1-1-X - EUA - 25.12",
+      "campanha_id": "120249536955940384",
+      "id": "120249536955940384|Abade CTV1 25.12.26",
+      "status": "sem gasto hoje",
+      "gasto": 0,
+      "vendas": 1,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 148.96,
+      "lucro": 148.96,
+      "roi": null,
+      "upsell": {
+        "vendas": 2,
+        "fat": 114.98
+      }
+    },
+    {
+      "nome": "Abade CTV2 24.12.26",
+      "conta": "CA1",
+      "tipo": "Venda",
+      "leva": "LEVA 21",
+      "estrutura": "CBO 1-1-1",
+      "campanha": "Abade - CA1 - LEVA 21 CTV2 - CBO 1-1-1 - EUA - 24.12",
+      "campanha_id": "120253220264280371",
+      "id": "120253220264280371|Abade CTV2 24.12.26",
+      "status": "sem gasto hoje",
+      "gasto": 0,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 2,
+      "fat": 0,
+      "lucro": 0,
+      "roi": null
+    },
+    {
       "nome": "Abade CTV2 24.12.26",
       "conta": "CA5",
       "tipo": "Venda",
@@ -179,12 +358,39 @@
       "roi": null
     }
   ],
-  "paises": {},
-  "fontes": {
-    "conta": "2026-12-25T03:11:34.925Z",
-    "campanha": "2026-12-25T03:11:34.925Z",
-    "anuncio": "2026-12-25T03:11:34.925Z"
+  "paises": {
+    "US": {
+      "f": 1,
+      "u": 2,
+      "a": 2,
+      "b": 0,
+      "cents": 14896
+    }
   },
-  "atualizado_em": "2026-12-25T03:11:34.926Z",
-  "campanhas_hora": {}
+  "fontes": {
+    "conta": "2026-12-25T03:21:15.576Z",
+    "campanha": "2026-12-25T03:21:15.576Z",
+    "anuncio": "2026-12-25T03:21:15.576Z"
+  },
+  "atualizado_em": "2026-12-25T03:21:15.577Z",
+  "upsell_pendente": {
+    "vendas": 1,
+    "fat": 82.87
+  },
+  "upsell_horas": {
+    "00": {
+      "vendas": 2,
+      "fat": 114.98
+    }
+  },
+  "campanhas_hora": {
+    "0": [
+      {
+        "campanha": "Abade - CA5 - Leva 14 - CBO 1-1-X - EUA - 25.12",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 2
+      }
+    ]
+  }
 }
