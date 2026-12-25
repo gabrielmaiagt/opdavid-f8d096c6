@@ -1,16 +1,16 @@
 {
   "resumo": {
-    "gasto": 850.15,
+    "gasto": 854.15,
     "vendas": 18,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 24,
-    "fat": 1195.01,
-    "lucro": 344.86,
-    "roi": 1.405646062459566,
+    "fat": 1196.13,
+    "lucro": 341.98,
+    "roi": 1.4003746414564189,
     "upsell": {
       "vendas": 11,
-      "fat": 668.41
+      "fat": 669.05
     }
   },
   "contas": [
@@ -25,8 +25,8 @@
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
-      "fat": 33.95,
-      "lucro": 33.95,
+      "fat": 33.98,
+      "lucro": 33.98,
       "roi": null
     },
     {
@@ -35,28 +35,28 @@
       "limite": null,
       "status": "Conta do David",
       "status_utmify": null,
-      "gasto": 808.28,
+      "gasto": 836.11,
       "vendas": 17,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 24,
-      "fat": 1161.06,
-      "lucro": 352.78,
-      "roi": 1.4364576631860246,
+      "fat": 1162.15,
+      "lucro": 326.04,
+      "roi": 1.3899486909617156,
       "upsell": {
         "vendas": 11,
-        "fat": 668.41
+        "fat": 669.05
       }
     },
     {
       "conta": "Sem conta",
-      "gasto": 14.01,
+      "gasto": 14.04,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -14.01,
+      "lucro": -14.04,
       "roi": 0
     }
   ],
@@ -78,8 +78,8 @@
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
-      "fat": 33.95,
-      "lucro": 33.95,
+      "fat": 33.98,
+      "lucro": 33.98,
       "roi": null
     },
     {
@@ -94,17 +94,17 @@
       "status_utmify": null,
       "resultado": null,
       "quantidade": 1,
-      "gasto": 752.52,
+      "gasto": 778.19,
       "vendas": 13,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 16,
-      "fat": 755.89,
-      "lucro": 3.37,
-      "roi": 1.0044782862913944,
+      "fat": 756.6,
+      "lucro": -21.59,
+      "roi": 0.9722561328210334,
       "upsell": {
         "vendas": 6,
-        "fat": 365.27
+        "fat": 365.62
       }
     },
     {
@@ -119,17 +119,17 @@
       "status_utmify": null,
       "resultado": null,
       "quantidade": 1,
-      "gasto": 55.76,
+      "gasto": 57.92,
       "vendas": 4,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 8,
-      "fat": 405.17,
-      "lucro": 349.41,
-      "roi": 7.266319942611191,
+      "fat": 405.55,
+      "lucro": 347.63,
+      "roi": 7.001899171270718,
       "upsell": {
         "vendas": 5,
-        "fat": 303.14
+        "fat": 303.43
       }
     },
     {
@@ -154,6 +154,24 @@
       "tipo": "Venda",
       "objetivo": null,
       "conta": "Sem conta",
+      "leva": "Outras",
+      "estrutura": "Outra",
+      "campanha": "AQUECIMENTO BR - 21/12/2026 - $5",
+      "campanha_id": "120252657511430588",
+      "quantidade": 1,
+      "gasto": 3.52,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -3.52,
+      "roi": 0
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "Sem conta",
       "leva": "LEVA 10",
       "estrutura": "CBO",
       "campanha": "David - Teste 01 - 1 - LEVA 10 - CBO Worldwide - 17/12/2026",
@@ -166,24 +184,6 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": -10.52,
-      "roi": 0
-    },
-    {
-      "tipo": "Venda",
-      "objetivo": null,
-      "conta": "Sem conta",
-      "leva": "Outras",
-      "estrutura": "Outra",
-      "campanha": "AQUECIMENTO BR - 21/12/2026 - $5",
-      "campanha_id": "120252657511430588",
-      "quantidade": 1,
-      "gasto": 3.49,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": -3.49,
       "roi": 0
     }
   ],
@@ -204,12 +204,12 @@
       "imposto": 0,
       "taxas": 0,
       "pendentes": 7,
-      "fat": 188.67,
-      "lucro": 52.74,
+      "fat": 188.85,
+      "lucro": 52.79,
       "roi": null,
       "upsell": {
         "vendas": 1,
-        "fat": 52.74
+        "fat": 52.79
       }
     },
     {
@@ -228,12 +228,12 @@
       "imposto": 0,
       "taxas": 0,
       "pendentes": 3,
-      "fat": 265.56,
-      "lucro": 197.66,
+      "fat": 265.81,
+      "lucro": 197.85,
       "roi": null,
       "upsell": {
         "vendas": 3,
-        "fat": 197.66
+        "fat": 197.85
       }
     },
     {
@@ -252,7 +252,7 @@
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
-      "fat": 50.99,
+      "fat": 51.04,
       "lucro": 0,
       "roi": null
     },
@@ -272,7 +272,7 @@
       "imposto": 0,
       "taxas": 0,
       "pendentes": 2,
-      "fat": 33.95,
+      "fat": 33.98,
       "lucro": 0,
       "roi": null
     },
@@ -292,7 +292,7 @@
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
-      "fat": 33.95,
+      "fat": 33.98,
       "lucro": 0,
       "roi": null
     },
@@ -312,12 +312,12 @@
       "imposto": 0,
       "taxas": 0,
       "pendentes": 4,
-      "fat": 216.72,
-      "lucro": 114.87,
+      "fat": 216.92,
+      "lucro": 114.98,
       "roi": null,
       "upsell": {
         "vendas": 2,
-        "fat": 114.87
+        "fat": 114.98
       }
     },
     {
@@ -336,12 +336,12 @@
       "imposto": 0,
       "taxas": 0,
       "pendentes": 8,
-      "fat": 405.17,
-      "lucro": 303.14,
+      "fat": 405.55,
+      "lucro": 303.43,
       "roi": null,
       "upsell": {
         "vendas": 5,
-        "fat": 303.14
+        "fat": 303.43
       }
     }
   ],
@@ -354,14 +354,14 @@
       "u": 11,
       "a": 9,
       "b": 2,
-      "cents": 116109
+      "cents": 116215
     },
     "NG": {
       "f": 1,
       "u": 0,
       "a": 0,
       "b": 0,
-      "cents": 3395
+      "cents": 3398
     }
   },
   "upsell_pendente": {
@@ -371,34 +371,34 @@
   "upsell_horas": {
     "16": {
       "vendas": 3,
-      "fat": 197.66
+      "fat": 197.85
     },
     "17": {
       "vendas": 2,
-      "fat": 114.87
+      "fat": 114.98
     },
     "20": {
       "vendas": 1,
-      "fat": 52.74
+      "fat": 52.79
     },
     "22": {
       "vendas": 3,
-      "fat": 197.66
+      "fat": 197.85
     },
     "23": {
       "vendas": 1,
-      "fat": 52.74
+      "fat": 52.79
     },
     "03": {
       "vendas": 1,
-      "fat": 52.74
+      "fat": 52.79
     }
   },
-  "atualizado_em": "2026-12-25T03:06:24.739Z",
+  "atualizado_em": "2026-12-25T03:11:55.334Z",
   "fontes": {
-    "conta": "2026-12-25T03:06:24.739Z",
-    "campanha": "2026-12-25T03:06:24.739Z",
-    "anuncio": "2026-12-25T03:06:24.739Z"
+    "conta": "2026-12-25T03:11:55.334Z",
+    "campanha": "2026-12-25T03:11:55.334Z",
+    "anuncio": "2026-12-25T03:11:55.334Z"
   },
   "campanhas_hora": {
     "3": [

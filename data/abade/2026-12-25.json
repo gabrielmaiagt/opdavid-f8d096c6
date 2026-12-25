@@ -4,7 +4,7 @@
     "vendas": 0,
     "imposto": 0,
     "taxas": 0,
-    "pendentes": 0,
+    "pendentes": 2,
     "fat": 0,
     "lucro": 0,
     "roi": null
@@ -80,7 +80,7 @@
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 0,
+      "pendentes": 2,
       "fat": 0,
       "lucro": 0,
       "roi": null
@@ -131,14 +131,60 @@
       "roi": null
     }
   ],
-  "campanhas": [],
-  "anuncios": [],
+  "campanhas": [
+    {
+      "tipo": "Venda",
+      "conta": "CA5",
+      "leva": "LEVA 22",
+      "estrutura": "CBO 1-1-X",
+      "campanha": "Abade - CA5 - Leva 22 - CBO 1-1-X - EUA - 24.12",
+      "campanha_id": "120249521689300384",
+      "criada": null,
+      "inicio": null,
+      "fuso": null,
+      "status": "sem gasto hoje",
+      "status_utmify": "sem gasto hoje",
+      "resultado": null,
+      "quantidade": 1,
+      "gasto": 0,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 2,
+      "fat": 0,
+      "lucro": 0,
+      "roi": null,
+      "fronts": 0,
+      "fronts_3d": 2
+    }
+  ],
+  "anuncios": [
+    {
+      "nome": "Abade CTV2 24.12.26",
+      "conta": "CA5",
+      "tipo": "Venda",
+      "leva": "LEVA 22",
+      "estrutura": "CBO 1-1-X",
+      "campanha": "Abade - CA5 - Leva 22 - CBO 1-1-X - EUA - 24.12",
+      "campanha_id": "120249521689300384",
+      "id": "120249521689300384|Abade CTV2 24.12.26",
+      "status": "sem gasto hoje",
+      "gasto": 0,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 2,
+      "fat": 0,
+      "lucro": 0,
+      "roi": null
+    }
+  ],
   "paises": {},
   "fontes": {
-    "conta": "2026-12-25T03:06:06.019Z",
-    "campanha": "2026-12-25T03:06:06.019Z",
-    "anuncio": "2026-12-25T03:06:06.019Z"
+    "conta": "2026-12-25T03:11:34.925Z",
+    "campanha": "2026-12-25T03:11:34.925Z",
+    "anuncio": "2026-12-25T03:11:34.925Z"
   },
-  "atualizado_em": "2026-12-25T03:06:06.019Z",
+  "atualizado_em": "2026-12-25T03:11:34.926Z",
   "campanhas_hora": {}
 }
