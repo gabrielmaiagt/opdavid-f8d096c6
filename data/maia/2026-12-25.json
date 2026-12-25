@@ -4864,77 +4864,17 @@
       "id": "120251076454640094",
       "status": "ACTIVE",
       "gasto": 105.49,
-      "vendas": 4,
+      "vendas": 5,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 4,
-      "fat": 171.74,
-      "lucro": 66.25,
-      "roi": 1.63,
+      "fat": 188.8,
+      "lucro": 83.31,
+      "roi": 1.79,
       "upsell": {
         "vendas": 1,
         "fat": 52.75
       }
-    },
-    {
-      "nome": "Maia - CTV5 - 24/12/2026",
-      "conta": "GM CA2-3 USD",
-      "tipo": "Venda",
-      "objetivo": "OUTCOME_SALES",
-      "leva": "LEVA 14",
-      "estrutura": "CBO 1-1-X",
-      "campanha": "Maia - CA2-3 - LEVA 14 - CBO 1-1-X - WW - 24/12",
-      "campanha_id": "120251142595220094",
-      "id": "120251142675830094",
-      "status": "ACTIVE",
-      "gasto": 24.33,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 3,
-      "fat": 0,
-      "lucro": -24.33,
-      "roi": 0
-    },
-    {
-      "nome": "Maia - CTV6 - 17/12/2026",
-      "conta": "GM CA7 BRL",
-      "tipo": "Venda",
-      "objetivo": "OUTCOME_SALES",
-      "leva": "LEVA 10",
-      "estrutura": "CBO 1-1-X",
-      "campanha": "Maia - CA7 - LEVA 10 - CBO 1-1-X - WW - 23/12",
-      "campanha_id": "52609954362157",
-      "id": "52609954362157|Maia - CTV6 - 17/12/2026",
-      "status": "sem gasto hoje",
-      "gasto": 0,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 3,
-      "fat": 0,
-      "lucro": 0,
-      "roi": null
-    },
-    {
-      "nome": "Maia - CTV8 - 17/12/2026",
-      "conta": "GM CA7 BRL",
-      "tipo": "Venda",
-      "objetivo": "OUTCOME_SALES",
-      "leva": "LEVA 10",
-      "estrutura": "CBO 1-1-X",
-      "campanha": "Maia - CA7 - LEVA 10 - CBO 1-1-X - WW - 23/12",
-      "campanha_id": "52609954362157",
-      "id": "52609954362157|Maia - CTV8 - 17/12/2026",
-      "status": "sem gasto hoje",
-      "gasto": 0,
-      "vendas": 2,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 67.93,
-      "lucro": 67.93,
-      "roi": null
     },
     {
       "nome": "Maia - CTV14 - 18/12/2026",
@@ -5029,14 +4969,14 @@
       "campanha": "Maia+-+CA2-3+-+LEVA+14+-+CBO+1-1-X+-+WW+-+21/12",
       "campanha_id": "Maia+-+CA2-3+-+LEVA+14+-+CBO+1-1-X+-+WW+-+21/12",
       "id": "Maia+-+CA2-3+-+LEVA+14+-+CBO+1-1-X+-+WW+-+21/12|Maia+-+CTV3+-+18/12/2026",
-      "status": "sem gasto hoje",
+      "so_upsell": true,
       "gasto": 0,
-      "vendas": 1,
+      "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
-      "fat": 69.85,
-      "lucro": 69.85,
+      "fat": 52.79,
+      "lucro": 52.79,
       "roi": null,
       "upsell": {
         "vendas": 1,
@@ -5202,8 +5142,8 @@
   "fontes": {
     "conta": "2026-12-25T10:47:24.419Z",
     "campanha": "2026-12-25T10:47:24.419Z",
-    "anuncio": "2026-12-25T10:47:24.419Z",
-    "meta": "2026-12-25T10:47:24.419Z"
+    "anuncio": "2026-12-25T10:50:35.031Z",
+    "meta": "2026-12-25T10:50:35.031Z"
   },
   "gasto_brt": {
     "contas": [
@@ -6015,6 +5955,10 @@
       "fat": 197.69
     }
   },
+  "niveis_pendentes": [
+    "campaign",
+    "account"
+  ],
   "campanhas_hora": {
     "0": [
       {
