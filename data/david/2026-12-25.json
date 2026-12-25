@@ -1,16 +1,16 @@
 {
   "resumo": {
-    "gasto": 551.6,
-    "vendas": 18,
+    "gasto": 560.28,
+    "vendas": 19,
     "imposto": 0,
     "taxas": 0,
-    "pendentes": 28,
-    "fat": 1018.38,
-    "lucro": 466.78,
-    "roi": 1.8462291515591007,
+    "pendentes": 29,
+    "fat": 1250.21,
+    "lucro": 689.93,
+    "roi": 2.2314021560648247,
     "upsell": {
-      "vendas": 8,
-      "fat": 440.86
+      "vendas": 11,
+      "fat": 638.71
     }
   },
   "contas": [
@@ -20,28 +20,28 @@
       "limite": null,
       "status": "Conta do David",
       "status_utmify": null,
-      "gasto": 542.95,
-      "vendas": 18,
+      "gasto": 548.19,
+      "vendas": 19,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 28,
-      "fat": 1018.38,
-      "lucro": 475.43,
-      "roi": 1.8756423243392575,
+      "pendentes": 29,
+      "fat": 1250.21,
+      "lucro": 702.02,
+      "roi": 2.2806143855232675,
       "upsell": {
-        "vendas": 8,
-        "fat": 440.86
+        "vendas": 11,
+        "fat": 638.71
       }
     },
     {
       "conta": "Sem conta",
-      "gasto": 5.01,
+      "gasto": 5.04,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -5.01,
+      "lucro": -5.04,
       "roi": 0
     }
   ],
@@ -58,18 +58,36 @@
       "status_utmify": null,
       "resultado": null,
       "quantidade": 1,
-      "gasto": 519.16,
-      "vendas": 18,
+      "gasto": 524.4,
+      "vendas": 19,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 28,
-      "fat": 1018.38,
-      "lucro": 499.22,
-      "roi": 1.9615918021419216,
+      "pendentes": 29,
+      "fat": 1250.21,
+      "lucro": 725.81,
+      "roi": 2.384077040427155,
       "upsell": {
-        "vendas": 8,
-        "fat": 440.86
+        "vendas": 11,
+        "fat": 638.71
       }
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "Sem conta",
+      "leva": "Outras",
+      "estrutura": "Outra",
+      "campanha": "AQUECIMENTO BR - 21/12/2026 - $5",
+      "campanha_id": "120252657511430588",
+      "quantidade": 1,
+      "gasto": 5.04,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -5.04,
+      "roi": 0
     },
     {
       "tipo": "Venda",
@@ -88,24 +106,6 @@
       "fat": 0,
       "lucro": -23.79,
       "roi": 0
-    },
-    {
-      "tipo": "Venda",
-      "objetivo": null,
-      "conta": "Sem conta",
-      "leva": "Outras",
-      "estrutura": "Outra",
-      "campanha": "AQUECIMENTO BR - 21/12/2026 - $5",
-      "campanha_id": "120252657511430588",
-      "quantidade": 1,
-      "gasto": 5.01,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": -5.01,
-      "roi": 0
     }
   ],
   "anuncios": [
@@ -121,16 +121,16 @@
       "id": "David - CA3 - LEVA 10 - CBO EUA - 21/12/2026|CTV3 - 16/12/2026",
       "status": null,
       "gasto": 0,
-      "vendas": 3,
+      "vendas": 4,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 9,
-      "fat": 154.7,
-      "lucro": 52.79,
+      "pendentes": 10,
+      "fat": 386.53,
+      "lucro": 250.64,
       "roi": null,
       "upsell": {
-        "vendas": 1,
-        "fat": 52.79
+        "vendas": 4,
+        "fat": 250.64
       }
     },
     {
@@ -207,11 +207,11 @@
   "nota": "David · US$ · só vendas pela UTM (utmCampaign com \"david\"), gasto Meta da dash David",
   "paises": {
     "US": {
-      "f": 18,
-      "u": 8,
-      "a": 8,
-      "b": 0,
-      "cents": 101837
+      "f": 19,
+      "u": 11,
+      "a": 10,
+      "b": 1,
+      "cents": 125020
     }
   },
   "upsell_pendente": {
@@ -219,6 +219,10 @@
     "fat": 1639.39
   },
   "upsell_horas": {
+    "18": {
+      "vendas": 3,
+      "fat": 197.85
+    },
     "08": {
       "vendas": 1,
       "fat": 52.79
@@ -240,11 +244,11 @@
       "fat": 105.5
     }
   },
-  "atualizado_em": "2026-12-25T21:50:24.859Z",
+  "atualizado_em": "2026-12-25T22:00:36.071Z",
   "fontes": {
-    "conta": "2026-12-25T21:50:24.859Z",
-    "campanha": "2026-12-25T21:50:24.859Z",
-    "anuncio": "2026-12-25T21:50:24.859Z"
+    "conta": "2026-12-25T22:00:36.071Z",
+    "campanha": "2026-12-25T22:00:36.071Z",
+    "anuncio": "2026-12-25T22:00:36.071Z"
   },
   "campanhas_hora": {
     "0": [
@@ -317,6 +321,14 @@
         "front": 1,
         "upsell": 0,
         "recuperado": 0
+      }
+    ],
+    "18": [
+      {
+        "campanha": "David - CA3 - LEVA 10 - CBO EUA - 21/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 3
       }
     ]
   }
