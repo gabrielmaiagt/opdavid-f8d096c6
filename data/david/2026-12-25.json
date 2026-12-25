@@ -1,13 +1,13 @@
 {
   "resumo": {
-    "gasto": 520,
+    "gasto": 520.86,
     "vendas": 17,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 27,
     "fat": 984.4,
-    "lucro": 464.4,
-    "roi": 1.893076923076923,
+    "lucro": 463.54,
+    "roi": 1.8899512344967937,
     "upsell": {
       "vendas": 8,
       "fat": 440.86
@@ -20,14 +20,14 @@
       "limite": null,
       "status": "Conta do David",
       "status_utmify": null,
-      "gasto": 518.25,
+      "gasto": 518.77,
       "vendas": 17,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 27,
       "fat": 984.4,
-      "lucro": 466.15,
-      "roi": 1.8994693680656054,
+      "lucro": 465.63,
+      "roi": 1.8975653950691058,
       "upsell": {
         "vendas": 8,
         "fat": 440.86
@@ -35,13 +35,13 @@
     },
     {
       "conta": "Sem conta",
-      "gasto": 1.69,
+      "gasto": 2,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -1.69,
+      "lucro": -2,
       "roi": 0
     }
   ],
@@ -58,36 +58,18 @@
       "status_utmify": null,
       "resultado": null,
       "quantidade": 1,
-      "gasto": 495.1,
+      "gasto": 495.62,
       "vendas": 17,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 27,
       "fat": 984.4,
-      "lucro": 489.3,
-      "roi": 1.988285194910119,
+      "lucro": 488.78,
+      "roi": 1.9861991041523748,
       "upsell": {
         "vendas": 8,
         "fat": 440.86
       }
-    },
-    {
-      "tipo": "Venda",
-      "objetivo": null,
-      "conta": "Sem conta",
-      "leva": "Outras",
-      "estrutura": "Outra",
-      "campanha": "AQUECIMENTO BR - 21/12/2026 - $5",
-      "campanha_id": "120252657511430588",
-      "quantidade": 1,
-      "gasto": 1.69,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": -1.69,
-      "roi": 0
     },
     {
       "tipo": "Venda",
@@ -105,6 +87,24 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": -23.15,
+      "roi": 0
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "Sem conta",
+      "leva": "Outras",
+      "estrutura": "Outra",
+      "campanha": "AQUECIMENTO BR - 21/12/2026 - $5",
+      "campanha_id": "120252657511430588",
+      "quantidade": 1,
+      "gasto": 2,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -2,
       "roi": 0
     }
   ],
@@ -240,11 +240,11 @@
       "fat": 105.5
     }
   },
-  "atualizado_em": "2026-12-25T13:11:10.263Z",
+  "atualizado_em": "2026-12-25T13:20:26.781Z",
   "fontes": {
-    "conta": "2026-12-25T13:11:10.263Z",
-    "campanha": "2026-12-25T13:11:10.263Z",
-    "anuncio": "2026-12-25T13:11:10.263Z"
+    "conta": "2026-12-25T13:20:26.781Z",
+    "campanha": "2026-12-25T13:20:26.781Z",
+    "anuncio": "2026-12-25T13:20:26.781Z"
   },
   "campanhas_hora": {
     "0": [
