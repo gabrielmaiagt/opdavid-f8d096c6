@@ -1,12 +1,12 @@
 {
   "resumo": {
-    "gasto": 319.9,
+    "gasto": 320.2,
     "vendas": 7,
-    "imposto": 38.86,
+    "imposto": 38.89,
     "taxas": 0,
     "pendentes": 10,
     "fat": 371.52,
-    "lucro": 12.76,
+    "lucro": 12.43,
     "roi": 1.16,
     "upsell": {
       "vendas": 3,
@@ -80,14 +80,14 @@
       "limite": null,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 150.62,
+      "gasto": 150.92,
       "vendas": 5,
-      "imposto": 18.31,
+      "imposto": 18.34,
       "taxas": 0,
       "pendentes": 5,
       "fat": 320.52,
-      "lucro": 151.59,
-      "roi": 2.13,
+      "lucro": 151.26,
+      "roi": 2.12,
       "upsell": {
         "vendas": 3,
         "fat": 167.64
@@ -444,14 +444,14 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 95.13,
+      "gasto": 95.43,
       "vendas": 5,
-      "imposto": 11.56,
+      "imposto": 11.59,
       "taxas": 0,
       "pendentes": 3,
       "fat": 320.52,
-      "lucro": 213.83,
-      "roi": 3.37,
+      "lucro": 213.5,
+      "roi": 3.36,
       "fronts": 5,
       "fronts_3d": 5,
       "upsell": {
@@ -565,14 +565,14 @@
       "campanha_id": "120249536955940384",
       "id": "120249536958930384",
       "status": "ACTIVE",
-      "gasto": 49.63,
+      "gasto": 49.66,
       "vendas": 5,
       "imposto": 6.03,
       "taxas": 0,
       "pendentes": 3,
       "fat": 320.52,
-      "lucro": 264.86,
-      "roi": 6.46,
+      "lucro": 264.83,
+      "roi": 6.45,
       "upsell": {
         "vendas": 3,
         "fat": 167.64
@@ -588,14 +588,14 @@
       "campanha_id": "120253220264280371",
       "id": "120253220268720371",
       "status": "ACTIVE",
-      "gasto": 16.93,
+      "gasto": 16.94,
       "vendas": 1,
       "imposto": 2.06,
       "taxas": 0,
       "pendentes": 3,
       "fat": 33.95,
-      "lucro": 14.96,
-      "roi": 2.01
+      "lucro": 14.95,
+      "roi": 2
     },
     {
       "nome": "Abade CTV2 24.12.26",
@@ -672,11 +672,11 @@
     }
   },
   "fontes": {
-    "conta": "2026-12-25T12:01:03.012Z",
-    "campanha": "2026-12-25T12:01:03.012Z",
-    "anuncio": "2026-12-25T11:50:15.453Z"
+    "conta": "2026-12-25T12:02:31.244Z",
+    "campanha": "2026-12-25T12:02:31.244Z",
+    "anuncio": "2026-12-25T12:02:31.244Z"
   },
-  "atualizado_em": "2026-12-25T12:01:03.013Z",
+  "atualizado_em": "2026-12-25T12:02:31.244Z",
   "reprovados": [],
   "reprovados_utmify": [],
   "upsell_pendente": {
@@ -693,9 +693,6 @@
       "fat": 114.89
     }
   },
-  "niveis_pendentes": [
-    "ad"
-  ],
   "campanhas_hora": {
     "0": [
       {
