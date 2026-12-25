@@ -1,13 +1,13 @@
 {
   "resumo": {
-    "gasto": 641.35,
+    "gasto": 650.07,
     "vendas": 12,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 21,
     "fat": 758.53,
-    "lucro": 117.18,
-    "roi": 1.182708349575115,
+    "lucro": 108.46,
+    "roi": 1.1668435706923868,
     "upsell": {
       "vendas": 7,
       "fat": 418.41
@@ -35,14 +35,14 @@
       "limite": null,
       "status": "Conta do David",
       "status_utmify": null,
-      "gasto": 624.7,
+      "gasto": 636.21,
       "vendas": 11,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 21,
       "fat": 724.55,
-      "lucro": 99.85,
-      "roi": 1.1598367216263805,
+      "lucro": 88.34,
+      "roi": 1.1388535232077457,
       "upsell": {
         "vendas": 7,
         "fat": 418.41
@@ -94,14 +94,14 @@
       "status_utmify": null,
       "resultado": null,
       "quantidade": 1,
-      "gasto": 580.93,
+      "gasto": 592.17,
       "vendas": 8,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 13,
       "fat": 405.77,
-      "lucro": -175.16,
-      "roi": 0.6984834661663195,
+      "lucro": -186.4,
+      "roi": 0.6852255264535522,
       "upsell": {
         "vendas": 3,
         "fat": 167.77
@@ -119,36 +119,18 @@
       "status_utmify": null,
       "resultado": null,
       "quantidade": 1,
-      "gasto": 43.77,
+      "gasto": 44.04,
       "vendas": 3,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 8,
       "fat": 318.78,
-      "lucro": 275.01,
-      "roi": 7.283070596298834,
+      "lucro": 274.74,
+      "roi": 7.23841961852861,
       "upsell": {
         "vendas": 4,
         "fat": 250.64
       }
-    },
-    {
-      "tipo": "Venda",
-      "objetivo": null,
-      "conta": "CA3",
-      "leva": "LEVA 11",
-      "estrutura": "CBO",
-      "campanha": "David - CA3 - LEVA 11 - CBO EUA - 16/12/2026",
-      "campanha_id": "120251436979910207",
-      "quantidade": 1,
-      "gasto": 0,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": 0,
-      "roi": null
     },
     {
       "tipo": "Venda",
@@ -167,6 +149,24 @@
       "fat": 0,
       "lucro": -10.52,
       "roi": 0
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "CA3",
+      "leva": "LEVA 11",
+      "estrutura": "CBO",
+      "campanha": "David - CA3 - LEVA 11 - CBO EUA - 16/12/2026",
+      "campanha_id": "120251436979910207",
+      "quantidade": 1,
+      "gasto": 0,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": 0,
+      "roi": null
     },
     {
       "tipo": "Venda",
@@ -342,11 +342,11 @@
       "fat": 52.79
     }
   },
-  "atualizado_em": "2026-12-25T00:31:23.091Z",
+  "atualizado_em": "2026-12-25T00:37:34.237Z",
   "fontes": {
-    "conta": "2026-12-25T00:31:23.091Z",
-    "campanha": "2026-12-25T00:31:23.091Z",
-    "anuncio": "2026-12-25T00:31:23.091Z"
+    "conta": "2026-12-25T00:37:34.237Z",
+    "campanha": "2026-12-25T00:37:34.237Z",
+    "anuncio": "2026-12-25T00:37:34.237Z"
   },
   "campanhas_hora": {
     "3": [
