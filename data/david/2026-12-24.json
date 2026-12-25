@@ -1,13 +1,13 @@
 {
   "resumo": {
-    "gasto": 861.43,
+    "gasto": 862.4,
     "vendas": 18,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 24,
     "fat": 1195.16,
-    "lucro": 333.73,
-    "roi": 1.387413951220645,
+    "lucro": 332.76,
+    "roi": 1.3858534322820037,
     "upsell": {
       "vendas": 11,
       "fat": 668.52
@@ -154,24 +154,6 @@
       "tipo": "Venda",
       "objetivo": null,
       "conta": "Sem conta",
-      "leva": "LEVA 10",
-      "estrutura": "CBO",
-      "campanha": "David - Teste 01 - 1 - LEVA 10 - CBO Worldwide - 17/12/2026",
-      "campanha_id": "120273124796020362",
-      "quantidade": 1,
-      "gasto": 10.52,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": -10.52,
-      "roi": 0
-    },
-    {
-      "tipo": "Venda",
-      "objetivo": null,
-      "conta": "Sem conta",
       "leva": "Outras",
       "estrutura": "Outra",
       "campanha": "AQUECIMENTO BR - 21/12/2026 - $5",
@@ -184,6 +166,24 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": -3.55,
+      "roi": 0
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "Sem conta",
+      "leva": "LEVA 10",
+      "estrutura": "CBO",
+      "campanha": "David - Teste 01 - 1 - LEVA 10 - CBO Worldwide - 17/12/2026",
+      "campanha_id": "120273124796020362",
+      "quantidade": 1,
+      "gasto": 10.52,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -10.52,
       "roi": 0
     }
   ],
@@ -394,11 +394,11 @@
       "fat": 52.75
     }
   },
-  "atualizado_em": "2026-12-25T08:40:33.019Z",
+  "atualizado_em": "2026-12-25T08:50:28.919Z",
   "fontes": {
-    "conta": "2026-12-25T08:40:33.019Z",
-    "campanha": "2026-12-25T08:40:33.019Z",
-    "anuncio": "2026-12-25T08:40:33.019Z"
+    "conta": "2026-12-25T08:50:28.919Z",
+    "campanha": "2026-12-25T08:50:28.919Z",
+    "anuncio": "2026-12-25T08:50:28.919Z"
   },
   "campanhas_hora": {
     "3": [
