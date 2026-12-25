@@ -35,14 +35,14 @@
       "limite": null,
       "status": "Conta do David",
       "status_utmify": null,
-      "gasto": 845.17,
+      "gasto": 845.28,
       "vendas": 17,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 24,
       "fat": 1161.21,
-      "lucro": 316.04,
-      "roi": 1.3739366044701067,
+      "lucro": 315.93,
+      "roi": 1.3737578080636004,
       "upsell": {
         "vendas": 11,
         "fat": 668.52
@@ -50,13 +50,13 @@
     },
     {
       "conta": "Sem conta",
-      "gasto": 14.06,
+      "gasto": 14.07,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -14.06,
+      "lucro": -14.07,
       "roi": 0
     }
   ],
@@ -94,14 +94,14 @@
       "status_utmify": null,
       "resultado": null,
       "quantidade": 1,
-      "gasto": 785.25,
+      "gasto": 785.34,
       "vendas": 13,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 16,
       "fat": 755.98,
-      "lucro": -29.27,
-      "roi": 0.9627252467367081,
+      "lucro": -29.36,
+      "roi": 0.9626149183793007,
       "upsell": {
         "vendas": 6,
         "fat": 365.33
@@ -119,18 +119,36 @@
       "status_utmify": null,
       "resultado": null,
       "quantidade": 1,
-      "gasto": 59.92,
+      "gasto": 59.94,
       "vendas": 4,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 8,
       "fat": 405.23,
-      "lucro": 345.31,
-      "roi": 6.76285046728972,
+      "lucro": 345.29,
+      "roi": 6.760593927260595,
       "upsell": {
         "vendas": 5,
         "fat": 303.19
       }
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "CA3",
+      "leva": "LEVA 11",
+      "estrutura": "CBO",
+      "campanha": "David - CA3 - LEVA 11 - CBO EUA - 16/12/2026",
+      "campanha_id": "120251436979910207",
+      "quantidade": 1,
+      "gasto": 0,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": 0,
+      "roi": null
     },
     {
       "tipo": "Venda",
@@ -159,32 +177,14 @@
       "campanha": "AQUECIMENTO BR - 21/12/2026 - $5",
       "campanha_id": "120252657511430588",
       "quantidade": 1,
-      "gasto": 3.54,
+      "gasto": 3.55,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -3.54,
+      "lucro": -3.55,
       "roi": 0
-    },
-    {
-      "tipo": "Venda",
-      "objetivo": null,
-      "conta": "CA3",
-      "leva": "LEVA 11",
-      "estrutura": "CBO",
-      "campanha": "David - CA3 - LEVA 11 - CBO EUA - 16/12/2026",
-      "campanha_id": "120251436979910207",
-      "quantidade": 1,
-      "gasto": 0,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": 0,
-      "roi": null
     }
   ],
   "anuncios": [
@@ -394,11 +394,11 @@
       "fat": 52.75
     }
   },
-  "atualizado_em": "2026-12-25T05:47:46.098Z",
+  "atualizado_em": "2026-12-25T05:48:31.285Z",
   "fontes": {
-    "conta": "2026-12-25T05:47:46.098Z",
-    "campanha": "2026-12-25T05:47:46.098Z",
-    "anuncio": "2026-12-25T05:47:46.098Z"
+    "conta": "2026-12-25T05:48:31.285Z",
+    "campanha": "2026-12-25T05:48:31.285Z",
+    "anuncio": "2026-12-25T05:48:31.285Z"
   },
   "campanhas_hora": {
     "3": [
