@@ -4,7 +4,7 @@
     "vendas": 1,
     "imposto": 4.77,
     "taxas": 0,
-    "pendentes": 4,
+    "pendentes": 6,
     "fat": 148.84,
     "lucro": 104.83,
     "roi": 3.79,
@@ -84,7 +84,7 @@
       "vendas": 1,
       "imposto": 1.77,
       "taxas": 0,
-      "pendentes": 2,
+      "pendentes": 4,
       "fat": 148.84,
       "lucro": 132.51,
       "roi": 10.22,
@@ -408,7 +408,7 @@
       "vendas": 1,
       "imposto": 1.42,
       "taxas": 0,
-      "pendentes": 0,
+      "pendentes": 2,
       "fat": 148.84,
       "lucro": 135.75,
       "roi": 12.75,
@@ -481,14 +481,14 @@
       "campanha_id": "120249536955940384",
       "id": "120249536958930384",
       "status": "ACTIVE",
-      "gasto": 9,
+      "gasto": 9.01,
       "vendas": 1,
       "imposto": 1.09,
       "taxas": 0,
-      "pendentes": 0,
+      "pendentes": 2,
       "fat": 148.84,
-      "lucro": 138.75,
-      "roi": 16.54,
+      "lucro": 138.74,
+      "roi": 16.52,
       "upsell": {
         "vendas": 2,
         "fat": 114.89
@@ -523,13 +523,13 @@
       "campanha_id": "120249521689300384",
       "id": "120249521709990384",
       "status": "ACTIVE",
-      "gasto": 1.36,
+      "gasto": 2.01,
       "vendas": 0,
-      "imposto": 0.17,
+      "imposto": 0.24,
       "taxas": 0,
       "pendentes": 2,
       "fat": 0,
-      "lucro": -1.53,
+      "lucro": -2.25,
       "roi": 0
     }
   ],
@@ -543,14 +543,14 @@
     }
   },
   "fontes": {
-    "conta": "2026-12-25T03:36:04.346Z",
-    "campanha": "2026-12-25T03:36:04.346Z",
-    "anuncio": "2026-12-25T03:36:04.346Z"
+    "conta": "2026-12-25T03:40:14.945Z",
+    "campanha": "2026-12-25T03:40:14.945Z",
+    "anuncio": "2026-12-25T03:40:14.945Z"
   },
-  "atualizado_em": "2026-12-25T03:36:04.347Z",
+  "atualizado_em": "2026-12-25T03:40:14.945Z",
   "upsell_pendente": {
     "vendas": 1,
-    "fat": 82.8
+    "fat": 82.79
   },
   "upsell_horas": {
     "00": {
