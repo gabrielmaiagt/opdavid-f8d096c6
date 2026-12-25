@@ -1,13 +1,13 @@
 {
   "resumo": {
-    "gasto": 858.96,
+    "gasto": 859.07,
     "vendas": 18,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 24,
     "fat": 1195.16,
-    "lucro": 336.2,
-    "roi": 1.3914035577908168,
+    "lucro": 336.09,
+    "roi": 1.3912253949037914,
     "upsell": {
       "vendas": 11,
       "fat": 668.52
@@ -135,20 +135,20 @@
     {
       "tipo": "Venda",
       "objetivo": null,
-      "conta": "Sem conta",
-      "leva": "Outras",
-      "estrutura": "Outra",
-      "campanha": "AQUECIMENTO BR - 21/12/2026 - $5",
-      "campanha_id": "120252657511430588",
+      "conta": "CA3",
+      "leva": "LEVA 11",
+      "estrutura": "CBO",
+      "campanha": "David - CA3 - LEVA 11 - CBO EUA - 16/12/2026",
+      "campanha_id": "120251436979910207",
       "quantidade": 1,
-      "gasto": 3.54,
+      "gasto": 0,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -3.54,
-      "roi": 0
+      "lucro": 0,
+      "roi": null
     },
     {
       "tipo": "Venda",
@@ -171,20 +171,20 @@
     {
       "tipo": "Venda",
       "objetivo": null,
-      "conta": "CA3",
-      "leva": "LEVA 11",
-      "estrutura": "CBO",
-      "campanha": "David - CA3 - LEVA 11 - CBO EUA - 16/12/2026",
-      "campanha_id": "120251436979910207",
+      "conta": "Sem conta",
+      "leva": "Outras",
+      "estrutura": "Outra",
+      "campanha": "AQUECIMENTO BR - 21/12/2026 - $5",
+      "campanha_id": "120252657511430588",
       "quantidade": 1,
-      "gasto": 0,
+      "gasto": 3.54,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": 0,
-      "roi": null
+      "lucro": -3.54,
+      "roi": 0
     }
   ],
   "anuncios": [
@@ -394,11 +394,11 @@
       "fat": 52.75
     }
   },
-  "atualizado_em": "2026-12-25T04:40:28.744Z",
+  "atualizado_em": "2026-12-25T04:50:34.045Z",
   "fontes": {
-    "conta": "2026-12-25T04:40:28.744Z",
-    "campanha": "2026-12-25T04:40:28.744Z",
-    "anuncio": "2026-12-25T04:40:28.744Z"
+    "conta": "2026-12-25T04:50:34.045Z",
+    "campanha": "2026-12-25T04:50:34.045Z",
+    "anuncio": "2026-12-25T04:50:34.045Z"
   },
   "campanhas_hora": {
     "3": [
