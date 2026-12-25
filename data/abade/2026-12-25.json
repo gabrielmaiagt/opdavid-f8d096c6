@@ -1,13 +1,13 @@
 {
   "resumo": {
-    "gasto": 147.22,
-    "vendas": 3,
-    "imposto": 17.89,
+    "gasto": 148.45,
+    "vendas": 4,
+    "imposto": 18.03,
     "taxas": 0,
     "pendentes": 6,
-    "fat": 269.5,
-    "lucro": 104.39,
-    "roi": 1.83,
+    "fat": 303.48,
+    "lucro": 137,
+    "roi": 2.04,
     "upsell": {
       "vendas": 3,
       "fat": 167.64
@@ -20,13 +20,13 @@
       "limite": null,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 56.5,
+      "gasto": 57.73,
       "vendas": 0,
-      "imposto": 6.86,
+      "imposto": 7,
       "taxas": 0,
       "pendentes": 2,
       "fat": 0,
-      "lucro": -63.36,
+      "lucro": -64.73,
       "roi": 0
     },
     {
@@ -81,13 +81,13 @@
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
       "gasto": 63.65,
-      "vendas": 3,
+      "vendas": 4,
       "imposto": 7.74,
       "taxas": 0,
       "pendentes": 4,
-      "fat": 269.5,
-      "lucro": 198.11,
-      "roi": 4.23,
+      "fat": 303.48,
+      "lucro": 232.09,
+      "roi": 4.77,
       "upsell": {
         "vendas": 3,
         "fat": 167.64
@@ -279,13 +279,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 13.69,
+      "gasto": 14.08,
       "vendas": 0,
-      "imposto": 1.66,
+      "imposto": 1.71,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -15.35,
+      "lucro": -15.79,
       "roi": 0,
       "fronts": 0,
       "fronts_3d": 0
@@ -304,13 +304,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 11.35,
+      "gasto": 11.97,
       "vendas": 0,
-      "imposto": 1.38,
+      "imposto": 1.45,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -12.73,
+      "lucro": -13.42,
       "roi": 0,
       "fronts": 0,
       "fronts_3d": 8
@@ -354,13 +354,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 15.29,
+      "gasto": 15.51,
       "vendas": 0,
-      "imposto": 1.86,
+      "imposto": 1.88,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -17.15,
+      "lucro": -17.39,
       "roi": 0,
       "fronts": 0,
       "fronts_3d": 4
@@ -430,15 +430,15 @@
       "resultado": null,
       "quantidade": 1,
       "gasto": 40.48,
-      "vendas": 3,
+      "vendas": 4,
       "imposto": 4.92,
       "taxas": 0,
       "pendentes": 2,
-      "fat": 269.5,
-      "lucro": 224.1,
-      "roi": 6.66,
-      "fronts": 3,
-      "fronts_3d": 3,
+      "fat": 303.48,
+      "lucro": 258.08,
+      "roi": 7.5,
+      "fronts": 4,
+      "fronts_3d": 4,
       "upsell": {
         "vendas": 3,
         "fat": 167.64
@@ -506,14 +506,14 @@
       "campanha_id": "120249536955940384",
       "id": "120249536958930384",
       "status": "ACTIVE",
-      "gasto": 20.4,
-      "vendas": 3,
+      "gasto": 20.42,
+      "vendas": 4,
       "imposto": 2.48,
       "taxas": 0,
       "pendentes": 2,
-      "fat": 269.5,
-      "lucro": 246.62,
-      "roi": 13.21,
+      "fat": 303.48,
+      "lucro": 280.58,
+      "roi": 14.86,
       "upsell": {
         "vendas": 3,
         "fat": 167.64
@@ -560,22 +560,22 @@
   ],
   "paises": {
     "US": {
-      "f": 3,
+      "f": 4,
       "u": 3,
       "a": 3,
       "b": 0,
-      "cents": 26949
+      "cents": 30347
     }
   },
   "fontes": {
-    "conta": "2026-12-25T04:36:24.848Z",
-    "campanha": "2026-12-25T04:36:24.848Z",
-    "anuncio": "2026-12-25T04:36:24.848Z"
+    "conta": "2026-12-25T04:40:14.866Z",
+    "campanha": "2026-12-25T04:40:14.866Z",
+    "anuncio": "2026-12-25T04:40:14.866Z"
   },
-  "atualizado_em": "2026-12-25T04:36:24.849Z",
+  "atualizado_em": "2026-12-25T04:40:14.866Z",
   "upsell_pendente": {
-    "vendas": 3,
-    "fat": 188.29
+    "vendas": 4,
+    "fat": 241.08
   },
   "upsell_horas": {
     "01": {
@@ -599,7 +599,7 @@
     "1": [
       {
         "campanha": "Abade - CA5 - Leva 14 - CBO 1-1-X - EUA - 25.12",
-        "front": 2,
+        "front": 3,
         "upsell": 0,
         "recuperado": 1
       }
