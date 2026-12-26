@@ -32,6 +32,30 @@
     },
     {
       "detalhe": "Manhã · GM CA5-3 USD caiu pra status 2 (desativada) com a NOSSOS BIDCAP vendendo (ROI 5,11)."
+    },
+    {
+      "detalhe": "12:0x · BIDCAP 35 recriada na CA2-2 (US$ 1.000, lance 35), porque a CA5-3 caiu (status 2)."
+    },
+    {
+      "detalhe": "12:3x · Subidas aprovadas: CA2-2 L14 WW 26/12 (US$ 300); CA2-3 L14 WW 26/12 v2 (1 de 8 anúncios, pausada); CA2-3 L23 EUA 26/12 (US$ 150). Meta bloqueou criar anúncio na CA2-3."
+    },
+    {
+      "detalhe": "13:1x · GM CA2-2 USD desativada por integridade (status 2). Morreram BIDCAP 35, BIDCAP 40 e L14 26/12 da CA2-2. Gabriel autenticou a CA2-3."
+    },
+    {
+      "detalhe": "13:5x · CA2-3 completada: L23 EUA com 4 anúncios, v2 da L14 com 7 e reativada a US$ 300. Aquecimento CAMPEÕES US$ 50 na CA3-2 e CA1-3 (ordem do Gabriel)."
+    },
+    {
+      "detalhe": "14:1x · CA2-3 L14 EUA 26/12, US$ 150, CTV1/8/14/15 (padrão do Abade)."
+    },
+    {
+      "detalhe": "15:20 · CA2-3 L14 WW 26/12 v2 pausada (US$ 70 sem front)."
+    },
+    {
+      "detalhe": "16:31 · CA2-3 L23 EUA 26/12 pausada (US$ 50 sem front)."
+    },
+    {
+      "detalhe": "~16:5x · GM CA2-3 USD em cobrança pendente (status 3, US$ 75,54). Campanhas param até o pagamento. Avisei o Gabriel, não paguei."
     }
   ],
   "resumo": {
@@ -133,7 +157,7 @@
       "saldo": 21.33,
       "disable_reason": 1,
       "dsl": 250,
-      "status": "ACTIVE",
+      "status": "desativada (integridade, 13h)",
       "status_utmify": "ACTIVE",
       "gasto": 275.43,
       "vendas": 5,
@@ -156,7 +180,7 @@
       "saldo": 82.24,
       "disable_reason": 0,
       "dsl": 13956.51,
-      "status": "ACTIVE",
+      "status": "lucrativa · cobrança pendente (~16h50)",
       "status_utmify": "ACTIVE",
       "gasto": 1016.64,
       "vendas": 19,
@@ -331,7 +355,7 @@
       "saldo": 33.49,
       "disable_reason": 22,
       "dsl": 1050,
-      "status": "ACTIVE",
+      "status": "desativada (status 2, manhã)",
       "status_utmify": "ACTIVE",
       "gasto": 147.6,
       "vendas": 4,
@@ -411,7 +435,7 @@
       "saldo": 159.28,
       "disable_reason": 0,
       "dsl": 44202.77,
-      "status": "ACTIVE",
+      "status": "cobrança (abandonada)",
       "status_utmify": "ACTIVE",
       "gasto": 0,
       "vendas": 0,
@@ -5825,6 +5849,18 @@
       "leva": "LEVA 20",
       "quantidade": 1,
       "total": 1
+    },
+    {
+      "nome": "L14 CTV3",
+      "conta": "GM CA2-3 USD",
+      "leva": "14",
+      "detalhe": "Reprovado na origem; ficou fora da v2"
+    },
+    {
+      "nome": "L14 CTV9 (Abade)",
+      "conta": "GM CA2-3 USD",
+      "leva": "14",
+      "detalhe": "Reprovado pra nós na CA2-3; ficou fora da L14 EUA"
     }
   ],
   "reprovados_utmify": [
@@ -6966,7 +7002,7 @@
   },
   "paises_meta_fx": 0.17711244332610535,
   "atualizado_em": "2026-12-26T20:41:08.998Z",
-  "notas": "Fechamento parcial 26/12 11h40. Melhor campanha: CA2-3 L14 WW 26/12 (duplicada da veterana na mesma conta), 9 fronts, ROI 3,63. CA5-3 USD desativada (status 2).",
+  "notas": "Fechamento parcial 26/12 17h40. Melhor campanha: CA2-3 L14 WW 26/12 (14 fronts, ROI 1,93, +US$ 448). CA5-3 e CA2-2 USD desativadas; CA2-3 em cobrança desde ~16h50.",
   "upsell_pendente": {
     "vendas": 33,
     "fat": 1890.74
