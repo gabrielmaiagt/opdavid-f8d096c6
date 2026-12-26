@@ -1,13 +1,13 @@
 {
   "resumo": {
-    "gasto": 0,
+    "gasto": 0.01,
     "vendas": 0,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 0,
     "fat": 0,
-    "lucro": 0,
-    "roi": null
+    "lucro": -0.01,
+    "roi": 0
   },
   "contas": [
     {
@@ -106,14 +106,14 @@
       "limite": null,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 0,
+      "gasto": 0.01,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": 0,
-      "roi": null
+      "lucro": -0.01,
+      "roi": 0
     },
     {
       "conta": "Emanuele Oliveira",
@@ -131,14 +131,40 @@
       "roi": null
     }
   ],
-  "campanhas": [],
+  "campanhas": [
+    {
+      "tipo": "Aquecimento",
+      "conta": "CA7",
+      "leva": "Aquecimento",
+      "estrutura": "Aquecimento",
+      "campanha": "New Engagement Campaign",
+      "campanha_id": "120254810639500209",
+      "criada": null,
+      "inicio": null,
+      "fuso": null,
+      "status": "ACTIVE",
+      "status_utmify": "ACTIVE",
+      "resultado": null,
+      "quantidade": 1,
+      "gasto": 0.01,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -0.01,
+      "roi": 0,
+      "fronts": 0,
+      "fronts_3d": 0
+    }
+  ],
   "anuncios": [],
   "paises": {},
   "fontes": {
-    "conta": "2026-12-26T03:01:26.726Z",
-    "campanha": "2026-12-26T03:01:26.726Z",
-    "anuncio": "2026-12-26T03:01:26.726Z"
+    "conta": "2026-12-26T03:10:15.929Z",
+    "campanha": "2026-12-26T03:10:15.929Z",
+    "anuncio": "2026-12-26T03:10:15.929Z"
   },
-  "atualizado_em": "2026-12-26T03:01:26.726Z",
+  "atualizado_em": "2026-12-26T03:10:15.929Z",
   "campanhas_hora": {}
 }
