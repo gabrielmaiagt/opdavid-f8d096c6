@@ -1,16 +1,16 @@
 {
   "resumo": {
     "gasto": 380.92,
-    "vendas": 8,
+    "vendas": 9,
     "imposto": 46.28,
     "taxas": 0,
     "pendentes": 0,
-    "fat": 773.53,
-    "lucro": 346.33,
-    "roi": 2.03,
+    "fat": 860.34,
+    "lucro": 433.14,
+    "roi": 2.26,
     "upsell": {
-      "vendas": 8,
-      "fat": 501.57
+      "vendas": 9,
+      "fat": 554.38
     }
   },
   "contas": [
@@ -89,16 +89,16 @@
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
       "gasto": 132.71,
-      "vendas": 4,
+      "vendas": 5,
       "imposto": 16.12,
       "taxas": 0,
       "pendentes": 0,
-      "fat": 386.75,
-      "lucro": 237.92,
-      "roi": 2.91,
+      "fat": 473.56,
+      "lucro": 324.73,
+      "roi": 3.57,
       "upsell": {
-        "vendas": 4,
-        "fat": 250.77
+        "vendas": 5,
+        "fat": 303.58
       }
     },
     {
@@ -521,18 +521,18 @@
       "resultado": null,
       "quantidade": 1,
       "gasto": 63.82,
-      "vendas": 1,
+      "vendas": 2,
       "imposto": 7.75,
       "taxas": 0,
       "pendentes": 0,
-      "fat": 231.96,
-      "lucro": 160.39,
-      "roi": 3.63,
-      "fronts": 1,
-      "fronts_3d": 9,
+      "fat": 318.77,
+      "lucro": 247.2,
+      "roi": 4.99,
+      "fronts": 2,
+      "fronts_3d": 10,
       "upsell": {
-        "vendas": 3,
-        "fat": 197.96
+        "vendas": 4,
+        "fat": 250.77
       }
     },
     {
@@ -708,6 +708,29 @@
       "tipo": "Venda",
       "leva": "LEVA 14",
       "estrutura": "CBO 1-1-X",
+      "campanha": "Abade - CA5 - Leva 14 - CBO 1-1-X - EUA - 25.12",
+      "campanha_id": "120249536955940384",
+      "id": "120249537036640384",
+      "status": "ACTIVE",
+      "gasto": 20,
+      "vendas": 1,
+      "imposto": 2.43,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 86.81,
+      "lucro": 64.38,
+      "roi": 4.34,
+      "upsell": {
+        "vendas": 1,
+        "fat": 52.81
+      }
+    },
+    {
+      "nome": "Abade CTV9 25.12.26",
+      "conta": "CA5",
+      "tipo": "Venda",
+      "leva": "LEVA 14",
+      "estrutura": "CBO 1-1-X",
       "campanha": "Abade - CA5 - Leva 14 - CBO 1-1-X - WW - 25.12",
       "campanha_id": "120249537210440384",
       "id": "120249537310910384",
@@ -723,27 +746,27 @@
     }
   ],
   "paises": {
+    "US": {
+      "f": 8,
+      "u": 8,
+      "a": 6,
+      "b": 2,
+      "cents": 77354
+    },
     "NG": {
       "f": 1,
       "u": 1,
       "a": 1,
       "b": 0,
       "cents": 8679
-    },
-    "US": {
-      "f": 7,
-      "u": 7,
-      "a": 5,
-      "b": 2,
-      "cents": 68673
     }
   },
   "fontes": {
-    "conta": "2026-12-26T07:00:29.200Z",
-    "campanha": "2026-12-26T07:00:29.200Z",
-    "anuncio": "2026-12-26T07:00:29.200Z"
+    "conta": "2026-12-26T07:02:37.834Z",
+    "campanha": "2026-12-26T07:02:37.834Z",
+    "anuncio": "2026-12-26T07:02:37.834Z"
   },
-  "atualizado_em": "2026-12-26T07:00:29.200Z",
+  "atualizado_em": "2026-12-26T07:02:37.834Z",
   "reprovados": [],
   "reprovados_utmify": [],
   "upsell_pendente": {
@@ -752,8 +775,8 @@
   },
   "upsell_horas": {
     "03": {
-      "vendas": 1,
-      "fat": 52.81
+      "vendas": 2,
+      "fat": 105.62
     },
     "02": {
       "vendas": 1,
@@ -802,6 +825,12 @@
       }
     ],
     "3": [
+      {
+        "campanha": "Abade - CA5 - Leva 14 - CBO 1-1-X - EUA - 25.12",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 1
+      },
       {
         "campanha": "Abade - CA5 - Leva 14 - CBO 1-1-X - WW - 25.12",
         "front": 1,
