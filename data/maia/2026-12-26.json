@@ -59,13 +59,13 @@
     }
   ],
   "resumo": {
-    "gasto": 1519.82,
+    "gasto": 1520.07,
     "vendas": 30,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 47,
     "fat": 2584,
-    "lucro": 1064.18,
+    "lucro": 1063.93,
     "roi": 1.7,
     "upsell": {
       "vendas": 26,
@@ -154,7 +154,7 @@
       "moeda": "USD",
       "limite": "US$ 250,00",
       "status_meta": 2,
-      "saldo": 21.63,
+      "saldo": 21.75,
       "disable_reason": 1,
       "dsl": 250,
       "status": "desativada (integridade, 13h)",
@@ -177,18 +177,18 @@
       "moeda": "USD",
       "limite": "US$ 13.956,51",
       "status_meta": 3,
-      "saldo": 91.62,
+      "saldo": 94.3,
       "disable_reason": 0,
       "dsl": 13956.51,
       "status": "lucrativa · cobrança pendente (~16h50)",
       "status_utmify": "ACTIVE",
-      "gasto": 1025.77,
+      "gasto": 1026.02,
       "vendas": 19,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 22,
       "fat": 1548.48,
-      "lucro": 522.71,
+      "lucro": 522.46,
       "roi": 1.51,
       "upsell": {
         "vendas": 15,
@@ -2741,14 +2741,14 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 66.62,
+      "gasto": 66.73,
       "vendas": 2,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 2,
       "fat": 318.6,
-      "lucro": 251.98,
-      "roi": 4.78,
+      "lucro": 251.87,
+      "roi": 4.77,
       "fronts": 2,
       "fronts_3d": 2,
       "upsell": {
@@ -2861,13 +2861,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 485.19,
+      "gasto": 485.33,
       "vendas": 14,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 11,
       "fat": 930.09,
-      "lucro": 444.9,
+      "lucro": 444.76,
       "roi": 1.92,
       "fronts": 14,
       "fronts_3d": 14,
@@ -5343,13 +5343,13 @@
       "campanha_id": "120251157497170094",
       "id": "120251157516700094",
       "status": "ACTIVE",
-      "gasto": 97.08,
+      "gasto": 97.22,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 2,
       "fat": 0,
-      "lucro": -97.08,
+      "lucro": -97.22,
       "roi": 0
     },
     {
@@ -5519,14 +5519,14 @@
       "campanha_id": "120251162299230094",
       "id": "120251162301250094",
       "status": "ACTIVE",
-      "gasto": 12.83,
+      "gasto": 12.94,
       "vendas": 1,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 2,
       "fat": 86.77,
-      "lucro": 73.94,
-      "roi": 6.76,
+      "lucro": 73.83,
+      "roi": 6.71,
       "upsell": {
         "vendas": 1,
         "fat": 52.79
@@ -5911,10 +5911,10 @@
     }
   },
   "fontes": {
-    "conta": "2026-12-26T21:31:12.614Z",
-    "campanha": "2026-12-26T21:31:12.614Z",
-    "anuncio": "2026-12-26T21:31:12.614Z",
-    "meta": "2026-12-26T21:31:12.614Z"
+    "conta": "2026-12-26T21:41:10.537Z",
+    "campanha": "2026-12-26T21:41:10.537Z",
+    "anuncio": "2026-12-26T21:41:10.537Z",
+    "meta": "2026-12-26T21:41:10.537Z"
   },
   "gasto_brt": {
     "contas": [
@@ -5986,7 +5986,7 @@
       "click": 0
     },
     "AU": {
-      "gasto": 176.53,
+      "gasto": 176.65,
       "imp": 1023,
       "click": 70
     },
@@ -6196,12 +6196,12 @@
       "click": 2
     },
     "DE": {
-      "gasto": 2.9,
+      "gasto": 2.91,
       "imp": 49,
       "click": 12
     },
     "GH": {
-      "gasto": 9.25,
+      "gasto": 9.26,
       "imp": 379,
       "click": 21
     },
@@ -6232,7 +6232,7 @@
     },
     "GT": {
       "gasto": 0.06,
-      "imp": 1,
+      "imp": 2,
       "click": 0
     },
     "GG": {
@@ -6291,7 +6291,7 @@
       "click": 0
     },
     "IT": {
-      "gasto": 3.22,
+      "gasto": 3.23,
       "imp": 44,
       "click": 5
     },
@@ -6506,7 +6506,7 @@
       "click": 0
     },
     "RO": {
-      "gasto": 2.4,
+      "gasto": 2.41,
       "imp": 59,
       "click": 6
     },
@@ -6587,7 +6587,7 @@
     },
     "SS": {
       "gasto": 0.4,
-      "imp": 61,
+      "imp": 62,
       "click": 1
     },
     "LK": {
@@ -6601,12 +6601,12 @@
       "click": 0
     },
     "SE": {
-      "gasto": 7.89,
+      "gasto": 7.9,
       "imp": 44,
       "click": 5
     },
     "CH": {
-      "gasto": 2.19,
+      "gasto": 2.2,
       "imp": 14,
       "click": 4
     },
@@ -6666,18 +6666,18 @@
       "click": 0
     },
     "AE": {
-      "gasto": 2.93,
-      "imp": 37,
+      "gasto": 2.94,
+      "imp": 38,
       "click": 6
     },
     "VI": {
-      "gasto": 2.47,
+      "gasto": 2.48,
       "imp": 54,
       "click": 5
     },
     "US": {
-      "gasto": 1197.75,
-      "imp": 5660,
+      "gasto": 1200.54,
+      "imp": 5666,
       "click": 476
     },
     "UZ": {
@@ -6911,7 +6911,7 @@
       "click": 0
     },
     "GB": {
-      "gasto": 7.36,
+      "gasto": 7.37,
       "imp": 53,
       "click": 2
     },
@@ -6932,7 +6932,7 @@
     }
   },
   "paises_meta_fx": 0.17711244332610535,
-  "atualizado_em": "2026-12-26T21:31:16.861Z",
+  "atualizado_em": "2026-12-26T21:41:10.543Z",
   "notas": "Fechamento parcial 26/12 17h40. Melhor campanha: CA2-3 L14 WW 26/12 (14 fronts, ROI 1,93, +US$ 448). CA5-3 e CA2-2 USD desativadas; CA2-3 em cobrança desde ~16h50.",
   "upsell_pendente": {
     "vendas": 33,
