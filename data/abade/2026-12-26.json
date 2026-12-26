@@ -1,16 +1,16 @@
 {
   "resumo": {
     "gasto": 314.05,
-    "vendas": 5,
+    "vendas": 6,
     "imposto": 38.16,
     "taxas": 0,
     "pendentes": 0,
-    "fat": 565.91,
-    "lucro": 213.7,
-    "roi": 1.8,
+    "fat": 652.74,
+    "lucro": 300.53,
+    "roi": 2.08,
     "upsell": {
-      "vendas": 6,
-      "fat": 395.93
+      "vendas": 7,
+      "fat": 448.76
     }
   },
   "contas": [
@@ -55,13 +55,17 @@
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
       "gasto": 126.17,
-      "vendas": 1,
+      "vendas": 2,
       "imposto": 15.33,
       "taxas": 0,
       "pendentes": 0,
-      "fat": 33.98,
-      "lucro": -107.52,
-      "roi": 0.27
+      "fat": 120.81,
+      "lucro": -20.69,
+      "roi": 0.96,
+      "upsell": {
+        "vendas": 1,
+        "fat": 52.83
+      }
     },
     {
       "conta": "CA4",
@@ -413,15 +417,19 @@
       "resultado": null,
       "quantidade": 1,
       "gasto": 15.08,
-      "vendas": 1,
+      "vendas": 2,
       "imposto": 1.83,
       "taxas": 0,
       "pendentes": 0,
-      "fat": 33.98,
-      "lucro": 17.07,
-      "roi": 2.25,
-      "fronts": 1,
-      "fronts_3d": 1
+      "fat": 120.81,
+      "lucro": 103.9,
+      "roi": 8.01,
+      "fronts": 2,
+      "fronts_3d": 2,
+      "upsell": {
+        "vendas": 1,
+        "fat": 52.83
+      }
     },
     {
       "tipo": "Venda",
@@ -632,13 +640,17 @@
       "id": "120249756204830125",
       "status": "ACTIVE",
       "gasto": 6.89,
-      "vendas": 1,
+      "vendas": 2,
       "imposto": 0.84,
       "taxas": 0,
       "pendentes": 0,
-      "fat": 33.98,
-      "lucro": 26.25,
-      "roi": 4.93
+      "fat": 120.81,
+      "lucro": 113.08,
+      "roi": 17.53,
+      "upsell": {
+        "vendas": 1,
+        "fat": 52.83
+      }
     },
     {
       "nome": "Abade CTV8 25.12.26",
@@ -685,19 +697,19 @@
   ],
   "paises": {
     "US": {
-      "f": 5,
-      "u": 6,
-      "a": 4,
+      "f": 6,
+      "u": 7,
+      "a": 5,
       "b": 2,
-      "cents": 56590
+      "cents": 65272
     }
   },
   "fontes": {
-    "conta": "2026-12-26T05:47:18.161Z",
-    "campanha": "2026-12-26T05:47:18.161Z",
-    "anuncio": "2026-12-26T05:47:18.161Z"
+    "conta": "2026-12-26T05:50:17.621Z",
+    "campanha": "2026-12-26T05:50:17.621Z",
+    "anuncio": "2026-12-26T05:50:17.621Z"
   },
-  "atualizado_em": "2026-12-26T05:47:18.162Z",
+  "atualizado_em": "2026-12-26T05:50:17.622Z",
   "reprovados": [],
   "reprovados_utmify": [],
   "upsell_pendente": {
@@ -705,6 +717,10 @@
     "fat": 105.64
   },
   "upsell_horas": {
+    "02": {
+      "vendas": 1,
+      "fat": 52.83
+    },
     "01": {
       "vendas": 6,
       "fat": 395.93
@@ -742,9 +758,9 @@
     "2": [
       {
         "campanha": "Abade - CA3 - Leva 10 Vencedores - CBO - WW - 26.12",
-        "front": 1,
+        "front": 2,
         "upsell": 0,
-        "recuperado": 0
+        "recuperado": 1
       }
     ]
   }
