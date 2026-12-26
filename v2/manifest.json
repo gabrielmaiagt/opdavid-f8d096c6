@@ -1,0 +1,27 @@
+{
+  "name": "Dash V2",
+  "short_name": "Dash V2",
+  "id": "/opdavid-f8d096c6/v2/",
+  "start_url": "/opdavid-f8d096c6/v2/",
+  "scope": "/opdavid-f8d096c6/v2/",
+  "display": "standalone",
+  "theme_color": "#0c0c0f",
+  "background_color": "#0c0c0f",
+  "icons": [
+    {
+      "src": "../icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "../icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "../icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

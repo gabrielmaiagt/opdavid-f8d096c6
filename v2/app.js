@@ -2,17 +2,13 @@ for(const el of document.querySelectorAll('[data-icon]'))el.outerHTML=glyph(el.d
 const $=s=>document.querySelector(s),pages=['Resumo','Meta','Vendas','Vendas Meta','Anotações'],esc=v=>String(v??'—').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const num=v=>v==null?'—':v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}),cash=moedaPainel.money,multiple=v=>v==null?'—':num(v)+'×'
 const table=(heads,rows)=>rows.length?'<div class=scroll><table><tr>'+heads.split('|').map(x=>(x==='Aprovadas'?'<th class=approved aria-label=Aprovadas title=Aprovadas>':'<th>')+x+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table></div>':'<p>Sem registros no período.</p>'
-const recentData=new Map()
 const get=async p=>{
- const cached=recentData.get(p)
- if(cached&&Date.now()-cached.at<20000)return cached.data
  const controller=new AbortController()
  const timeout=setTimeout(()=>controller.abort(),15000)
  try{
  const r=await fetch('../data/'+p+'.json',{cache:'no-store',signal:controller.signal})
  if(!r.ok)throw Error('Dados indisponíveis')
  const data=await r.json()
- recentData.set(p,{at:Date.now(),data})
  return data
  }finally{clearTimeout(timeout)}
 }
@@ -349,3 +345,18 @@ function timezoneDetails(){
  if(!rows.length)return ""
  return `<details class="help zone"><summary>Gasto por fuso horário</summary><p>O resumo usa o dia de São Paulo. Para as contas abaixo, o painel agrupa o gasto por hora da Meta. A diferença já está incluída no resumo. Valores em ${moedaPainel.label()}.</p>${table("Data|Conta|São Paulo|UTMify|Diferença|Fuso da conta",rows)}</details>`
 }
+
+if ('serviceWorker' in navigator) {
+ navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'})
+  .catch(()=>console.warn('Modo offline indisponível'))
+}
+// Retoma a sessão sem substituir uma edição em andamento.
+let refreshOnReturn=false
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden)refreshOnReturn=true
+ else if(refreshOnReturn&&!document.querySelector('dialog[open]')){
+  refreshOnReturn=false
+  load(history.state)
+ }
+})
+window.addEventListener('pageshow',event=>{if(event.persisted)load(history.state)})
