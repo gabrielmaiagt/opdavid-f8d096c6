@@ -627,3 +627,33 @@ function countrySection(bag,end){
 document.addEventListener('toggle',e=>{
  if(e.target.matches('.countries details'))e.target.closest('.t').nextElementSibling.hidden=!e.target.open
 },true)
+
+// Seção Contas (inventário GM): contas_gm do dia (Meta, só leitura; cartão só true/false) + plano-contas.json (mantido pelo bot).
+function inventorySection(bag){
+ const day=[...bag].reverse().find(d=>d.contas_gm?.length)
+ if(!day)return ''
+ const gm=day.contas_gm,spend=new Map((day.contas||[]).map(a=>[a.conta,a.gasto||0]))
+ const plan=planoContas||{},warm=new Set((plan.fila||[]).filter(f=>/aquec/i.test(f.acao||'')).flatMap(f=>f.contas||[]))
+ const short=n=>n.replace(/^GM /,'')
+ const live=new Set((day.campanhas||[]).filter(c=>/^ACTIVE$/i.test(c.status||'')).map(c=>c.conta))
+ // Rodando = campanha com status ACTIVE na Meta agora (campanha pausada depois de gastar não conta).
+ const running=gm.filter(a=>a.status===1&&live.has(a.conta))
+ const free=gm.filter(a=>a.status===1&&a.cartao&&!running.includes(a))
+ const nocard=gm.filter(a=>a.status===1&&!a.cartao)
+ const debt=gm.filter(a=>a.status===3),off=gm.filter(a=>a.status===2)
+ const why={1:'integridade',22:'outro'}
+ const chip=(a,extra='')=>`<span class="gmchip${a.moeda==='BRL'?' brl':''}" title="${esc(a.conta)}${a.moeda==='BRL'?' · BRL: nada novo':''}">${esc(short(a.conta))}${extra}</span>`
+ const groups=[
+  ['Rodando hoje',running.sort((a,b)=>(spend.get(b.conta)||0)-(spend.get(a.conta)||0)),a=>chip(a,` <b>${money(spend.get(a.conta)||0)}</b> <em class="${warm.has(a.conta)?'warmtag':'goodtag'}">${warm.has(a.conta)?'aquecimento':'conta boa'}</em>`)],
+  ['Disponíveis',free,a=>chip(a)],
+  ['Sem cartão',nocard,a=>chip(a)],
+  ['Em cobrança',debt,a=>chip(a)],
+  ['Desativadas',off,a=>chip(a,` <em>${why[a.motivo]||'motivo '+a.motivo} · ${esc(a.moeda)}</em>`)]]
+ const cards=[['Total de contas GM',gm.length],['Rodando hoje',running.length],['Disponíveis',free.length],['Sem cartão',nocard.length],['Em cobrança',debt.length],['Desativadas',off.length]]
+  .map(([k,v])=>`<div class="gmcard"><small>${k}</small><strong>${v}</strong></div>`).join('')
+ const lists=groups.map(([k,list,f])=>`<div class="gmgroup"><h3>${k} · ${list.length}</h3><div>${list.length?list.map(f).join(''):'<small>Nenhuma</small>'}</div></div>`).join('')
+ const fila=(plan.fila||[]).map(f=>`<tr><td><b>${esc(f.quando)}</b></td><td>${(f.contas||[]).map(n=>chip(gm.find(a=>a.conta===n)||{conta:n,moeda:/BRL$/.test(n)?'BRL':'USD'})).join('')}</td><td>${esc(f.acao)}</td></tr>`).join('')
+ const planHtml=plan.fila?`<div class="gmgroup"><h3>Plano de ação${plan.atualizado?' <small>· atualizado '+esc(plan.atualizado)+'</small>':''}</h3>${plan.regra?'<p class="gmrule">'+esc(plan.regra)+'</p>':''}<div class="t"><table><tr><th>Quando</th><th>Contas</th><th>Ação</th></tr>${fila}</table></div></div>`:''
+ const css='<style>.gmcards{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:14px}@media(max-width:800px){.gmcards{grid-template-columns:repeat(3,1fr)}}.gmcard{padding:12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}.gmcard small{display:block;opacity:.75;font-size:12px}.gmcard strong{font-size:24px}.gmgroup{margin-top:12px}.gmgroup h3{font-size:14px;margin:0 0 6px}.gmgroup>div{display:flex;flex-wrap:wrap;gap:6px}.gmchip{display:inline-flex;gap:5px;align-items:center;padding:3px 8px;border-radius:7px;background:rgba(77,220,170,.1);border:1px solid rgba(77,220,170,.25);font-size:13px;white-space:nowrap;margin:2px 3px 2px 0}.gmchip.brl{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12);color:#9aa3ab}.gmchip em{font-style:normal;font-size:11px;opacity:.8}.gmchip .goodtag{color:#58d39a;opacity:1}.gmchip .warmtag{color:#ffc44d;opacity:1}.gmrule{font-size:13px;line-height:1.5;opacity:.85;margin:0 0 8px}.gmgroup td{vertical-align:top}</style>'
+ return box('Contas',css+`<div class="gmcards">${cards}</div>${lists}<small style="display:block;margin-top:10px">BRL em cinza: nada novo sobe em conta BRL. Status da Meta de ${day.atualizado_em?new Date(day.atualizado_em).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'—'} (BRT).</small>${planHtml}`)
+}
