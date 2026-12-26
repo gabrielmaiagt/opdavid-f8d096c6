@@ -1,0 +1,127 @@
+{
+  "resumo": {
+    "gasto": 6.01,
+    "vendas": 1,
+    "imposto": 0,
+    "taxas": 0,
+    "pendentes": 3,
+    "fat": 33.99,
+    "lucro": 27.98,
+    "roi": 5.655574043261232
+  },
+  "contas": [
+    {
+      "conta": "CA3",
+      "moeda": null,
+      "limite": null,
+      "status": "Conta do David",
+      "status_utmify": null,
+      "gasto": 4.38,
+      "vendas": 1,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 3,
+      "fat": 33.99,
+      "lucro": 29.61,
+      "roi": 7.76027397260274
+    }
+  ],
+  "campanhas": [
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "CA3",
+      "leva": "LEVA 10",
+      "estrutura": "CBO",
+      "campanha": "David - CA3 - LEVA 10 - CBO EUA - 21/12/2026",
+      "campanha_id": "120251506925570207",
+      "status": "Com pedido",
+      "status_utmify": null,
+      "resultado": null,
+      "quantidade": 1,
+      "gasto": 4.38,
+      "vendas": 1,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 2,
+      "fat": 33.99,
+      "lucro": 29.61,
+      "roi": 7.76027397260274
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "CA3",
+      "leva": "LEVA 12",
+      "estrutura": "CBO",
+      "campanha": "David - CA3 - LEVA 12 - CBO EUA - 16/12/2026",
+      "campanha_id": "David - CA3 - LEVA 12 - CBO EUA - 16/12/2026",
+      "status": "Com pedido",
+      "status_utmify": null,
+      "resultado": null,
+      "quantidade": 1,
+      "gasto": 0,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 1,
+      "fat": 0,
+      "lucro": 0,
+      "roi": null
+    }
+  ],
+  "anuncios": [
+    {
+      "nome": "CTV3 - 16/12/2026",
+      "conta": "CA3",
+      "tipo": "Venda",
+      "objetivo": null,
+      "leva": "LEVA 10",
+      "estrutura": "CBO",
+      "campanha": "David - CA3 - LEVA 10 - CBO EUA - 21/12/2026",
+      "campanha_id": "David - CA3 - LEVA 10 - CBO EUA - 21/12/2026",
+      "id": "David - CA3 - LEVA 10 - CBO EUA - 21/12/2026|CTV3 - 16/12/2026",
+      "status": null,
+      "gasto": 0,
+      "vendas": 1,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 2,
+      "fat": 33.99,
+      "lucro": 0,
+      "roi": null
+    }
+  ],
+  "reprovados": [],
+  "reprovados_utmify": [],
+  "nota": "David · US$ · só vendas pela UTM (utmCampaign com \"david\"), gasto Meta da dash David",
+  "paises": {
+    "US": {
+      "f": 1,
+      "u": 0,
+      "a": 0,
+      "b": 0,
+      "cents": 3399
+    }
+  },
+  "upsell_pendente": {
+    "vendas": 2,
+    "fat": 105.6
+  },
+  "atualizado_em": "2026-12-26T03:20:27.940Z",
+  "fontes": {
+    "conta": "2026-12-26T03:20:27.940Z",
+    "campanha": "2026-12-26T03:20:27.940Z",
+    "anuncio": "2026-12-26T03:20:27.940Z"
+  },
+  "campanhas_hora": {
+    "0": [
+      {
+        "campanha": "David - CA3 - LEVA 10 - CBO EUA - 21/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 0
+      }
+    ]
+  }
+}
