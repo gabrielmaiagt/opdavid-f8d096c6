@@ -73,7 +73,7 @@ function sales(){
  const pendingNote=orderStage==="front"&&!productFilter&&visible.length!==t.pendentes?`<p>O Resumo informa ${t.pendentes} pendentes. A lista tem ${visible.length} fronts pendentes com detalhe disponível.</p>`:""
  const approved=visible.filter(r=>r.paid)
  const strip=`<div class="orderStrip"><div>Grupos <b>${byGroup.size}</b></div><div>Aprovadas <b>${approved.length}</b></div><div>Líquido aprovado <b>${cash(orderNet(approved))}</b></div></div>`
- return strip+`<div class="orderControls">${controls}${sort}</div>`+stage+pendingNote+delta +table('Pedido|Data BRT|Produto|Status|Valor líquido|País|Campanha',sorted.map(r=>['<button class=detail data-group="'+esc(r.group)+'" onclick="showOrder(this.dataset.group)">'+esc(r.group)+' ›</button>',`<button class="orderDate" data-group="${esc(r.group)}" onclick="showOrder(this.dataset.group)">${datesBR(r.day)} ${esc(r.time)}</button>`,(r.up?'<span class=violet>Upsell recuperado / </span>':'')+esc(r.product),badge(r.paid?'Aprovado':'Pendente'),cash(r.value),esc(r.country),esc(r.campaign)]))
+ return strip+geoCard()+`<div class="orderControls">${controls}${sort}</div>`+stage+pendingNote+delta +table('Pedido|Data BRT|Produto|Status|Valor líquido|País|Campanha',sorted.map(r=>['<button class=detail data-group="'+esc(r.group)+'" onclick="showOrder(this.dataset.group)">'+esc(r.group)+' ›</button>',`<button class="orderDate" data-group="${esc(r.group)}" onclick="showOrder(this.dataset.group)">${datesBR(r.day)} ${esc(r.time)}</button>`,(r.up?'<span class=violet>Upsell recuperado / </span>':'')+esc(r.product),badge(r.paid?'Aprovado':'Pendente'),cash(r.value),esc(r.country),esc(r.campaign)]))
 }
 
 function weekdaySales(){
@@ -99,10 +99,11 @@ function rankBy(metric){
 function rankings(){
  const week=weekdaySales()
  const paid=orders.filter(r=>r.paid&&(include||!r.up))
- if(filterAccount||kind||!paid.length)return week
+ if(filterAccount||kind)return week
+ if(!paid.length)return geoCard()+week
  const revenue=paid.reduce((sum,r)=>sum+r.value,0)
  const byCount=rankingMetric==="count"
- const cards=[["país","country"],["produto","product"]].map(([title,key])=>{
+ const cards=[["produto","product"]].map(([title,key])=>{
  const rows=new Map()
  for(const r of paid){
  const item=rows.get(r[key])||{count:0,value:0}
@@ -114,5 +115,5 @@ function rankings(){
  }).join("")
  return `<article><h3>Vendas por ${title}</h3>${lines}</article>`
  }).join("")
- return `<div id="rankingPanel"><label for="rankingMetric">Pedidos aprovados · ${paid.length}</label><select id="rankingMetric" onchange="rankBy(this.value)"><option value="value">Receita</option><option value="count" ${byCount?"selected":""}>Quantidade</option></select><div class="split">${cards}</div>${week}</div>`
+ return `<div id="rankingPanel"><label for="rankingMetric">Pedidos aprovados · ${paid.length}</label><select id="rankingMetric" onchange="rankBy(this.value)"><option value="value">Receita</option><option value="count" ${byCount?"selected":""}>Quantidade</option></select>${cards}${geoCard()}${week}</div>`
 }

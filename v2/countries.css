@@ -1,0 +1,48 @@
+#geoSales{margin:16px 0;padding:18px;container-type:inline-size;color:var(--fg);scroll-margin:14px}
+#geoSales h3{margin:0;font-size:16px;letter-spacing:-.3px}
+.geoTitle,.geoControls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.geoTitle{justify-content:space-between}
+.geoControls{margin:14px 0}
+.geoControls button,#geoSales>button{font-size:12px;border:1px solid var(--line);padding:7px 13px;border-radius:18px;color:var(--muted)}
+.geoControls button[data-geo=empty]{margin-left:auto}
+.geoControls button[aria-pressed=true]{background:#29253c;border-color:#50496e;color:#ded7ff}
+.geoRow{display:grid;grid-template-columns:minmax(130px,1.8fr) 1fr .62fr .65fr 1fr 1.12fr .7fr 1fr;align-items:center;gap:8px;min-height:42px;border-bottom:1px solid var(--line);font-size:13px;font-variant-numeric:tabular-nums;text-align:right}
+.geoRow:hover{background:var(--hover-row)}
+.geoRow>span{white-space:nowrap}
+.geoName,.geoHead span:first-child{text-align:left;overflow:hidden;text-overflow:ellipsis}
+.geoName b{display:inline-block;width:29px;font-size:12px;color:#b7b2ce}
+.geoRow small{display:none}
+.geoRow .pos{color:#75d4ad}
+.geoRow .neg{color:#f58b90}
+.geoHead{color:var(--muted);min-height:30px;font-size:12px}
+.geoNote{display:block;line-height:1.5;margin-top:10px;color:var(--muted);font-size:12px}
+.geoTotal{font-weight:650;background:var(--surface-raised);border:0;padding-block:6px}
+.geoOther button{font-size:12px;padding:6px 0;color:#c9bbff}
+@container (max-width:880px){
+ .geoRow{grid-template-columns:1.16fr 1fr 1fr 1.12fr;gap:4px;grid-template-areas:"name spend revenue profit" "front up cpa roi";padding:9px 0}
+ .geoRow small{display:inline;font-size:inherit;color:var(--muted)}
+ .geoName{grid-area:name}
+ .geoSpend{grid-area:spend}
+ .geoRevenue{grid-area:revenue}
+ .geoProfit{grid-area:profit}
+ .geoFront{grid-area:front;text-align:left}
+ .geoUp{grid-area:up}
+ .geoRoi{grid-area:roi}
+ .geoCpa{grid-area:cpa}
+ .geoRow :is(.geoFront,.geoUp,.geoRoi,.geoCpa){color:var(--muted);font-size:12px}
+ .geoHead{grid-template-areas:"name spend revenue profit";min-height:24px;padding:4px 0}
+ .geoHead span:is(:nth-child(3),:nth-child(4),:nth-child(7),:nth-child(8)){display:none}
+ .geoOther button{white-space:normal;line-height:1.25;padding:0}
+}
+@container (max-width:490px){
+ .geoControls{gap:4px}
+ .geoControls button{font-size:11px;padding:8px 9px}
+ .geoRow{font-size:clamp(11px,3.6cqw,13px);letter-spacing:-.22px}
+ .geoRow :is(.geoFront,.geoUp,.geoRoi,.geoCpa){font-size:clamp(10px,3.3cqw,12px)}
+ .geoName b,.geoUnit{display:none}
+ .geoRow>span{white-space:normal;overflow-wrap:anywhere}
+ .geoName{font-weight:550}
+ .geoHead{font-size:11px}
+ .geoTitle small{font-size:11px}
+}
+@media(max-width:600px){#geoSales{padding:12px 10px}}
