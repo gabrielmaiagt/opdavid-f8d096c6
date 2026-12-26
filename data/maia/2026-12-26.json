@@ -1,5 +1,39 @@
 {
-  "subidas": [],
+  "subidas": [
+    {
+      "detalhe": "00:2x · Escada de bid: CA2-2 NOSSOS BIDCAP 40 e CA2-3 NOSSOS BIDCAP 45, US$ 1.000, início 06h."
+    },
+    {
+      "detalhe": "00:50 · CA2-3 BIDCAP 45: anúncios completados (0 → 10)."
+    },
+    {
+      "detalhe": "01:4x · Gabriel pagou a GM CA6-3 USD (voltou a status 1)."
+    },
+    {
+      "detalhe": "03:05 · CA2-2 L14 WW 25/12 pausada (US$ 45 sem front)."
+    },
+    {
+      "detalhe": "04:05 · CA6-3 CAMPEÕES pausada (US$ 41 sem front)."
+    },
+    {
+      "detalhe": "06:05 · CA2-2 CAMPEÕES pausada (US$ 37 sem front)."
+    },
+    {
+      "detalhe": "06:0x · Duplicada da veterana na CA2-3: L14 WW 26/12, US$ 300, 8 anúncios (ordem do Gabriel)."
+    },
+    {
+      "detalhe": "06:35 · CA2-3 L14 WW 21/12 (veterana) pausada (US$ 106 sem front)."
+    },
+    {
+      "detalhe": "08:05 · CA2-3 L14 WW 26/12 US$ 300 → US$ 1.000 (salto, 3 fronts)."
+    },
+    {
+      "detalhe": "09:03 · CA2-3 L14 WW 24/12 pausada (1 front, ROI 0,29 com US$ 108)."
+    },
+    {
+      "detalhe": "Manhã · GM CA5-3 USD caiu pra status 2 (desativada) com a NOSSOS BIDCAP vendendo (ROI 5,11)."
+    }
+  ],
   "resumo": {
     "gasto": 836.33,
     "vendas": 19,
@@ -5449,7 +5483,8 @@
       "campanha": "Maia - CA5-3 - NOSSOS - BIDCAP 1-1-X - WW - 24/12",
       "campanha_id": "120251861761200552",
       "id": "120251861765790552",
-      "status": "DISAPPROVED"
+      "status": "DISAPPROVED",
+      "motivo": "Reprovado na NOSSOS BIDCAP da CA5-3 (já reprovado em 25/12)"
     },
     {
       "nome": "Maia - L14 CTV3 - 25/12/2026",
@@ -5461,7 +5496,8 @@
       "campanha": "Maia - CA5-3 - CAMPEOES - CBO 1-1-X - WW - 25/12",
       "campanha_id": "120251880117420552",
       "id": "120251880121490552",
-      "status": "DISAPPROVED"
+      "status": "DISAPPROVED",
+      "motivo": "Reprovado na CAMPEÕES da CA5-3 (motivo não lido no Gerenciador)"
     }
   ],
   "paises": {
@@ -6500,6 +6536,7 @@
       "fat": 197.97
     }
   },
+  "notas": "Fechamento parcial 26/12 11h40. Melhor campanha: CA2-3 L14 WW 26/12 (duplicada da veterana na mesma conta), 9 fronts, ROI 3,63. CA5-3 USD desativada (status 2).",
   "campanhas_hora": {
     "0": [
       {
