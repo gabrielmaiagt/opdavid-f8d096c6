@@ -1,13 +1,13 @@
 {
   "resumo": {
-    "gasto": 24.99,
+    "gasto": 52.64,
     "vendas": 2,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 4,
     "fat": 68,
-    "lucro": 43.01,
-    "roi": 2.72108843537415
+    "lucro": 15.36,
+    "roi": 1.2917933130699089
   },
   "contas": [
     {
@@ -16,24 +16,24 @@
       "limite": null,
       "status": "Conta do David",
       "status_utmify": null,
-      "gasto": 31.49,
+      "gasto": 52.61,
       "vendas": 2,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 4,
       "fat": 68,
-      "lucro": 36.51,
-      "roi": 2.159415687519848
+      "lucro": 15.39,
+      "roi": 1.2925299372742824
     },
     {
       "conta": "Sem conta",
-      "gasto": 0.02,
+      "gasto": 0.03,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -0.02,
+      "lucro": -0.03,
       "roi": 0
     }
   ],
@@ -50,14 +50,14 @@
       "status_utmify": null,
       "resultado": null,
       "quantidade": 1,
-      "gasto": 29.11,
+      "gasto": 47.67,
       "vendas": 2,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 3,
       "fat": 68,
-      "lucro": 38.89,
-      "roi": 2.3359670216420474
+      "lucro": 20.33,
+      "roi": 1.4264736731697083
     },
     {
       "tipo": "Venda",
@@ -71,13 +71,13 @@
       "status_utmify": null,
       "resultado": null,
       "quantidade": 1,
-      "gasto": 2.38,
+      "gasto": 4.94,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 1,
       "fat": 0,
-      "lucro": -2.38,
+      "lucro": -4.94,
       "roi": 0
     },
     {
@@ -89,13 +89,13 @@
       "campanha": "AQUECIMENTO BR - 21/12/2026 - $5",
       "campanha_id": "120252657511430588",
       "quantidade": 1,
-      "gasto": 0.02,
+      "gasto": 0.03,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -0.02,
+      "lucro": -0.03,
       "roi": 0
     }
   ],
@@ -137,11 +137,11 @@
     "vendas": 4,
     "fat": 211.3
   },
-  "atualizado_em": "2026-12-26T04:10:25.405Z",
+  "atualizado_em": "2026-12-26T04:20:28.484Z",
   "fontes": {
-    "conta": "2026-12-26T04:10:25.405Z",
-    "campanha": "2026-12-26T04:10:25.405Z",
-    "anuncio": "2026-12-26T04:10:25.405Z"
+    "conta": "2026-12-26T04:20:28.484Z",
+    "campanha": "2026-12-26T04:20:28.484Z",
+    "anuncio": "2026-12-26T04:20:28.484Z"
   },
   "campanhas_hora": {
     "0": [
