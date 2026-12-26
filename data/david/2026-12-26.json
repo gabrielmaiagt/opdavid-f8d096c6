@@ -1,13 +1,13 @@
 {
   "resumo": {
-    "gasto": 52.64,
+    "gasto": 65.7,
     "vendas": 2,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 4,
     "fat": 68,
-    "lucro": 15.36,
-    "roi": 1.2917933130699089
+    "lucro": 2.3,
+    "roi": 1.035007610350076
   },
   "contas": [
     {
@@ -16,24 +16,24 @@
       "limite": null,
       "status": "Conta do David",
       "status_utmify": null,
-      "gasto": 52.61,
+      "gasto": 58.06,
       "vendas": 2,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 4,
       "fat": 68,
-      "lucro": 15.39,
-      "roi": 1.2925299372742824
+      "lucro": 9.94,
+      "roi": 1.1712022046159145
     },
     {
       "conta": "Sem conta",
-      "gasto": 0.03,
+      "gasto": 0.04,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -0.03,
+      "lucro": -0.04,
       "roi": 0
     }
   ],
@@ -50,14 +50,14 @@
       "status_utmify": null,
       "resultado": null,
       "quantidade": 1,
-      "gasto": 47.67,
+      "gasto": 53.12,
       "vendas": 2,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 3,
       "fat": 68,
-      "lucro": 20.33,
-      "roi": 1.4264736731697083
+      "lucro": 14.88,
+      "roi": 1.280120481927711
     },
     {
       "tipo": "Venda",
@@ -89,13 +89,13 @@
       "campanha": "AQUECIMENTO BR - 21/12/2026 - $5",
       "campanha_id": "120252657511430588",
       "quantidade": 1,
-      "gasto": 0.03,
+      "gasto": 0.04,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -0.03,
+      "lucro": -0.04,
       "roi": 0
     }
   ],
@@ -137,11 +137,11 @@
     "vendas": 4,
     "fat": 211.3
   },
-  "atualizado_em": "2026-12-26T04:31:31.047Z",
+  "atualizado_em": "2026-12-26T04:40:28.769Z",
   "fontes": {
-    "conta": "2026-12-26T04:31:31.047Z",
-    "campanha": "2026-12-26T04:31:31.047Z",
-    "anuncio": "2026-12-26T04:31:31.047Z"
+    "conta": "2026-12-26T04:40:28.769Z",
+    "campanha": "2026-12-26T04:40:28.769Z",
+    "anuncio": "2026-12-26T04:40:28.769Z"
   },
   "campanhas_hora": {
     "0": [
