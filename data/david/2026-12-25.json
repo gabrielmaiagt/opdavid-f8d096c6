@@ -4,7 +4,7 @@
     "vendas": 22,
     "imposto": 0,
     "taxas": 0,
-    "pendentes": 29,
+    "pendentes": 30,
     "fat": 1388.02,
     "lucro": 528.32,
     "roi": 1.6145399557985343,
@@ -24,7 +24,7 @@
       "vendas": 22,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 29,
+      "pendentes": 30,
       "fat": 1388.02,
       "lucro": 538.82,
       "roi": 1.6345030617051342,
@@ -62,7 +62,7 @@
       "vendas": 22,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 29,
+      "pendentes": 30,
       "fat": 1388.02,
       "lucro": 584.12,
       "roi": 1.7266077870381888,
@@ -70,24 +70,6 @@
         "vendas": 12,
         "fat": 691.5
       }
-    },
-    {
-      "tipo": "Venda",
-      "objetivo": null,
-      "conta": "Sem conta",
-      "leva": "Outras",
-      "estrutura": "Outra",
-      "campanha": "AQUECIMENTO BR - 21/12/2026 - $5",
-      "campanha_id": "120252657511430588",
-      "quantidade": 1,
-      "gasto": 5.5,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": -5.5,
-      "roi": 0
     },
     {
       "tipo": "Venda",
@@ -105,6 +87,24 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": -45.3,
+      "roi": 0
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "Sem conta",
+      "leva": "Outras",
+      "estrutura": "Outra",
+      "campanha": "AQUECIMENTO BR - 21/12/2026 - $5",
+      "campanha_id": "120252657511430588",
+      "quantidade": 1,
+      "gasto": 5.5,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -5.5,
       "roi": 0
     }
   ],
@@ -172,7 +172,7 @@
       "vendas": 2,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 3,
+      "pendentes": 4,
       "fat": 67.96,
       "lucro": 0,
       "roi": null
@@ -248,11 +248,11 @@
       "fat": 105.5
     }
   },
-  "atualizado_em": "2026-12-26T01:30:28.654Z",
+  "atualizado_em": "2026-12-26T01:40:30.137Z",
   "fontes": {
-    "conta": "2026-12-26T01:30:28.654Z",
-    "campanha": "2026-12-26T01:30:28.654Z",
-    "anuncio": "2026-12-26T01:30:28.654Z"
+    "conta": "2026-12-26T01:40:30.137Z",
+    "campanha": "2026-12-26T01:40:30.137Z",
+    "anuncio": "2026-12-26T01:40:30.137Z"
   },
   "campanhas_hora": {
     "0": [
