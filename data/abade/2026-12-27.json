@@ -404,13 +404,13 @@
       "campanha_id": "120249756203860125",
       "id": "120249756204640125",
       "status": "ACTIVE",
-      "gasto": 15.18,
+      "gasto": 17.33,
       "vendas": 0,
-      "imposto": 1.84,
+      "imposto": 2.11,
       "taxas": 0,
       "pendentes": 4,
       "fat": 0,
-      "lucro": -17.02,
+      "lucro": -19.44,
       "roi": 0
     },
     {
@@ -423,13 +423,13 @@
       "campanha_id": "120249756203860125",
       "id": "120249756204830125",
       "status": "ACTIVE",
-      "gasto": 39.37,
+      "gasto": 39.41,
       "vendas": 1,
-      "imposto": 4.78,
+      "imposto": 4.79,
       "taxas": 0,
       "pendentes": 6,
       "fat": 33.96,
-      "lucro": -10.19,
+      "lucro": -10.24,
       "roi": 0.86
     },
     {
@@ -442,14 +442,14 @@
       "campanha_id": "120249756203860125",
       "id": "120249756205220125",
       "status": "ACTIVE",
-      "gasto": 3.54,
+      "gasto": 4.1,
       "vendas": 1,
-      "imposto": 0.43,
+      "imposto": 0.5,
       "taxas": 0,
       "pendentes": 0,
       "fat": 17.06,
-      "lucro": 13.09,
-      "roi": 4.82
+      "lucro": 12.46,
+      "roi": 4.16
     },
     {
       "nome": "Abade CTV8 26.12.26",
@@ -461,14 +461,14 @@
       "campanha_id": "120249756203860125",
       "id": "120249756205840125",
       "status": "ACTIVE",
-      "gasto": 1.89,
+      "gasto": 1.92,
       "vendas": 1,
       "imposto": 0.23,
       "taxas": 0,
       "pendentes": 0,
       "fat": 33.96,
-      "lucro": 31.84,
-      "roi": 17.97
+      "lucro": 31.81,
+      "roi": 17.69
     }
   ],
   "paises": {
@@ -489,10 +489,10 @@
   },
   "fontes": {
     "conta": "2026-12-27T07:52:46.310Z",
-    "campanha": "2026-12-27T07:52:46.310Z",
-    "anuncio": "2026-12-27T07:52:46.310Z"
+    "campanha": "2026-12-27T08:01:46.953Z",
+    "anuncio": "2026-12-27T08:01:46.953Z"
   },
-  "atualizado_em": "2026-12-27T07:52:46.310Z",
+  "atualizado_em": "2026-12-27T08:01:46.953Z",
   "upsell_pendente": {
     "vendas": 9,
     "fat": 512.51
@@ -503,5 +503,8 @@
       "fat": 105.52
     }
   },
+  "niveis_pendentes": [
+    "account"
+  ],
   "campanhas_hora": {}
 }
