@@ -151,7 +151,8 @@ function dashboard(t){
  sync.title="Variação em relação a "+comparison.toLowerCase()
  sync.textContent=sync.textContent.replace("Dados até ","Até ")+" · vs. "+comparison.toLowerCase()
  }else $("#sync").removeAttribute("title")
- return '<section class=primary>'+[3,2,0,1].map(card).join('')+'</section>'+graph()+'<section class=auxiliary>'+ring+[7,8,11,10,9].map(card).join('')+'</section>'+bars()+compare+funnel()+matrix()+rankings()+breakdown()+timezoneDetails()+extraReports()+'<p>ROI = faturamento líquido ÷ gasto com anúncios. O ROAS líquido da Meta usa a mesma fórmula. Impostos '+cash(t.imposto)+' · Taxas '+cash(t.taxas)+'.</p>'
+ const goal=source.length===1?metaDiaria(source[0].goalFat,source[0].d):''
+ return '<section class=primary>'+[3,2,0,1].map(card).join('')+'</section>'+graph()+goal+'<section class=auxiliary>'+ring+[7,8,11,10,9].map(card).join('')+'</section>'+bars()+compare+funnel()+matrix()+rankings()+breakdown()+timezoneDetails()+extraReports()+'<p>ROI = faturamento líquido ÷ gasto com anúncios. O ROAS líquido da Meta usa a mesma fórmula. Impostos '+cash(t.imposto)+' · Taxas '+cash(t.taxas)+'.</p>'
 }
 let groups=[]
 function backLevel(){selectedSet=null;
@@ -296,7 +297,6 @@ function render(){
  }
  let t=totals(days.map(d=>d.resumo))
  $('#view').dataset.page=page;$('#view').innerHTML=!days.length?'<article>Sem dados para o período selecionado. <button onclick="document.getElementById(&quot;period&quot;).selectedIndex=0;load()">Ver hoje</button></article>':[()=>dashboard(t),()=>meta(false),()=>sales(),()=>meta(true),journal][page]()
- if(page===0&&source.length===1) $('#view').insertAdjacentHTML('afterbegin',metaDiaria(source[0].goalFat,source[0].d))
  const warning=errorForPage()
  if(warning){
  if((page===2&&missing.has('orders'))||(page===4&&missing.has('notes'))||(page===3&&missing.has('metrics')))$('#view').replaceChildren()
