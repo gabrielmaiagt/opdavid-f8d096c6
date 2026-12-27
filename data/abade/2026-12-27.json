@@ -1,13 +1,13 @@
 {
   "resumo": {
-    "gasto": 0,
+    "gasto": 0.35,
     "vendas": 0,
-    "imposto": 0,
+    "imposto": 0.04,
     "taxas": 0,
-    "pendentes": 0,
+    "pendentes": 2,
     "fat": 0,
-    "lucro": 0,
-    "roi": null
+    "lucro": -0.39,
+    "roi": 0
   },
   "contas": [
     {
@@ -46,14 +46,14 @@
       "limite": null,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 0,
+      "gasto": 0.12,
       "vendas": 0,
-      "imposto": 0,
+      "imposto": 0.01,
       "taxas": 0,
-      "pendentes": 0,
+      "pendentes": 2,
       "fat": 0,
-      "lucro": 0,
-      "roi": null
+      "lucro": -0.13,
+      "roi": 0
     },
     {
       "conta": "CA4",
@@ -76,14 +76,14 @@
       "limite": null,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 0,
+      "gasto": 0.13,
       "vendas": 0,
-      "imposto": 0,
+      "imposto": 0.02,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": 0,
-      "roi": null
+      "lucro": -0.15,
+      "roi": 0
     },
     {
       "conta": "CA6",
@@ -106,14 +106,14 @@
       "limite": null,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 0,
+      "gasto": 0.1,
       "vendas": 0,
-      "imposto": 0,
+      "imposto": 0.01,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": 0,
-      "roi": null
+      "lucro": -0.11,
+      "roi": 0
     },
     {
       "conta": "Emanuele Oliveira",
@@ -131,14 +131,110 @@
       "roi": null
     }
   ],
-  "campanhas": [],
-  "anuncios": [],
+  "campanhas": [
+    {
+      "tipo": "Aquecimento",
+      "conta": "CA5",
+      "leva": "Aquecimento",
+      "estrutura": "Aquecimento",
+      "campanha": "New Engagement Campaign",
+      "campanha_id": "120249407424440384",
+      "criada": null,
+      "inicio": null,
+      "fuso": null,
+      "status": "ACTIVE",
+      "status_utmify": "ACTIVE",
+      "resultado": null,
+      "quantidade": 1,
+      "gasto": 0.13,
+      "vendas": 0,
+      "imposto": 0.02,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -0.15,
+      "roi": 0,
+      "fronts": 0,
+      "fronts_3d": 0
+    },
+    {
+      "tipo": "Aquecimento",
+      "conta": "CA7",
+      "leva": "Aquecimento",
+      "estrutura": "Aquecimento",
+      "campanha": "New Engagement Campaign",
+      "campanha_id": "120254810639500209",
+      "criada": null,
+      "inicio": null,
+      "fuso": null,
+      "status": "ACTIVE",
+      "status_utmify": "ACTIVE",
+      "resultado": null,
+      "quantidade": 1,
+      "gasto": 0.1,
+      "vendas": 0,
+      "imposto": 0.01,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -0.11,
+      "roi": 0,
+      "fronts": 0,
+      "fronts_3d": 0
+    },
+    {
+      "tipo": "Venda",
+      "conta": "CA3",
+      "leva": "LEVA 10",
+      "estrutura": "CBO",
+      "campanha": "Abade - CA3 - Leva 10 Vencedores - CBO - WW - 26.12",
+      "campanha_id": "120249756203860125",
+      "criada": null,
+      "inicio": null,
+      "fuso": null,
+      "status": "ACTIVE",
+      "status_utmify": "ACTIVE",
+      "resultado": null,
+      "quantidade": 1,
+      "gasto": 0.12,
+      "vendas": 0,
+      "imposto": 0.01,
+      "taxas": 0,
+      "pendentes": 2,
+      "fat": 0,
+      "lucro": -0.13,
+      "roi": 0,
+      "fronts": 0,
+      "fronts_3d": 4
+    }
+  ],
+  "anuncios": [
+    {
+      "nome": "Abade CTV6 26.12.26",
+      "conta": "CA3",
+      "tipo": "Venda",
+      "leva": "LEVA 10",
+      "estrutura": "CBO",
+      "campanha": "Abade - CA3 - Leva 10 Vencedores - CBO - WW - 26.12",
+      "campanha_id": "120249756203860125",
+      "id": "120249756203860125|Abade CTV6 26.12.26",
+      "status": "sem gasto hoje",
+      "gasto": 0,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 2,
+      "fat": 0,
+      "lucro": 0,
+      "roi": null
+    }
+  ],
   "paises": {},
   "fontes": {
-    "conta": "2026-12-27T03:11:14.589Z",
-    "campanha": "2026-12-27T03:11:14.589Z",
-    "anuncio": "2026-12-27T03:11:14.589Z"
+    "conta": "2026-12-27T03:21:02.938Z",
+    "campanha": "2026-12-27T03:21:02.938Z",
+    "anuncio": "2026-12-27T03:21:02.938Z"
   },
-  "atualizado_em": "2026-12-27T03:11:14.589Z",
+  "atualizado_em": "2026-12-27T03:21:02.938Z",
   "campanhas_hora": {}
 }
