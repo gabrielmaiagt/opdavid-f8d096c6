@@ -1,13 +1,13 @@
 {
   "resumo": {
-    "gasto": 259.82,
+    "gasto": 261.15,
     "vendas": 7,
-    "imposto": 31.57,
+    "imposto": 31.74,
     "taxas": 0,
     "pendentes": 12,
     "fat": 524.12,
-    "lucro": 232.73,
-    "roi": 2.02,
+    "lucro": 231.23,
+    "roi": 2.01,
     "upsell": {
       "vendas": 5,
       "fat": 303.27
@@ -54,14 +54,14 @@
       "limite": null,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 74.83,
+      "gasto": 76.16,
       "vendas": 3,
-      "imposto": 9.09,
+      "imposto": 9.26,
       "taxas": 0,
       "pendentes": 10,
       "fat": 84.99,
-      "lucro": 1.07,
-      "roi": 1.14
+      "lucro": -0.43,
+      "roi": 1.12
     },
     {
       "conta": "CA4",
@@ -327,14 +327,14 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 73.45,
+      "gasto": 74.78,
       "vendas": 3,
-      "imposto": 8.92,
+      "imposto": 9.09,
       "taxas": 0,
       "pendentes": 10,
       "fat": 84.99,
-      "lucro": 2.62,
-      "roi": 1.16,
+      "lucro": 1.12,
+      "roi": 1.14,
       "fronts": 3,
       "fronts_3d": 7
     },
@@ -452,13 +452,13 @@
       "campanha_id": "120249756203860125",
       "id": "120249756204640125",
       "status": "ACTIVE",
-      "gasto": 24.12,
+      "gasto": 24.19,
       "vendas": 0,
-      "imposto": 2.93,
+      "imposto": 2.94,
       "taxas": 0,
       "pendentes": 4,
       "fat": 0,
-      "lucro": -27.05,
+      "lucro": -27.13,
       "roi": 0
     },
     {
@@ -471,13 +471,13 @@
       "campanha_id": "120249756203860125",
       "id": "120249756204830125",
       "status": "ACTIVE",
-      "gasto": 43.03,
+      "gasto": 43.25,
       "vendas": 1,
-      "imposto": 5.23,
+      "imposto": 5.25,
       "taxas": 0,
       "pendentes": 6,
       "fat": 33.96,
-      "lucro": -14.3,
+      "lucro": -14.54,
       "roi": 0.79
     },
     {
@@ -566,11 +566,11 @@
     }
   },
   "fontes": {
-    "conta": "2026-12-27T09:11:24.277Z",
-    "campanha": "2026-12-27T09:11:24.277Z",
-    "anuncio": "2026-12-27T09:11:24.277Z"
+    "conta": "2026-12-27T09:21:12.827Z",
+    "campanha": "2026-12-27T09:21:12.827Z",
+    "anuncio": "2026-12-27T09:21:12.827Z"
   },
-  "atualizado_em": "2026-12-27T09:11:24.277Z",
+  "atualizado_em": "2026-12-27T09:21:12.828Z",
   "upsell_pendente": {
     "vendas": 9,
     "fat": 512.51
