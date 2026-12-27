@@ -1,9 +1,21 @@
 const faixasDiarias = [[3150,46],[4630,93],[9260,278],[18520,926]]
 
-function metaDiaria(fat, dia, v2=false) {
+function metaDiaria(fat, dia, v2=false, historico) {
   if (!Number.isFinite(fat)) return ''
   const usd = n => 'US$ '+n.toLocaleString('pt-BR',{maximumFractionDigits:2})
   const atual = faixasDiarias.findLastIndex(([meta])=>fat>=meta)
+  const mes = new Date(dia+'T12:00:00Z').toLocaleString('pt-BR',{month:'long',timeZone:'UTC'})
+  const contagem = faixasDiarias.map(()=>0)
+  for(const [data,registro] of Object.entries(historico||{})){
+    if(data>=dia || data.slice(0,7)!==dia.slice(0,7)) continue
+    const valor=v2?registro:registro?.resumo?.fat
+    if(!Number.isFinite(valor)) continue
+    const faixa=faixasDiarias.findLastIndex(([meta])=>valor>=meta)
+    if(faixa>=0) contagem[faixa]++
+  }
+  if(atual>=0) contagem[atual]++
+  const dias=contagem.reduce((a,b)=>a+b,0)
+  const detalhe=contagem.map((n,i)=>n?n+' × '+usd(faixasDiarias[i][0]):'').filter(Boolean).join(' · ')
   const maxima = atual===faixasDiarias.length-1
   const [meta, premio] = faixasDiarias[maxima?atual:atual+1]
   const pct = maxima?100:Math.min(99.9,Math.floor(Math.max(0,fat)*1000/meta)/10)
@@ -13,6 +25,7 @@ function metaDiaria(fat, dia, v2=false) {
   return `<${tag} class="daily-goal" aria-label="Meta diária e progresso">
   <style>
   .daily-goal{--earned:var(--mint,var(--m));--quiet:var(--muted,var(--s));--edge:var(--rule,var(--b));--gap:var(--space-3,12px)}
+  .daily-goal .dg-month{margin-top:10px;padding-top:8px;border-top:1px solid var(--edge);font-size:13px}
   .daily-goal .dg-row{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px var(--gap)}
   .daily-goal .dg-copy{font-size:16px;font-weight:600;line-height:1.4}
   .daily-goal .dg-earned{color:var(--earned)}
@@ -47,5 +60,6 @@ function metaDiaria(fat, dia, v2=false) {
     </div>`).join('')}</div>
   <div class="dg-row"><div class="dg-earned">Comissão garantida ${quando}: <b>${usd(faixasDiarias[atual]?.[1]??0)}</b></div>
   <div class="dg-note">Plano padrão — vale somente a maior faixa atingida no dia</div></div>
+  ${historico?`<div class="dg-row dg-month"><span>${mes[0].toUpperCase()+mes.slice(1)}: ${dias} ${dias===1?'dia':'dias'} com meta batida</span><span class="dg-note">${detalhe}</span></div>`:'<div class="dg-note">Histórico mensal indisponível</div>'}
   </${tag}>`
 }

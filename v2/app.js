@@ -65,11 +65,12 @@ async function load(restore=null){
  let dates=index.filter(d=>d>=from&&d<=to).sort()
  const [all,n,o,counts,budgets]=await Promise.all([
  Promise.all(dates.map(async d=>{
- const [raw,horas,metrics]=await Promise.all([
+ const [raw,horas,metrics,historyFat]=await Promise.all([
  get(u+'/'+d),dates.length===1?optional(u+'/horas/'+d,'hours',[]):[],
- u==='maia'?optional('v2/meta-'+d,'metrics',{}):{}
+ u==='maia'?optional('v2/meta-'+d,'metrics',{}):{},
+ from===to&&u!=='tiktok'?get('faturamentos').then(rows=>rows[u]).catch(()=>null):null
  ])
- return u==='tiktok'?{...raw,d,contas:[],campanhas:[]}: {...upDay({...raw,horas},include),d,metrics,goalFat:u==="maia"&&from===to?raw.resumo.fat:null}
+ return u==='tiktok'?{...raw,d,contas:[],campanhas:[]}: {...upDay({...raw,horas},include),d,metrics,goalFat:from===to?raw.resumo.fat:null,historyFat}
  })),
  optional('eventos','notes',{}),u==='tiktok'?[]:optional('v2/'+u,'orders',[]),u==='tiktok'?{}:optional('v2/'+u+'-counts','counts',{}),
  u==='maia'||u==='tiktok'?{}:optional('v2/orcamentos-'+u,'budgets',{})
@@ -151,7 +152,7 @@ function dashboard(t){
  sync.title="Variação em relação a "+comparison.toLowerCase()
  sync.textContent=sync.textContent.replace("Dados até ","Até ")+" · vs. "+comparison.toLowerCase()
  }else $("#sync").removeAttribute("title")
- const goal=source.length===1?metaDiaria(source[0].goalFat,source[0].d,true):''
+ const goal=source.length===1?metaDiaria(source[0].goalFat,source[0].d,true,source[0].historyFat):''
  return '<section class=primary>'+[3,2,0,1].map(card).join('')+'</section>'+graph()+goal+'<section class=auxiliary>'+ring+[7,8,11,10,9].map(card).join('')+'</section>'+bars()+compare+funnel()+matrix()+rankings()+breakdown()+timezoneDetails()+extraReports()+'<p>ROI = faturamento líquido ÷ gasto com anúncios. O ROAS líquido da Meta usa a mesma fórmula. Impostos '+cash(t.imposto)+' · Taxas '+cash(t.taxas)+'.</p>'
 }
 let groups=[]
