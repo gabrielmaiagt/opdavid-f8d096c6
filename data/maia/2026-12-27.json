@@ -32,6 +32,39 @@
     },
     {
       "detalhe": "10:20 · CA3-3 CAMPEÕES US$ 50 → US$ 100 (1 front + 2 upsells)."
+    },
+    {
+      "detalhe": "11:5x · CA1-3 CAMPEÕES religada pelo Gabriel (front atrasada)."
+    },
+    {
+      "detalhe": "12:4x · BIDCAP 45 CA2-3 US$ 1.000 → US$ 300 (ordem do Gabriel)."
+    },
+    {
+      "detalhe": "12:5x · Freio da virada diário 23:55–06h (2 automações)."
+    },
+    {
+      "detalhe": "13:1x · GM CA3-2 USD desativada por integridade (sem vencedora pra recriar)."
+    },
+    {
+      "detalhe": "13:04/13:31 · CAMPEÕES US$ 50 na CA7-3 e CA6-3."
+    },
+    {
+      "detalhe": "14:03–14:09 · Clones US$ 300 da L14 WW 26/12 na CA2-3 (v2), CA3-3 e CA7-2."
+    },
+    {
+      "detalhe": "14:20 · CA7-3 CAMPEÕES US$ 50 → US$ 100."
+    },
+    {
+      "detalhe": "15:35 · CA2-3 L14 27/12 v2 pausada (US$ 39 sem front)."
+    },
+    {
+      "detalhe": "16:2x–16:4x · Cobrança pendente CA3-3, CA7-2, CA1-2, CA1-3; Gabriel pagou, voltaram."
+    },
+    {
+      "detalhe": "16:35 · Duplicada CA7-3 L14 WW 27/12 (US$ 300, 6 anúncios)."
+    },
+    {
+      "detalhe": "17:00 · CA3-3 L14 27/12 pausada (US$ 55 sem front)."
     }
   ],
   "resumo": {
@@ -6284,7 +6317,8 @@
       "campanha": "Maia - CA7-3 - LEVA 14 - CBO 1-1-X - WW - 27/12",
       "campanha_id": "120256072698590400",
       "id": "120256072708040400",
-      "status": "DISAPPROVED"
+      "status": "DISAPPROVED",
+      "motivo": "Não informado no sync (padrão: política de conteúdo)"
     },
     {
       "nome": "Maia - L10 CTV8 - 27/12/2026",
@@ -6296,7 +6330,8 @@
       "campanha": "Maia - CA2-3 - NOSSOS - BIDCAP 35 1-1-X - WW - 27/12",
       "campanha_id": "120251166687850094",
       "id": "120251166693560094",
-      "status": "DISAPPROVED"
+      "status": "DISAPPROVED",
+      "motivo": "Não informado no sync (padrão: política de conteúdo)"
     },
     {
       "nome": "Maia - L10 CTV8 - 27/12/2026",
@@ -6308,7 +6343,8 @@
       "campanha": "Maia - CA2-3 - NOSSOS - BIDCAP 40 1-1-X - WW - 27/12",
       "campanha_id": "120251166707050094",
       "id": "120251166714720094",
-      "status": "DISAPPROVED"
+      "status": "DISAPPROVED",
+      "motivo": "Não informado no sync (padrão: política de conteúdo)"
     },
     {
       "nome": "Maia - L10 CTV8 - 27/12/2026",
@@ -6320,7 +6356,8 @@
       "campanha": "Maia - CA3-3 - CAMPEOES - CBO 1-1-X - WW - 27/12",
       "campanha_id": "120250003206990532",
       "id": "120250003220490532",
-      "status": "DISAPPROVED"
+      "status": "DISAPPROVED",
+      "motivo": "Não informado no sync (padrão: política de conteúdo)"
     }
   ],
   "paises": {
@@ -7525,7 +7562,7 @@
   },
   "paises_meta_fx": 0.17711244332610535,
   "atualizado_em": "2026-12-27T20:41:13.484Z",
-  "nota": "Parcial de 27/12 até ~12h26 de Brasília (rodada 11:30 atrasada). Só Meta rastreada, upsells vinculados, TikTok fora. Contas USD (imposto 0). UTMify MCP e AdsPower API local falharam nesta rodada: gasto/orçamento pela Graph na aba do #78; vendas pelos pedidos pagos.",
+  "nota": "Parcial de 27/12 até ~17h41 de Brasília (sync). Só Meta rastreada, upsells vinculados, TikTok fora. Contas USD (imposto 0). CA3-2 desativada 13h; 4 contas em cobrança 16h, pagas.",
   "gasto_brt": {
     "contas": [
       {
