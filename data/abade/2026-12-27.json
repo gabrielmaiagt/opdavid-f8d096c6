@@ -1,16 +1,16 @@
 {
   "resumo": {
-    "gasto": 258.96,
-    "vendas": 6,
-    "imposto": 31.47,
+    "gasto": 259.82,
+    "vendas": 7,
+    "imposto": 31.57,
     "taxas": 0,
     "pendentes": 12,
-    "fat": 292.41,
-    "lucro": 1.98,
-    "roi": 1.13,
+    "fat": 524.12,
+    "lucro": 232.73,
+    "roi": 2.02,
     "upsell": {
-      "vendas": 2,
-      "fat": 105.52
+      "vendas": 5,
+      "fat": 303.27
     }
   },
   "contas": [
@@ -54,14 +54,14 @@
       "limite": null,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 73.98,
+      "gasto": 74.83,
       "vendas": 3,
-      "imposto": 8.99,
+      "imposto": 9.09,
       "taxas": 0,
       "pendentes": 10,
       "fat": 84.99,
-      "lucro": 2.02,
-      "roi": 1.15
+      "lucro": 1.07,
+      "roi": 1.14
     },
     {
       "conta": "CA4",
@@ -114,13 +114,13 @@
       "limite": null,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 1.7,
+      "gasto": 1.71,
       "vendas": 0,
       "imposto": 0.21,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -1.91,
+      "lucro": -1.92,
       "roi": 0
     },
     {
@@ -137,6 +137,25 @@
       "fat": 0,
       "lucro": 0,
       "roi": null
+    },
+    {
+      "conta": "Sem conta identificada",
+      "moeda": null,
+      "limite": null,
+      "status": null,
+      "status_utmify": null,
+      "gasto": 0,
+      "vendas": 1,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 231.71,
+      "lucro": 231.71,
+      "roi": null,
+      "upsell": {
+        "vendas": 3,
+        "fat": 197.75
+      }
     }
   ],
   "campanhas": [
@@ -179,13 +198,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 1.37,
+      "gasto": 1.38,
       "vendas": 0,
       "imposto": 0.17,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -1.54,
+      "lucro": -1.55,
       "roi": 0,
       "fronts": 0,
       "fronts_3d": 0
@@ -229,13 +248,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 1.7,
+      "gasto": 1.71,
       "vendas": 0,
       "imposto": 0.21,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -1.91,
+      "lucro": -1.92,
       "roi": 0,
       "fronts": 0,
       "fronts_3d": 0
@@ -308,14 +327,14 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 72.61,
+      "gasto": 73.45,
       "vendas": 3,
-      "imposto": 8.82,
+      "imposto": 8.92,
       "taxas": 0,
       "pendentes": 10,
       "fat": 84.99,
-      "lucro": 3.56,
-      "roi": 1.17,
+      "lucro": 2.62,
+      "roi": 1.16,
       "fronts": 3,
       "fronts_3d": 7
     },
@@ -368,6 +387,35 @@
       "roi": 0,
       "fronts": 0,
       "fronts_3d": 12
+    },
+    {
+      "tipo": "Venda",
+      "conta": "Sem conta identificada",
+      "leva": "LEVA 14",
+      "estrutura": "CBO 1-1-X",
+      "campanha": "Abade - CA14 - Leva 14 - CBO 1-1-X - WW - 27.12",
+      "campanha_id": "Abade - CA14 - Leva 14 - CBO 1-1-X - WW - 27.12",
+      "criada": null,
+      "inicio": null,
+      "fuso": null,
+      "status": "sem gasto hoje",
+      "status_utmify": "sem gasto hoje",
+      "resultado": null,
+      "quantidade": 1,
+      "gasto": 0,
+      "vendas": 1,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 231.71,
+      "lucro": 231.71,
+      "roi": null,
+      "fronts": 1,
+      "fronts_3d": 1,
+      "upsell": {
+        "vendas": 3,
+        "fat": 197.75
+      }
     }
   ],
   "anuncios": [
@@ -404,13 +452,13 @@
       "campanha_id": "120249756203860125",
       "id": "120249756204640125",
       "status": "ACTIVE",
-      "gasto": 23.22,
+      "gasto": 24.12,
       "vendas": 0,
-      "imposto": 2.82,
+      "imposto": 2.93,
       "taxas": 0,
       "pendentes": 4,
       "fat": 0,
-      "lucro": -26.04,
+      "lucro": -27.05,
       "roi": 0
     },
     {
@@ -423,14 +471,14 @@
       "campanha_id": "120249756203860125",
       "id": "120249756204830125",
       "status": "ACTIVE",
-      "gasto": 42.17,
+      "gasto": 43.03,
       "vendas": 1,
-      "imposto": 5.12,
+      "imposto": 5.23,
       "taxas": 0,
       "pendentes": 6,
       "fat": 33.96,
-      "lucro": -13.33,
-      "roi": 0.81
+      "lucro": -14.3,
+      "roi": 0.79
     },
     {
       "nome": "Abade CTV7 26.12.26",
@@ -442,14 +490,14 @@
       "campanha_id": "120249756203860125",
       "id": "120249756205220125",
       "status": "ACTIVE",
-      "gasto": 4.86,
+      "gasto": 4.96,
       "vendas": 1,
-      "imposto": 0.59,
+      "imposto": 0.6,
       "taxas": 0,
       "pendentes": 0,
       "fat": 17.06,
-      "lucro": 11.61,
-      "roi": 3.51
+      "lucro": 11.5,
+      "roi": 3.44
     },
     {
       "nome": "Abade CTV8 26.12.26",
@@ -461,17 +509,47 @@
       "campanha_id": "120249756203860125",
       "id": "120249756205840125",
       "status": "ACTIVE",
-      "gasto": 2.36,
+      "gasto": 2.38,
       "vendas": 1,
       "imposto": 0.29,
       "taxas": 0,
       "pendentes": 0,
       "fat": 33.96,
-      "lucro": 31.31,
-      "roi": 14.39
+      "lucro": 31.29,
+      "roi": 14.27
+    },
+    {
+      "nome": "Abade CTV9 27.12.26",
+      "conta": "Sem conta identificada",
+      "tipo": "Venda",
+      "leva": "LEVA 14",
+      "estrutura": "CBO 1-1-X",
+      "campanha": "Abade - CA14 - Leva 14 - CBO 1-1-X - WW - 27.12",
+      "campanha_id": "Abade - CA14 - Leva 14 - CBO 1-1-X - WW - 27.12",
+      "id": "Abade - CA14 - Leva 14 - CBO 1-1-X - WW - 27.12|Abade CTV9 27.12.26",
+      "status": "sem gasto hoje",
+      "gasto": 0,
+      "vendas": 1,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 231.71,
+      "lucro": 231.71,
+      "roi": null,
+      "upsell": {
+        "vendas": 3,
+        "fat": 197.75
+      }
     }
   ],
   "paises": {
+    "CA": {
+      "f": 1,
+      "u": 3,
+      "a": 2,
+      "b": 1,
+      "cents": 23170
+    },
     "US": {
       "f": 5,
       "u": 2,
@@ -488,16 +566,20 @@
     }
   },
   "fontes": {
-    "conta": "2026-12-27T09:01:20.880Z",
-    "campanha": "2026-12-27T09:01:20.880Z",
-    "anuncio": "2026-12-27T09:01:20.880Z"
+    "conta": "2026-12-27T09:11:24.277Z",
+    "campanha": "2026-12-27T09:11:24.277Z",
+    "anuncio": "2026-12-27T09:11:24.277Z"
   },
-  "atualizado_em": "2026-12-27T09:01:20.882Z",
+  "atualizado_em": "2026-12-27T09:11:24.277Z",
   "upsell_pendente": {
     "vendas": 9,
     "fat": 512.51
   },
   "upsell_horas": {
+    "06": {
+      "vendas": 3,
+      "fat": 197.75
+    },
     "01": {
       "vendas": 2,
       "fat": 105.52
