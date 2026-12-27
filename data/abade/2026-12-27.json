@@ -1,12 +1,12 @@
 {
   "resumo": {
-    "gasto": 267.14,
+    "gasto": 267.43,
     "vendas": 7,
-    "imposto": 32.45,
+    "imposto": 32.49,
     "taxas": 0,
     "pendentes": 12,
     "fat": 524.12,
-    "lucro": 224.53,
+    "lucro": 224.2,
     "roi": 1.96,
     "upsell": {
       "vendas": 5,
@@ -54,13 +54,13 @@
       "limite": null,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 81.68,
+      "gasto": 81.97,
       "vendas": 3,
-      "imposto": 9.92,
+      "imposto": 9.96,
       "taxas": 0,
       "pendentes": 10,
       "fat": 84.99,
-      "lucro": -6.61,
+      "lucro": -6.94,
       "roi": 1.04
     },
     {
@@ -327,13 +327,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 80.26,
+      "gasto": 80.55,
       "vendas": 3,
-      "imposto": 9.75,
+      "imposto": 9.79,
       "taxas": 0,
       "pendentes": 10,
       "fat": 84.99,
-      "lucro": -5.02,
+      "lucro": -5.35,
       "roi": 1.06,
       "fronts": 3,
       "fronts_3d": 7
@@ -452,13 +452,13 @@
       "campanha_id": "120249756203860125",
       "id": "120249756204640125",
       "status": "ACTIVE",
-      "gasto": 24.81,
+      "gasto": 25.11,
       "vendas": 0,
-      "imposto": 3.01,
+      "imposto": 3.05,
       "taxas": 0,
       "pendentes": 4,
       "fat": 0,
-      "lucro": -27.82,
+      "lucro": -28.16,
       "roi": 0
     },
     {
@@ -471,14 +471,14 @@
       "campanha_id": "120249756203860125",
       "id": "120249756204830125",
       "status": "ACTIVE",
-      "gasto": 45.57,
+      "gasto": 47.29,
       "vendas": 1,
-      "imposto": 5.54,
+      "imposto": 5.75,
       "taxas": 0,
       "pendentes": 6,
       "fat": 33.96,
-      "lucro": -17.15,
-      "roi": 0.75
+      "lucro": -19.08,
+      "roi": 0.72
     },
     {
       "nome": "Abade CTV7 26.12.26",
@@ -490,14 +490,14 @@
       "campanha_id": "120249756203860125",
       "id": "120249756205220125",
       "status": "ACTIVE",
-      "gasto": 5.44,
+      "gasto": 5.56,
       "vendas": 1,
-      "imposto": 0.66,
+      "imposto": 0.68,
       "taxas": 0,
       "pendentes": 0,
       "fat": 17.06,
-      "lucro": 10.96,
-      "roi": 3.14
+      "lucro": 10.82,
+      "roi": 3.07
     },
     {
       "nome": "Abade CTV8 26.12.26",
@@ -566,11 +566,11 @@
     }
   },
   "fontes": {
-    "conta": "2026-12-27T09:52:39.559Z",
-    "campanha": "2026-12-27T09:52:39.559Z",
-    "anuncio": "2026-12-27T09:51:03.588Z"
+    "conta": "2026-12-27T10:01:07.367Z",
+    "campanha": "2026-12-27T10:01:07.367Z",
+    "anuncio": "2026-12-27T10:01:07.367Z"
   },
-  "atualizado_em": "2026-12-27T09:52:39.560Z",
+  "atualizado_em": "2026-12-27T10:01:07.368Z",
   "reprovados": [],
   "reprovados_utmify": [],
   "upsell_pendente": {
@@ -587,8 +587,5 @@
       "fat": 105.52
     }
   },
-  "niveis_pendentes": [
-    "ad"
-  ],
   "campanhas_hora": {}
 }
