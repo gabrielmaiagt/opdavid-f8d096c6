@@ -58,7 +58,7 @@
       "moeda": "USD",
       "limite": "US$ 1.000,00",
       "status_meta": 1,
-      "saldo": 1.45,
+      "saldo": 1.47,
       "disable_reason": 0,
       "dsl": 1000,
       "status": "ACTIVE",
@@ -115,7 +115,7 @@
       "moeda": "USD",
       "limite": "US$ 33.865,36",
       "status_meta": 1,
-      "saldo": 53.92,
+      "saldo": 57.27,
       "disable_reason": 0,
       "dsl": 33865.36,
       "status": "ACTIVE",
@@ -5549,9 +5549,9 @@
   },
   "fontes": {
     "conta": "2026-12-27T05:50:26.017Z",
-    "campanha": "2026-12-27T05:50:26.017Z",
-    "anuncio": "2026-12-27T05:50:26.017Z",
-    "meta": "2026-12-27T05:50:26.017Z"
+    "campanha": "2026-12-27T05:51:41.204Z",
+    "anuncio": "2026-12-27T05:51:41.204Z",
+    "meta": "2026-12-27T05:51:41.204Z"
   },
   "gasto_brt": {
     "contas": [
@@ -6241,7 +6241,7 @@
     }
   },
   "paises_meta_fx": 0.17711244332610535,
-  "atualizado_em": "2026-12-27T05:50:26.022Z",
+  "atualizado_em": "2026-12-27T05:51:41.210Z",
   "upsell_pendente": {
     "vendas": 6,
     "fat": 346.72
@@ -6260,6 +6260,9 @@
       "fat": 114.92
     }
   },
+  "niveis_pendentes": [
+    "account"
+  ],
   "campanhas_hora": {
     "0": [
       {
