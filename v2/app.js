@@ -69,7 +69,7 @@ async function load(restore=null){
  get(u+'/'+d),dates.length===1?optional(u+'/horas/'+d,'hours',[]):[],
  u==='maia'?optional('v2/meta-'+d,'metrics',{}):{}
  ])
- return u==='tiktok'?{...raw,d,contas:[],campanhas:[]}: {...upDay({...raw,horas},include),d,metrics}
+ return u==='tiktok'?{...raw,d,contas:[],campanhas:[]}: {...upDay({...raw,horas},include),d,metrics,goalFat:u==="maia"&&from===to?raw.resumo.fat:null}
  })),
  optional('eventos','notes',{}),u==='tiktok'?[]:optional('v2/'+u,'orders',[]),u==='tiktok'?{}:optional('v2/'+u+'-counts','counts',{}),
  u==='maia'||u==='tiktok'?{}:optional('v2/orcamentos-'+u,'budgets',{})
@@ -296,6 +296,7 @@ function render(){
  }
  let t=totals(days.map(d=>d.resumo))
  $('#view').dataset.page=page;$('#view').innerHTML=!days.length?'<article>Sem dados para o período selecionado. <button onclick="document.getElementById(&quot;period&quot;).selectedIndex=0;load()">Ver hoje</button></article>':[()=>dashboard(t),()=>meta(false),()=>sales(),()=>meta(true),journal][page]()
+ if(page===0&&source.length===1) $('#view').insertAdjacentHTML('afterbegin',metaDiaria(source[0].goalFat,source[0].d))
  const warning=errorForPage()
  if(warning){
  if((page===2&&missing.has('orders'))||(page===4&&missing.has('notes'))||(page===3&&missing.has('metrics')))$('#view').replaceChildren()
