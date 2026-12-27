@@ -115,7 +115,7 @@
       "moeda": "USD",
       "limite": "US$ 30.224,03",
       "status_meta": 1,
-      "saldo": 29,
+      "saldo": 33.1,
       "disable_reason": 0,
       "dsl": 30224.03,
       "status": "ACTIVE",
@@ -176,7 +176,7 @@
       "moeda": "USD",
       "limite": "US$ 333,74",
       "status_meta": 1,
-      "saldo": 0.03,
+      "saldo": 0.09,
       "disable_reason": 0,
       "dsl": 333.74,
       "status": "ACTIVE",
@@ -385,7 +385,7 @@
       "moeda": "USD",
       "limite": "US$ 250,00",
       "status_meta": 1,
-      "saldo": 1.54,
+      "saldo": 1.79,
       "disable_reason": 0,
       "dsl": 250,
       "status": "ACTIVE",
@@ -5922,10 +5922,10 @@
     }
   },
   "fontes": {
-    "conta": "2026-12-27T12:19:32.714Z",
-    "campanha": "2026-12-27T12:19:32.714Z",
-    "anuncio": "2026-12-27T12:19:32.714Z",
-    "meta": "2026-12-27T12:19:32.714Z"
+    "conta": "2026-12-27T12:21:02.311Z",
+    "campanha": "2026-12-27T12:21:02.311Z",
+    "anuncio": "2026-12-27T12:21:02.311Z",
+    "meta": "2026-12-27T12:21:02.311Z"
   },
   "gasto_brt": {
     "contas": [
@@ -6204,7 +6204,7 @@
   ],
   "paises_meta": {
     "AU": {
-      "gasto": 70.94,
+      "gasto": 70.95,
       "imp": 430,
       "click": 25
     },
@@ -6304,7 +6304,7 @@
       "click": 0
     },
     "VC": {
-      "gasto": 0.9,
+      "gasto": 0.91,
       "imp": 14,
       "click": 1
     },
@@ -6339,9 +6339,9 @@
       "click": 0
     },
     "US": {
-      "gasto": 845.02,
-      "imp": 3925,
-      "click": 263
+      "gasto": 848.44,
+      "imp": 3930,
+      "click": 265
     },
     "VU": {
       "gasto": 0.05,
@@ -6430,7 +6430,7 @@
     },
     "ID": {
       "gasto": 0.22,
-      "imp": 27,
+      "imp": 28,
       "click": 0
     },
     "CI": {
@@ -6455,7 +6455,7 @@
     },
     "MM": {
       "gasto": 0,
-      "imp": 14,
+      "imp": 13,
       "click": 1
     },
     "PA": {
@@ -6629,8 +6629,8 @@
       "click": 0
     },
     "VG": {
-      "gasto": 0.47,
-      "imp": 3,
+      "gasto": 0.61,
+      "imp": 4,
       "click": 1
     },
     "BN": {
@@ -6775,7 +6775,7 @@
     },
     "KZ": {
       "gasto": 0.01,
-      "imp": 30,
+      "imp": 29,
       "click": 6
     },
     "KI": {
@@ -6985,7 +6985,7 @@
     },
     "IQ": {
       "gasto": 0,
-      "imp": 8,
+      "imp": 7,
       "click": 2
     },
     "LA": {
@@ -7010,7 +7010,7 @@
     }
   },
   "paises_meta_fx": 0.17711244332610535,
-  "atualizado_em": "2026-12-27T12:19:32.722Z",
+  "atualizado_em": "2026-12-27T12:21:02.321Z",
   "upsell_pendente": {
     "vendas": 17,
     "fat": 927.2
