@@ -115,7 +115,7 @@
       "moeda": "USD",
       "limite": "US$ 33.865,36",
       "status_meta": 1,
-      "saldo": 11.86,
+      "saldo": 16.32,
       "disable_reason": 0,
       "dsl": 33865.36,
       "status": "ACTIVE",
@@ -2781,7 +2781,7 @@
       "estrutura": "CBO 1-1-X",
       "campanha": "Maia - CA2-3 - LEVA 14 - CBO 1-1-X - WW - 26/12",
       "campanha_id": "120251157497170094",
-      "dailyNative": 1000,
+      "dailyNative": 300,
       "criada": "2026-12-26T06:05:27-0300",
       "inicio": "2026-12-26T06:05:29-0300",
       "fuso": "America/Sao_Paulo",
@@ -5313,14 +5313,14 @@
       "campanha_id": "120251157497170094",
       "id": "120251157501120094",
       "status": "ACTIVE",
-      "gasto": 30.74,
+      "gasto": 31.42,
       "vendas": 1,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 33.96,
-      "lucro": 3.22,
-      "roi": 1.1
+      "lucro": 2.54,
+      "roi": 1.08
     },
     {
       "nome": "Maia - CTV15 - 26/12/2026",
@@ -5333,14 +5333,14 @@
       "campanha_id": "120251157497170094",
       "id": "120251157507390094",
       "status": "ACTIVE",
-      "gasto": 147.63,
+      "gasto": 147.72,
       "vendas": 5,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 1,
       "fat": 535.26,
-      "lucro": 387.63,
-      "roi": 3.63,
+      "lucro": 387.54,
+      "roi": 3.62,
       "upsell": {
         "vendas": 6,
         "fat": 365.43
@@ -5421,13 +5421,13 @@
       "campanha_id": "120251154094970094",
       "id": "120251154919400094",
       "status": "ACTIVE",
-      "gasto": 127.59,
+      "gasto": 128.78,
       "vendas": 2,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 51.01,
-      "lucro": -76.58,
+      "lucro": -77.77,
       "roi": 0.4
     }
   ],
@@ -5636,10 +5636,10 @@
     }
   },
   "fontes": {
-    "conta": "2026-12-27T08:51:31.517Z",
-    "campanha": "2026-12-27T08:51:31.517Z",
-    "anuncio": "2026-12-27T08:51:31.517Z",
-    "meta": "2026-12-27T08:51:31.517Z"
+    "conta": "2026-12-27T08:54:46.729Z",
+    "campanha": "2026-12-27T08:54:46.729Z",
+    "anuncio": "2026-12-27T08:54:46.729Z",
+    "meta": "2026-12-27T08:54:46.729Z"
   },
   "gasto_brt": {
     "contas": [
@@ -5938,8 +5938,8 @@
       "click": 0
     },
     "AU": {
-      "gasto": 27.54,
-      "imp": 190,
+      "gasto": 27.92,
+      "imp": 193,
       "click": 13
     },
     "BZ": {
@@ -5954,7 +5954,7 @@
     },
     "BW": {
       "gasto": 0.37,
-      "imp": 26,
+      "imp": 25,
       "click": 4
     },
     "HR": {
@@ -5998,7 +5998,7 @@
       "click": 0
     },
     "DE": {
-      "gasto": 0.9,
+      "gasto": 0.91,
       "imp": 6,
       "click": 0
     },
@@ -6053,8 +6053,8 @@
       "click": 0
     },
     "MY": {
-      "gasto": 3.3,
-      "imp": 33,
+      "gasto": 3.31,
+      "imp": 34,
       "click": 5
     },
     "MU": {
@@ -6123,8 +6123,8 @@
       "click": 1
     },
     "US": {
-      "gasto": 509.47,
-      "imp": 2409,
+      "gasto": 513.51,
+      "imp": 2428,
       "click": 160
     },
     "UY": {
@@ -6338,17 +6338,22 @@
       "click": 0
     },
     "HU": {
-      "gasto": 0,
-      "imp": 1,
-      "click": 0
-    },
-    "IT": {
       "gasto": 0.01,
       "imp": 2,
       "click": 0
     },
+    "IT": {
+      "gasto": 0.01,
+      "imp": 3,
+      "click": 0
+    },
     "JP": {
       "gasto": 0.36,
+      "imp": 1,
+      "click": 0
+    },
+    "JE": {
+      "gasto": 0,
       "imp": 1,
       "click": 0
     },
@@ -6379,7 +6384,7 @@
     },
     "MW": {
       "gasto": 0.03,
-      "imp": 1,
+      "imp": 2,
       "click": 0
     },
     "MV": {
@@ -6453,8 +6458,8 @@
       "click": 0
     },
     "QA": {
-      "gasto": 0.27,
-      "imp": 2,
+      "gasto": 0.28,
+      "imp": 3,
       "click": 0
     },
     "LC": {
@@ -6524,7 +6529,7 @@
     },
     "TK": {
       "gasto": 0.01,
-      "imp": 1,
+      "imp": 2,
       "click": 0
     },
     "TO": {
@@ -6554,7 +6559,7 @@
     }
   },
   "paises_meta_fx": 0.17711244332610535,
-  "atualizado_em": "2026-12-27T08:51:31.525Z",
+  "atualizado_em": "2026-12-27T08:54:46.735Z",
   "upsell_pendente": {
     "vendas": 13,
     "fat": 716.12
