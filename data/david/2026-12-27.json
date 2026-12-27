@@ -1,16 +1,16 @@
 {
   "resumo": {
-    "gasto": 254.95,
-    "vendas": 5,
+    "gasto": 261.49,
+    "vendas": 6,
     "imposto": 0,
     "taxas": 0,
-    "pendentes": 18,
-    "fat": 390.26,
-    "lucro": 135.31,
-    "roi": 1.5307315159835262,
+    "pendentes": 19,
+    "fat": 539.14,
+    "lucro": 277.65,
+    "roi": 2.061799686412482,
     "upsell": {
-      "vendas": 4,
-      "fat": 220.44
+      "vendas": 6,
+      "fat": 335.36
     }
   },
   "contas": [
@@ -20,17 +20,17 @@
       "limite": null,
       "status": "Conta do David",
       "status_utmify": null,
-      "gasto": 253.95,
-      "vendas": 5,
+      "gasto": 258.83,
+      "vendas": 6,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 18,
-      "fat": 390.26,
-      "lucro": 136.31,
-      "roi": 1.5367592045678284,
+      "pendentes": 19,
+      "fat": 539.14,
+      "lucro": 280.31,
+      "roi": 2.08298883437005,
       "upsell": {
-        "vendas": 4,
-        "fat": 220.44
+        "vendas": 6,
+        "fat": 335.36
       }
     }
   ],
@@ -47,17 +47,17 @@
       "status_utmify": null,
       "resultado": null,
       "quantidade": 1,
-      "gasto": 242.57,
-      "vendas": 5,
+      "gasto": 247.01,
+      "vendas": 6,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 18,
-      "fat": 390.26,
-      "lucro": 147.69,
-      "roi": 1.608855175825535,
+      "pendentes": 19,
+      "fat": 539.14,
+      "lucro": 292.13,
+      "roi": 2.182664669446581,
       "upsell": {
-        "vendas": 4,
-        "fat": 220.44
+        "vendas": 6,
+        "fat": 335.36
       }
     },
     {
@@ -69,17 +69,41 @@
       "campanha": "David - CA3 - LEVA 12 - CBO EUA - 16/12/2026",
       "campanha_id": "120251436979860207",
       "quantidade": 1,
-      "gasto": 11.38,
+      "gasto": 11.82,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -11.38,
+      "lucro": -11.82,
       "roi": 0
     }
   ],
   "anuncios": [
+    {
+      "nome": "CTV3 - 16/12/2026",
+      "conta": "CA3",
+      "tipo": "Venda",
+      "objetivo": null,
+      "leva": "LEVA 10",
+      "estrutura": "CBO",
+      "campanha": "David - CA3 - LEVA 10 - CBO EUA - 21/12/2026",
+      "campanha_id": "David - CA3 - LEVA 10 - CBO EUA - 21/12/2026",
+      "id": "David - CA3 - LEVA 10 - CBO EUA - 21/12/2026|CTV3 - 16/12/2026",
+      "status": null,
+      "gasto": 0,
+      "vendas": 1,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 148.88,
+      "lucro": 114.92,
+      "roi": null,
+      "upsell": {
+        "vendas": 2,
+        "fat": 114.92
+      }
+    },
     {
       "nome": "CTV6 - 16/12/2026",
       "conta": "CA3",
@@ -115,7 +139,7 @@
       "vendas": 3,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 4,
+      "pendentes": 5,
       "fat": 322.34,
       "lucro": 220.44,
       "roi": null,
@@ -150,11 +174,11 @@
   "nota": "David · US$ · só vendas pela UTM (utmCampaign com \"david\"), gasto Meta da dash David",
   "paises": {
     "US": {
-      "f": 5,
-      "u": 4,
-      "a": 4,
+      "f": 6,
+      "u": 6,
+      "a": 6,
       "b": 0,
-      "cents": 39027
+      "cents": 53915
     }
   },
   "upsell_pendente": {
@@ -162,6 +186,10 @@
     "fat": 365.5
   },
   "upsell_horas": {
+    "04": {
+      "vendas": 2,
+      "fat": 114.92
+    },
     "03": {
       "vendas": 1,
       "fat": 52.76
@@ -171,11 +199,11 @@
       "fat": 167.68
     }
   },
-  "atualizado_em": "2026-12-27T07:11:15.276Z",
+  "atualizado_em": "2026-12-27T07:21:12.072Z",
   "fontes": {
-    "conta": "2026-12-27T07:11:15.276Z",
-    "campanha": "2026-12-27T07:11:15.276Z",
-    "anuncio": "2026-12-27T07:11:15.276Z"
+    "conta": "2026-12-27T07:21:12.072Z",
+    "campanha": "2026-12-27T07:21:12.072Z",
+    "anuncio": "2026-12-27T07:21:12.072Z"
   },
   "campanhas_hora": {
     "1": [
@@ -200,6 +228,14 @@
         "front": 2,
         "upsell": 0,
         "recuperado": 1
+      }
+    ],
+    "4": [
+      {
+        "campanha": "David - CA3 - LEVA 10 - CBO EUA - 21/12/2026",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 2
       }
     ]
   }
