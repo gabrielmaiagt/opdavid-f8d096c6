@@ -111,7 +111,7 @@
       "moeda": "USD",
       "limite": "US$ 13.956,51",
       "status_meta": 1,
-      "saldo": 48.56,
+      "saldo": 62.44,
       "disable_reason": 0,
       "dsl": 13956.51,
       "status": "ACTIVE",
@@ -5364,10 +5364,10 @@
   "reprovados_utmify": [],
   "paises": {},
   "fontes": {
-    "conta": "2026-12-27T03:01:12.274Z",
-    "campanha": "2026-12-27T03:01:12.274Z",
-    "anuncio": "2026-12-27T03:01:12.274Z",
-    "meta": "2026-12-27T03:01:12.274Z"
+    "conta": "2026-12-27T03:11:14.555Z",
+    "campanha": "2026-12-27T03:11:14.555Z",
+    "anuncio": "2026-12-27T03:11:14.555Z",
+    "meta": "2026-12-27T03:11:14.555Z"
   },
   "gasto_brt": {
     "contas": [
@@ -5644,8 +5644,14 @@
       "fuso": "America/Sao_Paulo"
     }
   ],
-  "paises_meta": {},
+  "paises_meta": {
+    "US": {
+      "gasto": 4.18,
+      "imp": 15,
+      "click": 0
+    }
+  },
   "paises_meta_fx": 0.17711244332610535,
-  "atualizado_em": "2026-12-27T03:01:12.280Z",
+  "atualizado_em": "2026-12-27T03:11:14.560Z",
   "campanhas_hora": {}
 }
