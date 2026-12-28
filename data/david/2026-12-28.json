@@ -1,13 +1,13 @@
 {
   "resumo": {
-    "gasto": 136.52,
+    "gasto": 167.62,
     "vendas": 3,
     "imposto": 0,
     "taxas": 0,
-    "pendentes": 2,
+    "pendentes": 7,
     "fat": 154.72,
-    "lucro": 18.2,
-    "roi": 1.1333138001757983,
+    "lucro": -12.9,
+    "roi": 0.9230402099988068,
     "upsell": {
       "vendas": 1,
       "fat": 52.78
@@ -20,14 +20,14 @@
       "limite": null,
       "status": "Conta do David",
       "status_utmify": null,
-      "gasto": 140.76,
+      "gasto": 157.8,
       "vendas": 3,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 2,
+      "pendentes": 7,
       "fat": 154.72,
-      "lucro": 13.96,
-      "roi": 1.099175902244956,
+      "lucro": -3.08,
+      "roi": 0.9804816223067173,
       "upsell": {
         "vendas": 1,
         "fat": 52.78
@@ -58,14 +58,14 @@
       "status_utmify": null,
       "resultado": null,
       "quantidade": 1,
-      "gasto": 126.01,
+      "gasto": 142.62,
       "vendas": 3,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 2,
+      "pendentes": 5,
       "fat": 154.72,
-      "lucro": 28.71,
-      "roi": 1.2278390603920324,
+      "lucro": 12.1,
+      "roi": 1.084840835787407,
       "upsell": {
         "vendas": 1,
         "fat": 52.78
@@ -79,14 +79,17 @@
       "estrutura": "CBO",
       "campanha": "David - CA3 - LEVA 12 - CBO EUA - 16/12/2026",
       "campanha_id": "120251436979860207",
+      "status": "Com pedido",
+      "status_utmify": null,
+      "resultado": null,
       "quantidade": 1,
-      "gasto": 14.75,
+      "gasto": 15.18,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 0,
+      "pendentes": 2,
       "fat": 0,
-      "lucro": -14.75,
+      "lucro": -15.18,
       "roi": 0
     },
     {
@@ -144,7 +147,7 @@
       "vendas": 2,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 1,
+      "pendentes": 4,
       "fat": 120.74,
       "lucro": 52.78,
       "roi": null,
@@ -176,11 +179,11 @@
       "fat": 52.78
     }
   },
-  "atualizado_em": "2026-12-28T05:31:25.163Z",
+  "atualizado_em": "2026-12-28T05:32:31.551Z",
   "fontes": {
-    "conta": "2026-12-28T05:31:25.163Z",
-    "campanha": "2026-12-28T05:31:25.163Z",
-    "anuncio": "2026-12-28T05:31:25.163Z"
+    "conta": "2026-12-28T05:32:31.551Z",
+    "campanha": "2026-12-28T05:32:31.551Z",
+    "anuncio": "2026-12-28T05:32:31.551Z"
   },
   "campanhas_hora": {
     "0": [
