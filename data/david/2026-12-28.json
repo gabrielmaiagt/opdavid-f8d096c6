@@ -1,13 +1,13 @@
 {
   "resumo": {
-    "gasto": 531.58,
+    "gasto": 550.78,
     "vendas": 12,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 16,
     "fat": 1157.93,
-    "lucro": 626.35,
-    "roi": 2.178279844990406,
+    "lucro": 607.15,
+    "roi": 2.1023457641889687,
     "upsell": {
       "vendas": 13,
       "fat": 784.01
@@ -35,14 +35,14 @@
       "limite": null,
       "status": "Conta do David",
       "status_utmify": null,
-      "gasto": 530.47,
+      "gasto": 537.7,
       "vendas": 12,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 15,
       "fat": 1157.93,
-      "lucro": 627.46,
-      "roi": 2.182837860764982,
+      "lucro": 620.23,
+      "roi": 2.1534870745769017,
       "upsell": {
         "vendas": 13,
         "fat": 784.01
@@ -72,13 +72,13 @@
     },
     {
       "conta": "Sem conta",
-      "gasto": 3.83,
+      "gasto": 3.85,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -3.83,
+      "lucro": -3.85,
       "roi": 0
     }
   ],
@@ -116,14 +116,14 @@
       "status_utmify": null,
       "resultado": null,
       "quantidade": 1,
-      "gasto": 495.93,
+      "gasto": 503.12,
       "vendas": 12,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 13,
       "fat": 1157.93,
-      "lucro": 662,
-      "roi": 2.33486580767447,
+      "lucro": 654.81,
+      "roi": 2.3014986484337734,
       "upsell": {
         "vendas": 13,
         "fat": 784.01
@@ -141,49 +141,13 @@
       "status_utmify": null,
       "resultado": null,
       "quantidade": 1,
-      "gasto": 34.54,
+      "gasto": 34.58,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 2,
       "fat": 0,
-      "lucro": -34.54,
-      "roi": 0
-    },
-    {
-      "tipo": "Venda",
-      "objetivo": null,
-      "conta": "CA1",
-      "leva": "Outras",
-      "estrutura": "Outra",
-      "campanha": "DAVID FACE BID CA1",
-      "campanha_id": "120254588730210067",
-      "quantidade": 1,
-      "gasto": 0,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": 0,
-      "roi": null
-    },
-    {
-      "tipo": "Venda",
-      "objetivo": null,
-      "conta": "CA1",
-      "leva": "Outras",
-      "estrutura": "Outra",
-      "campanha": "DAVID 5 PAISES FACE BID CA1",
-      "campanha_id": "120254588906400067",
-      "quantidade": 1,
-      "gasto": 0.04,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": -0.04,
+      "lucro": -34.58,
       "roi": 0
     },
     {
@@ -261,6 +225,42 @@
     {
       "tipo": "Venda",
       "objetivo": null,
+      "conta": "CA1",
+      "leva": "Outras",
+      "estrutura": "Outra",
+      "campanha": "DAVID FACE BID CA1",
+      "campanha_id": "120254588730210067",
+      "quantidade": 1,
+      "gasto": 0,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": 0,
+      "roi": null
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "CA1",
+      "leva": "Outras",
+      "estrutura": "Outra",
+      "campanha": "DAVID 5 PAISES FACE BID CA1",
+      "campanha_id": "120254588906400067",
+      "quantidade": 1,
+      "gasto": 0.04,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -0.04,
+      "roi": 0
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
       "conta": "CA4",
       "leva": "Outras",
       "estrutura": "Outra",
@@ -321,13 +321,13 @@
       "campanha": "AQUECIMENTO BR - 21/12/2026 - $5",
       "campanha_id": "120252657511430588",
       "quantidade": 1,
-      "gasto": 3.83,
+      "gasto": 3.85,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -3.83,
+      "lucro": -3.85,
       "roi": 0
     }
   ],
@@ -419,11 +419,11 @@
       "fat": 52.78
     }
   },
-  "atualizado_em": "2026-12-28T15:51:16.420Z",
+  "atualizado_em": "2026-12-28T16:01:19.825Z",
   "fontes": {
-    "conta": "2026-12-28T15:51:16.420Z",
-    "campanha": "2026-12-28T15:51:16.420Z",
-    "anuncio": "2026-12-28T15:51:16.420Z"
+    "conta": "2026-12-28T16:01:19.825Z",
+    "campanha": "2026-12-28T16:01:19.825Z",
+    "anuncio": "2026-12-28T16:01:19.825Z"
   },
   "campanhas_hora": {
     "0": [
