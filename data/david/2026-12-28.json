@@ -153,42 +153,6 @@
     {
       "tipo": "Venda",
       "objetivo": null,
-      "conta": "CA2",
-      "leva": "Outras",
-      "estrutura": "Outra",
-      "campanha": "DAVID FACE BID CA2",
-      "campanha_id": "120250725666260641",
-      "quantidade": 1,
-      "gasto": 0,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": 0,
-      "roi": null
-    },
-    {
-      "tipo": "Venda",
-      "objetivo": null,
-      "conta": "CA2",
-      "leva": "Outras",
-      "estrutura": "Outra",
-      "campanha": "DAVID 5 PAISES FACE BID CA2",
-      "campanha_id": "120250725838040641",
-      "quantidade": 1,
-      "gasto": 0.2,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": -0.2,
-      "roi": 0
-    },
-    {
-      "tipo": "Venda",
-      "objetivo": null,
       "conta": "CA1",
       "leva": "Outras",
       "estrutura": "Outra",
@@ -220,6 +184,42 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": -0.23,
+      "roi": 0
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "CA2",
+      "leva": "Outras",
+      "estrutura": "Outra",
+      "campanha": "DAVID FACE BID CA2",
+      "campanha_id": "120250725666260641",
+      "quantidade": 1,
+      "gasto": 0,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": 0,
+      "roi": null
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "CA2",
+      "leva": "Outras",
+      "estrutura": "Outra",
+      "campanha": "DAVID 5 PAISES FACE BID CA2",
+      "campanha_id": "120250725838040641",
+      "quantidade": 1,
+      "gasto": 0.2,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -0.2,
       "roi": 0
     },
     {
@@ -447,11 +447,11 @@
       "fat": 52.78
     }
   },
-  "atualizado_em": "2026-12-28T19:17:51.597Z",
+  "atualizado_em": "2026-12-28T19:21:17.603Z",
   "fontes": {
-    "conta": "2026-12-28T19:17:51.597Z",
-    "campanha": "2026-12-28T19:17:51.597Z",
-    "anuncio": "2026-12-28T19:17:51.597Z"
+    "conta": "2026-12-28T19:21:17.603Z",
+    "campanha": "2026-12-28T19:21:17.603Z",
+    "anuncio": "2026-12-28T19:21:17.603Z"
   },
   "campanhas_hora": {
     "0": [
