@@ -2428,8 +2428,8 @@
       "fuso": "America/Sao_Paulo",
       "total_ads": 6,
       "rejeitados": 0,
-      "status": "ACTIVE",
-      "status_utmify": "ACTIVE",
+      "status": "PAUSED",
+      "status_utmify": "PAUSED",
       "resultado": null,
       "quantidade": 1,
       "gasto": 220.01,
@@ -6349,10 +6349,10 @@
     }
   },
   "fontes": {
-    "conta": "2026-12-28T23:46:16.199Z",
-    "campanha": "2026-12-28T23:46:16.199Z",
-    "anuncio": "2026-12-28T23:46:16.199Z",
-    "meta": "2026-12-28T23:46:16.199Z"
+    "conta": "2026-12-28T23:47:47.352Z",
+    "campanha": "2026-12-28T23:47:47.352Z",
+    "anuncio": "2026-12-28T23:47:47.352Z",
+    "meta": "2026-12-28T23:47:47.352Z"
   },
   "contas_gm": [
     {
@@ -6615,7 +6615,7 @@
   "paises_meta": {
     "AU": {
       "gasto": 67.58,
-      "imp": 455,
+      "imp": 453,
       "click": 38
     },
     "AT": {
@@ -6625,12 +6625,12 @@
     },
     "BB": {
       "gasto": 0.54,
-      "imp": 54,
+      "imp": 53,
       "click": 2
     },
     "BW": {
       "gasto": 0.64,
-      "imp": 110,
+      "imp": 109,
       "click": 3
     },
     "KH": {
@@ -6680,12 +6680,12 @@
     },
     "GH": {
       "gasto": 6.43,
-      "imp": 194,
+      "imp": 192,
       "click": 9
     },
     "GD": {
       "gasto": 0.64,
-      "imp": 51,
+      "imp": 50,
       "click": 3
     },
     "GW": {
@@ -6735,7 +6735,7 @@
     },
     "MY": {
       "gasto": 7.89,
-      "imp": 117,
+      "imp": 116,
       "click": 5
     },
     "MU": {
@@ -6745,7 +6745,7 @@
     },
     "NA": {
       "gasto": 0.72,
-      "imp": 93,
+      "imp": 92,
       "click": 3
     },
     "NE": {
@@ -6804,13 +6804,13 @@
       "click": 1
     },
     "SX": {
-      "gasto": 0.55,
-      "imp": 21,
+      "gasto": 0.63,
+      "imp": 22,
       "click": 1
     },
     "SI": {
-      "gasto": 0.32,
-      "imp": 10,
+      "gasto": 0.37,
+      "imp": 11,
       "click": 1
     },
     "LK": {
@@ -6830,7 +6830,7 @@
     },
     "TZ": {
       "gasto": 0.68,
-      "imp": 54,
+      "imp": 55,
       "click": 4
     },
     "TC": {
@@ -6844,8 +6844,8 @@
       "click": 0
     },
     "US": {
-      "gasto": 838.02,
-      "imp": 4709,
+      "gasto": 839.87,
+      "imp": 4707,
       "click": 359
     },
     "VU": {
@@ -6869,13 +6869,13 @@
       "click": 1
     },
     "AG": {
-      "gasto": 0.94,
+      "gasto": 0.97,
       "imp": 32,
       "click": 0
     },
     "BZ": {
       "gasto": 0.15,
-      "imp": 35,
+      "imp": 36,
       "click": 0
     },
     "BJ": {
@@ -6884,8 +6884,8 @@
       "click": 0
     },
     "BM": {
-      "gasto": 0.22,
-      "imp": 18,
+      "gasto": 0.5,
+      "imp": 19,
       "click": 1
     },
     "VG": {
@@ -7024,8 +7024,8 @@
       "click": 1
     },
     "BY": {
-      "gasto": 0.01,
-      "imp": 1,
+      "gasto": 0.02,
+      "imp": 2,
       "click": 0
     },
     "BT": {
@@ -7140,7 +7140,7 @@
     },
     "GE": {
       "gasto": 0.02,
-      "imp": 2,
+      "imp": 3,
       "click": 0
     },
     "GR": {
@@ -7215,7 +7215,7 @@
     },
     "LB": {
       "gasto": 0.13,
-      "imp": 10,
+      "imp": 11,
       "click": 2
     },
     "LS": {
@@ -7240,7 +7240,7 @@
     },
     "ML": {
       "gasto": 0.01,
-      "imp": 7,
+      "imp": 8,
       "click": 1
     },
     "MT": {
@@ -7310,7 +7310,7 @@
     },
     "PE": {
       "gasto": 0.06,
-      "imp": 6,
+      "imp": 7,
       "click": 0
     },
     "PL": {
@@ -7384,8 +7384,8 @@
       "click": 1
     },
     "TL": {
-      "gasto": 0,
-      "imp": 5,
+      "gasto": 0.01,
+      "imp": 6,
       "click": 0
     },
     "TO": {
@@ -7480,7 +7480,7 @@
     }
   },
   "paises_meta_fx": 0.18181818181818182,
-  "atualizado_em": "2026-12-28T23:46:18.015Z",
+  "atualizado_em": "2026-12-28T23:47:47.382Z",
   "nota": "Parcial de 28/12 até 17h41 de Brasília (sync). Só Meta rastreada, upsells vinculados, TikTok fora. Contas USD (imposto 0). CA2-3 em cobrança 07h–11h e desativada por integridade ~12h40; vencedoras recriadas na CA1-3 e CA3-3. Desativadas: CA2-2, CA3-2, CA4-3, CA5-3, CA9 BRL.",
   "gasto_brt": {
     "contas": [
