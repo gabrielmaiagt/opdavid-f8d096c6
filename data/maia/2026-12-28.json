@@ -80,7 +80,7 @@
       "moeda": "USD",
       "limite": "US$ 1.000,00",
       "status_meta": 1,
-      "saldo": 2.21,
+      "saldo": 3.02,
       "disable_reason": 0,
       "dsl": 1000,
       "status": "ACTIVE",
@@ -2410,14 +2410,14 @@
       "estrutura": "CBO 1-1-X",
       "campanha": "Maia - CA1-3 - LEVA 14 - CBO 1-1-X - WW - 28/12",
       "campanha_id": "120249021153430645",
-      "dailyNative": 1000,
+      "dailyNative": 150,
       "criada": "2026-12-28T13:12:56-0300",
       "inicio": "2026-12-28T13:12:58-0300",
       "fuso": "America/Sao_Paulo",
       "total_ads": 6,
       "rejeitados": 0,
-      "status": "ACTIVE",
-      "status_utmify": "ACTIVE",
+      "status": "IN_PROCESS",
+      "status_utmify": "IN_PROCESS",
       "resultado": null,
       "quantidade": 1,
       "gasto": 113.56,
@@ -6265,10 +6265,10 @@
     }
   },
   "fontes": {
-    "conta": "2026-12-28T18:31:18.224Z",
-    "campanha": "2026-12-28T18:31:18.224Z",
-    "anuncio": "2026-12-28T18:31:18.224Z",
-    "meta": "2026-12-28T18:31:18.224Z"
+    "conta": "2026-12-28T18:32:13.387Z",
+    "campanha": "2026-12-28T18:32:13.387Z",
+    "anuncio": "2026-12-28T18:32:13.387Z",
+    "meta": "2026-12-28T18:32:13.387Z"
   },
   "contas_gm": [
     {
@@ -6530,18 +6530,18 @@
   ],
   "paises_meta": {
     "AU": {
-      "gasto": 47.42,
-      "imp": 323,
+      "gasto": 47.46,
+      "imp": 325,
       "click": 23
     },
     "BB": {
-      "gasto": 0.34,
-      "imp": 29,
+      "gasto": 0.35,
+      "imp": 30,
       "click": 1
     },
     "BW": {
       "gasto": 0.3,
-      "imp": 65,
+      "imp": 67,
       "click": 2
     },
     "CY": {
@@ -6560,12 +6560,12 @@
       "click": 2
     },
     "GH": {
-      "gasto": 4.19,
-      "imp": 112,
+      "gasto": 4.2,
+      "imp": 114,
       "click": 6
     },
     "GD": {
-      "gasto": 0.4,
+      "gasto": 0.41,
       "imp": 32,
       "click": 3
     },
@@ -6585,8 +6585,8 @@
       "click": 0
     },
     "MY": {
-      "gasto": 7.28,
-      "imp": 89,
+      "gasto": 7.29,
+      "imp": 91,
       "click": 5
     },
     "MU": {
@@ -6595,8 +6595,8 @@
       "click": 0
     },
     "NA": {
-      "gasto": 0.28,
-      "imp": 59,
+      "gasto": 0.29,
+      "imp": 61,
       "click": 0
     },
     "NE": {
@@ -6660,13 +6660,13 @@
       "click": 0
     },
     "US": {
-      "gasto": 598.54,
-      "imp": 3281,
+      "gasto": 599.52,
+      "imp": 3292,
       "click": 241
     },
     "ZM": {
       "gasto": 0.6,
-      "imp": 26,
+      "imp": 27,
       "click": 1
     },
     "AF": {
@@ -6725,7 +6725,7 @@
       "click": 0
     },
     "CO": {
-      "gasto": 0.73,
+      "gasto": 0.74,
       "imp": 10,
       "click": 3
     },
@@ -6820,7 +6820,7 @@
       "click": 1
     },
     "SA": {
-      "gasto": 4.04,
+      "gasto": 4.07,
       "imp": 22,
       "click": 0
     },
@@ -6870,7 +6870,7 @@
       "click": 0
     },
     "AW": {
-      "gasto": 0.31,
+      "gasto": 0.32,
       "imp": 7,
       "click": 0
     },
@@ -6946,7 +6946,7 @@
     },
     "CD": {
       "gasto": 0.02,
-      "imp": 20,
+      "imp": 21,
       "click": 1
     },
     "EE": {
@@ -6990,7 +6990,7 @@
       "click": 0
     },
     "JO": {
-      "gasto": 0.15,
+      "gasto": 0.16,
       "imp": 6,
       "click": 1
     },
@@ -7045,7 +7045,7 @@
       "click": 1
     },
     "MT": {
-      "gasto": 1,
+      "gasto": 1.01,
       "imp": 9,
       "click": 0
     },
@@ -7155,7 +7155,7 @@
       "click": 0
     },
     "SE": {
-      "gasto": 4.5,
+      "gasto": 4.52,
       "imp": 11,
       "click": 1
     },
@@ -7351,7 +7351,7 @@
     }
   },
   "paises_meta_fx": 0.18181818181818182,
-  "atualizado_em": "2026-12-28T18:31:18.449Z",
+  "atualizado_em": "2026-12-28T18:32:13.395Z",
   "nota": "Parcial de 28/12 até 11h41 de Brasília (sync). Só Meta rastreada, upsells vinculados, TikTok fora. Contas USD (imposto 0). CA2-3 em cobrança 07h–11h; CA7-3 em pagamento pendente; CA3-2 e CA4-3 desativadas.",
   "gasto_brt": {
     "contas": [
