@@ -23,13 +23,13 @@
     }
   ],
   "resumo": {
-    "gasto": 533.84,
+    "gasto": 533.86,
     "vendas": 13,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 15,
     "fat": 954.38,
-    "lucro": 420.54,
+    "lucro": 420.52,
     "roi": 1.79,
     "upsell": {
       "vendas": 9,
@@ -137,18 +137,18 @@
       "moeda": "USD",
       "limite": "US$ 101.640,69",
       "status_meta": 2,
-      "saldo": 0.5,
+      "saldo": 0.88,
       "disable_reason": 1,
       "dsl": 101640.69,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 354.88,
+      "gasto": 354.9,
       "vendas": 11,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 10,
       "fat": 833.65,
-      "lucro": 478.77,
+      "lucro": 478.75,
       "roi": 2.35,
       "upsell": {
         "vendas": 8,
@@ -238,11 +238,11 @@
     {
       "conta": "GM CA4-2 USD",
       "moeda": "USD",
-      "limite": "US$ 1.000,00",
+      "limite": "US$ 335,29",
       "status_meta": 1,
       "saldo": 5.88,
       "disable_reason": 0,
-      "dsl": 1000,
+      "dsl": 335.29,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
       "gasto": 0,
@@ -429,8 +429,8 @@
       "conta": "GM CA7-3 USD",
       "moeda": "USD",
       "limite": "US$ 250,00",
-      "status_meta": 3,
-      "saldo": 38.38,
+      "status_meta": 1,
+      "saldo": 38.65,
       "disable_reason": 0,
       "dsl": 250,
       "status": "ACTIVE",
@@ -3020,13 +3020,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 91.89,
+      "gasto": 91.91,
       "vendas": 4,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 3,
       "fat": 316.83,
-      "lucro": 224.94,
+      "lucro": 224.92,
       "roi": 3.45,
       "fronts": 4,
       "fronts_3d": 21,
@@ -5927,13 +5927,13 @@
       "campanha_id": "120251154094970094",
       "id": "120251154919400094",
       "status": "ACTIVE",
-      "gasto": 69.52,
+      "gasto": 69.54,
       "vendas": 3,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 2,
       "fat": 101.94,
-      "lucro": 32.42,
+      "lucro": 32.4,
       "roi": 1.47
     }
   ],
@@ -6117,10 +6117,10 @@
     }
   },
   "fontes": {
-    "conta": "2026-12-28T16:01:15.129Z",
-    "campanha": "2026-12-28T16:01:15.129Z",
-    "anuncio": "2026-12-28T16:01:15.129Z",
-    "meta": "2026-12-28T16:01:15.129Z"
+    "conta": "2026-12-28T16:11:09.055Z",
+    "campanha": "2026-12-28T16:11:09.055Z",
+    "anuncio": "2026-12-28T16:11:09.055Z",
+    "meta": "2026-12-28T16:11:09.055Z"
   },
   "aviso_gasto": "gasto LA pode estar incompleto",
   "contas_gm": [
@@ -6367,7 +6367,7 @@
   ],
   "paises_meta": {
     "AU": {
-      "gasto": 42.67,
+      "gasto": 42.7,
       "imp": 284,
       "click": 20
     },
@@ -6452,7 +6452,7 @@
       "click": 0
     },
     "PR": {
-      "gasto": 2.43,
+      "gasto": 2.44,
       "imp": 40,
       "click": 3
     },
@@ -6492,8 +6492,8 @@
       "click": 0
     },
     "US": {
-      "gasto": 453.55,
-      "imp": 2694,
+      "gasto": 453.88,
+      "imp": 2697,
       "click": 199
     },
     "ZM": {
@@ -7153,7 +7153,7 @@
     }
   },
   "paises_meta_fx": 0.18181818181818182,
-  "atualizado_em": "2026-12-28T16:01:16.625Z",
+  "atualizado_em": "2026-12-28T16:11:09.066Z",
   "nota": "Parcial de 28/12 até 11h41 de Brasília (sync). Só Meta rastreada, upsells vinculados, TikTok fora. Contas USD (imposto 0). CA2-3 em cobrança 07h–11h; CA7-3 em pagamento pendente; CA3-2 e CA4-3 desativadas.",
   "upsell_pendente": {
     "vendas": 12,
