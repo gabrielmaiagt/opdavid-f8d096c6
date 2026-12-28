@@ -5,7 +5,7 @@
     "vendas": 0,
     "imposto": 0,
     "taxas": 0,
-    "pendentes": 0,
+    "pendentes": 2,
     "fat": 0,
     "lucro": 0,
     "roi": null
@@ -54,7 +54,7 @@
       "moeda": "USD",
       "limite": "US$ 1.000,00",
       "status_meta": 1,
-      "saldo": 3.8,
+      "saldo": 3.98,
       "disable_reason": 0,
       "dsl": 1000,
       "status": "ACTIVE",
@@ -111,7 +111,7 @@
       "moeda": "USD",
       "limite": "US$ 24.694,17",
       "status_meta": 1,
-      "saldo": 182.87,
+      "saldo": 13.42,
       "disable_reason": 0,
       "dsl": 24694.17,
       "status": "ACTIVE",
@@ -120,7 +120,7 @@
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 0,
+      "pendentes": 2,
       "fat": 0,
       "lucro": 0,
       "roi": null
@@ -168,7 +168,7 @@
       "moeda": "USD",
       "limite": "US$ 484,42",
       "status_meta": 1,
-      "saldo": 10.51,
+      "saldo": 10.68,
       "disable_reason": 0,
       "dsl": 484.42,
       "status": "ACTIVE",
@@ -339,7 +339,7 @@
       "moeda": "USD",
       "limite": "US$ 1.000,00",
       "status_meta": 1,
-      "saldo": 7.67,
+      "saldo": 7.9,
       "disable_reason": 0,
       "dsl": 1000,
       "status": "ACTIVE",
@@ -377,7 +377,7 @@
       "moeda": "USD",
       "limite": "US$ 250,00",
       "status_meta": 1,
-      "saldo": 17.61,
+      "saldo": 18.45,
       "disable_reason": 0,
       "dsl": 250,
       "status": "ACTIVE",
@@ -396,7 +396,7 @@
       "moeda": "USD",
       "limite": "US$ 250,00",
       "status_meta": 1,
-      "saldo": 28.35,
+      "saldo": 29.42,
       "disable_reason": 0,
       "dsl": 250,
       "status": "ACTIVE",
@@ -2812,7 +2812,7 @@
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 0,
+      "pendentes": 2,
       "fat": 0,
       "lucro": 0,
       "roi": null,
@@ -5633,7 +5633,28 @@
       "fronts_3d": 1
     }
   ],
-  "anuncios": [],
+  "anuncios": [
+    {
+      "nome": "Maia - CTV15 - 26/12/2026",
+      "conta": "GM CA2-3 USD",
+      "tipo": "Venda",
+      "objetivo": "OUTCOME_SALES",
+      "leva": "LEVA 14",
+      "estrutura": "CBO 1-1-X",
+      "campanha": "Maia - CA2-3 - LEVA 14 - CBO 1-1-X - WW - 26/12",
+      "campanha_id": "120251157497170094",
+      "id": "120251157497170094|Maia - CTV15 - 26/12/2026",
+      "status": "sem gasto hoje",
+      "gasto": 0,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 2,
+      "fat": 0,
+      "lucro": 0,
+      "roi": null
+    }
+  ],
   "reprovados": [
     {
       "fonte": "meta",
@@ -5799,10 +5820,10 @@
   "reprovados_utmify": [],
   "paises": {},
   "fontes": {
-    "conta": "2026-12-28T03:01:33.900Z",
-    "campanha": "2026-12-28T03:01:33.900Z",
-    "anuncio": "2026-12-28T03:01:33.900Z",
-    "meta": "2026-12-28T03:01:33.900Z"
+    "conta": "2026-12-28T03:11:07.334Z",
+    "campanha": "2026-12-28T03:11:07.334Z",
+    "anuncio": "2026-12-28T03:11:07.334Z",
+    "meta": "2026-12-28T03:11:07.334Z"
   },
   "aviso_gasto": "gasto LA pode estar incompleto",
   "contas_gm": [
@@ -6049,6 +6070,6 @@
   ],
   "paises_meta": {},
   "paises_meta_fx": 0.18181818181818182,
-  "atualizado_em": "2026-12-28T03:01:33.905Z",
+  "atualizado_em": "2026-12-28T03:11:07.337Z",
   "campanhas_hora": {}
 }

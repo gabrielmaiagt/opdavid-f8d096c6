@@ -1,12 +1,12 @@
 {
   "resumo": {
     "gasto": 0,
-    "vendas": 0,
+    "vendas": 1,
     "imposto": 0,
     "taxas": 0,
-    "pendentes": 0,
-    "fat": 0,
-    "lucro": 0,
+    "pendentes": 1,
+    "fat": 33.98,
+    "lucro": 33.98,
     "roi": null
   },
   "contas": [
@@ -32,12 +32,12 @@
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
       "gasto": 0,
-      "vendas": 0,
+      "vendas": 1,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": 0,
+      "pendentes": 1,
+      "fat": 33.98,
+      "lucro": 33.98,
       "roi": null
     },
     {
@@ -236,14 +236,72 @@
       "roi": null
     }
   ],
-  "campanhas": [],
-  "anuncios": [],
-  "paises": {},
-  "fontes": {
-    "conta": "2026-12-28T03:01:33.942Z",
-    "campanha": "2026-12-28T03:01:33.942Z",
-    "anuncio": "2026-12-28T03:01:33.942Z"
+  "campanhas": [
+    {
+      "tipo": "Venda",
+      "conta": "CA3",
+      "leva": "LEVA 10",
+      "estrutura": "CBO",
+      "campanha": "Abade - CA3 - Leva 10 Vencedores - CBO - WW - 26.12",
+      "campanha_id": "120249756203860125",
+      "criada": null,
+      "inicio": null,
+      "fuso": null,
+      "status": "sem gasto hoje",
+      "status_utmify": "sem gasto hoje",
+      "resultado": null,
+      "quantidade": 1,
+      "gasto": 0,
+      "vendas": 1,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 1,
+      "fat": 33.98,
+      "lucro": 33.98,
+      "roi": null,
+      "fronts": 1,
+      "fronts_3d": 10
+    }
+  ],
+  "anuncios": [
+    {
+      "nome": "Abade CTV6 26.12.26",
+      "conta": "CA3",
+      "tipo": "Venda",
+      "leva": "LEVA 10",
+      "estrutura": "CBO",
+      "campanha": "Abade - CA3 - Leva 10 Vencedores - CBO - WW - 26.12",
+      "campanha_id": "120249756203860125",
+      "id": "120249756203860125|Abade CTV6 26.12.26",
+      "status": "sem gasto hoje",
+      "gasto": 0,
+      "vendas": 1,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 1,
+      "fat": 33.98,
+      "lucro": 33.98,
+      "roi": null
+    }
+  ],
+  "paises": {
+    "US": {
+      "f": 1,
+      "u": 0,
+      "a": 0,
+      "b": 0,
+      "cents": 3398
+    }
   },
-  "atualizado_em": "2026-12-28T03:01:33.942Z",
+  "fontes": {
+    "conta": "2026-12-28T03:11:07.367Z",
+    "campanha": "2026-12-28T03:11:07.367Z",
+    "anuncio": "2026-12-28T03:11:07.367Z"
+  },
+  "atualizado_em": "2026-12-28T03:11:07.367Z",
+  "upsell_pendente": {
+    "vendas": 1,
+    "fat": 52.79
+  },
   "campanhas_hora": {}
 }
