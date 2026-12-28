@@ -1,13 +1,13 @@
 {
   "resumo": {
-    "gasto": 167.62,
-    "vendas": 3,
+    "gasto": 173.42,
+    "vendas": 4,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 7,
-    "fat": 154.72,
-    "lucro": -12.9,
-    "roi": 0.9230402099988068,
+    "fat": 171.78,
+    "lucro": -1.64,
+    "roi": 0.9905431899434899,
     "upsell": {
       "vendas": 1,
       "fat": 52.78
@@ -20,14 +20,14 @@
       "limite": null,
       "status": "Conta do David",
       "status_utmify": null,
-      "gasto": 157.8,
-      "vendas": 3,
+      "gasto": 169.72,
+      "vendas": 4,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 7,
-      "fat": 154.72,
-      "lucro": -3.08,
-      "roi": 0.9804816223067173,
+      "fat": 171.78,
+      "lucro": 2.06,
+      "roi": 1.0121376384633514,
       "upsell": {
         "vendas": 1,
         "fat": 52.78
@@ -35,13 +35,13 @@
     },
     {
       "conta": "Sem conta",
-      "gasto": 1.08,
+      "gasto": 1.11,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -1.08,
+      "lucro": -1.11,
       "roi": 0
     }
   ],
@@ -58,14 +58,14 @@
       "status_utmify": null,
       "resultado": null,
       "quantidade": 1,
-      "gasto": 142.62,
-      "vendas": 3,
+      "gasto": 154.18,
+      "vendas": 4,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 5,
-      "fat": 154.72,
-      "lucro": 12.1,
-      "roi": 1.084840835787407,
+      "fat": 171.78,
+      "lucro": 17.6,
+      "roi": 1.1141522895317162,
       "upsell": {
         "vendas": 1,
         "fat": 52.78
@@ -83,13 +83,13 @@
       "status_utmify": null,
       "resultado": null,
       "quantidade": 1,
-      "gasto": 15.18,
+      "gasto": 15.54,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 2,
       "fat": 0,
-      "lucro": -15.18,
+      "lucro": -15.54,
       "roi": 0
     },
     {
@@ -101,13 +101,13 @@
       "campanha": "AQUECIMENTO BR - 21/12/2026 - $5",
       "campanha_id": "120252657511430588",
       "quantidade": 1,
-      "gasto": 1.08,
+      "gasto": 1.11,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -1.08,
+      "lucro": -1.11,
       "roi": 0
     }
   ],
@@ -144,11 +144,11 @@
       "id": "David - CA3 - LEVA 10 - CBO EUA - 21/12/2026|CTV7 - 16/12/2026",
       "status": null,
       "gasto": 0,
-      "vendas": 2,
+      "vendas": 3,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 4,
-      "fat": 120.74,
+      "fat": 137.8,
       "lucro": 52.78,
       "roi": null,
       "upsell": {
@@ -162,16 +162,16 @@
   "nota": "David · US$ · só vendas pela UTM (utmCampaign com \"david\"), gasto Meta da dash David",
   "paises": {
     "US": {
-      "f": 3,
+      "f": 4,
       "u": 1,
       "a": 1,
       "b": 0,
-      "cents": 15471
+      "cents": 17177
     }
   },
   "upsell_pendente": {
-    "vendas": 5,
-    "fat": 282.72
+    "vendas": 6,
+    "fat": 335.5
   },
   "upsell_horas": {
     "02": {
@@ -179,11 +179,11 @@
       "fat": 52.78
     }
   },
-  "atualizado_em": "2026-12-28T05:32:31.551Z",
+  "atualizado_em": "2026-12-28T05:41:19.423Z",
   "fontes": {
-    "conta": "2026-12-28T05:32:31.551Z",
-    "campanha": "2026-12-28T05:32:31.551Z",
-    "anuncio": "2026-12-28T05:32:31.551Z"
+    "conta": "2026-12-28T05:41:19.423Z",
+    "campanha": "2026-12-28T05:41:19.423Z",
+    "anuncio": "2026-12-28T05:41:19.423Z"
   },
   "campanhas_hora": {
     "0": [
@@ -205,7 +205,7 @@
     "2": [
       {
         "campanha": "David - CA3 - LEVA 10 - CBO EUA - 21/12/2026",
-        "front": 1,
+        "front": 2,
         "upsell": 0,
         "recuperado": 1
       }
