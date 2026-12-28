@@ -5683,26 +5683,6 @@
       }
     },
     {
-      "nome": "Maia - CTV15 - 24/12/2026",
-      "conta": "GM CA2-3 USD",
-      "tipo": "Venda",
-      "objetivo": "OUTCOME_SALES",
-      "leva": "LEVA 14",
-      "estrutura": "CBO 1-1-X",
-      "campanha": "Maia - CA2-3 - LEVA 14 - CBO 1-1-X - WW - 24/12",
-      "campanha_id": "120251142595220094",
-      "id": "120251142595220094|Maia - CTV15 - 24/12/2026",
-      "status": "sem gasto hoje",
-      "gasto": 0,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 1,
-      "fat": 0,
-      "lucro": 0,
-      "roi": null
-    },
-    {
       "nome": "Maia - CTV15 - 26/12/2026",
       "conta": "GM CA2-3 USD",
       "tipo": "Venda",
@@ -5725,26 +5705,6 @@
         "vendas": 2,
         "fat": 114.97
       }
-    },
-    {
-      "nome": "Maia - L10 CTV3 - 27/12/2026",
-      "conta": "GM CA7-2 USD",
-      "tipo": "Venda",
-      "objetivo": "OUTCOME_SALES",
-      "leva": "Outras",
-      "estrutura": "CBO 1-1-X",
-      "campanha": "Maia - CA7-2 - CAMPEOES - CBO 1-1-X - WW - 27/12",
-      "campanha_id": "120254067518380028",
-      "id": "120254067536600028",
-      "status": "CAMPAIGN_PAUSED",
-      "gasto": 4.58,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 2,
-      "fat": 0,
-      "lucro": -4.58,
-      "roi": 0
     },
     {
       "nome": "Maia - L10 CTV7 - 27/12/2026",
@@ -5789,26 +5749,6 @@
       "fat": 33.98,
       "lucro": 32.93,
       "roi": 32.36
-    },
-    {
-      "nome": "Maia - L11 CTV14 - 27/12/2026",
-      "conta": "GM CA7-2 USD",
-      "tipo": "Venda",
-      "objetivo": "OUTCOME_SALES",
-      "leva": "Outras",
-      "estrutura": "CBO 1-1-X",
-      "campanha": "Maia - CA7-2 - CAMPEOES - CBO 1-1-X - WW - 27/12",
-      "campanha_id": "120254067518380028",
-      "id": "120254067538430028",
-      "status": "CAMPAIGN_PAUSED",
-      "gasto": 9.4,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 1,
-      "fat": 0,
-      "lucro": -9.4,
-      "roi": 0
     },
     {
       "nome": "Maia - L14 CTV14 - 26/12/2026",
@@ -6075,10 +6015,10 @@
     }
   },
   "fontes": {
-    "conta": "2026-12-28T10:51:06.077Z",
+    "conta": "2026-12-28T11:01:31.524Z",
     "campanha": "2026-12-28T10:51:06.077Z",
-    "anuncio": "2026-12-28T10:51:06.077Z",
-    "meta": "2026-12-28T10:51:06.077Z"
+    "anuncio": "2026-12-28T11:01:31.524Z",
+    "meta": "2026-12-28T11:01:31.524Z"
   },
   "aviso_gasto": "gasto LA pode estar incompleto",
   "contas_gm": [
@@ -7121,6 +7061,9 @@
       "fat": 365.58
     }
   },
+  "niveis_pendentes": [
+    "campaign"
+  ],
   "campanhas_hora": {
     "0": [
       {
