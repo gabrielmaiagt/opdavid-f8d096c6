@@ -1,16 +1,16 @@
 {
   "resumo": {
-    "gasto": 384.84,
+    "gasto": 393.26,
     "vendas": 9,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 14,
-    "fat": 852.35,
-    "lucro": 467.51,
-    "roi": 2.2148165471364725,
+    "fat": 905.14,
+    "lucro": 511.88,
+    "roi": 2.3016325077556834,
     "upsell": {
-      "vendas": 9,
-      "fat": 563.45
+      "vendas": 10,
+      "fat": 616.24
     }
   },
   "contas": [
@@ -20,18 +20,29 @@
       "limite": null,
       "status": "Conta do David",
       "status_utmify": null,
-      "gasto": 370.56,
+      "gasto": 381.31,
       "vendas": 9,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 14,
-      "fat": 852.35,
-      "lucro": 481.79,
-      "roi": 2.3001673143350603,
+      "fat": 905.14,
+      "lucro": 523.83,
+      "roi": 2.3737641289239724,
       "upsell": {
-        "vendas": 9,
-        "fat": 563.45
+        "vendas": 10,
+        "fat": 616.24
       }
+    },
+    {
+      "conta": "CA1",
+      "gasto": 0.04,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -0.04,
+      "roi": 0
     },
     {
       "conta": "CA2",
@@ -56,25 +67,14 @@
       "roi": null
     },
     {
-      "conta": "CA1",
-      "gasto": 0.04,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": -0.04,
-      "roi": 0
-    },
-    {
       "conta": "Sem conta",
-      "gasto": 3.46,
+      "gasto": 3.49,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -3.46,
+      "lucro": -3.49,
       "roi": 0
     }
   ],
@@ -91,17 +91,17 @@
       "status_utmify": null,
       "resultado": null,
       "quantidade": 1,
-      "gasto": 346.28,
+      "gasto": 356.83,
       "vendas": 9,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 12,
-      "fat": 852.35,
-      "lucro": 506.07,
-      "roi": 2.461447383620192,
+      "fat": 905.14,
+      "lucro": 548.31,
+      "roi": 2.5366140739287615,
       "upsell": {
-        "vendas": 9,
-        "fat": 563.45
+        "vendas": 10,
+        "fat": 616.24
       }
     },
     {
@@ -116,13 +116,49 @@
       "status_utmify": null,
       "resultado": null,
       "quantidade": 1,
-      "gasto": 24.28,
+      "gasto": 24.48,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 2,
       "fat": 0,
-      "lucro": -24.28,
+      "lucro": -24.48,
+      "roi": 0
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "CA1",
+      "leva": "Outras",
+      "estrutura": "Outra",
+      "campanha": "DAVID FACE BID CA1",
+      "campanha_id": "120254588730210067",
+      "quantidade": 1,
+      "gasto": 0,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": 0,
+      "roi": null
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "CA1",
+      "leva": "Outras",
+      "estrutura": "Outra",
+      "campanha": "DAVID 5 PAISES FACE BID CA1",
+      "campanha_id": "120254588906400067",
+      "quantidade": 1,
+      "gasto": 0.04,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -0.04,
       "roi": 0
     },
     {
@@ -218,42 +254,6 @@
     {
       "tipo": "Venda",
       "objetivo": null,
-      "conta": "CA1",
-      "leva": "Outras",
-      "estrutura": "Outra",
-      "campanha": "DAVID FACE BID CA1",
-      "campanha_id": "120254588730210067",
-      "quantidade": 1,
-      "gasto": 0,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": 0,
-      "roi": null
-    },
-    {
-      "tipo": "Venda",
-      "objetivo": null,
-      "conta": "CA1",
-      "leva": "Outras",
-      "estrutura": "Outra",
-      "campanha": "DAVID 5 PAISES FACE BID CA1",
-      "campanha_id": "120254588906400067",
-      "quantidade": 1,
-      "gasto": 0.04,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": -0.04,
-      "roi": 0
-    },
-    {
-      "tipo": "Venda",
-      "objetivo": null,
       "conta": "CA3",
       "leva": "Outras",
       "estrutura": "Outra",
@@ -296,13 +296,13 @@
       "campanha": "AQUECIMENTO BR - 21/12/2026 - $5",
       "campanha_id": "120252657511430588",
       "quantidade": 1,
-      "gasto": 3.46,
+      "gasto": 3.49,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -3.46,
+      "lucro": -3.49,
       "roi": 0
     }
   ],
@@ -347,12 +347,12 @@
       "imposto": 0,
       "taxas": 0,
       "pendentes": 11,
-      "fat": 586.55,
-      "lucro": 365.61,
+      "fat": 639.34,
+      "lucro": 418.4,
       "roi": null,
       "upsell": {
-        "vendas": 6,
-        "fat": 365.61
+        "vendas": 7,
+        "fat": 418.4
       }
     }
   ],
@@ -362,20 +362,20 @@
   "paises": {
     "US": {
       "f": 9,
-      "u": 9,
-      "a": 7,
+      "u": 10,
+      "a": 8,
       "b": 2,
-      "cents": 85234
+      "cents": 90513
     }
   },
   "upsell_pendente": {
     "vendas": 12,
-    "fat": 751.88
+    "fat": 761.28
   },
   "upsell_horas": {
     "10": {
-      "vendas": 5,
-      "fat": 312.83
+      "vendas": 6,
+      "fat": 365.62
     },
     "08": {
       "vendas": 3,
@@ -386,11 +386,11 @@
       "fat": 52.78
     }
   },
-  "atualizado_em": "2026-12-28T13:21:19.111Z",
+  "atualizado_em": "2026-12-28T13:31:19.720Z",
   "fontes": {
-    "conta": "2026-12-28T13:21:19.111Z",
-    "campanha": "2026-12-28T13:21:19.111Z",
-    "anuncio": "2026-12-28T13:21:19.111Z"
+    "conta": "2026-12-28T13:31:19.720Z",
+    "campanha": "2026-12-28T13:31:19.720Z",
+    "anuncio": "2026-12-28T13:31:19.720Z"
   },
   "campanhas_hora": {
     "0": [
@@ -438,7 +438,7 @@
         "campanha": "David - CA3 - LEVA 10 - CBO EUA - 21/12/2026",
         "front": 3,
         "upsell": 0,
-        "recuperado": 5
+        "recuperado": 6
       }
     ]
   }
