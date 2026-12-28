@@ -1,13 +1,13 @@
 {
   "resumo": {
-    "gasto": 776.48,
+    "gasto": 788.46,
     "vendas": 16,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 23,
     "fat": 1527.57,
-    "lucro": 751.09,
-    "roi": 1.9673011539254068,
+    "lucro": 739.11,
+    "roi": 1.9374096339700173,
     "upsell": {
       "vendas": 17,
       "fat": 1034.65
@@ -20,13 +20,13 @@
       "limite": null,
       "status": "Conta do David",
       "status_utmify": null,
-      "gasto": 0.2,
+      "gasto": 2.09,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 1,
       "fat": 0,
-      "lucro": -0.2,
+      "lucro": -2.09,
       "roi": 0
     },
     {
@@ -35,14 +35,14 @@
       "limite": null,
       "status": "Conta do David",
       "status_utmify": null,
-      "gasto": 759.95,
+      "gasto": 776.33,
       "vendas": 16,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 22,
       "fat": 1527.57,
-      "lucro": 767.62,
-      "roi": 2.0100927692611354,
+      "lucro": 751.24,
+      "roi": 1.967681269563201,
       "upsell": {
         "vendas": 17,
         "fat": 1034.65
@@ -50,35 +50,35 @@
     },
     {
       "conta": "CA1",
-      "gasto": 0.57,
+      "gasto": 0.67,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -0.57,
+      "lucro": -0.67,
       "roi": 0
     },
     {
       "conta": "CA4",
-      "gasto": 0.05,
+      "gasto": 0.06,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -0.05,
+      "lucro": -0.06,
       "roi": 0
     },
     {
       "conta": "Sem conta",
-      "gasto": 4.52,
+      "gasto": 4.58,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -4.52,
+      "lucro": -4.58,
       "roi": 0
     }
   ],
@@ -116,14 +116,14 @@
       "status_utmify": null,
       "resultado": null,
       "quantidade": 1,
-      "gasto": 708.25,
+      "gasto": 719.88,
       "vendas": 15,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 15,
       "fat": 1510.51,
-      "lucro": 802.26,
-      "roi": 2.132735615954818,
+      "lucro": 790.63,
+      "roi": 2.0982802689337112,
       "upsell": {
         "vendas": 17,
         "fat": 1034.65
@@ -141,13 +141,13 @@
       "status_utmify": null,
       "resultado": null,
       "quantidade": 1,
-      "gasto": 51.14,
+      "gasto": 51.36,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 7,
       "fat": 0,
-      "lucro": -51.14,
+      "lucro": -51.36,
       "roi": 0
     },
     {
@@ -198,13 +198,13 @@
       "campanha": "DAVID 5 PAISES FACE BID CA1",
       "campanha_id": "120254588906400067",
       "quantidade": 1,
-      "gasto": 0.57,
+      "gasto": 0.67,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -0.57,
+      "lucro": -0.67,
       "roi": 0
     },
     {
@@ -216,14 +216,14 @@
       "campanha": "DAVID FACE BID CA2",
       "campanha_id": "120250725666260641",
       "quantidade": 1,
-      "gasto": 0,
+      "gasto": 1.75,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": 0,
-      "roi": null
+      "lucro": -1.75,
+      "roi": 0
     },
     {
       "tipo": "Venda",
@@ -233,24 +233,6 @@
       "estrutura": "Outra",
       "campanha": "DAVID 5 PAISES FACE BID CA2",
       "campanha_id": "120250725838040641",
-      "quantidade": 1,
-      "gasto": 0.2,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": -0.2,
-      "roi": 0
-    },
-    {
-      "tipo": "Venda",
-      "objetivo": null,
-      "conta": "CA3",
-      "leva": "Outras",
-      "estrutura": "Outra",
-      "campanha": "DAVID FACE BID CA3",
-      "campanha_id": "120251608761150207",
       "quantidade": 1,
       "gasto": 0.34,
       "vendas": 0,
@@ -267,16 +249,34 @@
       "conta": "CA3",
       "leva": "Outras",
       "estrutura": "Outra",
-      "campanha": "DAVID 5 PAISES FACE BID CA3",
-      "campanha_id": "120251608986160207",
+      "campanha": "DAVID FACE BID CA3",
+      "campanha_id": "120251608761150207",
       "quantidade": 1,
-      "gasto": 0.22,
+      "gasto": 4.42,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -0.22,
+      "lucro": -4.42,
+      "roi": 0
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "CA3",
+      "leva": "Outras",
+      "estrutura": "Outra",
+      "campanha": "DAVID 5 PAISES FACE BID CA3",
+      "campanha_id": "120251608986160207",
+      "quantidade": 1,
+      "gasto": 0.67,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -0.67,
       "roi": 0
     },
     {
@@ -324,13 +324,13 @@
       "campanha": "DAVID 5 PAISES FACE BID CA4",
       "campanha_id": "120273279938630362",
       "quantidade": 1,
-      "gasto": 0.05,
+      "gasto": 0.06,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -0.05,
+      "lucro": -0.06,
       "roi": 0
     },
     {
@@ -342,13 +342,13 @@
       "campanha": "AQUECIMENTO BR - 21/12/2026 - $5",
       "campanha_id": "120252657511430588",
       "quantidade": 1,
-      "gasto": 4.52,
+      "gasto": 4.58,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -4.52,
+      "lucro": -4.58,
       "roi": 0
     }
   ],
@@ -488,11 +488,11 @@
       "fat": 52.78
     }
   },
-  "atualizado_em": "2026-12-28T19:32:27.127Z",
+  "atualizado_em": "2026-12-28T19:41:19.274Z",
   "fontes": {
-    "conta": "2026-12-28T19:32:27.127Z",
-    "campanha": "2026-12-28T19:32:27.127Z",
-    "anuncio": "2026-12-28T19:32:27.127Z"
+    "conta": "2026-12-28T19:41:19.274Z",
+    "campanha": "2026-12-28T19:41:19.274Z",
+    "anuncio": "2026-12-28T19:41:19.274Z"
   },
   "campanhas_hora": {
     "0": [
