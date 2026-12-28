@@ -1,14 +1,14 @@
 {
   "subidas": [],
   "resumo": {
-    "gasto": 531.36,
+    "gasto": 531.9,
     "vendas": 13,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 13,
     "fat": 954.38,
-    "lucro": 423.02,
-    "roi": 1.8,
+    "lucro": 422.48,
+    "roi": 1.79,
     "upsell": {
       "vendas": 9,
       "fat": 563.42
@@ -114,19 +114,19 @@
       "conta": "GM CA2-3 USD",
       "moeda": "USD",
       "limite": "US$ 101.640,69",
-      "status_meta": 3,
-      "saldo": 187.57,
+      "status_meta": 1,
+      "saldo": 22.41,
       "disable_reason": 0,
       "dsl": 101640.69,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 353.34,
+      "gasto": 353.86,
       "vendas": 11,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 10,
       "fat": 833.65,
-      "lucro": 480.31,
+      "lucro": 479.79,
       "roi": 2.36,
       "upsell": {
         "vendas": 8,
@@ -351,7 +351,7 @@
       "moeda": "USD",
       "limite": "US$ 1.000,00",
       "status_meta": 3,
-      "saldo": 36.2,
+      "saldo": 36.22,
       "disable_reason": 0,
       "dsl": 1000,
       "status": "ACTIVE",
@@ -408,18 +408,18 @@
       "moeda": "USD",
       "limite": "US$ 250,00",
       "status_meta": 3,
-      "saldo": 38.01,
+      "saldo": 38.03,
       "disable_reason": 0,
       "dsl": 250,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 34.19,
+      "gasto": 34.21,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -34.19,
+      "lucro": -34.21,
       "roi": 0
     }
   ],
@@ -2882,13 +2882,13 @@
       "status_utmify": "PAUSED",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 51.57,
+      "gasto": 52.09,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -51.57,
+      "lucro": -52.09,
       "roi": 0,
       "fronts": 0,
       "fronts_3d": 6
@@ -5645,13 +5645,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 34.19,
+      "gasto": 34.21,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -34.19,
+      "lucro": -34.21,
       "roi": 0,
       "fronts": 0,
       "fronts_3d": 1
@@ -6075,10 +6075,10 @@
     }
   },
   "fontes": {
-    "conta": "2026-12-28T14:01:13.158Z",
-    "campanha": "2026-12-28T14:01:13.158Z",
-    "anuncio": "2026-12-28T14:01:13.158Z",
-    "meta": "2026-12-28T14:01:13.158Z"
+    "conta": "2026-12-28T14:11:10.357Z",
+    "campanha": "2026-12-28T14:11:10.357Z",
+    "anuncio": "2026-12-28T14:11:10.357Z",
+    "meta": "2026-12-28T14:11:10.357Z"
   },
   "aviso_gasto": "gasto LA pode estar incompleto",
   "contas_gm": [
@@ -6124,7 +6124,7 @@
     },
     {
       "conta": "GM CA2-3 USD",
-      "status": 3,
+      "status": 1,
       "motivo": 0,
       "moeda": "USD",
       "cartao": true,
@@ -6325,7 +6325,7 @@
   ],
   "paises_meta": {
     "AU": {
-      "gasto": 42.66,
+      "gasto": 42.7,
       "imp": 284,
       "click": 20
     },
@@ -6380,7 +6380,7 @@
       "click": 0
     },
     "MY": {
-      "gasto": 5.31,
+      "gasto": 5.32,
       "imp": 66,
       "click": 5
     },
@@ -6420,8 +6420,8 @@
       "click": 1
     },
     "MF": {
-      "gasto": 0.04,
-      "imp": 9,
+      "gasto": 0.05,
+      "imp": 10,
       "click": 0
     },
     "SC": {
@@ -6450,8 +6450,8 @@
       "click": 0
     },
     "US": {
-      "gasto": 451.5,
-      "imp": 2676,
+      "gasto": 452.08,
+      "imp": 2680,
       "click": 199
     },
     "ZM": {
@@ -7111,7 +7111,7 @@
     }
   },
   "paises_meta_fx": 0.18181818181818182,
-  "atualizado_em": "2026-12-28T14:01:13.307Z",
+  "atualizado_em": "2026-12-28T14:11:10.365Z",
   "upsell_pendente": {
     "vendas": 12,
     "fat": 682.31
