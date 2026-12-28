@@ -16,24 +16,24 @@
       "limite": null,
       "status": "Conta do David",
       "status_utmify": null,
-      "gasto": 64.09,
+      "gasto": 66.02,
       "vendas": 1,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 1,
       "fat": 33.98,
-      "lucro": -30.11,
-      "roi": 0.5301919176158526
+      "lucro": -32.04,
+      "roi": 0.5146925174189639
     },
     {
       "conta": "Sem conta",
-      "gasto": 0.51,
+      "gasto": 0.61,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -0.51,
+      "lucro": -0.61,
       "roi": 0
     }
   ],
@@ -50,14 +50,32 @@
       "status_utmify": null,
       "resultado": null,
       "quantidade": 1,
-      "gasto": 55.02,
+      "gasto": 56.95,
       "vendas": 1,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 1,
       "fat": 33.98,
-      "lucro": -21.04,
-      "roi": 0.6175936023264267
+      "lucro": -22.97,
+      "roi": 0.5966637401229148
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "Sem conta",
+      "leva": "Outras",
+      "estrutura": "Outra",
+      "campanha": "AQUECIMENTO BR - 21/12/2026 - $5",
+      "campanha_id": "120252657511430588",
+      "quantidade": 1,
+      "gasto": 0.61,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -0.61,
+      "roi": 0
     },
     {
       "tipo": "Venda",
@@ -75,24 +93,6 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": -9.07,
-      "roi": 0
-    },
-    {
-      "tipo": "Venda",
-      "objetivo": null,
-      "conta": "Sem conta",
-      "leva": "Outras",
-      "estrutura": "Outra",
-      "campanha": "AQUECIMENTO BR - 21/12/2026 - $5",
-      "campanha_id": "120252657511430588",
-      "quantidade": 1,
-      "gasto": 0.51,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": -0.51,
       "roi": 0
     }
   ],
@@ -130,11 +130,11 @@
       "cents": 3398
     }
   },
-  "atualizado_em": "2026-12-28T04:11:36.023Z",
+  "atualizado_em": "2026-12-28T04:21:11.021Z",
   "fontes": {
-    "conta": "2026-12-28T04:11:36.023Z",
-    "campanha": "2026-12-28T04:11:36.023Z",
-    "anuncio": "2026-12-28T04:11:36.023Z"
+    "conta": "2026-12-28T04:21:11.021Z",
+    "campanha": "2026-12-28T04:21:11.021Z",
+    "anuncio": "2026-12-28T04:21:11.021Z"
   },
   "campanhas_hora": {
     "0": [
