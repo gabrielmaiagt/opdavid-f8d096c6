@@ -1,14 +1,14 @@
 {
   "subidas": [],
   "resumo": {
-    "gasto": 54.99,
+    "gasto": 55.58,
     "vendas": 1,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 1,
     "fat": 86.34,
-    "lucro": 31.35,
-    "roi": 1.57,
+    "lucro": 30.76,
+    "roi": 1.55,
     "upsell": {
       "vendas": 1,
       "fat": 52.53
@@ -58,18 +58,18 @@
       "moeda": "USD",
       "limite": "US$ 1.000,00",
       "status_meta": 1,
-      "saldo": 4.14,
+      "saldo": 4.81,
       "disable_reason": 0,
       "dsl": 1000,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 24.43,
+      "gasto": 25.02,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -24.43,
+      "lucro": -25.02,
       "roi": 0
     },
     {
@@ -2554,13 +2554,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 24.43,
+      "gasto": 25.02,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -24.43,
+      "lucro": -25.02,
       "roi": 0,
       "fronts": 0,
       "fronts_3d": 4
@@ -6108,10 +6108,10 @@
     }
   },
   "fontes": {
-    "conta": "2026-12-29T05:51:07.352Z",
-    "campanha": "2026-12-29T05:51:07.352Z",
-    "anuncio": "2026-12-29T05:51:07.352Z",
-    "meta": "2026-12-29T05:51:07.352Z"
+    "conta": "2026-12-29T06:01:20.316Z",
+    "campanha": "2026-12-29T06:01:20.316Z",
+    "anuncio": "2026-12-29T06:01:20.316Z",
+    "meta": "2026-12-29T06:01:20.316Z"
   },
   "contas_gm": [
     {
@@ -6393,8 +6393,8 @@
       "click": 0
     },
     "AU": {
-      "gasto": 9.57,
-      "imp": 37,
+      "gasto": 9.59,
+      "imp": 39,
       "click": 4
     },
     "AT": {
@@ -6452,14 +6452,19 @@
       "imp": 7,
       "click": 0
     },
+    "GD": {
+      "gasto": 0.03,
+      "imp": 1,
+      "click": 1
+    },
     "HK": {
       "gasto": 0.04,
       "imp": 1,
       "click": 0
     },
     "ID": {
-      "gasto": 0.01,
-      "imp": 2,
+      "gasto": 0.14,
+      "imp": 3,
       "click": 1
     },
     "KW": {
@@ -6513,8 +6518,8 @@
       "click": 0
     },
     "US": {
-      "gasto": 43.37,
-      "imp": 249,
+      "gasto": 43.66,
+      "imp": 251,
       "click": 30
     },
     "UZ": {
@@ -6664,7 +6669,7 @@
     }
   },
   "paises_meta_fx": 0.18181818181818182,
-  "atualizado_em": "2026-12-29T05:51:08.564Z",
+  "atualizado_em": "2026-12-29T06:01:20.323Z",
   "gasto_brt": {
     "contas": [
       {
