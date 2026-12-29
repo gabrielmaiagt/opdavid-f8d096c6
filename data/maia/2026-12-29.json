@@ -5,7 +5,7 @@
     "vendas": 2,
     "imposto": 0,
     "taxas": 0,
-    "pendentes": 3,
+    "pendentes": 4,
     "fat": 173.11,
     "lucro": 83.53,
     "roi": 1.93,
@@ -58,7 +58,7 @@
       "moeda": "USD",
       "limite": "US$ 1.000,00",
       "status_meta": 1,
-      "saldo": 8.29,
+      "saldo": 8.36,
       "disable_reason": 0,
       "dsl": 1000,
       "status": "ACTIVE",
@@ -67,7 +67,7 @@
       "vendas": 1,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 2,
+      "pendentes": 3,
       "fat": 86.77,
       "lucro": 29.07,
       "roi": 1.5,
@@ -2562,7 +2562,7 @@
       "vendas": 1,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 2,
+      "pendentes": 3,
       "fat": 86.77,
       "lucro": 29.07,
       "roi": 1.5,
@@ -2586,7 +2586,7 @@
       "inicio": "2026-12-29T11:53:21-0300",
       "fuso": "America/Sao_Paulo",
       "total_ads": 9,
-      "rejeitados": 0,
+      "rejeitados": 1,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
       "resultado": null,
@@ -4735,7 +4735,7 @@
       "criada": "2026-12-29T11:58:27-0300",
       "inicio": "2026-12-29T12:00:00-0300",
       "fuso": "America/Sao_Paulo",
-      "total_ads": 1,
+      "total_ads": 5,
       "rejeitados": 0,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
@@ -5958,7 +5958,7 @@
       "vendas": 1,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 2,
+      "pendentes": 3,
       "fat": 86.77,
       "lucro": 44.57,
       "roi": 2.06,
@@ -6154,8 +6154,8 @@
       "tipo": "Venda",
       "detalhe": "Outras · Outra",
       "leva": "Outras",
-      "quantidade": 5,
-      "total": 80
+      "quantidade": 6,
+      "total": 84
     },
     {
       "fonte": "meta",
@@ -6198,10 +6198,10 @@
     }
   },
   "fontes": {
-    "conta": "2026-12-29T14:59:04.889Z",
-    "campanha": "2026-12-29T14:59:04.889Z",
-    "anuncio": "2026-12-29T14:59:04.889Z",
-    "meta": "2026-12-29T14:59:04.889Z"
+    "conta": "2026-12-29T15:01:14.482Z",
+    "campanha": "2026-12-29T15:01:14.482Z",
+    "anuncio": "2026-12-29T15:01:14.482Z",
+    "meta": "2026-12-29T15:01:14.482Z"
   },
   "contas_gm": [
     {
@@ -6494,7 +6494,7 @@
     },
     "AU": {
       "gasto": 15.11,
-      "imp": 89,
+      "imp": 88,
       "click": 13
     },
     "AT": {
@@ -6708,8 +6708,8 @@
       "click": 0
     },
     "MY": {
-      "gasto": 1.37,
-      "imp": 24,
+      "gasto": 1.39,
+      "imp": 25,
       "click": 3
     },
     "MV": {
@@ -6853,7 +6853,7 @@
       "click": 0
     },
     "US": {
-      "gasto": 66.67,
+      "gasto": 66.66,
       "imp": 375,
       "click": 45
     },
@@ -6964,7 +6964,7 @@
     }
   },
   "paises_meta_fx": 0.18181818181818182,
-  "atualizado_em": "2026-12-29T14:59:04.897Z",
+  "atualizado_em": "2026-12-29T15:01:14.488Z",
   "gasto_brt": {
     "contas": [
       {
