@@ -1,13 +1,13 @@
 {
   "resumo": {
-    "gasto": 145.2,
+    "gasto": 164.81,
     "vendas": 4,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 1,
     "fat": 535.87,
-    "lucro": 390.67,
-    "roi": 3.6905647382920113,
+    "lucro": 371.06,
+    "roi": 3.2514410533341422,
     "upsell": {
       "vendas": 7,
       "fat": 417.29
@@ -64,17 +64,6 @@
       "roi": 0
     },
     {
-      "conta": "CA4",
-      "gasto": 6.14,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": -6.14,
-      "roi": 0
-    },
-    {
       "conta": "CA2",
       "gasto": 8.66,
       "vendas": 0,
@@ -83,6 +72,17 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": -8.66,
+      "roi": 0
+    },
+    {
+      "conta": "CA4",
+      "gasto": 7.51,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -7.51,
       "roi": 0
     }
   ],
@@ -140,24 +140,6 @@
     {
       "tipo": "Venda",
       "objetivo": null,
-      "conta": "Sem conta",
-      "leva": "Outras",
-      "estrutura": "Outra",
-      "campanha": "AQUECIMENTO BR - 21/12/2026 - $5",
-      "campanha_id": "120252657511430588",
-      "quantidade": 1,
-      "gasto": 0.06,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": -0.06,
-      "roi": 0
-    },
-    {
-      "tipo": "Venda",
-      "objetivo": null,
       "conta": "CA1",
       "leva": "Outras",
       "estrutura": "Outra",
@@ -189,6 +171,42 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": -1.88,
+      "roi": 0
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "CA2",
+      "leva": "Outras",
+      "estrutura": "Outra",
+      "campanha": "DAVID FACE BID CA2",
+      "campanha_id": "120250725666260641",
+      "quantidade": 1,
+      "gasto": 1.25,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -1.25,
+      "roi": 0
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "CA2",
+      "leva": "Outras",
+      "estrutura": "Outra",
+      "campanha": "DAVID 5 PAISES FACE BID CA2",
+      "campanha_id": "120250725838040641",
+      "quantidade": 1,
+      "gasto": 7.41,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -7.41,
       "roi": 0
     },
     {
@@ -254,13 +272,13 @@
       "campanha": "DAVID FACE BID CA4",
       "campanha_id": "120273279709260362",
       "quantidade": 1,
-      "gasto": 4.07,
+      "gasto": 4.71,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -4.07,
+      "lucro": -4.71,
       "roi": 0
     },
     {
@@ -272,13 +290,13 @@
       "campanha": "DAVID FACE BID CA4",
       "campanha_id": "120273279782970362",
       "quantidade": 1,
-      "gasto": 1.27,
+      "gasto": 1.99,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -1.27,
+      "lucro": -1.99,
       "roi": 0
     },
     {
@@ -290,49 +308,31 @@
       "campanha": "DAVID 5 PAISES FACE BID CA4",
       "campanha_id": "120273279938630362",
       "quantidade": 1,
-      "gasto": 0.8,
+      "gasto": 0.81,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -0.8,
+      "lucro": -0.81,
       "roi": 0
     },
     {
       "tipo": "Venda",
       "objetivo": null,
-      "conta": "CA2",
+      "conta": "Sem conta",
       "leva": "Outras",
       "estrutura": "Outra",
-      "campanha": "DAVID FACE BID CA2",
-      "campanha_id": "120250725666260641",
+      "campanha": "AQUECIMENTO BR - 21/12/2026 - $5",
+      "campanha_id": "120252657511430588",
       "quantidade": 1,
-      "gasto": 1.25,
+      "gasto": 0.06,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -1.25,
-      "roi": 0
-    },
-    {
-      "tipo": "Venda",
-      "objetivo": null,
-      "conta": "CA2",
-      "leva": "Outras",
-      "estrutura": "Outra",
-      "campanha": "DAVID 5 PAISES FACE BID CA2",
-      "campanha_id": "120250725838040641",
-      "quantidade": 1,
-      "gasto": 7.41,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": -7.41,
+      "lucro": -0.06,
       "roi": 0
     }
   ],
@@ -436,11 +436,11 @@
       "fat": 364.76
     }
   },
-  "atualizado_em": "2026-12-29T04:32:48.959Z",
+  "atualizado_em": "2026-12-29T04:41:20.656Z",
   "fontes": {
-    "conta": "2026-12-29T04:32:48.959Z",
-    "campanha": "2026-12-29T04:32:48.959Z",
-    "anuncio": "2026-12-29T04:32:48.959Z"
+    "conta": "2026-12-29T04:41:20.656Z",
+    "campanha": "2026-12-29T04:41:20.656Z",
+    "anuncio": "2026-12-29T04:41:20.656Z"
   },
   "campanhas_hora": {
     "0": [
