@@ -1,14 +1,14 @@
 {
   "subidas": [],
   "resumo": {
-    "gasto": 45.97,
+    "gasto": 46.45,
     "vendas": 1,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 1,
     "fat": 86.34,
-    "lucro": 40.37,
-    "roi": 1.88,
+    "lucro": 39.89,
+    "roi": 1.86,
     "upsell": {
       "vendas": 1,
       "fat": 52.53
@@ -58,18 +58,18 @@
       "moeda": "USD",
       "limite": "US$ 1.000,00",
       "status_meta": 1,
-      "saldo": 23.69,
+      "saldo": 26,
       "disable_reason": 0,
       "dsl": 1000,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 15.58,
+      "gasto": 15.89,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -15.58,
+      "lucro": -15.89,
       "roi": 0
     },
     {
@@ -202,19 +202,19 @@
       "moeda": "USD",
       "limite": "US$ 281,28",
       "status_meta": 2,
-      "saldo": 5.22,
+      "saldo": 5.3,
       "disable_reason": 1,
       "dsl": 281.28,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 30.39,
+      "gasto": 30.56,
       "vendas": 1,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 1,
       "fat": 86.34,
-      "lucro": 55.95,
-      "roi": 2.84,
+      "lucro": 55.78,
+      "roi": 2.83,
       "upsell": {
         "vendas": 1,
         "fat": 52.53
@@ -2554,13 +2554,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 15.58,
+      "gasto": 15.89,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -15.58,
+      "lucro": -15.89,
       "roi": 0,
       "fronts": 0,
       "fronts_3d": 4
@@ -3511,14 +3511,14 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 18.24,
+      "gasto": 18.41,
       "vendas": 1,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 86.34,
-      "lucro": 68.1,
-      "roi": 4.73,
+      "lucro": 67.93,
+      "roi": 4.69,
       "fronts": 1,
       "fronts_3d": 5,
       "upsell": {
@@ -5908,14 +5908,14 @@
       "campanha_id": "120250024445040532",
       "id": "120250024451510532",
       "status": "ACTIVE",
-      "gasto": 16.05,
+      "gasto": 16.22,
       "vendas": 1,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 86.34,
-      "lucro": 70.29,
-      "roi": 5.38,
+      "lucro": 70.12,
+      "roi": 5.32,
       "upsell": {
         "vendas": 1,
         "fat": 52.53
@@ -6108,10 +6108,10 @@
     }
   },
   "fontes": {
-    "conta": "2026-12-29T04:51:10.146Z",
-    "campanha": "2026-12-29T04:51:10.146Z",
-    "anuncio": "2026-12-29T04:51:10.146Z",
-    "meta": "2026-12-29T04:51:10.146Z"
+    "conta": "2026-12-29T05:01:23.181Z",
+    "campanha": "2026-12-29T05:01:23.181Z",
+    "anuncio": "2026-12-29T05:01:23.181Z",
+    "meta": "2026-12-29T05:01:23.181Z"
   },
   "contas_gm": [
     {
@@ -6388,8 +6388,8 @@
       "click": 0
     },
     "AU": {
-      "gasto": 3.55,
-      "imp": 33,
+      "gasto": 3.83,
+      "imp": 34,
       "click": 3
     },
     "AT": {
@@ -6413,7 +6413,7 @@
       "click": 0
     },
     "CO": {
-      "gasto": 0.04,
+      "gasto": 0.05,
       "imp": 1,
       "click": 0
     },
@@ -6428,17 +6428,17 @@
       "click": 0
     },
     "GH": {
-      "gasto": 0.22,
+      "gasto": 0.23,
       "imp": 5,
       "click": 0
     },
     "LB": {
-      "gasto": 0.18,
+      "gasto": 0.21,
       "imp": 2,
       "click": 0
     },
     "MY": {
-      "gasto": 0.31,
+      "gasto": 0.35,
       "imp": 8,
       "click": 0
     },
@@ -6448,7 +6448,7 @@
       "click": 0
     },
     "MT": {
-      "gasto": 0.57,
+      "gasto": 0.64,
       "imp": 1,
       "click": 0
     },
@@ -6458,18 +6458,18 @@
       "click": 1
     },
     "LC": {
-      "gasto": 0.05,
-      "imp": 10,
+      "gasto": 0.06,
+      "imp": 11,
       "click": 3
     },
     "SE": {
-      "gasto": 0.07,
+      "gasto": 0.08,
       "imp": 1,
       "click": 0
     },
     "US": {
-      "gasto": 40.47,
-      "imp": 234,
+      "gasto": 42.25,
+      "imp": 240,
       "click": 29
     },
     "UZ": {
@@ -6629,7 +6629,7 @@
     }
   },
   "paises_meta_fx": 0.18181818181818182,
-  "atualizado_em": "2026-12-29T04:51:10.152Z",
+  "atualizado_em": "2026-12-29T05:01:23.188Z",
   "gasto_brt": {
     "contas": [
       {
