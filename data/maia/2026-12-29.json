@@ -5878,26 +5878,6 @@
   ],
   "anuncios": [
     {
-      "nome": "Maia - L21 CTV1 - 27/12/2026",
-      "conta": "GM CA3-3 USD",
-      "tipo": "Venda",
-      "objetivo": "OUTCOME_SALES",
-      "leva": "Outras",
-      "estrutura": "Outra",
-      "campanha": "Maia - CA3-3 - NOSSOS - BIDCAP 40 1-1-X - WW - 27/12",
-      "campanha_id": "120250013571840532",
-      "id": "120250013593940532",
-      "status": "ACTIVE",
-      "gasto": 8.8,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 1,
-      "fat": 0,
-      "lucro": -8.8,
-      "roi": 0
-    },
-    {
       "nome": "Maia - L21 CTV9 - 28/12/2026",
       "conta": "GM CA3-3 USD",
       "tipo": "Venda",
@@ -6108,10 +6088,10 @@
     }
   },
   "fontes": {
-    "conta": "2026-12-29T04:21:08.146Z",
+    "conta": "2026-12-29T04:31:49.389Z",
     "campanha": "2026-12-29T04:21:08.146Z",
-    "anuncio": "2026-12-29T04:21:08.146Z",
-    "meta": "2026-12-29T04:21:08.146Z"
+    "anuncio": "2026-12-29T04:31:49.389Z",
+    "meta": "2026-12-29T04:31:49.389Z"
   },
   "contas_gm": [
     {
@@ -6642,6 +6622,9 @@
       "fat": 52.53
     }
   },
+  "niveis_pendentes": [
+    "campaign"
+  ],
   "campanhas_hora": {
     "0": [
       {
