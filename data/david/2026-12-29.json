@@ -1,15 +1,26 @@
 {
   "resumo": {
-    "gasto": 15.96,
+    "gasto": 35.55,
     "vendas": 0,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 0,
     "fat": 0,
-    "lucro": -15.96,
+    "lucro": -35.55,
     "roi": 0
   },
   "contas": [
+    {
+      "conta": "CA2",
+      "gasto": 0.55,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -0.55,
+      "roi": 0
+    },
     {
       "conta": "Sem conta",
       "gasto": 0.02,
@@ -23,17 +34,35 @@
     },
     {
       "conta": "CA3",
-      "gasto": 15.95,
+      "gasto": 27.9,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -15.95,
+      "lucro": -27.9,
       "roi": 0
     }
   ],
   "campanhas": [
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "CA2",
+      "leva": "Outras",
+      "estrutura": "Outra",
+      "campanha": "DAVID 5 PAISES FACE BID CA2",
+      "campanha_id": "120250725838040641",
+      "quantidade": 1,
+      "gasto": 0.55,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -0.55,
+      "roi": 0
+    },
     {
       "tipo": "Venda",
       "objetivo": null,
@@ -61,13 +90,13 @@
       "campanha": "David - CA3 - LEVA 12 - CBO EUA - 16/12/2026",
       "campanha_id": "120251436979860207",
       "quantidade": 1,
-      "gasto": 0.12,
+      "gasto": 0.65,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -0.12,
+      "lucro": -0.65,
       "roi": 0
     },
     {
@@ -79,13 +108,13 @@
       "campanha": "David - CA3 - LEVA 10 - CBO EUA - 21/12/2026",
       "campanha_id": "120251506925570207",
       "quantidade": 1,
-      "gasto": 15.69,
+      "gasto": 26.85,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -15.69,
+      "lucro": -26.85,
       "roi": 0
     },
     {
@@ -97,13 +126,13 @@
       "campanha": "DAVID 5 PAISES FACE BID CA3",
       "campanha_id": "120251608986160207",
       "quantidade": 1,
-      "gasto": 0.14,
+      "gasto": 0.4,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -0.14,
+      "lucro": -0.4,
       "roi": 0
     }
   ],
@@ -112,11 +141,11 @@
   "reprovados_utmify": [],
   "nota": "David · US$ · só vendas pela UTM (utmCampaign com \"david\"), gasto Meta da dash David",
   "paises": {},
-  "atualizado_em": "2026-12-29T03:21:17.550Z",
+  "atualizado_em": "2026-12-29T03:31:23.381Z",
   "fontes": {
-    "conta": "2026-12-29T03:21:17.550Z",
-    "campanha": "2026-12-29T03:21:17.550Z",
-    "anuncio": "2026-12-29T03:21:17.550Z"
+    "conta": "2026-12-29T03:31:23.381Z",
+    "campanha": "2026-12-29T03:31:23.381Z",
+    "anuncio": "2026-12-29T03:31:23.381Z"
   },
   "campanhas_hora": {}
 }
