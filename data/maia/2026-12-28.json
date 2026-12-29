@@ -35,13 +35,13 @@
     }
   ],
   "resumo": {
-    "gasto": 1098.3,
+    "gasto": 1100.46,
     "vendas": 20,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 22,
     "fat": 1527.78,
-    "lucro": 429.48,
+    "lucro": 427.32,
     "roi": 1.39,
     "upsell": {
       "vendas": 15,
@@ -92,18 +92,18 @@
       "moeda": "USD",
       "limite": "US$ 1.000,00",
       "status_meta": 1,
-      "saldo": 4.11,
+      "saldo": 4.54,
       "disable_reason": 0,
       "dsl": 1000,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 296.16,
+      "gasto": 296.29,
       "vendas": 3,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 154.73,
-      "lucro": -141.43,
+      "lucro": -141.56,
       "roi": 0.52,
       "upsell": {
         "vendas": 1,
@@ -153,7 +153,7 @@
       "moeda": "USD",
       "limite": "US$ 101.640,69",
       "status_meta": 2,
-      "saldo": 12.34,
+      "saldo": 12.62,
       "disable_reason": 1,
       "dsl": 101640.69,
       "status": "ACTIVE",
@@ -244,19 +244,19 @@
       "moeda": "USD",
       "limite": "US$ 1.000,00",
       "status_meta": 1,
-      "saldo": 20.5,
+      "saldo": 3.82,
       "disable_reason": 0,
       "dsl": 1000,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 281.19,
+      "gasto": 283.22,
       "vendas": 6,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 8,
       "fat": 539.41,
-      "lucro": 258.22,
-      "roi": 1.92,
+      "lucro": 256.19,
+      "roi": 1.9,
       "upsell": {
         "vendas": 6,
         "fat": 335.53
@@ -2600,13 +2600,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 71.45,
+      "gasto": 71.58,
       "vendas": 2,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 67.96,
-      "lucro": -3.49,
+      "lucro": -3.62,
       "roi": 0.95,
       "fronts": 2,
       "fronts_3d": 4
@@ -3536,14 +3536,14 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 77.34,
+      "gasto": 78.18,
       "vendas": 2,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 173.53,
-      "lucro": 96.19,
-      "roi": 2.24,
+      "lucro": 95.35,
+      "roi": 2.22,
       "fronts": 2,
       "fronts_3d": 2,
       "upsell": {
@@ -3569,14 +3569,14 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 169.52,
+      "gasto": 170.71,
       "vendas": 4,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 2,
       "fat": 365.88,
-      "lucro": 196.36,
-      "roi": 2.16,
+      "lucro": 195.17,
+      "roi": 2.14,
       "fronts": 4,
       "fronts_3d": 4,
       "upsell": {
@@ -6266,14 +6266,14 @@
       "campanha_id": "120250013571840532",
       "id": "120250013593940532",
       "status": "ACTIVE",
-      "gasto": 54.7,
+      "gasto": 55.54,
       "vendas": 1,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 86.77,
-      "lucro": 32.07,
-      "roi": 1.59,
+      "lucro": 31.23,
+      "roi": 1.56,
       "upsell": {
         "vendas": 1,
         "fat": 52.79
@@ -6290,14 +6290,14 @@
       "campanha_id": "120250024445040532",
       "id": "120250024451510532",
       "status": "ACTIVE",
-      "gasto": 110.6,
+      "gasto": 111.75,
       "vendas": 4,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 2,
       "fat": 365.88,
-      "lucro": 255.28,
-      "roi": 3.31,
+      "lucro": 254.13,
+      "roi": 3.27,
       "upsell": {
         "vendas": 4,
         "fat": 229.96
@@ -6484,10 +6484,10 @@
     }
   },
   "fontes": {
-    "conta": "2026-12-29T02:32:49.515Z",
-    "campanha": "2026-12-29T02:32:49.515Z",
-    "anuncio": "2026-12-29T02:32:49.515Z",
-    "meta": "2026-12-29T02:32:49.515Z"
+    "conta": "2026-12-29T02:41:10.969Z",
+    "campanha": "2026-12-29T02:41:10.969Z",
+    "anuncio": "2026-12-29T02:41:10.969Z",
+    "meta": "2026-12-29T02:41:10.969Z"
   },
   "contas_gm": [
     {
@@ -6749,7 +6749,7 @@
   ],
   "paises_meta": {
     "AU": {
-      "gasto": 72.43,
+      "gasto": 72.63,
       "imp": 515,
       "click": 45
     },
@@ -6759,13 +6759,13 @@
       "click": 1
     },
     "BB": {
-      "gasto": 0.55,
-      "imp": 54,
+      "gasto": 0.56,
+      "imp": 57,
       "click": 2
     },
     "BW": {
       "gasto": 1.79,
-      "imp": 125,
+      "imp": 123,
       "click": 5
     },
     "KH": {
@@ -6809,13 +6809,13 @@
       "click": 2
     },
     "DE": {
-      "gasto": 1.82,
-      "imp": 22,
+      "gasto": 1.87,
+      "imp": 23,
       "click": 2
     },
     "GH": {
       "gasto": 7.01,
-      "imp": 209,
+      "imp": 208,
       "click": 10
     },
     "GD": {
@@ -6869,7 +6869,7 @@
       "click": 3
     },
     "MY": {
-      "gasto": 8.8,
+      "gasto": 8.93,
       "imp": 136,
       "click": 7
     },
@@ -6879,8 +6879,8 @@
       "click": 0
     },
     "NA": {
-      "gasto": 0.79,
-      "imp": 96,
+      "gasto": 0.83,
+      "imp": 98,
       "click": 3
     },
     "NE": {
@@ -6909,8 +6909,8 @@
       "click": 6
     },
     "PR": {
-      "gasto": 3.4,
-      "imp": 66,
+      "gasto": 3.42,
+      "imp": 68,
       "click": 3
     },
     "RO": {
@@ -6924,8 +6924,8 @@
       "click": 2
     },
     "VC": {
-      "gasto": 0.06,
-      "imp": 24,
+      "gasto": 0.16,
+      "imp": 25,
       "click": 1
     },
     "SC": {
@@ -6944,8 +6944,8 @@
       "click": 1
     },
     "SI": {
-      "gasto": 0.37,
-      "imp": 11,
+      "gasto": 0.39,
+      "imp": 12,
       "click": 1
     },
     "LK": {
@@ -6974,14 +6974,14 @@
       "click": 0
     },
     "AE": {
-      "gasto": 0.9,
-      "imp": 20,
-      "click": 0
+      "gasto": 1.12,
+      "imp": 21,
+      "click": 1
     },
     "US": {
-      "gasto": 926.67,
-      "imp": 5367,
-      "click": 400
+      "gasto": 930.1,
+      "imp": 5384,
+      "click": 402
     },
     "VU": {
       "gasto": 0.41,
@@ -6990,7 +6990,7 @@
     },
     "ZM": {
       "gasto": 0.96,
-      "imp": 42,
+      "imp": 43,
       "click": 2
     },
     "AF": {
@@ -7029,8 +7029,8 @@
       "click": 1
     },
     "KY": {
-      "gasto": 2.03,
-      "imp": 28,
+      "gasto": 2.17,
+      "imp": 29,
       "click": 1
     },
     "CN": {
@@ -7040,7 +7040,7 @@
     },
     "CO": {
       "gasto": 0.82,
-      "imp": 14,
+      "imp": 15,
       "click": 4
     },
     "DK": {
@@ -7229,8 +7229,8 @@
       "click": 0
     },
     "HR": {
-      "gasto": 1.79,
-      "imp": 23,
+      "gasto": 1.8,
+      "imp": 24,
       "click": 2
     },
     "CZ": {
@@ -7340,7 +7340,7 @@
     },
     "KW": {
       "gasto": 7.32,
-      "imp": 13,
+      "imp": 14,
       "click": 2
     },
     "LA": {
@@ -7579,7 +7579,7 @@
       "click": 0
     },
     "CH": {
-      "gasto": 0.64,
+      "gasto": 0.63,
       "imp": 6,
       "click": 1
     },
@@ -7590,7 +7590,7 @@
     },
     "KI": {
       "gasto": 0,
-      "imp": 1,
+      "imp": 2,
       "click": 0
     },
     "KR": {
@@ -7615,7 +7615,7 @@
     }
   },
   "paises_meta_fx": 0.18181818181818182,
-  "atualizado_em": "2026-12-29T02:32:49.529Z",
+  "atualizado_em": "2026-12-29T02:41:12.290Z",
   "nota": "Parcial de 28/12 até 17h41 de Brasília (sync). Só Meta rastreada, upsells vinculados, TikTok fora. Contas USD (imposto 0). CA2-3 em cobrança 07h–11h e desativada por integridade ~12h40; vencedoras recriadas na CA1-3 e CA3-3. Desativadas: CA2-2, CA3-2, CA4-3, CA5-3, CA9 BRL.",
   "gasto_brt": {
     "contas": [
