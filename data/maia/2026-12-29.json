@@ -1,14 +1,14 @@
 {
   "subidas": [],
   "resumo": {
-    "gasto": 0,
+    "gasto": 3.12,
     "vendas": 1,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 0,
     "fat": 86.34,
-    "lucro": 86.34,
-    "roi": null,
+    "lucro": 83.22,
+    "roi": 27.67,
     "upsell": {
       "vendas": 1,
       "fat": 52.53
@@ -58,7 +58,7 @@
       "moeda": "USD",
       "limite": "US$ 1.000,00",
       "status_meta": 1,
-      "saldo": 5.96,
+      "saldo": 9.74,
       "disable_reason": 0,
       "dsl": 1000,
       "status": "ACTIVE",
@@ -202,19 +202,19 @@
       "moeda": "USD",
       "limite": "US$ 1.000,00",
       "status_meta": 1,
-      "saldo": 1.16,
+      "saldo": 5.47,
       "disable_reason": 0,
       "dsl": 1000,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 0,
+      "gasto": 3.12,
       "vendas": 1,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 86.34,
-      "lucro": 86.34,
-      "roi": null,
+      "lucro": 83.22,
+      "roi": 27.67,
       "upsell": {
         "vendas": 1,
         "fat": 52.53
@@ -3482,14 +3482,14 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 0,
+      "gasto": 0.89,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": 0,
-      "roi": null,
+      "lucro": -0.89,
+      "roi": 0,
       "fronts": 0,
       "fronts_3d": 2
     },
@@ -3511,14 +3511,14 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 0,
+      "gasto": 2.23,
       "vendas": 1,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 86.34,
-      "lucro": 86.34,
-      "roi": null,
+      "lucro": 84.11,
+      "roi": 38.72,
       "fronts": 1,
       "fronts_3d": 5,
       "upsell": {
@@ -5886,16 +5886,16 @@
       "estrutura": "Outra",
       "campanha": "Maia - CA3-3 - NOSSOS - BIDCAP 45 1-1-X - WW - 28/12",
       "campanha_id": "120250024445040532",
-      "id": "120250024445040532|Maia - L21 CTV9 - 28/12/2026",
-      "status": "sem gasto hoje",
-      "gasto": 0,
+      "id": "120250024451510532",
+      "status": "ACTIVE",
+      "gasto": 2.22,
       "vendas": 1,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 86.34,
-      "lucro": 86.34,
-      "roi": null,
+      "lucro": 84.12,
+      "roi": 38.89,
       "upsell": {
         "vendas": 1,
         "fat": 52.53
@@ -6075,10 +6075,10 @@
     }
   },
   "fontes": {
-    "conta": "2026-12-29T03:11:10.428Z",
-    "campanha": "2026-12-29T03:11:10.428Z",
-    "anuncio": "2026-12-29T03:11:10.428Z",
-    "meta": "2026-12-29T03:11:10.428Z"
+    "conta": "2026-12-29T03:21:07.682Z",
+    "campanha": "2026-12-29T03:21:07.682Z",
+    "anuncio": "2026-12-29T03:21:07.682Z",
+    "meta": "2026-12-29T03:21:07.682Z"
   },
   "gasto_brt": {
     "contas": [
@@ -6371,14 +6371,69 @@
     }
   ],
   "paises_meta": {
+    "AG": {
+      "gasto": 0,
+      "imp": 14,
+      "click": 0
+    },
+    "AW": {
+      "gasto": 0,
+      "imp": 3,
+      "click": 0
+    },
+    "AU": {
+      "gasto": 0.05,
+      "imp": 3,
+      "click": 0
+    },
+    "LB": {
+      "gasto": 0.02,
+      "imp": 2,
+      "click": 0
+    },
+    "MY": {
+      "gasto": 0.02,
+      "imp": 3,
+      "click": 0
+    },
+    "MU": {
+      "gasto": 0.02,
+      "imp": 3,
+      "click": 0
+    },
+    "MS": {
+      "gasto": 0,
+      "imp": 3,
+      "click": 0
+    },
+    "PL": {
+      "gasto": 0,
+      "imp": 3,
+      "click": 0
+    },
+    "RO": {
+      "gasto": 0,
+      "imp": 3,
+      "click": 0
+    },
+    "LK": {
+      "gasto": 0,
+      "imp": 3,
+      "click": 0
+    },
     "US": {
-      "gasto": 2.6,
-      "imp": 26,
+      "gasto": 8.48,
+      "imp": 67,
+      "click": 1
+    },
+    "VN": {
+      "gasto": 0,
+      "imp": 3,
       "click": 0
     }
   },
   "paises_meta_fx": 0.18181818181818182,
-  "atualizado_em": "2026-12-29T03:11:10.435Z",
+  "atualizado_em": "2026-12-29T03:21:08.128Z",
   "upsell_pendente": {
     "vendas": 1,
     "fat": 61.88
