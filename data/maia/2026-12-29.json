@@ -6226,14 +6226,14 @@
       "campanha_id": "120248990355220645",
       "id": "120248990383460645",
       "status": "ACTIVE",
-      "gasto": 76.44,
-      "vendas": 3,
+      "gasto": 80.43,
+      "vendas": 4,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 5,
-      "fat": 207.52,
-      "lucro": 131.08,
-      "roi": 2.71,
+      "fat": 241.5,
+      "lucro": 161.07,
+      "roi": 3,
       "upsell": {
         "vendas": 2,
         "fat": 105.58
@@ -6335,66 +6335,6 @@
       }
     },
     {
-      "nome": "Maia - L14 CTV15 - 29/12/2026",
-      "conta": "GM CA4-2 USD",
-      "tipo": "Venda",
-      "objetivo": "OUTCOME_SALES",
-      "leva": "LEVA 14",
-      "estrutura": "CBO 1-1-X",
-      "campanha": "Maia - CA4-2 - LEVA 14 - CBO 1-1-X - WW - 29/12",
-      "campanha_id": "120254520837040255",
-      "id": "120254520842070255",
-      "status": "ACTIVE",
-      "gasto": 30.31,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 4,
-      "fat": 0,
-      "lucro": -30.31,
-      "roi": 0
-    },
-    {
-      "nome": "Maia - L20 CTV9 - 29/12/2026",
-      "conta": "GM CA7-2 USD",
-      "tipo": "Venda",
-      "objetivo": "OUTCOME_SALES",
-      "leva": "Outras",
-      "estrutura": "Outra",
-      "campanha": "Maia - CA7-2 - NOSSOS - BIDCAP 45 1-1-X - WW - 29/12",
-      "campanha_id": "120254094355570028",
-      "id": "120254094375490028",
-      "status": "CAMPAIGN_PAUSED",
-      "gasto": 2.77,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 1,
-      "fat": 0,
-      "lucro": -2.77,
-      "roi": 0
-    },
-    {
-      "nome": "Maia - L21 CTV1 - 27/12/2026",
-      "conta": "GM CA3-3 USD",
-      "tipo": "Venda",
-      "objetivo": "OUTCOME_SALES",
-      "leva": "Outras",
-      "estrutura": "Outra",
-      "campanha": "Maia - CA3-3 - NOSSOS - BIDCAP 40 1-1-X - WW - 27/12",
-      "campanha_id": "120250013571840532",
-      "id": "120250013593940532",
-      "status": "ACTIVE",
-      "gasto": 9.02,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 1,
-      "fat": 0,
-      "lucro": -9.02,
-      "roi": 0
-    },
-    {
       "nome": "Maia - L21 CTV1 - 29/12/2026",
       "conta": "GM CA1-3 USD",
       "tipo": "Venda",
@@ -6405,14 +6345,14 @@
       "campanha_id": "120249038352560645",
       "id": "120249038372300645",
       "status": "ACTIVE",
-      "gasto": 56.09,
+      "gasto": 57.45,
       "vendas": 2,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 2,
       "fat": 67.96,
-      "lucro": 11.87,
-      "roi": 1.21
+      "lucro": 10.51,
+      "roi": 1.18
     },
     {
       "nome": "Maia - L21 CTV1 - 29/12/2026",
@@ -6425,14 +6365,14 @@
       "campanha_id": "52549712566107",
       "id": "52549713182107",
       "status": "ACTIVE",
-      "gasto": 25.53,
-      "vendas": 0,
+      "gasto": 25.57,
+      "vendas": 1,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 4,
-      "fat": 0,
-      "lucro": -25.53,
-      "roi": 0
+      "fat": 33.98,
+      "lucro": 8.41,
+      "roi": 1.33
     },
     {
       "nome": "Maia - L21 CTV9 - 28/12/2026",
@@ -6511,6 +6451,14 @@
     {
       "fonte": "meta",
       "tipo": "Venda",
+      "detalhe": "LEVA 14 · CBO 1-1-X",
+      "leva": "LEVA 14",
+      "quantidade": 9,
+      "total": 193
+    },
+    {
+      "fonte": "meta",
+      "tipo": "Venda",
       "detalhe": "LEVA 15 · BIDCAP 1-1-X",
       "leva": "LEVA 15",
       "quantidade": 5,
@@ -6571,6 +6519,14 @@
       "leva": "Outras",
       "quantidade": 1,
       "total": 30
+    },
+    {
+      "fonte": "meta",
+      "tipo": "Venda",
+      "detalhe": "Outras · CBO 1-1-X",
+      "leva": "Outras",
+      "quantidade": 7,
+      "total": 178
     },
     {
       "fonte": "meta",
@@ -6660,10 +6616,10 @@
     }
   },
   "fontes": {
-    "conta": "2026-12-29T21:51:22.196Z",
+    "conta": "2026-12-29T22:01:54.709Z",
     "campanha": "2026-12-29T21:51:22.196Z",
-    "anuncio": "2026-12-29T21:51:22.196Z",
-    "meta": "2026-12-29T21:51:22.196Z"
+    "anuncio": "2026-12-29T22:01:54.709Z",
+    "meta": "2026-12-29T22:01:54.709Z"
   },
   "contas_gm": [
     {
@@ -7821,6 +7777,9 @@
       "fat": 52.53
     }
   },
+  "niveis_pendentes": [
+    "campaign"
+  ],
   "campanhas_hora": {
     "0": [
       {
