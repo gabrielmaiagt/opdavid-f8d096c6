@@ -536,14 +536,14 @@
       "campanha_id": "120253737636340520",
       "id": "120253737640270520",
       "status": "ACTIVE",
-      "gasto": 25.48,
+      "gasto": 27.29,
       "vendas": 1,
-      "imposto": 3.1,
+      "imposto": 3.32,
       "taxas": 0,
-      "pendentes": 3,
-      "fat": 33.98,
-      "lucro": 5.4,
-      "roi": 1.33
+      "pendentes": 4,
+      "fat": 34.01,
+      "lucro": 3.39,
+      "roi": 1.25
     },
     {
       "nome": "Abade CTV8 28.12.26",
@@ -555,14 +555,14 @@
       "campanha_id": "120254924021580349",
       "id": "120254924028080349",
       "status": "ACTIVE",
-      "gasto": 38.8,
+      "gasto": 40.89,
       "vendas": 1,
-      "imposto": 4.71,
+      "imposto": 4.97,
       "taxas": 0,
       "pendentes": 2,
       "fat": 86.81,
-      "lucro": 43.3,
-      "roi": 2.24,
+      "lucro": 40.95,
+      "roi": 2.12,
       "upsell": {
         "vendas": 1,
         "fat": 52.8
@@ -571,11 +571,11 @@
   ],
   "paises": {
     "US": {
-      "f": 1,
+      "f": 2,
       "u": 0,
       "a": 0,
       "b": 0,
-      "cents": 3398
+      "cents": 6796
     },
     "AU": {
       "f": 1,
@@ -586,16 +586,16 @@
     }
   },
   "fontes": {
-    "conta": "2026-12-30T05:31:26.719Z",
-    "campanha": "2026-12-30T05:31:26.719Z",
-    "anuncio": "2026-12-30T05:31:26.719Z"
+    "conta": "2026-12-30T05:41:55.009Z",
+    "campanha": "2026-12-30T05:31:51.642Z",
+    "anuncio": "2026-12-30T05:41:55.009Z"
   },
-  "atualizado_em": "2026-12-30T05:31:26.720Z",
+  "atualizado_em": "2026-12-30T05:31:51.642Z",
   "reprovados": [],
   "reprovados_utmify": [],
   "upsell_pendente": {
-    "vendas": 3,
-    "fat": 158.46
+    "vendas": 4,
+    "fat": 211.25
   },
   "upsell_horas": {
     "00": {
@@ -603,5 +603,8 @@
       "fat": 52.8
     }
   },
+  "niveis_pendentes": [
+    "campaign"
+  ],
   "campanhas_hora": {}
 }
