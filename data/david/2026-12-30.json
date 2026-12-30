@@ -1,13 +1,13 @@
 {
   "resumo": {
     "gasto": 1546.33,
-    "vendas": 12,
+    "vendas": 13,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 7,
-    "fat": 762.41,
-    "lucro": -783.92,
-    "roi": 0.49304482225656876,
+    "fat": 779.48,
+    "lucro": -766.85,
+    "roi": 0.5040838630822658,
     "upsell": {
       "vendas": 7,
       "fat": 388.39
@@ -40,13 +40,13 @@
       "status": "Conta do David",
       "status_utmify": null,
       "gasto": 222.6,
-      "vendas": 4,
+      "vendas": 5,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 4,
-      "fat": 303.75,
-      "lucro": 81.15,
-      "roi": 1.36455525606469,
+      "fat": 320.82,
+      "lucro": 98.22,
+      "roi": 1.4412398921832885,
       "upsell": {
         "vendas": 3,
         "fat": 167.77
@@ -141,12 +141,12 @@
       "resultado": null,
       "quantidade": 1,
       "gasto": 0,
-      "vendas": 4,
+      "vendas": 5,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 4,
-      "fat": 303.75,
-      "lucro": 303.75,
+      "fat": 320.82,
+      "lucro": 320.82,
       "roi": null,
       "upsell": {
         "vendas": 3,
@@ -602,11 +602,11 @@
       "id": "David - CA2 - LEVA 12 - CBO EUA - 22/12/2026 — Cópia|CTV6 - 16/12/2026 — Cópia",
       "status": null,
       "gasto": 0,
-      "vendas": 4,
+      "vendas": 5,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 4,
-      "fat": 303.75,
+      "fat": 320.82,
       "lucro": 167.77,
       "roi": null,
       "upsell": {
@@ -712,16 +712,16 @@
   "nota": "David · US$ · só vendas pela UTM (utmCampaign com \"david\"), gasto Meta da dash David",
   "paises": {
     "US": {
-      "f": 12,
+      "f": 13,
       "u": 7,
       "a": 7,
       "b": 0,
-      "cents": 76242
+      "cents": 77949
     }
   },
   "upsell_pendente": {
-    "vendas": 14,
-    "fat": 797.58
+    "vendas": 15,
+    "fat": 850.37
   },
   "upsell_horas": {
     "05": {
@@ -745,11 +745,11 @@
       "fat": 52.83
     }
   },
-  "atualizado_em": "2026-12-30T11:21:20.975Z",
+  "atualizado_em": "2026-12-30T11:31:28.600Z",
   "fontes": {
-    "conta": "2026-12-30T11:21:20.975Z",
-    "campanha": "2026-12-30T11:21:20.975Z",
-    "anuncio": "2026-12-30T11:21:20.975Z"
+    "conta": "2026-12-30T11:31:28.600Z",
+    "campanha": "2026-12-30T11:31:28.600Z",
+    "anuncio": "2026-12-30T11:31:28.600Z"
   },
   "campanhas_hora": {
     "0": [
@@ -831,6 +831,14 @@
       },
       {
         "campanha": "David - CA1 - LEVA 12 - CBO EUA - 22/12/2026 — Cópia",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 0
+      }
+    ],
+    "8": [
+      {
+        "campanha": "David - CA2 - LEVA 12 - CBO EUA - 22/12/2026 — Cópia",
         "front": 1,
         "upsell": 0,
         "recuperado": 0
