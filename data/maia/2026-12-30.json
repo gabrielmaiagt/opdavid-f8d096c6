@@ -6304,46 +6304,6 @@
         "vendas": 1,
         "fat": 52.8
       }
-    },
-    {
-      "nome": "Maia - L21 CTV1 - 29/12/2026",
-      "conta": "GM CA6-3 USD",
-      "tipo": "Venda",
-      "objetivo": "OUTCOME_SALES",
-      "leva": "Outras",
-      "estrutura": "Outra",
-      "campanha": "Maia - CA6-3 - NOSSOS - BIDCAP 40 1-1-X - WW - 29/12",
-      "campanha_id": "52549712566107",
-      "id": "52549713182107",
-      "status": "ACTIVE",
-      "gasto": 4.09,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 2,
-      "fat": 0,
-      "lucro": -4.09,
-      "roi": 0
-    },
-    {
-      "nome": "Maia - L21 CTV9 - 26/12/2026",
-      "conta": "GM CA2-3 USD",
-      "tipo": "Venda",
-      "objetivo": "OUTCOME_SALES",
-      "leva": "Outras",
-      "estrutura": "Outra",
-      "campanha": "Maia - CA2-3 - NOSSOS - BIDCAP 45 1-1-X - WW - 26/12",
-      "campanha_id": "120251154094970094",
-      "id": "120251154094970094|Maia - L21 CTV9 - 26/12/2026",
-      "status": "sem gasto hoje",
-      "gasto": 0,
-      "vendas": 1,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 1,
-      "fat": 33.98,
-      "lucro": 33.98,
-      "roi": null
     }
   ],
   "reprovados": [
@@ -6394,6 +6354,14 @@
       "leva": "LEVA 14",
       "quantidade": 5,
       "total": 45
+    },
+    {
+      "fonte": "meta",
+      "tipo": "Venda",
+      "detalhe": "LEVA 14 · CBO 1-1-X",
+      "leva": "LEVA 14",
+      "quantidade": 9,
+      "total": 193
     },
     {
       "fonte": "meta",
@@ -6462,6 +6430,14 @@
     {
       "fonte": "meta",
       "tipo": "Venda",
+      "detalhe": "Outras · CBO 1-1-X",
+      "leva": "Outras",
+      "quantidade": 7,
+      "total": 178
+    },
+    {
+      "fonte": "meta",
+      "tipo": "Venda",
       "detalhe": "LEVA 22 · CBO 1-1-X",
       "leva": "LEVA 22",
       "quantidade": 3,
@@ -6526,10 +6502,10 @@
     }
   },
   "fontes": {
-    "conta": "2026-12-30T09:51:10.370Z",
+    "conta": "2026-12-30T10:01:44.192Z",
     "campanha": "2026-12-30T09:51:10.370Z",
-    "anuncio": "2026-12-30T09:51:10.370Z",
-    "meta": "2026-12-30T09:51:10.370Z"
+    "anuncio": "2026-12-30T10:01:34.117Z",
+    "meta": "2026-12-30T10:01:44.192Z"
   },
   "contas_gm": [
     {
@@ -7440,6 +7416,10 @@
       }
     ]
   },
+  "niveis_pendentes": [
+    "campaign",
+    "ad"
+  ],
   "upsell_pendente": {
     "vendas": 5,
     "fat": 282.81
