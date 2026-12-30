@@ -53,8 +53,8 @@
       "conta": "GM CA1-3 USD",
       "moeda": "USD",
       "limite": "US$ 1.000,00",
-      "status_meta": 3,
-      "saldo": 101.58,
+      "status_meta": 1,
+      "saldo": 102.13,
       "disable_reason": 0,
       "dsl": 1000,
       "status": "ACTIVE",
@@ -235,8 +235,8 @@
       "conta": "GM CA4-2 USD",
       "moeda": "USD",
       "limite": "US$ 993,06",
-      "status_meta": 3,
-      "saldo": 6.9,
+      "status_meta": 1,
+      "saldo": 0.87,
       "disable_reason": 0,
       "dsl": 993.06,
       "status": "ACTIVE",
@@ -368,8 +368,8 @@
       "conta": "GM CA6-3 USD",
       "moeda": "USD",
       "limite": "US$ 860,70",
-      "status_meta": 3,
-      "saldo": 9.39,
+      "status_meta": 1,
+      "saldo": 1.93,
       "disable_reason": 0,
       "dsl": 860.7,
       "status": "ACTIVE",
@@ -425,8 +425,8 @@
       "conta": "GM CA7-3 USD",
       "moeda": "USD",
       "limite": "US$ 825,76",
-      "status_meta": 3,
-      "saldo": 5.02,
+      "status_meta": 1,
+      "saldo": 1.66,
       "disable_reason": 0,
       "dsl": 825.76,
       "status": "ACTIVE",
@@ -6204,10 +6204,10 @@
   "reprovados_utmify": [],
   "paises": {},
   "fontes": {
-    "conta": "2026-12-30T03:31:34.932Z",
-    "campanha": "2026-12-30T03:31:34.932Z",
-    "anuncio": "2026-12-30T03:31:34.932Z",
-    "meta": "2026-12-30T03:31:34.932Z"
+    "conta": "2026-12-30T03:41:14.519Z",
+    "campanha": "2026-12-30T03:41:14.519Z",
+    "anuncio": "2026-12-30T03:41:14.519Z",
+    "meta": "2026-12-30T03:41:14.519Z"
   },
   "gasto_brt": {
     "contas": [
@@ -6260,7 +6260,7 @@
     },
     {
       "conta": "GM CA1-3 USD",
-      "status": 3,
+      "status": 1,
       "motivo": 0,
       "moeda": "USD",
       "cartao": true,
@@ -6340,7 +6340,7 @@
     },
     {
       "conta": "GM CA4-2 USD",
-      "status": 3,
+      "status": 1,
       "motivo": 0,
       "moeda": "USD",
       "cartao": true,
@@ -6396,7 +6396,7 @@
     },
     {
       "conta": "GM CA6-3 USD",
-      "status": 3,
+      "status": 1,
       "motivo": 0,
       "moeda": "USD",
       "cartao": true,
@@ -6420,7 +6420,7 @@
     },
     {
       "conta": "GM CA7-3 USD",
-      "status": 3,
+      "status": 1,
       "motivo": 0,
       "moeda": "USD",
       "cartao": true,
@@ -6512,6 +6512,6 @@
     }
   },
   "paises_meta_fx": 0.18181818181818182,
-  "atualizado_em": "2026-12-30T03:31:34.939Z",
+  "atualizado_em": "2026-12-30T03:41:14.526Z",
   "campanhas_hora": {}
 }
