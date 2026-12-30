@@ -1,13 +1,13 @@
 {
   "resumo": {
-    "gasto": 268.25,
+    "gasto": 269.04,
     "vendas": 5,
-    "imposto": 32.58,
+    "imposto": 32.68,
     "taxas": 0,
     "pendentes": 7,
     "fat": 275.59,
-    "lucro": -25.24,
-    "roi": 1.03,
+    "lucro": -26.13,
+    "roi": 1.02,
     "upsell": {
       "vendas": 2,
       "fat": 105.6
@@ -20,14 +20,14 @@
       "limite": null,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 21.49,
+      "gasto": 22.21,
       "vendas": 1,
-      "imposto": 2.61,
+      "imposto": 2.69,
       "taxas": 0,
       "pendentes": 1,
       "fat": 34.01,
-      "lucro": 9.91,
-      "roi": 1.58
+      "lucro": 9.11,
+      "roi": 1.53
     },
     {
       "conta": "CA3",
@@ -35,13 +35,13 @@
       "limite": null,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 22.58,
+      "gasto": 22.63,
       "vendas": 0,
-      "imposto": 2.74,
+      "imposto": 2.75,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -25.32,
+      "lucro": -25.38,
       "roi": 0
     },
     {
@@ -155,13 +155,13 @@
       "limite": null,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 62.16,
+      "gasto": 62.18,
       "vendas": 0,
-      "imposto": 7.55,
+      "imposto": 7.56,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -69.71,
+      "lucro": -69.74,
       "roi": 0
     },
     {
@@ -259,13 +259,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 1.43,
+      "gasto": 1.44,
       "vendas": 0,
       "imposto": 0.17,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -1.6,
+      "lucro": -1.61,
       "roi": 0,
       "fronts": 0,
       "fronts_3d": 0
@@ -359,13 +359,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 1.27,
+      "gasto": 1.29,
       "vendas": 0,
-      "imposto": 0.15,
+      "imposto": 0.16,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -1.42,
+      "lucro": -1.45,
       "roi": 0,
       "fronts": 0,
       "fronts_3d": 0
@@ -409,14 +409,14 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 20.06,
+      "gasto": 20.77,
       "vendas": 1,
-      "imposto": 2.44,
+      "imposto": 2.52,
       "taxas": 0,
       "pendentes": 1,
       "fat": 34.01,
-      "lucro": 11.51,
-      "roi": 1.7,
+      "lucro": 10.72,
+      "roi": 1.64,
       "fronts": 1,
       "fronts_3d": 3
     },
@@ -459,13 +459,13 @@
       "status_utmify": "PAUSED",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 21.25,
+      "gasto": 21.3,
       "vendas": 0,
-      "imposto": 2.58,
+      "imposto": 2.59,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -23.83,
+      "lucro": -23.89,
       "roi": 0,
       "fronts": 0,
       "fronts_3d": 4
@@ -609,14 +609,14 @@
       "campanha_id": "120253221250770371",
       "id": "120253221265210371",
       "status": "ACTIVE",
-      "gasto": 8.13,
+      "gasto": 8.17,
       "vendas": 1,
       "imposto": 0.99,
       "taxas": 0,
       "pendentes": 1,
       "fat": 34.01,
-      "lucro": 24.89,
-      "roi": 4.18
+      "lucro": 24.85,
+      "roi": 4.16
     },
     {
       "nome": "Abade CTV8 28.12.26",
@@ -697,11 +697,11 @@
     }
   },
   "fontes": {
-    "conta": "2026-12-30T11:01:47.831Z",
-    "campanha": "2026-12-30T11:01:47.831Z",
-    "anuncio": "2026-12-30T11:01:27.591Z"
+    "conta": "2026-12-30T11:11:16.695Z",
+    "campanha": "2026-12-30T11:11:16.695Z",
+    "anuncio": "2026-12-30T11:11:16.695Z"
   },
-  "atualizado_em": "2026-12-30T11:01:47.831Z",
+  "atualizado_em": "2026-12-30T11:11:16.696Z",
   "reprovados": [],
   "reprovados_utmify": [],
   "upsell_pendente": {
@@ -718,8 +718,5 @@
       "fat": 52.8
     }
   },
-  "niveis_pendentes": [
-    "ad"
-  ],
   "campanhas_hora": {}
 }
