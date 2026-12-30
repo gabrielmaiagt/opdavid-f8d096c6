@@ -54,7 +54,7 @@
       "moeda": "USD",
       "limite": "US$ 1.000,00",
       "status_meta": 1,
-      "saldo": 102.13,
+      "saldo": 8.3,
       "disable_reason": 0,
       "dsl": 1000,
       "status": "ACTIVE",
@@ -236,7 +236,7 @@
       "moeda": "USD",
       "limite": "US$ 993,06",
       "status_meta": 1,
-      "saldo": 0.87,
+      "saldo": 1.03,
       "disable_reason": 0,
       "dsl": 993.06,
       "status": "ACTIVE",
@@ -369,7 +369,7 @@
       "moeda": "USD",
       "limite": "US$ 860,70",
       "status_meta": 1,
-      "saldo": 1.93,
+      "saldo": 0.73,
       "disable_reason": 0,
       "dsl": 860.7,
       "status": "ACTIVE",
@@ -426,7 +426,7 @@
       "moeda": "USD",
       "limite": "US$ 825,76",
       "status_meta": 1,
-      "saldo": 1.66,
+      "saldo": 3.37,
       "disable_reason": 0,
       "dsl": 825.76,
       "status": "ACTIVE",
@@ -6204,10 +6204,10 @@
   "reprovados_utmify": [],
   "paises": {},
   "fontes": {
-    "conta": "2026-12-30T03:41:14.519Z",
-    "campanha": "2026-12-30T03:41:14.519Z",
-    "anuncio": "2026-12-30T03:41:14.519Z",
-    "meta": "2026-12-30T03:41:14.519Z"
+    "conta": "2026-12-30T03:51:13.135Z",
+    "campanha": "2026-12-30T03:51:13.135Z",
+    "anuncio": "2026-12-30T03:51:13.135Z",
+    "meta": "2026-12-30T03:51:13.135Z"
   },
   "gasto_brt": {
     "contas": [
@@ -6428,7 +6428,7 @@
     },
     {
       "conta": "GM CA7-4 USD",
-      "status": 3,
+      "status": 1,
       "motivo": 0,
       "moeda": "USD",
       "cartao": true,
@@ -6502,16 +6502,16 @@
   "paises_meta": {
     "AU": {
       "gasto": 0.13,
-      "imp": 1,
+      "imp": 2,
       "click": 0
     },
     "US": {
-      "gasto": 0.7,
-      "imp": 4,
+      "gasto": 3.28,
+      "imp": 18,
       "click": 0
     }
   },
   "paises_meta_fx": 0.18181818181818182,
-  "atualizado_em": "2026-12-30T03:41:14.526Z",
+  "atualizado_em": "2026-12-30T03:51:13.142Z",
   "campanhas_hora": {}
 }
