@@ -1,14 +1,14 @@
 {
   "subidas": [],
   "resumo": {
-    "gasto": 311.82,
+    "gasto": 312.03,
     "vendas": 7,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 24,
     "fat": 647.03,
-    "lucro": 335.21,
-    "roi": 2.08,
+    "lucro": 335,
+    "roi": 2.07,
     "upsell": {
       "vendas": 7,
       "fat": 409.13
@@ -377,7 +377,7 @@
       "moeda": "USD",
       "limite": "US$ 860,70",
       "status_meta": 3,
-      "saldo": 9.22,
+      "saldo": 8.84,
       "disable_reason": 0,
       "dsl": 860.7,
       "status": "ACTIVE",
@@ -434,18 +434,18 @@
       "moeda": "USD",
       "limite": "US$ 825,76",
       "status_meta": 3,
-      "saldo": 5.75,
+      "saldo": 5.96,
       "disable_reason": 0,
       "dsl": 825.76,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 42.44,
+      "gasto": 42.65,
       "vendas": 1,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 33.98,
-      "lucro": -8.46,
+      "lucro": -8.67,
       "roi": 0.8
     },
     {
@@ -1694,6 +1694,31 @@
         "vendas": 1,
         "fat": 52.83
       }
+    },
+    {
+      "tipo": "Venda",
+      "conta": "GM CA7-5 USD",
+      "leva": "Outras",
+      "estrutura": "CBO 1-1-X",
+      "campanha": "Maia - CA7-5 - CAMPEOES - CBO 1-1-X - WW - 30/12",
+      "campanha_id": "52606937541363",
+      "criada": null,
+      "inicio": null,
+      "fuso": null,
+      "status": "ACTIVE",
+      "status_utmify": "ACTIVE",
+      "resultado": null,
+      "quantidade": 1,
+      "gasto": 0,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": 0,
+      "roi": null,
+      "fronts": 0,
+      "fronts_3d": 0
     },
     {
       "tipo": "Venda",
@@ -6071,13 +6096,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 42.44,
+      "gasto": 42.65,
       "vendas": 1,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 33.98,
-      "lucro": -8.46,
+      "lucro": -8.67,
       "roi": 0.8,
       "fronts": 1,
       "fronts_3d": 2
@@ -6224,14 +6249,14 @@
       "campanha_id": "120256103425640400",
       "id": "120256103486280400",
       "status": "ACTIVE",
-      "gasto": 28.8,
+      "gasto": 29.01,
       "vendas": 1,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 33.98,
-      "lucro": 5.18,
-      "roi": 1.18
+      "lucro": 4.97,
+      "roi": 1.17
     },
     {
       "nome": "Maia - L16 CTV6 - 29/12/2026",
@@ -6467,7 +6492,19 @@
       "total": 1
     }
   ],
-  "reprovados_utmify": [],
+  "reprovados_utmify": [
+    {
+      "nome": "Maia - L10 CTV8 - 30/12/2026",
+      "conta": "GM CA2-5 USD",
+      "tipo": "Venda",
+      "leva": "Outras",
+      "estrutura": "CBO 1-1-X",
+      "campanha": "Maia - CA2-5 - CAMPEOES - CBO 1-1-X - WW - 30/12",
+      "campanha_id": "52521817953679",
+      "id": "52521818450079",
+      "status": "DISAPPROVED"
+    }
+  ],
   "paises": {
     "US": {
       "f": 7,
@@ -6478,10 +6515,10 @@
     }
   },
   "fontes": {
-    "conta": "2026-12-30T09:31:38.713Z",
-    "campanha": "2026-12-30T09:31:38.713Z",
-    "anuncio": "2026-12-30T09:21:11.449Z",
-    "meta": "2026-12-30T09:31:38.713Z"
+    "conta": "2026-12-30T09:41:12.559Z",
+    "campanha": "2026-12-30T09:41:12.559Z",
+    "anuncio": "2026-12-30T09:41:12.559Z",
+    "meta": "2026-12-30T09:41:12.559Z"
   },
   "contas_gm": [
     {
@@ -6768,7 +6805,7 @@
       "click": 0
     },
     "AU": {
-      "gasto": 17.02,
+      "gasto": 17.01,
       "imp": 132,
       "click": 5
     },
@@ -7038,8 +7075,8 @@
       "click": 1
     },
     "US": {
-      "gasto": 231.24,
-      "imp": 1202,
+      "gasto": 231.33,
+      "imp": 1203,
       "click": 112
     },
     "VU": {
@@ -7359,7 +7396,7 @@
     }
   },
   "paises_meta_fx": 0.18181818181818182,
-  "atualizado_em": "2026-12-30T09:31:38.720Z",
+  "atualizado_em": "2026-12-30T09:41:12.567Z",
   "gasto_brt": {
     "contas": [
       {
@@ -7392,9 +7429,6 @@
       }
     ]
   },
-  "niveis_pendentes": [
-    "ad"
-  ],
   "upsell_pendente": {
     "vendas": 5,
     "fat": 282.81
