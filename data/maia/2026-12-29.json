@@ -22,7 +22,28 @@
       "detalhe": "15:20 · CA1-3 CAMPEÕES US$ 100 → US$ 150; CA7-4 CAMPEÕES US$ 50 → US$ 100."
     },
     {
-      "detalhe": "17:18 · CA7-2 BIDCAP 45 passou US$ 50 sem front (pausa se confirmar na próxima rodada)."
+      "detalhe": "17:46 · CA7-2 BIDCAP 45 pausada (US$ 56 sem front)."
+    },
+    {
+      "detalhe": "18:20 · CA1-3 virou conta boa: CAMPEÕES US$ 150 → US$ 900."
+    },
+    {
+      "detalhe": "18:3x–18:4x · L14 WW US$ 200 subida na CA1-3 e na CA7-4 (L14 WW em 3 contas)."
+    },
+    {
+      "detalhe": "19:5x · CA4-2 em cobrança; 20:2x Gabriel pagou, voltou."
+    },
+    {
+      "detalhe": "21:16 · CA7-3 L14 EUA US$ 200 → US$ 140 (ROI 0,68)."
+    },
+    {
+      "detalhe": "22:5x · CA1-3 CAMPEÕES US$ 900 → US$ 300 (ordem do Gabriel, ~US$ 190 sem front)."
+    },
+    {
+      "detalhe": "23:05 · CA4-2 L14 WW e CA1-3 L14 WW US$ 200 → US$ 140 (lucro devolvendo o pico)."
+    },
+    {
+      "detalhe": "23:31 · CA7-4 e CA4-2 em cobrança (status 3), CA1-3 em carência (status 9); CA6-3 também em cobrança no fechamento. Avisado o Gabriel."
     }
   ],
   "resumo": {
@@ -86,7 +107,7 @@
       "saldo": 77.35,
       "disable_reason": 0,
       "dsl": 1000,
-      "status": "ACTIVE",
+      "status": "carência (status 9)",
       "status_utmify": "ACTIVE",
       "gasto": 535.5,
       "vendas": 8,
@@ -280,7 +301,7 @@
       "saldo": 6.9,
       "disable_reason": 0,
       "dsl": 993.06,
-      "status": "ACTIVE",
+      "status": "cobrança (status 3)",
       "status_utmify": "ACTIVE",
       "gasto": 123.8,
       "vendas": 1,
@@ -417,7 +438,7 @@
       "saldo": 15.01,
       "disable_reason": 0,
       "dsl": 860.7,
-      "status": "ACTIVE",
+      "status": "cobrança (status 3)",
       "status_utmify": "ACTIVE",
       "gasto": 85.91,
       "vendas": 1,
@@ -497,7 +518,7 @@
       "conta": "GM CA7-4 USD",
       "moeda": "USD",
       "limite": null,
-      "status": "ACTIVE",
+      "status": "cobrança (status 3)",
       "status_utmify": "ACTIVE",
       "gasto": 118.23,
       "vendas": 2,
@@ -7953,7 +7974,7 @@
       }
     ]
   },
-  "nota": "Fechamento parcial de 29/12 até 17h41 de Brasília (sync). Só Meta rastreada, upsells vinculados, TikTok fora. Contas USD (imposto 0). Internet caiu ~00h–11h40 e o #78 deslogou (dados da manhã atrasados). GM CA3-3 USD caiu por integridade cedo. Desativadas: CA2-2, CA2-3, CA3-2, CA3-3, CA4 BRL, CA4-3, CA5 BRL, CA5-2, CA5-3, CA9 BRL.",
+  "nota": "Fechamento de 29/12 até 23h41 de Brasília (sync). Só Meta rastreada, upsells vinculados, TikTok fora. Contas USD (imposto 0). Internet caiu ~00h–11h40 e o #78 deslogou (manhã sem otimização). GM CA3-3 USD caiu por integridade cedo. No fechamento: CA4-2, CA6-3 e CA7-4 em cobrança (status 3), CA1-3 em carência (status 9). Desativadas: CA2-2, CA2-3, CA3-2, CA3-3, CA4 BRL, CA4-3, CA5 BRL, CA5-2, CA5-3, CA9 BRL.",
   "upsell_pendente": {
     "vendas": 22,
     "fat": 1226.88
