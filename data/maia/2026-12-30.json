@@ -1,5 +1,36 @@
 {
-  "subidas": [],
+  "subidas": [
+    {
+      "detalhe": "00h0x · Cobrança em 5 contas (CA1-3, CA4-2, CA6-3, CA7-3, CA7-4); 00h4x Gabriel pagou."
+    },
+    {
+      "detalhe": "03:50 · CA4-2 L14 WW 29/12 pausada (US$ 59 sem front hoje)."
+    },
+    {
+      "detalhe": "06:1x · CA1-3 L14 WW 29/12: pausa falhou (CA1-3 voltou pra cobrança)."
+    },
+    {
+      "detalhe": "06:2x · CA2-4 CAMPEÕES sem gasto: pausa/religa. Engajamento CA8 Loxam não subiu (BM sem página)."
+    },
+    {
+      "detalhe": "06:3x–07:0x · Aquecimento CAMPEÕES US$ 50 na CA2-5 e na CA7-5."
+    },
+    {
+      "detalhe": "09:05 · CA1-3 saiu da cobrança: CAMPEÕES 26/12 US$ 300 → US$ 900."
+    },
+    {
+      "detalhe": "10:2x · Duplicada CAMPEÕES US$ 300 na CA4-2 (12 anúncios)."
+    },
+    {
+      "detalhe": "11:17 · CA2-5 CAMPEÕES US$ 50 → US$ 100 (1 front, ROI 7,8)."
+    },
+    {
+      "detalhe": "11:2x–11:3x · CA6-3, CA7-3 e CA7-4 em cobrança; Gabriel pagou."
+    },
+    {
+      "detalhe": "11:3x · CA1-3 L14 WW 29/12 pausada (US$ 53 sem front hoje)."
+    }
+  ],
   "resumo": {
     "gasto": 523.16,
     "vendas": 10,
@@ -7774,6 +7805,7 @@
       "fat": 197.9
     }
   },
+  "nota": "Fechamento parcial de 30/12 até ~11h42 de Brasília (sync). Só Meta rastreada, upsells vinculados, TikTok fora. Contas USD (imposto 0). Madrugada com cobranças em série (CA1-3, CA4-2, CA6-3, CA7-3, CA7-4): Gabriel pagou ~00h4x e ~11h3x. CA2-4 CAMPEÕES sem gasto (provável trava da conta nova). CA8 Loxam sem página: engajamento não subiu.",
   "campanhas_hora": {
     "1": [
       {
