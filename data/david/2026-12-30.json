@@ -1,13 +1,13 @@
 {
   "resumo": {
     "gasto": 2766.38,
-    "vendas": 49,
+    "vendas": 50,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 71,
-    "fat": 3354.46,
-    "lucro": 588.08,
-    "roi": 1.2125810626161264,
+    "fat": 3388.44,
+    "lucro": 622.06,
+    "roi": 1.2248642630441227,
     "upsell": {
       "vendas": 32,
       "fat": 1878.47
@@ -59,13 +59,13 @@
       "status": "Conta do David",
       "status_utmify": null,
       "gasto": 1554.02,
-      "vendas": 30,
+      "vendas": 31,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 54,
-      "fat": 2283.63,
-      "lucro": 729.61,
-      "roi": 1.4694984620532554,
+      "fat": 2317.61,
+      "lucro": 763.59,
+      "roi": 1.4913643325053734,
       "upsell": {
         "vendas": 23,
         "fat": 1384.46
@@ -337,12 +337,12 @@
       "resultado": null,
       "quantidade": 1,
       "gasto": 0,
-      "vendas": 17,
+      "vendas": 18,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 24,
-      "fat": 1619.21,
-      "lucro": 1619.21,
+      "fat": 1653.19,
+      "lucro": 1653.19,
       "roi": null,
       "upsell": {
         "vendas": 18,
@@ -1072,11 +1072,11 @@
       "id": "DAVID FACE BID CA3 — Cópia|LEVA 11 CTV10 - 28/12/2026 — Cópia",
       "status": null,
       "gasto": 0,
-      "vendas": 5,
+      "vendas": 6,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 12,
-      "fat": 465.13,
+      "fat": 499.11,
       "lucro": 312.87,
       "roi": null,
       "upsell": {
@@ -1242,11 +1242,11 @@
   "nota": "David · US$ · só vendas pela UTM (utmCampaign com \"david\"), gasto Meta da dash David",
   "paises": {
     "US": {
-      "f": 40,
+      "f": 41,
       "u": 27,
       "a": 24,
       "b": 3,
-      "cents": 280561
+      "cents": 283959
     },
     "CA": {
       "f": 4,
@@ -1271,8 +1271,8 @@
     }
   },
   "upsell_pendente": {
-    "vendas": 64,
-    "fat": 3730.9
+    "vendas": 65,
+    "fat": 3783.69
   },
   "upsell_horas": {
     "11": {
@@ -1316,11 +1316,11 @@
       "fat": 52.83
     }
   },
-  "atualizado_em": "2026-12-30T15:21:42.540Z",
+  "atualizado_em": "2026-12-30T15:31:40.312Z",
   "fontes": {
-    "conta": "2026-12-30T15:21:42.540Z",
-    "campanha": "2026-12-30T15:21:42.540Z",
-    "anuncio": "2026-12-30T15:21:42.540Z"
+    "conta": "2026-12-30T15:31:40.312Z",
+    "campanha": "2026-12-30T15:31:40.312Z",
+    "anuncio": "2026-12-30T15:31:40.312Z"
   },
   "campanhas_hora": {
     "0": [
@@ -1550,7 +1550,7 @@
     "12": [
       {
         "campanha": "DAVID FACE BID CA3 — Cópia",
-        "front": 1,
+        "front": 2,
         "upsell": 0,
         "recuperado": 3
       },
