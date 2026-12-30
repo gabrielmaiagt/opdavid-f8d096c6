@@ -1070,14 +1070,14 @@
       "campanha_id": "120254536333500255",
       "id": "120254536349420255",
       "status": "ACTIVE",
-      "gasto": 3.73,
+      "gasto": 3.74,
       "vendas": 1,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 33.98,
-      "lucro": 30.25,
-      "roi": 9.11
+      "lucro": 30.24,
+      "roi": 9.09
     },
     {
       "nome": "Maia - L11 CTV11 - 26/12/2026",
@@ -1334,9 +1334,9 @@
     }
   },
   "fontes": {
-    "conta": "2026-12-30T14:51:15.627Z",
-    "campanha": "2026-12-30T14:51:15.627Z",
-    "anuncio": "2026-12-30T14:51:15.627Z",
+    "conta": "2026-12-30T14:52:35.216Z",
+    "campanha": "2026-12-30T14:52:35.216Z",
+    "anuncio": "2026-12-30T14:52:35.216Z",
     "meta": "2026-12-30T14:47:24.325Z"
   },
   "contas_gm": [
@@ -2395,8 +2395,9 @@
     }
   },
   "paises_meta_fx": 0.18181818181818182,
-  "atualizado_em": "2026-12-30T14:51:15.628Z",
+  "atualizado_em": "2026-12-30T14:52:35.218Z",
   "nota": "Fechamento parcial de 30/12 até ~11h42 de Brasília (sync). Só Meta rastreada, upsells vinculados, TikTok fora. Contas USD (imposto 0). Madrugada com cobranças em série (CA1-3, CA4-2, CA6-3, CA7-3, CA7-4): Gabriel pagou ~00h4x e ~11h3x. CA2-4 CAMPEÕES sem gasto (provável trava da conta nova). CA8 Loxam sem página: engajamento não subiu.",
+  "aviso_gasto": "gasto LA pode estar incompleto",
   "upsell_pendente": {
     "vendas": 5,
     "fat": 282.81
@@ -2423,7 +2424,6 @@
       "fat": 197.9
     }
   },
-  "aviso_gasto": "gasto LA pode estar incompleto",
   "campanhas_hora": {
     "1": [
       {
