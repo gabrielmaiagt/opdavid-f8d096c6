@@ -6062,222 +6062,21 @@
       "campanha_id": "120248990355220645",
       "id": "120248990374860645",
       "status": "ACTIVE",
-      "gasto": 5.02,
+      "gasto": 6.9,
       "vendas": 1,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 231.88,
-      "lucro": 226.86,
-      "roi": 46.19,
+      "lucro": 224.98,
+      "roi": 33.61,
       "upsell": {
         "vendas": 3,
         "fat": 197.9
       }
-    },
-    {
-      "nome": "Maia - L11 CTV11 - 26/12/2026",
-      "conta": "GM CA1-3 USD",
-      "tipo": "Venda",
-      "objetivo": "OUTCOME_SALES",
-      "leva": "Outras",
-      "estrutura": "CBO 1-1-X",
-      "campanha": "Maia - CA1-3 - CAMPEOES - CBO 1-1-X - WW - 26/12",
-      "campanha_id": "120248990355220645",
-      "id": "120248990383460645",
-      "status": "ACTIVE",
-      "gasto": 10.97,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 1,
-      "fat": 0,
-      "lucro": -10.97,
-      "roi": 0
-    },
-    {
-      "nome": "Maia - L21 CTV9 - 26/12/2026",
-      "conta": "GM CA2-3 USD",
-      "tipo": "Venda",
-      "objetivo": "OUTCOME_SALES",
-      "leva": "Outras",
-      "estrutura": "Outra",
-      "campanha": "Maia - CA2-3 - NOSSOS - BIDCAP 45 1-1-X - WW - 26/12",
-      "campanha_id": "120251154094970094",
-      "id": "120251154094970094|Maia - L21 CTV9 - 26/12/2026",
-      "status": "sem gasto hoje",
-      "gasto": 0,
-      "vendas": 1,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 1,
-      "fat": 33.98,
-      "lucro": 33.98,
-      "roi": null
     }
   ],
-  "reprovados": [
-    {
-      "fonte": "meta",
-      "tipo": "Venda",
-      "detalhe": "LEVA 10 · CBO 1-1-X",
-      "leva": "LEVA 10",
-      "quantidade": 1,
-      "total": 114
-    },
-    {
-      "fonte": "meta",
-      "tipo": "Venda",
-      "detalhe": "LEVA 11 · CBO 1-1-X",
-      "leva": "LEVA 11",
-      "quantidade": 22,
-      "total": 128
-    },
-    {
-      "fonte": "meta",
-      "tipo": "Venda",
-      "detalhe": "LEVA 12 · CBO 1-1-X",
-      "leva": "LEVA 12",
-      "quantidade": 2,
-      "total": 152
-    },
-    {
-      "fonte": "meta",
-      "tipo": "Venda",
-      "detalhe": "LEVA 13 · BIDCAP 1-1-X",
-      "leva": "LEVA 13",
-      "quantidade": 1,
-      "total": 48
-    },
-    {
-      "fonte": "meta",
-      "tipo": "Venda",
-      "detalhe": "LEVA 13 · CBO 1-1-X",
-      "leva": "LEVA 13",
-      "quantidade": 2,
-      "total": 47
-    },
-    {
-      "fonte": "meta",
-      "tipo": "Venda",
-      "detalhe": "LEVA 14 · BIDCAP 1-1-X",
-      "leva": "LEVA 14",
-      "quantidade": 5,
-      "total": 45
-    },
-    {
-      "fonte": "meta",
-      "tipo": "Venda",
-      "detalhe": "LEVA 14 · CBO 1-1-X",
-      "leva": "LEVA 14",
-      "quantidade": 9,
-      "total": 193
-    },
-    {
-      "fonte": "meta",
-      "tipo": "Venda",
-      "detalhe": "LEVA 15 · BIDCAP 1-1-X",
-      "leva": "LEVA 15",
-      "quantidade": 5,
-      "total": 45
-    },
-    {
-      "fonte": "meta",
-      "tipo": "Venda",
-      "detalhe": "LEVA 15 · CBO 1-1-X",
-      "leva": "LEVA 15",
-      "quantidade": 4,
-      "total": 52
-    },
-    {
-      "fonte": "meta",
-      "tipo": "Venda",
-      "detalhe": "LEVA 16 · BIDCAP 1-1-X",
-      "leva": "LEVA 16",
-      "quantidade": 2,
-      "total": 45
-    },
-    {
-      "fonte": "meta",
-      "tipo": "Venda",
-      "detalhe": "LEVA 16 · CBO 1-1-X",
-      "leva": "LEVA 16",
-      "quantidade": 5,
-      "total": 121
-    },
-    {
-      "fonte": "meta",
-      "tipo": "Venda",
-      "detalhe": "LEVA 17 · BIDCAP 1-1-X",
-      "leva": "LEVA 17",
-      "quantidade": 5,
-      "total": 45
-    },
-    {
-      "fonte": "meta",
-      "tipo": "Venda",
-      "detalhe": "LEVA 17 · CBO 1-1-X",
-      "leva": "LEVA 17",
-      "quantidade": 1,
-      "total": 40
-    },
-    {
-      "fonte": "meta",
-      "tipo": "Venda",
-      "detalhe": "LEVA 20 · CBO 1-1-X",
-      "leva": "LEVA 20",
-      "quantidade": 2,
-      "total": 75
-    },
-    {
-      "fonte": "meta",
-      "tipo": "Venda",
-      "detalhe": "Outras · BIDCAP 1-1-X",
-      "leva": "Outras",
-      "quantidade": 1,
-      "total": 30
-    },
-    {
-      "fonte": "meta",
-      "tipo": "Venda",
-      "detalhe": "Outras · CBO 1-1-X",
-      "leva": "Outras",
-      "quantidade": 7,
-      "total": 178
-    },
-    {
-      "fonte": "meta",
-      "tipo": "Venda",
-      "detalhe": "LEVA 22 · CBO 1-1-X",
-      "leva": "LEVA 22",
-      "quantidade": 3,
-      "total": 30
-    },
-    {
-      "fonte": "meta",
-      "tipo": "Venda",
-      "detalhe": "Outras · Outra",
-      "leva": "Outras",
-      "quantidade": 7,
-      "total": 100
-    },
-    {
-      "fonte": "meta",
-      "tipo": "Venda",
-      "detalhe": "LEVA 24 · CBO 1-1-X",
-      "leva": "LEVA 24",
-      "quantidade": 24,
-      "total": 24
-    },
-    {
-      "fonte": "meta",
-      "tipo": "Venda",
-      "detalhe": "LEVA 20 · CBO 1-1-1",
-      "leva": "LEVA 20",
-      "quantidade": 1,
-      "total": 1
-    }
-  ],
+  "reprovados": [],
   "reprovados_utmify": [],
   "paises": {
     "US": {
@@ -6289,9 +6088,9 @@
     }
   },
   "fontes": {
-    "conta": "2026-12-30T04:51:23.894Z",
+    "conta": "2026-12-30T05:02:05.959Z",
     "campanha": "2026-12-30T04:51:23.894Z",
-    "anuncio": "2026-12-30T04:51:23.894Z",
+    "anuncio": "2026-12-30T05:02:05.959Z",
     "meta": "2026-12-30T04:51:23.894Z"
   },
   "gasto_brt": {
@@ -6848,6 +6647,9 @@
       "fat": 197.9
     }
   },
+  "niveis_pendentes": [
+    "campaign"
+  ],
   "campanhas_hora": {
     "1": [
       {
