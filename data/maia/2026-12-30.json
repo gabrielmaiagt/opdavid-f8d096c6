@@ -1,13 +1,13 @@
 {
   "subidas": [],
   "resumo": {
-    "gasto": 310.72,
+    "gasto": 311.28,
     "vendas": 7,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 24,
     "fat": 647.03,
-    "lucro": 336.31,
+    "lucro": 335.75,
     "roi": 2.08,
     "upsell": {
       "vendas": 7,
@@ -58,19 +58,19 @@
       "moeda": "USD",
       "limite": "US$ 1.000,00",
       "status_meta": 3,
-      "saldo": 88.71,
+      "saldo": 89.05,
       "disable_reason": 0,
       "dsl": 1000,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 162.46,
+      "gasto": 163.02,
       "vendas": 3,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 17,
       "fat": 405.44,
-      "lucro": 242.98,
-      "roi": 2.5,
+      "lucro": 242.42,
+      "roi": 2.49,
       "upsell": {
         "vendas": 5,
         "fat": 303.5
@@ -204,11 +204,11 @@
     {
       "conta": "GM CA3-3 USD",
       "moeda": "USD",
-      "limite": "US$ 281,28",
+      "limite": "US$ 181,29",
       "status_meta": 2,
-      "saldo": 11.16,
+      "saldo": 0,
       "disable_reason": 1,
-      "dsl": 281.28,
+      "dsl": 181.29,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
       "gasto": 0,
@@ -434,7 +434,7 @@
       "moeda": "USD",
       "limite": "US$ 825,76",
       "status_meta": 3,
-      "saldo": 4.95,
+      "saldo": 5.75,
       "disable_reason": 0,
       "dsl": 825.76,
       "status": "ACTIVE",
@@ -1614,6 +1614,31 @@
     },
     {
       "tipo": "Venda",
+      "conta": "GM CA2-5 USD",
+      "leva": "Outras",
+      "estrutura": "CBO 1-1-X",
+      "campanha": "Maia - CA2-5 - CAMPEOES - CBO 1-1-X - WW - 30/12",
+      "campanha_id": "52521817953679",
+      "criada": null,
+      "inicio": null,
+      "fuso": null,
+      "status": "ACTIVE",
+      "status_utmify": "ACTIVE",
+      "resultado": null,
+      "quantidade": 1,
+      "gasto": 0,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": 0,
+      "roi": null,
+      "fronts": 0,
+      "fronts_3d": 0
+    },
+    {
+      "tipo": "Venda",
       "conta": "GM CA7-4 USD",
       "leva": "LEVA 14",
       "estrutura": "CBO 1-1-X",
@@ -2645,14 +2670,14 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 73.7,
+      "gasto": 74.26,
       "vendas": 2,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 8,
       "fat": 318.66,
-      "lucro": 244.96,
-      "roi": 4.32,
+      "lucro": 244.4,
+      "roi": 4.29,
       "fronts": 2,
       "fronts_3d": 9,
       "upsell": {
@@ -6152,14 +6177,14 @@
       "campanha_id": "120248990355220645",
       "id": "120248990383460645",
       "status": "ACTIVE",
-      "gasto": 49.25,
+      "gasto": 49.81,
       "vendas": 1,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 8,
       "fat": 86.78,
-      "lucro": 37.53,
-      "roi": 1.76,
+      "lucro": 36.97,
+      "roi": 1.74,
       "upsell": {
         "vendas": 1,
         "fat": 52.8
@@ -6453,10 +6478,10 @@
     }
   },
   "fontes": {
-    "conta": "2026-12-30T09:01:32.668Z",
-    "campanha": "2026-12-30T09:01:32.668Z",
-    "anuncio": "2026-12-30T09:01:32.668Z",
-    "meta": "2026-12-30T09:01:32.668Z"
+    "conta": "2026-12-30T09:11:09.863Z",
+    "campanha": "2026-12-30T09:11:09.863Z",
+    "anuncio": "2026-12-30T09:11:09.863Z",
+    "meta": "2026-12-30T09:11:09.863Z"
   },
   "contas_gm": [
     {
@@ -6719,7 +6744,7 @@
   "paises_meta": {
     "DZ": {
       "gasto": 0,
-      "imp": 2,
+      "imp": 3,
       "click": 0
     },
     "AS": {
@@ -6743,7 +6768,7 @@
       "click": 0
     },
     "AU": {
-      "gasto": 16.99,
+      "gasto": 16.98,
       "imp": 131,
       "click": 5
     },
@@ -7013,8 +7038,8 @@
       "click": 1
     },
     "US": {
-      "gasto": 230.55,
-      "imp": 1201,
+      "gasto": 231.32,
+      "imp": 1202,
       "click": 112
     },
     "VU": {
@@ -7334,7 +7359,7 @@
     }
   },
   "paises_meta_fx": 0.18181818181818182,
-  "atualizado_em": "2026-12-30T09:01:32.676Z",
+  "atualizado_em": "2026-12-30T09:11:10.434Z",
   "gasto_brt": {
     "contas": [
       {
