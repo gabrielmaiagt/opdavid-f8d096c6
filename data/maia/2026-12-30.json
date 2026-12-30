@@ -53,8 +53,8 @@
       "conta": "GM CA1-3 USD",
       "moeda": "USD",
       "limite": "US$ 1.000,00",
-      "status_meta": 9,
-      "saldo": 92.29,
+      "status_meta": 3,
+      "saldo": 100.05,
       "disable_reason": 0,
       "dsl": 1000,
       "status": "ACTIVE",
@@ -215,11 +215,11 @@
     {
       "conta": "GM CA4 BRL",
       "moeda": "BRL",
-      "limite": "R$ 285,56",
+      "limite": "R$ 285,81",
       "status_meta": 2,
       "saldo": 0.36,
       "disable_reason": 1,
-      "dsl": 285.56,
+      "dsl": 285.81,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
       "gasto": 0,
@@ -329,11 +329,11 @@
     {
       "conta": "GM CA6 BRL",
       "moeda": "BRL",
-      "limite": "R$ 1.427,78",
+      "limite": "R$ 1.429,04",
       "status_meta": 1,
       "saldo": 12.82,
       "disable_reason": 0,
-      "dsl": 1427.78,
+      "dsl": 1429.04,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
       "gasto": 0,
@@ -369,7 +369,7 @@
       "moeda": "USD",
       "limite": "US$ 860,70",
       "status_meta": 3,
-      "saldo": 9.33,
+      "saldo": 9.39,
       "disable_reason": 0,
       "dsl": 860.7,
       "status": "ACTIVE",
@@ -426,7 +426,7 @@
       "moeda": "USD",
       "limite": "US$ 825,76",
       "status_meta": 3,
-      "saldo": 4.22,
+      "saldo": 4.35,
       "disable_reason": 0,
       "dsl": 825.76,
       "status": "ACTIVE",
@@ -567,11 +567,11 @@
     {
       "conta": "GM CA9 BRL",
       "moeda": "BRL",
-      "limite": "R$ 285,56",
+      "limite": "R$ 285,81",
       "status_meta": 2,
       "saldo": 0,
       "disable_reason": 1,
-      "dsl": 285.56,
+      "dsl": 285.81,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
       "gasto": 0,
@@ -6204,10 +6204,10 @@
   "reprovados_utmify": [],
   "paises": {},
   "fontes": {
-    "conta": "2026-12-30T03:01:28.790Z",
-    "campanha": "2026-12-30T03:01:28.790Z",
-    "anuncio": "2026-12-30T03:01:28.790Z",
-    "meta": "2026-12-30T03:01:28.790Z"
+    "conta": "2026-12-30T03:11:13.548Z",
+    "campanha": "2026-12-30T03:11:13.548Z",
+    "anuncio": "2026-12-30T03:11:13.548Z",
+    "meta": "2026-12-30T03:11:13.548Z"
   },
   "gasto_brt": {
     "contas": [
@@ -6260,7 +6260,7 @@
     },
     {
       "conta": "GM CA1-3 USD",
-      "status": 9,
+      "status": 3,
       "motivo": 0,
       "moeda": "USD",
       "cartao": true,
@@ -6501,6 +6501,6 @@
   ],
   "paises_meta": {},
   "paises_meta_fx": 0.18181818181818182,
-  "atualizado_em": "2026-12-30T03:01:28.797Z",
+  "atualizado_em": "2026-12-30T03:11:13.555Z",
   "campanhas_hora": {}
 }
