@@ -1,13 +1,13 @@
 {
   "subidas": [],
   "resumo": {
-    "gasto": 0.83,
+    "gasto": 9.87,
     "vendas": 0,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 0,
     "fat": 0,
-    "lucro": -0.83,
+    "lucro": -9.87,
     "roi": 0
   },
   "contas": [
@@ -54,18 +54,18 @@
       "moeda": "USD",
       "limite": "US$ 1.000,00",
       "status_meta": 1,
-      "saldo": 8.3,
+      "saldo": 10.3,
       "disable_reason": 0,
       "dsl": 1000,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 0.83,
+      "gasto": 2.8,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -0.83,
+      "lucro": -2.8,
       "roi": 0
     },
     {
@@ -236,19 +236,19 @@
       "moeda": "USD",
       "limite": "US$ 993,06",
       "status_meta": 1,
-      "saldo": 1.03,
+      "saldo": 2.49,
       "disable_reason": 0,
       "dsl": 993.06,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 0,
+      "gasto": 2.01,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": 0,
-      "roi": null
+      "lucro": -2.01,
+      "roi": 0
     },
     {
       "conta": "GM CA4-3 USD",
@@ -369,7 +369,7 @@
       "moeda": "USD",
       "limite": "US$ 860,70",
       "status_meta": 1,
-      "saldo": 0.73,
+      "saldo": 0.78,
       "disable_reason": 0,
       "dsl": 860.7,
       "status": "ACTIVE",
@@ -407,7 +407,7 @@
       "moeda": "USD",
       "limite": "US$ 656,24",
       "status_meta": 1,
-      "saldo": 6.63,
+      "saldo": 6.64,
       "disable_reason": 0,
       "dsl": 656.24,
       "status": "ACTIVE",
@@ -426,19 +426,19 @@
       "moeda": "USD",
       "limite": "US$ 825,76",
       "status_meta": 1,
-      "saldo": 3.37,
+      "saldo": 1.87,
       "disable_reason": 0,
       "dsl": 825.76,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 0,
+      "gasto": 5.06,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": 0,
-      "roi": null
+      "lucro": -5.06,
+      "roi": 0
     },
     {
       "conta": "GM CA7-4 USD",
@@ -2546,14 +2546,14 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 0,
+      "gasto": 1.21,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": 0,
-      "roi": null,
+      "lucro": -1.21,
+      "roi": 0,
       "fronts": 0,
       "fronts_3d": 1
     },
@@ -2575,13 +2575,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 0.22,
+      "gasto": 0.27,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -0.22,
+      "lucro": -0.27,
       "roi": 0,
       "fronts": 0,
       "fronts_3d": 7
@@ -2604,13 +2604,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 0.61,
+      "gasto": 1.32,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -0.61,
+      "lucro": -1.32,
       "roi": 0,
       "fronts": 0,
       "fronts_3d": 2
@@ -3967,14 +3967,14 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 0,
+      "gasto": 2.01,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": 0,
-      "roi": null,
+      "lucro": -2.01,
+      "roi": 0,
       "fronts": 0,
       "fronts_3d": 1
     },
@@ -5968,14 +5968,14 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 0,
+      "gasto": 5.06,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": 0,
-      "roi": null,
+      "lucro": -5.06,
+      "roi": 0,
       "fronts": 0,
       "fronts_3d": 1
     },
@@ -6204,10 +6204,10 @@
   "reprovados_utmify": [],
   "paises": {},
   "fontes": {
-    "conta": "2026-12-30T03:51:13.135Z",
-    "campanha": "2026-12-30T03:51:13.135Z",
+    "conta": "2026-12-30T04:01:31.417Z",
+    "campanha": "2026-12-30T04:01:31.417Z",
     "anuncio": "2026-12-30T03:51:13.135Z",
-    "meta": "2026-12-30T03:51:13.135Z"
+    "meta": "2026-12-30T04:01:31.417Z"
   },
   "gasto_brt": {
     "contas": [
@@ -6501,17 +6501,35 @@
   ],
   "paises_meta": {
     "AU": {
-      "gasto": 0.13,
-      "imp": 2,
+      "gasto": 2.16,
+      "imp": 10,
+      "click": 0
+    },
+    "CR": {
+      "gasto": 0.03,
+      "imp": 4,
       "click": 0
     },
     "US": {
-      "gasto": 3.28,
-      "imp": 18,
+      "gasto": 8.99,
+      "imp": 69,
+      "click": 2
+    },
+    "LY": {
+      "gasto": 0,
+      "imp": 6,
+      "click": 0
+    },
+    "QA": {
+      "gasto": 0,
+      "imp": 6,
       "click": 0
     }
   },
   "paises_meta_fx": 0.18181818181818182,
-  "atualizado_em": "2026-12-30T03:51:13.142Z",
+  "atualizado_em": "2026-12-30T04:01:31.425Z",
+  "niveis_pendentes": [
+    "ad"
+  ],
   "campanhas_hora": {}
 }
