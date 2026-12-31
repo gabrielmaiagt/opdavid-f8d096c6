@@ -4,7 +4,7 @@
     "vendas": 1,
     "imposto": 0,
     "taxas": 0,
-    "pendentes": 0,
+    "pendentes": 2,
     "fat": 16.93,
     "lucro": -95.52,
     "roi": 0.15055580257892395
@@ -26,6 +26,21 @@
       "roi": 3.6565874730021597
     },
     {
+      "conta": "CA3",
+      "moeda": null,
+      "limite": null,
+      "status": "Conta do David",
+      "status_utmify": null,
+      "gasto": 33.21,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 2,
+      "fat": 0,
+      "lucro": -33.21,
+      "roi": 0
+    },
+    {
       "conta": "Sem conta",
       "gasto": 42.31,
       "vendas": 0,
@@ -45,17 +60,6 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": -6.84,
-      "roi": 0
-    },
-    {
-      "conta": "CA3",
-      "gasto": 33.21,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": -33.21,
       "roi": 0
     },
     {
@@ -91,6 +95,27 @@
       "fat": 16.93,
       "lucro": 14.01,
       "roi": 5.7979452054794525
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "CA3",
+      "leva": "Outras",
+      "estrutura": "Outra",
+      "campanha": "DAVID FACE BID CA3 — Cópia",
+      "campanha_id": "DAVID FACE BID CA3 — Cópia",
+      "status": "Com pedido",
+      "status_utmify": null,
+      "resultado": null,
+      "quantidade": 1,
+      "gasto": 0,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 2,
+      "fat": 0,
+      "lucro": 0,
+      "roi": null
     },
     {
       "tipo": "Venda",
@@ -455,11 +480,11 @@
     "vendas": 2,
     "fat": 104.78
   },
-  "atualizado_em": "2026-12-31T06:02:45.356Z",
+  "atualizado_em": "2026-12-31T06:10:40.487Z",
   "fontes": {
-    "conta": "2026-12-31T06:02:45.356Z",
-    "campanha": "2026-12-31T06:02:45.356Z",
-    "anuncio": "2026-12-31T06:02:45.356Z"
+    "conta": "2026-12-31T06:10:40.487Z",
+    "campanha": "2026-12-31T06:10:40.487Z",
+    "anuncio": "2026-12-31T06:10:40.487Z"
   },
   "campanhas_hora": {
     "1": [
