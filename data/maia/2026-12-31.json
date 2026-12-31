@@ -6206,14 +6206,14 @@
       "campanha_id": "52678583941677",
       "id": "52678587198677",
       "status": "ACTIVE",
-      "gasto": 8.9,
+      "gasto": 10.1,
       "vendas": 1,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 1,
       "fat": 86.11,
-      "lucro": 77.21,
-      "roi": 9.68,
+      "lucro": 76.01,
+      "roi": 8.53,
       "upsell": {
         "vendas": 1,
         "fat": 52.39
@@ -6229,37 +6229,18 @@
       "campanha_id": "52678645241677",
       "id": "52678645448877",
       "status": "ACTIVE",
-      "gasto": 13.2,
+      "gasto": 14.35,
       "vendas": 1,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 2,
       "fat": 86.5,
-      "lucro": 73.3,
-      "roi": 6.55,
+      "lucro": 72.15,
+      "roi": 6.03,
       "upsell": {
         "vendas": 1,
         "fat": 52.78
       }
-    },
-    {
-      "nome": "Maia - L14 CTV14 - 29/12/2026",
-      "conta": "GM CA7-4 USD",
-      "tipo": "Venda",
-      "leva": "LEVA 14",
-      "estrutura": "CBO 1-1-X",
-      "campanha": "Maia - CA7-4 - LEVA 14 - CBO 1-1-X - WW - 29/12",
-      "campanha_id": "52678645241677",
-      "id": "52678645725477",
-      "status": "ACTIVE",
-      "gasto": 9.34,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 1,
-      "fat": 0,
-      "lucro": -9.34,
-      "roi": 0
     },
     {
       "nome": "Maia - L14 CTV15 - 29/12/2026",
@@ -6272,14 +6253,14 @@
       "campanha_id": "120256103425640400",
       "id": "120256103433550400",
       "status": "ACTIVE",
-      "gasto": 5.43,
+      "gasto": 5.93,
       "vendas": 1,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 33.72,
-      "lucro": 28.29,
-      "roi": 6.21
+      "lucro": 27.79,
+      "roi": 5.69
     },
     {
       "nome": "Maia - L21 CTV1 - 29/12/2026",
@@ -6292,14 +6273,14 @@
       "campanha_id": "120249038352560645",
       "id": "120249038372300645",
       "status": "ACTIVE",
-      "gasto": 14.57,
+      "gasto": 14.74,
       "vendas": 1,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 3,
       "fat": 147.83,
-      "lucro": 133.26,
-      "roi": 10.15,
+      "lucro": 133.09,
+      "roi": 10.03,
       "upsell": {
         "vendas": 2,
         "fat": 114.11
@@ -6354,6 +6335,14 @@
       "leva": "LEVA 14",
       "quantidade": 5,
       "total": 45
+    },
+    {
+      "fonte": "meta",
+      "tipo": "Venda",
+      "detalhe": "LEVA 14 · CBO 1-1-X",
+      "leva": "LEVA 14",
+      "quantidade": 9,
+      "total": 193
     },
     {
       "fonte": "meta",
@@ -6414,6 +6403,14 @@
     {
       "fonte": "meta",
       "tipo": "Venda",
+      "detalhe": "CAMPEÕES · CBO 1-1-X",
+      "leva": "CAMPEÕES",
+      "quantidade": 7,
+      "total": 156
+    },
+    {
+      "fonte": "meta",
+      "tipo": "Venda",
       "detalhe": "LEVA 22 · CBO 1-1-X",
       "leva": "LEVA 22",
       "quantidade": 3,
@@ -6457,8 +6454,8 @@
   "fontes": {
     "conta": "2026-12-31T04:50:31.358Z",
     "campanha": "2026-12-31T04:50:31.358Z",
-    "anuncio": "2026-12-31T04:50:31.358Z",
-    "meta": "2026-12-31T04:50:31.358Z"
+    "anuncio": "2026-12-31T05:00:58.331Z",
+    "meta": "2026-12-31T05:00:58.331Z"
   },
   "contas_gm": [
     {
@@ -7128,6 +7125,10 @@
       "fat": 114.11
     }
   },
+  "niveis_pendentes": [
+    "campaign",
+    "account"
+  ],
   "campanhas_hora": {
     "0": [
       {
