@@ -381,7 +381,7 @@
       "moeda": "USD",
       "limite": "US$ 2.890,62",
       "status_meta": 1,
-      "saldo": 3.33,
+      "saldo": 3.79,
       "disable_reason": 0,
       "dsl": 2890.62,
       "status": "ACTIVE",
@@ -438,7 +438,7 @@
       "moeda": "USD",
       "limite": "US$ 3.835,53",
       "status_meta": 1,
-      "saldo": 4.4,
+      "saldo": 4.93,
       "disable_reason": 0,
       "dsl": 3835.53,
       "status": "ACTIVE",
@@ -566,7 +566,7 @@
       "moeda": "USD",
       "limite": "US$ 787,07",
       "status_meta": 1,
-      "saldo": 0.13,
+      "saldo": 0.15,
       "disable_reason": 0,
       "dsl": 787.07,
       "status": "ACTIVE",
@@ -6284,14 +6284,14 @@
       "campanha_id": "52678645241677",
       "id": "52678645725477",
       "status": "ACTIVE",
-      "gasto": 62.78,
+      "gasto": 62.84,
       "vendas": 3,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 1,
       "fat": 494.74,
-      "lucro": 431.96,
-      "roi": 7.88,
+      "lucro": 431.9,
+      "roi": 7.87,
       "upsell": {
         "vendas": 6,
         "fat": 393.32
@@ -6308,14 +6308,14 @@
       "campanha_id": "120256103425640400",
       "id": "120256103433550400",
       "status": "ACTIVE",
-      "gasto": 14.38,
+      "gasto": 14.44,
       "vendas": 1,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 1,
       "fat": 33.72,
-      "lucro": 19.34,
-      "roi": 2.35
+      "lucro": 19.28,
+      "roi": 2.34
     },
     {
       "nome": "Maia - L21 CTV1 - 29/12/2026",
@@ -6491,10 +6491,10 @@
     }
   },
   "fontes": {
-    "conta": "2026-12-31T11:02:26.395Z",
-    "campanha": "2026-12-31T11:02:26.395Z",
-    "anuncio": "2026-12-31T11:02:26.395Z",
-    "meta": "2026-12-31T11:02:26.395Z"
+    "conta": "2026-12-31T11:10:34.051Z",
+    "campanha": "2026-12-31T11:10:34.051Z",
+    "anuncio": "2026-12-31T11:10:34.051Z",
+    "meta": "2026-12-31T11:10:34.051Z"
   },
   "contas_gm": [
     {
@@ -6756,8 +6756,8 @@
   ],
   "paises_meta": {
     "US": {
-      "gasto": 162.51,
-      "imp": 1118,
+      "gasto": 163.62,
+      "imp": 1125,
       "click": 91
     },
     "AS": {
@@ -6766,8 +6766,8 @@
       "click": 0
     },
     "AU": {
-      "gasto": 11.18,
-      "imp": 87,
+      "gasto": 11.23,
+      "imp": 88,
       "click": 9
     },
     "BB": {
@@ -6857,7 +6857,7 @@
     },
     "EG": {
       "gasto": 0,
-      "imp": 1,
+      "imp": 2,
       "click": 1
     },
     "SZ": {
@@ -6866,8 +6866,8 @@
       "click": 0
     },
     "ET": {
-      "gasto": 0,
-      "imp": 1,
+      "gasto": 0.01,
+      "imp": 2,
       "click": 0
     },
     "PF": {
@@ -6976,7 +6976,7 @@
       "click": 0
     },
     "PL": {
-      "gasto": 0.4,
+      "gasto": 0.41,
       "imp": 5,
       "click": 0
     },
@@ -6986,7 +6986,7 @@
       "click": 0
     },
     "PR": {
-      "gasto": 0.53,
+      "gasto": 0.55,
       "imp": 6,
       "click": 1
     },
@@ -7042,7 +7042,7 @@
     },
     "SR": {
       "gasto": 0.16,
-      "imp": 6,
+      "imp": 7,
       "click": 0
     },
     "TZ": {
@@ -7116,7 +7116,7 @@
       "click": 0
     },
     "FI": {
-      "gasto": 2.03,
+      "gasto": 2.07,
       "imp": 2,
       "click": 0
     },
@@ -7221,7 +7221,7 @@
       "click": 0
     },
     "CY": {
-      "gasto": 0.17,
+      "gasto": 0.18,
       "imp": 2,
       "click": 0
     },
@@ -7277,7 +7277,7 @@
     }
   },
   "paises_meta_fx": 0.18181818181818182,
-  "atualizado_em": "2026-12-31T11:02:26.402Z",
+  "atualizado_em": "2026-12-31T11:10:34.059Z",
   "gasto_brt": {
     "contas": [
       {

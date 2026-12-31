@@ -4,7 +4,7 @@
     "vendas": 2,
     "imposto": 0,
     "taxas": 0,
-    "pendentes": 4,
+    "pendentes": 5,
     "fat": 33.86,
     "lucro": -182.38,
     "roi": 0.15658527561968183
@@ -35,7 +35,7 @@
       "vendas": 1,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 4,
+      "pendentes": 5,
       "fat": 16.93,
       "lucro": -40.13,
       "roi": 0.29670522257273046
@@ -137,6 +137,27 @@
       "fat": 0,
       "lucro": -27.71,
       "roi": 0
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "CA3",
+      "leva": "Outras",
+      "estrutura": "Outra",
+      "campanha": "DAVID FACE BID 5P CA3",
+      "campanha_id": "DAVID FACE BID 5P CA3",
+      "status": "Com pedido",
+      "status_utmify": null,
+      "resultado": null,
+      "quantidade": 1,
+      "gasto": 0,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 1,
+      "fat": 0,
+      "lucro": 0,
+      "roi": null
     },
     {
       "tipo": "Venda",
@@ -542,11 +563,11 @@
     "vendas": 6,
     "fat": 314.73
   },
-  "atualizado_em": "2026-12-31T11:02:36.477Z",
+  "atualizado_em": "2026-12-31T11:10:43.684Z",
   "fontes": {
-    "conta": "2026-12-31T11:02:36.477Z",
-    "campanha": "2026-12-31T11:02:36.477Z",
-    "anuncio": "2026-12-31T11:02:36.477Z"
+    "conta": "2026-12-31T11:10:43.684Z",
+    "campanha": "2026-12-31T11:10:43.684Z",
+    "anuncio": "2026-12-31T11:10:43.684Z"
   },
   "campanhas_hora": {
     "1": [
