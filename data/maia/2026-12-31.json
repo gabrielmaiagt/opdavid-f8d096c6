@@ -257,7 +257,7 @@
       "moeda": "USD",
       "limite": "US$ 993,06",
       "status_meta": 1,
-      "saldo": 9.69,
+      "saldo": 10.03,
       "disable_reason": 0,
       "dsl": 993.06,
       "status": "ACTIVE",
@@ -583,7 +583,7 @@
       "moeda": "USD",
       "limite": "US$ 675,23",
       "status_meta": 1,
-      "saldo": 0.98,
+      "saldo": 0.99,
       "disable_reason": 0,
       "dsl": 675.23,
       "status": "ACTIVE",
@@ -6643,10 +6643,10 @@
     }
   },
   "fontes": {
-    "conta": "2026-12-31T20:49:21.430Z",
-    "campanha": "2026-12-31T20:49:21.430Z",
-    "anuncio": "2026-12-31T20:49:21.430Z",
-    "meta": "2026-12-31T20:49:21.430Z"
+    "conta": "2026-12-31T20:50:32.144Z",
+    "campanha": "2026-12-31T20:50:32.144Z",
+    "anuncio": "2026-12-31T20:50:32.144Z",
+    "meta": "2026-12-31T20:50:32.144Z"
   },
   "contas_gm": [
     {
@@ -6910,7 +6910,7 @@
     "US": {
       "gasto": 607.18,
       "imp": 3786,
-      "click": 220
+      "click": 223
     },
     "AF": {
       "gasto": 0,
@@ -7585,7 +7585,7 @@
     "UZ": {
       "gasto": 0.05,
       "imp": 10,
-      "click": 1
+      "click": 2
     },
     "VU": {
       "gasto": 0,
@@ -7684,8 +7684,40 @@
     }
   },
   "paises_meta_fx": 0.18181818181818182,
-  "atualizado_em": "2026-12-31T20:49:21.448Z",
+  "atualizado_em": "2026-12-31T20:50:32.152Z",
   "nota": "Parcial de 31/12 até 11h40 de Brasília (sync). Só Meta rastreada, upsells vinculados, TikTok fora. Contas USD (imposto 0). Manhã ROI 3,04 puxada pela L14 WW da CA7-4. Sem cobrança nem recusa nova.",
+  "gasto_brt": {
+    "contas": [
+      {
+        "conta": "GM CA3 BRL",
+        "fuso": "America/Los_Angeles",
+        "original": 0,
+        "moeda": "BRL",
+        "utmify": 0
+      },
+      {
+        "conta": "GM CA4 BRL",
+        "fuso": "America/Los_Angeles",
+        "original": 0,
+        "moeda": "BRL",
+        "utmify": 0
+      },
+      {
+        "conta": "GM CA6 BRL",
+        "fuso": "America/Los_Angeles",
+        "original": 0,
+        "moeda": "BRL",
+        "utmify": 0
+      },
+      {
+        "conta": "GM CA7 BRL",
+        "fuso": "America/Los_Angeles",
+        "original": 0,
+        "moeda": "BRL",
+        "utmify": 0
+      }
+    ]
+  },
   "upsell_pendente": {
     "vendas": 22,
     "fat": 1286.92
@@ -7743,38 +7775,6 @@
       "vendas": 2,
       "fat": 114.11
     }
-  },
-  "gasto_brt": {
-    "contas": [
-      {
-        "conta": "GM CA3 BRL",
-        "fuso": "America/Los_Angeles",
-        "original": 0,
-        "moeda": "BRL",
-        "utmify": 0
-      },
-      {
-        "conta": "GM CA4 BRL",
-        "fuso": "America/Los_Angeles",
-        "original": 0,
-        "moeda": "BRL",
-        "utmify": 0
-      },
-      {
-        "conta": "GM CA6 BRL",
-        "fuso": "America/Los_Angeles",
-        "original": 0,
-        "moeda": "BRL",
-        "utmify": 0
-      },
-      {
-        "conta": "GM CA7 BRL",
-        "fuso": "America/Los_Angeles",
-        "original": 0,
-        "moeda": "BRL",
-        "utmify": 0
-      }
-    ]
   },
   "campanhas_hora": {
     "0": [
