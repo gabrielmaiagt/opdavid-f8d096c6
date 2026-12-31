@@ -1091,9 +1091,9 @@
       "imposto": 0.82,
       "taxas": 0,
       "pendentes": 0,
-      "fat": 86.81,
-      "lucro": 79.26,
-      "roi": 12.9,
+      "fat": 86.78,
+      "lucro": 79.24,
+      "roi": 12.89,
       "upsell": {
         "vendas": 1,
         "fat": 52.8
@@ -1133,8 +1133,8 @@
       "imposto": 6.23,
       "taxas": 0,
       "pendentes": 10,
-      "fat": 33.98,
-      "lucro": -23.51,
+      "fat": 34.01,
+      "lucro": -23.49,
       "roi": 0.66
     },
     {
@@ -1194,8 +1194,8 @@
       "imposto": 1.88,
       "taxas": 0,
       "pendentes": 0,
-      "fat": 33.98,
-      "lucro": 16.63,
+      "fat": 34.01,
+      "lucro": 16.66,
       "roi": 2.2
     }
   ],
@@ -1216,9 +1216,9 @@
     }
   },
   "fontes": {
-    "conta": "2026-12-31T01:51:18.843Z",
+    "conta": "2026-12-31T02:01:40.970Z",
     "campanha": "2026-12-31T01:51:18.843Z",
-    "anuncio": "2026-12-31T01:51:18.843Z"
+    "anuncio": "2026-12-31T02:01:40.970Z"
   },
   "atualizado_em": "2026-12-31T01:51:18.844Z",
   "reprovados": [],
@@ -1237,5 +1237,8 @@
       "fat": 52.8
     }
   },
+  "niveis_pendentes": [
+    "campaign"
+  ],
   "campanhas_hora": {}
 }
