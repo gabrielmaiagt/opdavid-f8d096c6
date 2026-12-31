@@ -6215,13 +6215,13 @@
       "campanha_id": "120254536333500255",
       "id": "120254536342690255",
       "status": "CAMPAIGN_PAUSED",
-      "gasto": 37.15,
+      "gasto": 37.17,
       "vendas": 1,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 86.11,
-      "lucro": 48.96,
+      "lucro": 48.94,
       "roi": 2.32,
       "upsell": {
         "vendas": 1,
@@ -6238,14 +6238,14 @@
       "campanha_id": "52678583941677",
       "id": "52678587198677",
       "status": "ACTIVE",
-      "gasto": 32.59,
+      "gasto": 33.27,
       "vendas": 2,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 1,
       "fat": 119.83,
-      "lucro": 87.24,
-      "roi": 3.68,
+      "lucro": 86.56,
+      "roi": 3.6,
       "upsell": {
         "vendas": 1,
         "fat": 52.39
@@ -6261,14 +6261,14 @@
       "campanha_id": "52678645241677",
       "id": "52678645448877",
       "status": "ACTIVE",
-      "gasto": 32,
+      "gasto": 32.03,
       "vendas": 2,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 2,
       "fat": 120.22,
-      "lucro": 88.22,
-      "roi": 3.76,
+      "lucro": 88.19,
+      "roi": 3.75,
       "upsell": {
         "vendas": 1,
         "fat": 52.78
@@ -6284,14 +6284,14 @@
       "campanha_id": "52678645241677",
       "id": "52678645725477",
       "status": "ACTIVE",
-      "gasto": 32.46,
+      "gasto": 33.6,
       "vendas": 2,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 1,
       "fat": 264.05,
-      "lucro": 231.59,
-      "roi": 8.13,
+      "lucro": 230.45,
+      "roi": 7.86,
       "upsell": {
         "vendas": 3,
         "fat": 196.35
@@ -6394,6 +6394,14 @@
     {
       "fonte": "meta",
       "tipo": "Venda",
+      "detalhe": "LEVA 14 · CBO 1-1-X",
+      "leva": "LEVA 14",
+      "quantidade": 9,
+      "total": 193
+    },
+    {
+      "fonte": "meta",
+      "tipo": "Venda",
       "detalhe": "LEVA 15 · BIDCAP 1-1-X",
       "leva": "LEVA 15",
       "quantidade": 5,
@@ -6450,6 +6458,14 @@
     {
       "fonte": "meta",
       "tipo": "Venda",
+      "detalhe": "CAMPEÕES · CBO 1-1-X",
+      "leva": "CAMPEÕES",
+      "quantidade": 7,
+      "total": 156
+    },
+    {
+      "fonte": "meta",
+      "tipo": "Venda",
       "detalhe": "LEVA 22 · CBO 1-1-X",
       "leva": "LEVA 22",
       "quantidade": 3,
@@ -6493,8 +6509,8 @@
   "fontes": {
     "conta": "2026-12-31T08:51:01.989Z",
     "campanha": "2026-12-31T08:51:01.989Z",
-    "anuncio": "2026-12-31T08:51:01.989Z",
-    "meta": "2026-12-31T08:51:01.989Z"
+    "anuncio": "2026-12-31T09:01:00.251Z",
+    "meta": "2026-12-31T09:01:00.251Z"
   },
   "contas_gm": [
     {
@@ -7322,6 +7338,10 @@
       "fat": 114.11
     }
   },
+  "niveis_pendentes": [
+    "campaign",
+    "account"
+  ],
   "campanhas_hora": {
     "0": [
       {
