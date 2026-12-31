@@ -5,7 +5,7 @@
     "vendas": 0,
     "imposto": 0,
     "taxas": 0,
-    "pendentes": 0,
+    "pendentes": 3,
     "fat": 0,
     "lucro": 0,
     "roi": null
@@ -54,7 +54,7 @@
       "moeda": "USD",
       "limite": "US$ 1.000,00",
       "status_meta": 1,
-      "saldo": 104.72,
+      "saldo": 113.98,
       "disable_reason": 0,
       "dsl": 1000,
       "status": "ACTIVE",
@@ -63,7 +63,7 @@
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 0,
+      "pendentes": 3,
       "fat": 0,
       "lucro": 0,
       "roi": null
@@ -71,11 +71,11 @@
     {
       "conta": "GM CA2 BRL",
       "moeda": "BRL",
-      "limite": "R$ 1.429,37",
+      "limite": "R$ 1.441,14",
       "status_meta": 1,
       "saldo": 29.9,
       "disable_reason": 0,
-      "dsl": 1429.37,
+      "dsl": 1441.14,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
       "gasto": 0,
@@ -215,11 +215,11 @@
     {
       "conta": "GM CA4 BRL",
       "moeda": "BRL",
-      "limite": "R$ 285,81",
+      "limite": "R$ 288,23",
       "status_meta": 2,
       "saldo": 0.36,
       "disable_reason": 1,
-      "dsl": 285.81,
+      "dsl": 288.23,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
       "gasto": 0,
@@ -236,7 +236,7 @@
       "moeda": "USD",
       "limite": "US$ 993,06",
       "status_meta": 1,
-      "saldo": 4.18,
+      "saldo": 5.54,
       "disable_reason": 0,
       "dsl": 993.06,
       "status": "ACTIVE",
@@ -329,11 +329,11 @@
     {
       "conta": "GM CA6 BRL",
       "moeda": "BRL",
-      "limite": "R$ 1.429,04",
+      "limite": "R$ 1.441,14",
       "status_meta": 1,
       "saldo": 12.82,
       "disable_reason": 0,
-      "dsl": 1429.04,
+      "dsl": 1441.14,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
       "gasto": 0,
@@ -369,7 +369,7 @@
       "moeda": "USD",
       "limite": "US$ 250,00",
       "status_meta": 1,
-      "saldo": 1.87,
+      "saldo": 2.95,
       "disable_reason": 0,
       "dsl": 250,
       "status": "ACTIVE",
@@ -567,11 +567,11 @@
     {
       "conta": "GM CA9 BRL",
       "moeda": "BRL",
-      "limite": "R$ 285,81",
+      "limite": "R$ 288,23",
       "status_meta": 2,
       "saldo": 0,
       "disable_reason": 1,
-      "dsl": 285.81,
+      "dsl": 288.23,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
       "gasto": 0,
@@ -2637,7 +2637,7 @@
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 0,
+      "pendentes": 3,
       "fat": 0,
       "lucro": 0,
       "roi": null,
@@ -6096,7 +6096,28 @@
       "fronts_3d": 0
     }
   ],
-  "anuncios": [],
+  "anuncios": [
+    {
+      "nome": "Maia - L21 CTV1 - 29/12/2026",
+      "conta": "GM CA1-3 USD",
+      "tipo": "Venda",
+      "objetivo": "OUTCOME_SALES",
+      "leva": "NOSSOS (bid cap)",
+      "estrutura": "BIDCAP 1-1-X",
+      "campanha": "Maia - CA1-3 - NOSSOS - BIDCAP 45 1-1-X - WW - 29/12",
+      "campanha_id": "120249038352560645",
+      "id": "120249038352560645|Maia - L21 CTV1 - 29/12/2026",
+      "status": "sem gasto hoje",
+      "gasto": 0,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 3,
+      "fat": 0,
+      "lucro": 0,
+      "roi": null
+    }
+  ],
   "reprovados": [
     {
       "fonte": "meta",
@@ -6254,10 +6275,10 @@
   "reprovados_utmify": [],
   "paises": {},
   "fontes": {
-    "conta": "2026-12-31T03:01:12.814Z",
-    "campanha": "2026-12-31T03:01:12.814Z",
-    "anuncio": "2026-12-31T03:01:12.814Z",
-    "meta": "2026-12-31T03:01:12.814Z"
+    "conta": "2026-12-31T03:10:29.141Z",
+    "campanha": "2026-12-31T03:10:29.141Z",
+    "anuncio": "2026-12-31T03:10:29.141Z",
+    "meta": "2026-12-31T03:10:29.141Z"
   },
   "gasto_brt": {
     "contas": [
@@ -6551,6 +6572,6 @@
   ],
   "paises_meta": {},
   "paises_meta_fx": 0.18181818181818182,
-  "atualizado_em": "2026-12-31T03:01:12.826Z",
+  "atualizado_em": "2026-12-31T03:10:29.509Z",
   "campanhas_hora": {}
 }
