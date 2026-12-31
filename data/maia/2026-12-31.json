@@ -451,7 +451,7 @@
       "moeda": "USD",
       "limite": "US$ 4.228,99",
       "status_meta": 1,
-      "saldo": 1.05,
+      "saldo": 3.78,
       "disable_reason": 0,
       "dsl": 4228.99,
       "status": "ACTIVE",
@@ -583,7 +583,7 @@
       "moeda": "USD",
       "limite": "US$ 787,07",
       "status_meta": 1,
-      "saldo": 1.21,
+      "saldo": 1.26,
       "disable_reason": 0,
       "dsl": 787.07,
       "status": "ACTIVE",
@@ -6560,10 +6560,10 @@
     }
   },
   "fontes": {
-    "conta": "2026-12-31T15:01:42.057Z",
-    "campanha": "2026-12-31T15:01:42.057Z",
-    "anuncio": "2026-12-31T15:01:42.057Z",
-    "meta": "2026-12-31T15:01:42.057Z"
+    "conta": "2026-12-31T15:03:14.330Z",
+    "campanha": "2026-12-31T15:03:14.330Z",
+    "anuncio": "2026-12-31T15:03:14.330Z",
+    "meta": "2026-12-31T15:03:14.330Z"
   },
   "contas_gm": [
     {
@@ -6624,10 +6624,10 @@
     },
     {
       "conta": "GM CA2-5 USD",
-      "status": 1,
-      "motivo": 0,
+      "status": 2,
+      "motivo": 1,
       "moeda": "USD",
-      "cartao": true,
+      "cartao": false,
       "fuso": "America/Sao_Paulo"
     },
     {
@@ -6825,8 +6825,8 @@
   ],
   "paises_meta": {
     "US": {
-      "gasto": 241.74,
-      "imp": 1747,
+      "gasto": 248.59,
+      "imp": 1766,
       "click": 106
     },
     "AS": {
@@ -7396,7 +7396,7 @@
     }
   },
   "paises_meta_fx": 0.18181818181818182,
-  "atualizado_em": "2026-12-31T15:01:42.067Z",
+  "atualizado_em": "2026-12-31T15:03:14.338Z",
   "gasto_brt": {
     "contas": [
       {
