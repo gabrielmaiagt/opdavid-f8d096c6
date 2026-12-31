@@ -1,16 +1,16 @@
 {
   "resumo": {
     "gasto": 463.92,
-    "vendas": 9,
+    "vendas": 10,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 9,
-    "fat": 453.59,
-    "lucro": -10.33,
-    "roi": 0.9777332298672184,
+    "fat": 537.32,
+    "lucro": 73.4,
+    "roi": 1.1582169339541302,
     "upsell": {
-      "vendas": 4,
-      "fat": 218.74
+      "vendas": 5,
+      "fat": 269.73
     }
   },
   "contas": [
@@ -40,13 +40,17 @@
       "status": "Conta do David",
       "status_utmify": null,
       "gasto": 62.94,
-      "vendas": 3,
+      "vendas": 4,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 1,
-      "fat": 84.63,
-      "lucro": 21.69,
-      "roi": 1.3446139180171592
+      "fat": 168.36,
+      "lucro": 105.42,
+      "roi": 2.674928503336511,
+      "upsell": {
+        "vendas": 1,
+        "fat": 50.99
+      }
     },
     {
       "conta": "CA3",
@@ -158,13 +162,17 @@
       "resultado": null,
       "quantidade": 1,
       "gasto": 35.12,
-      "vendas": 2,
+      "vendas": 3,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
-      "fat": 50.65,
-      "lucro": 15.53,
-      "roi": 1.4421981776765376
+      "fat": 134.38,
+      "lucro": 99.26,
+      "roi": 3.8263097949886107,
+      "upsell": {
+        "vendas": 1,
+        "fat": 50.99
+      }
     },
     {
       "tipo": "Venda",
@@ -704,13 +712,17 @@
       "id": "DAVID 5 PAISES FACE BID 1-1-5 CA2|LEVA 11 CTV12 - 28/12/2026 — Cópia",
       "status": null,
       "gasto": 0,
-      "vendas": 2,
+      "vendas": 3,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
-      "fat": 50.65,
-      "lucro": 0,
-      "roi": null
+      "fat": 134.38,
+      "lucro": 50.99,
+      "roi": null,
+      "upsell": {
+        "vendas": 1,
+        "fat": 50.99
+      }
     },
     {
       "nome": "LEVA 11 CTV12 - 28/12/2026 — Cópia",
@@ -765,19 +777,19 @@
   "reprovados_utmify": [],
   "nota": "David · US$ · só vendas pela UTM (utmCampaign com \"david\"), gasto Meta da dash David",
   "paises": {
+    "GB": {
+      "f": 4,
+      "u": 2,
+      "a": 2,
+      "b": 0,
+      "cents": 20004
+    },
     "US": {
       "f": 6,
       "u": 3,
       "a": 3,
       "b": 0,
       "cents": 33728
-    },
-    "GB": {
-      "f": 3,
-      "u": 1,
-      "a": 1,
-      "b": 0,
-      "cents": 11631
     }
   },
   "upsell_pendente": {
@@ -793,16 +805,20 @@
       "vendas": 2,
       "fat": 114.98
     },
+    "19": {
+      "vendas": 1,
+      "fat": 50.99
+    },
     "08": {
       "vendas": 1,
       "fat": 52.78
     }
   },
-  "atualizado_em": "2026-12-31T22:50:42.711Z",
+  "atualizado_em": "2026-12-31T23:00:51.214Z",
   "fontes": {
-    "conta": "2026-12-31T22:50:42.711Z",
-    "campanha": "2026-12-31T22:50:42.711Z",
-    "anuncio": "2026-12-31T22:50:42.711Z"
+    "conta": "2026-12-31T23:00:51.214Z",
+    "campanha": "2026-12-31T23:00:51.214Z",
+    "anuncio": "2026-12-31T23:00:51.214Z"
   },
   "campanhas_hora": {
     "1": [
@@ -865,6 +881,14 @@
         "front": 1,
         "upsell": 0,
         "recuperado": 2
+      }
+    ],
+    "19": [
+      {
+        "campanha": "DAVID 5 PAISES FACE BID 1-1-5 CA2",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 1
       }
     ]
   }
