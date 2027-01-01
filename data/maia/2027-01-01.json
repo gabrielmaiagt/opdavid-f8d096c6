@@ -259,7 +259,7 @@
       "moeda": "USD",
       "limite": "US$ 993,06",
       "status_meta": 1,
-      "saldo": 15.43,
+      "saldo": 3.58,
       "disable_reason": 0,
       "dsl": 993.06,
       "status": "ACTIVE",
@@ -453,7 +453,7 @@
       "moeda": "USD",
       "limite": "US$ 3.808,14",
       "status_meta": 1,
-      "saldo": 6.41,
+      "saldo": 6.9,
       "disable_reason": 0,
       "dsl": 3808.14,
       "status": "ACTIVE",
@@ -577,7 +577,7 @@
       "moeda": "USD",
       "limite": "US$ 395,49",
       "status_meta": 1,
-      "saldo": 0.57,
+      "saldo": 0.64,
       "disable_reason": 0,
       "dsl": 395.49,
       "status": "ACTIVE",
@@ -6648,10 +6648,10 @@
     }
   },
   "fontes": {
-    "conta": "2027-01-01T15:00:35.587Z",
-    "campanha": "2027-01-01T15:00:35.587Z",
-    "anuncio": "2027-01-01T15:00:35.587Z",
-    "meta": "2027-01-01T15:00:35.587Z"
+    "conta": "2027-01-01T15:02:34.500Z",
+    "campanha": "2027-01-01T15:02:34.500Z",
+    "anuncio": "2027-01-01T15:02:34.500Z",
+    "meta": "2027-01-01T15:02:34.500Z"
   },
   "contas_gm": [
     {
@@ -6913,8 +6913,8 @@
   ],
   "paises_meta": {
     "US": {
-      "gasto": 242.59,
-      "imp": 1782,
+      "gasto": 242.67,
+      "imp": 1797,
       "click": 94
     },
     "AF": {
@@ -6959,8 +6959,8 @@
     },
     "AZ": {
       "gasto": 0.02,
-      "imp": 164,
-      "click": 28
+      "imp": 163,
+      "click": 29
     },
     "BB": {
       "gasto": 0.51,
@@ -6970,7 +6970,7 @@
     "BY": {
       "gasto": 0.07,
       "imp": 147,
-      "click": 27
+      "click": 29
     },
     "BJ": {
       "gasto": 0.03,
@@ -7025,7 +7025,7 @@
     "CM": {
       "gasto": 0.63,
       "imp": 22,
-      "click": 4
+      "click": 5
     },
     "KY": {
       "gasto": 0.13,
@@ -7180,7 +7180,7 @@
     "IQ": {
       "gasto": 0.02,
       "imp": 207,
-      "click": 37
+      "click": 38
     },
     "IM": {
       "gasto": 0,
@@ -7335,7 +7335,7 @@
     "NA": {
       "gasto": 0.22,
       "imp": 51,
-      "click": 1
+      "click": 2
     },
     "NE": {
       "gasto": 0,
@@ -7365,7 +7365,7 @@
     "PY": {
       "gasto": 0,
       "imp": 2,
-      "click": 0
+      "click": 1
     },
     "PE": {
       "gasto": 0,
@@ -7570,7 +7570,7 @@
     "UZ": {
       "gasto": 0.08,
       "imp": 211,
-      "click": 23
+      "click": 24
     },
     "VU": {
       "gasto": 0.01,
@@ -7624,12 +7624,12 @@
     },
     "BZ": {
       "gasto": 0,
-      "imp": 1,
+      "imp": 2,
       "click": 0
     },
     "BA": {
-      "gasto": 0,
-      "imp": 1,
+      "gasto": 0.02,
+      "imp": 2,
       "click": 0
     },
     "CN": {
@@ -7699,7 +7699,7 @@
     }
   },
   "paises_meta_fx": 0.18181818181818182,
-  "atualizado_em": "2027-01-01T15:00:47.848Z",
+  "atualizado_em": "2027-01-01T15:02:34.508Z",
   "gasto_brt": {
     "contas": [
       {
