@@ -1,23 +1,23 @@
 {
   "subidas": [],
   "resumo": {
-    "gasto": 46.66,
+    "gasto": 48.5,
     "vendas": 2,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 0,
     "fat": 51.11,
-    "lucro": 4.45,
-    "roi": 1.1
+    "lucro": 2.61,
+    "roi": 1.05
   },
   "contas": [
     {
       "conta": "GM CA1 BRL",
       "moeda": "BRL",
       "limite": "R$ 3.010,94",
-      "status_meta": 1,
+      "status_meta": 2,
       "saldo": 81.79,
-      "disable_reason": 0,
+      "disable_reason": 22,
       "dsl": 3010.94,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
@@ -54,18 +54,18 @@
       "moeda": "USD",
       "limite": "US$ 50,00",
       "status_meta": 1,
-      "saldo": 90.66,
+      "saldo": 92.49,
       "disable_reason": 0,
       "dsl": 50,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 20.72,
+      "gasto": 22.55,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -20.72,
+      "lucro": -22.55,
       "roi": 0
     },
     {
@@ -550,18 +550,18 @@
       "moeda": "USD",
       "limite": "US$ 463,27",
       "status_meta": 1,
-      "saldo": 0.67,
+      "saldo": 0.68,
       "disable_reason": 0,
       "dsl": 463.27,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 0.78,
+      "gasto": 0.79,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -0.78,
+      "lucro": -0.79,
       "roi": 0
     },
     {
@@ -1618,13 +1618,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 0.78,
+      "gasto": 0.79,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -0.78,
+      "lucro": -0.79,
       "roi": 0,
       "fronts": 0,
       "fronts_3d": 0
@@ -2683,13 +2683,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 20.72,
+      "gasto": 22.55,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -20.72,
+      "lucro": -22.55,
       "roi": 0,
       "fronts": 0,
       "fronts_3d": 6
@@ -6364,18 +6364,18 @@
     }
   },
   "fontes": {
-    "conta": "2027-01-01T08:20:41.132Z",
-    "campanha": "2027-01-01T08:20:41.132Z",
-    "anuncio": "2027-01-01T08:20:41.132Z",
-    "meta": "2027-01-01T08:20:41.132Z"
+    "conta": "2027-01-01T08:30:37.610Z",
+    "campanha": "2027-01-01T08:30:37.610Z",
+    "anuncio": "2027-01-01T08:30:37.610Z",
+    "meta": "2027-01-01T08:30:37.610Z"
   },
   "contas_gm": [
     {
       "conta": "GM CA1 BRL",
-      "status": 1,
-      "motivo": 0,
+      "status": 2,
+      "motivo": 22,
       "moeda": "BRL",
-      "cartao": true,
+      "cartao": false,
       "fuso": "America/Sao_Paulo"
     },
     {
@@ -6629,12 +6629,12 @@
   ],
   "paises_meta": {
     "US": {
-      "gasto": 20.51,
-      "imp": 358,
+      "gasto": 20.97,
+      "imp": 365,
       "click": 6
     },
     "SX": {
-      "gasto": 0.23,
+      "gasto": 0.22,
       "imp": 3,
       "click": 2
     },
@@ -6644,8 +6644,8 @@
       "click": 0
     },
     "AU": {
-      "gasto": 0.1,
-      "imp": 6,
+      "gasto": 0.23,
+      "imp": 7,
       "click": 0
     },
     "AZ": {
@@ -6659,7 +6659,7 @@
       "click": 0
     },
     "BW": {
-      "gasto": 0.09,
+      "gasto": 0.08,
       "imp": 3,
       "click": 0
     },
@@ -6689,7 +6689,7 @@
       "click": 0
     },
     "MY": {
-      "gasto": 1.94,
+      "gasto": 1.82,
       "imp": 6,
       "click": 3
     },
@@ -6704,7 +6704,7 @@
       "click": 0
     },
     "NA": {
-      "gasto": 0.09,
+      "gasto": 0.08,
       "imp": 2,
       "click": 0
     },
@@ -6714,6 +6714,11 @@
       "click": 0
     },
     "RE": {
+      "gasto": 0,
+      "imp": 1,
+      "click": 0
+    },
+    "RS": {
       "gasto": 0,
       "imp": 1,
       "click": 0
@@ -6735,7 +6740,7 @@
     }
   },
   "paises_meta_fx": 0.18181818181818182,
-  "atualizado_em": "2027-01-01T08:20:41.138Z",
+  "atualizado_em": "2027-01-01T08:30:37.617Z",
   "gasto_brt": {
     "contas": [
       {
