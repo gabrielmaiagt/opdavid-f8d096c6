@@ -1,14 +1,14 @@
 {
   "subidas": [],
   "resumo": {
-    "gasto": 24.28,
+    "gasto": 24.8,
     "vendas": 1,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 0,
     "fat": 34.03,
-    "lucro": 9.75,
-    "roi": 1.4
+    "lucro": 9.23,
+    "roi": 1.37
   },
   "contas": [
     {
@@ -54,7 +54,7 @@
       "moeda": "USD",
       "limite": "US$ 50,00",
       "status_meta": 1,
-      "saldo": 69.6,
+      "saldo": 70.26,
       "disable_reason": 0,
       "dsl": 50,
       "status": "ACTIVE",
@@ -236,7 +236,7 @@
       "moeda": "USD",
       "limite": "US$ 993,06",
       "status_meta": 1,
-      "saldo": 4.88,
+      "saldo": 5.39,
       "disable_reason": 0,
       "dsl": 993.06,
       "status": "ACTIVE",
@@ -369,7 +369,7 @@
       "moeda": "USD",
       "limite": "US$ 2.890,62",
       "status_meta": 1,
-      "saldo": 41.57,
+      "saldo": 41.59,
       "disable_reason": 0,
       "dsl": 2890.62,
       "status": "ACTIVE",
@@ -446,14 +446,14 @@
       "limite": null,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 24.16,
+      "gasto": 24.67,
       "vendas": 1,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 34.03,
-      "lucro": 9.87,
-      "roi": 1.41
+      "lucro": 9.36,
+      "roi": 1.38
     },
     {
       "conta": "GM CA7-5 USD",
@@ -550,18 +550,18 @@
       "moeda": "USD",
       "limite": "US$ 463,27",
       "status_meta": 1,
-      "saldo": 0.01,
+      "saldo": 0.02,
       "disable_reason": 0,
       "dsl": 463.27,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 0.12,
+      "gasto": 0.13,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -0.12,
+      "lucro": -0.13,
       "roi": 0
     },
     {
@@ -1618,13 +1618,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 0.12,
+      "gasto": 0.13,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -0.12,
+      "lucro": -0.13,
       "roi": 0,
       "fronts": 0,
       "fronts_3d": 0
@@ -1643,13 +1643,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 3.93,
+      "gasto": 4.02,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -3.93,
+      "lucro": -4.02,
       "roi": 0,
       "fronts": 0,
       "fronts_3d": 6
@@ -1668,14 +1668,14 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 20.23,
+      "gasto": 20.65,
       "vendas": 1,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 34.03,
-      "lucro": 13.8,
-      "roi": 1.68,
+      "lucro": 13.38,
+      "roi": 1.65,
       "fronts": 1,
       "fronts_3d": 21
     },
@@ -6186,14 +6186,14 @@
       "campanha_id": "52678645241677",
       "id": "52678645448877",
       "status": "ACTIVE",
-      "gasto": 6.26,
+      "gasto": 6.46,
       "vendas": 1,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 34.03,
-      "lucro": 27.77,
-      "roi": 5.44
+      "lucro": 27.57,
+      "roi": 5.27
     }
   ],
   "reprovados": [
@@ -6345,10 +6345,10 @@
     }
   },
   "fontes": {
-    "conta": "2027-01-01T05:10:35.761Z",
-    "campanha": "2027-01-01T05:10:35.761Z",
-    "anuncio": "2027-01-01T05:10:35.761Z",
-    "meta": "2027-01-01T05:10:35.761Z"
+    "conta": "2027-01-01T05:20:35.833Z",
+    "campanha": "2027-01-01T05:20:35.833Z",
+    "anuncio": "2027-01-01T05:20:35.833Z",
+    "meta": "2027-01-01T05:20:35.833Z"
   },
   "contas_gm": [
     {
@@ -6610,13 +6610,13 @@
   ],
   "paises_meta": {
     "US": {
-      "gasto": 0.12,
-      "imp": 64,
+      "gasto": 0.13,
+      "imp": 69,
       "click": 0
     }
   },
   "paises_meta_fx": 0.18181818181818182,
-  "atualizado_em": "2027-01-01T05:10:35.768Z",
+  "atualizado_em": "2027-01-01T05:20:35.841Z",
   "aviso_gasto": "gasto LA pode estar incompleto",
   "upsell_pendente": {
     "vendas": 3,
