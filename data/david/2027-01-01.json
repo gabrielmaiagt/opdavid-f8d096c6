@@ -4,7 +4,7 @@
     "vendas": 13,
     "imposto": 0,
     "taxas": 0,
-    "pendentes": 19,
+    "pendentes": 20,
     "fat": 679.6,
     "lucro": 171.13,
     "roi": 1.3365586956949278,
@@ -68,6 +68,21 @@
       }
     },
     {
+      "conta": "Sem conta",
+      "moeda": null,
+      "limite": null,
+      "status": "Conta do David",
+      "status_utmify": null,
+      "gasto": 125.52,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 1,
+      "fat": 0,
+      "lucro": -125.52,
+      "roi": 0
+    },
+    {
       "conta": "CA1",
       "gasto": 18.91,
       "vendas": 0,
@@ -76,17 +91,6 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": -18.91,
-      "roi": 0
-    },
-    {
-      "conta": "Sem conta",
-      "gasto": 125.52,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": -125.52,
       "roi": 0
     }
   ],
@@ -207,6 +211,27 @@
         "vendas": 1,
         "fat": 52.86
       }
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "Sem conta",
+      "leva": "LEVA 12",
+      "estrutura": "CBO",
+      "campanha": "David - Teste 01 - 1 - LEVA 12 - CBO EUA - 22/12/2026 — Cópia",
+      "campanha_id": "David - Teste 01 - 1 - LEVA 12 - CBO EUA - 22/12/2026 — Cópia",
+      "status": "Com pedido",
+      "status_utmify": null,
+      "resultado": null,
+      "quantidade": 1,
+      "gasto": 0,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 1,
+      "fat": 0,
+      "lucro": 0,
+      "roi": null
     },
     {
       "tipo": "Venda",
@@ -744,11 +769,11 @@
       "fat": 158.58
     }
   },
-  "atualizado_em": "2027-01-01T14:20:47.807Z",
+  "atualizado_em": "2027-01-01T14:30:52.731Z",
   "fontes": {
-    "conta": "2027-01-01T14:20:47.807Z",
-    "campanha": "2027-01-01T14:20:47.807Z",
-    "anuncio": "2027-01-01T14:20:47.807Z"
+    "conta": "2027-01-01T14:30:52.731Z",
+    "campanha": "2027-01-01T14:30:52.731Z",
+    "anuncio": "2027-01-01T14:30:52.731Z"
   },
   "campanhas_hora": {
     "0": [
