@@ -1,13 +1,13 @@
 {
   "subidas": [],
   "resumo": {
-    "gasto": 0.23,
+    "gasto": 11.97,
     "vendas": 0,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 0,
     "fat": 0,
-    "lucro": -0.23,
+    "lucro": -11.97,
     "roi": 0
   },
   "contas": [
@@ -426,7 +426,7 @@
       "moeda": "USD",
       "limite": "US$ 3.465,12",
       "status_meta": 1,
-      "saldo": 20.52,
+      "saldo": 20.53,
       "disable_reason": 0,
       "dsl": 3465.12,
       "status": "ACTIVE",
@@ -446,13 +446,13 @@
       "limite": null,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 0.23,
+      "gasto": 11.91,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -0.23,
+      "lucro": -11.91,
       "roi": 0
     },
     {
@@ -550,19 +550,19 @@
       "moeda": "USD",
       "limite": "US$ 675,23",
       "status_meta": 1,
-      "saldo": 1.84,
+      "saldo": 1.92,
       "disable_reason": 0,
       "dsl": 675.23,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 0,
+      "gasto": 0.06,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": 0,
-      "roi": null
+      "lucro": -0.06,
+      "roi": 0
     },
     {
       "conta": "GM CA9 BRL",
@@ -1618,16 +1618,41 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 0,
+      "gasto": 0.06,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": 0,
-      "roi": null,
+      "lucro": -0.06,
+      "roi": 0,
       "fronts": 0,
       "fronts_3d": 0
+    },
+    {
+      "tipo": "Venda",
+      "conta": "GM CA7-4 USD",
+      "leva": "CAMPEÕES",
+      "estrutura": "CBO 1-1-X",
+      "campanha": "Maia - CA7-4 - CAMPEOES - CBO 1-1-X - WW - 29/12",
+      "campanha_id": "52678583941677",
+      "criada": null,
+      "inicio": null,
+      "fuso": null,
+      "status": "ACTIVE",
+      "status_utmify": "ACTIVE",
+      "resultado": null,
+      "quantidade": 1,
+      "gasto": 0.67,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -0.67,
+      "roi": 0,
+      "fronts": 0,
+      "fronts_3d": 6
     },
     {
       "tipo": "Venda",
@@ -1643,13 +1668,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 0.23,
+      "gasto": 11.24,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -0.23,
+      "lucro": -11.24,
       "roi": 0,
       "fronts": 0,
       "fronts_3d": 20
@@ -6259,14 +6284,6 @@
     {
       "fonte": "meta",
       "tipo": "Venda",
-      "detalhe": "CAMPEÕES · CBO 1-1-X",
-      "leva": "CAMPEÕES",
-      "quantidade": 7,
-      "total": 167
-    },
-    {
-      "fonte": "meta",
-      "tipo": "Venda",
       "detalhe": "LEVA 22 · CBO 1-1-X",
       "leva": "LEVA 22",
       "quantidade": 3,
@@ -6300,10 +6317,10 @@
   "reprovados_utmify": [],
   "paises": {},
   "fontes": {
-    "conta": "2027-01-01T03:31:05.006Z",
-    "campanha": "2027-01-01T03:20:32.085Z",
-    "anuncio": "2027-01-01T03:20:32.085Z",
-    "meta": "2027-01-01T03:31:05.006Z"
+    "conta": "2027-01-01T03:40:34.962Z",
+    "campanha": "2027-01-01T03:40:34.962Z",
+    "anuncio": "2027-01-01T03:40:34.962Z",
+    "meta": "2027-01-01T03:40:34.962Z"
   },
   "contas_gm": [
     {
@@ -6565,17 +6582,13 @@
   ],
   "paises_meta": {
     "US": {
-      "gasto": 0,
-      "imp": 8,
+      "gasto": 0.06,
+      "imp": 20,
       "click": 0
     }
   },
   "paises_meta_fx": 0.18181818181818182,
-  "atualizado_em": "2027-01-01T03:20:32.321Z",
+  "atualizado_em": "2027-01-01T03:40:34.972Z",
   "aviso_gasto": "gasto LA pode estar incompleto",
-  "niveis_pendentes": [
-    "campaign",
-    "ad"
-  ],
   "campanhas_hora": {}
 }
