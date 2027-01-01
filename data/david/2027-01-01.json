@@ -1,13 +1,13 @@
 {
   "resumo": {
     "gasto": 491.24,
-    "vendas": 12,
+    "vendas": 13,
     "imposto": 0,
     "taxas": 0,
-    "pendentes": 18,
-    "fat": 645.57,
-    "lucro": 154.33,
-    "roi": 1.3141641560133541,
+    "pendentes": 19,
+    "fat": 679.6,
+    "lucro": 188.36,
+    "roi": 1.383437830795538,
     "upsell": {
       "vendas": 5,
       "fat": 273.71
@@ -39,7 +39,7 @@
       "vendas": 10,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 11,
+      "pendentes": 12,
       "fat": 524.65,
       "lucro": 282.49,
       "roi": 2.166542781631979,
@@ -55,13 +55,13 @@
       "status": "Conta do David",
       "status_utmify": null,
       "gasto": 61.62,
-      "vendas": 1,
+      "vendas": 2,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 3,
-      "fat": 86.89,
-      "lucro": 25.27,
-      "roi": 1.4100941252839987,
+      "fat": 120.92,
+      "lucro": 59.3,
+      "roi": 1.9623498864005193,
       "upsell": {
         "vendas": 1,
         "fat": 52.86
@@ -128,7 +128,7 @@
       "vendas": 3,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 7,
+      "pendentes": 8,
       "fat": 100.75,
       "lucro": 100.75,
       "roi": null
@@ -196,13 +196,13 @@
       "resultado": null,
       "quantidade": 1,
       "gasto": 23.24,
-      "vendas": 1,
+      "vendas": 2,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 3,
-      "fat": 86.89,
-      "lucro": 63.65,
-      "roi": 3.7388123924268504,
+      "fat": 120.92,
+      "lucro": 97.68,
+      "roi": 5.203098106712565,
       "upsell": {
         "vendas": 1,
         "fat": 52.86
@@ -612,11 +612,11 @@
       "id": "DAVID 5 PAISES FACE BID 1-1-5 CA4|LEVA 11 CTV10 - 28/12/2026 — Cópia",
       "status": null,
       "gasto": 0,
-      "vendas": 1,
+      "vendas": 2,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 3,
-      "fat": 86.89,
+      "fat": 120.92,
       "lucro": 52.86,
       "roi": null,
       "upsell": {
@@ -639,7 +639,7 @@
       "vendas": 2,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 7,
+      "pendentes": 8,
       "fat": 66.77,
       "lucro": 0,
       "roi": null
@@ -697,6 +697,13 @@
   "reprovados_utmify": [],
   "nota": "David · US$ · só vendas pela UTM (utmCampaign com \"david\"), gasto Meta da dash David",
   "paises": {
+    "AU": {
+      "f": 1,
+      "u": 0,
+      "a": 0,
+      "b": 0,
+      "cents": 3403
+    },
     "US": {
       "f": 8,
       "u": 4,
@@ -720,8 +727,8 @@
     }
   },
   "upsell_pendente": {
-    "vendas": 15,
-    "fat": 821.23
+    "vendas": 16,
+    "fat": 883.42
   },
   "upsell_horas": {
     "09": {
@@ -737,11 +744,11 @@
       "fat": 158.58
     }
   },
-  "atualizado_em": "2027-01-01T14:01:26.573Z",
+  "atualizado_em": "2027-01-01T14:10:49.046Z",
   "fontes": {
-    "conta": "2027-01-01T14:01:26.573Z",
-    "campanha": "2027-01-01T14:01:26.573Z",
-    "anuncio": "2027-01-01T14:01:26.573Z"
+    "conta": "2027-01-01T14:10:49.046Z",
+    "campanha": "2027-01-01T14:10:49.046Z",
+    "anuncio": "2027-01-01T14:10:49.046Z"
   },
   "campanhas_hora": {
     "0": [
@@ -806,6 +813,14 @@
         "front": 1,
         "upsell": 0,
         "recuperado": 1
+      }
+    ],
+    "11": [
+      {
+        "campanha": "DAVID 5 PAISES FACE BID 1-1-5 CA4",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 0
       }
     ]
   }
