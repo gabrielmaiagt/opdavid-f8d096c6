@@ -1,13 +1,13 @@
 {
   "subidas": [],
   "resumo": {
-    "gasto": 12.33,
+    "gasto": 14.01,
     "vendas": 0,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 0,
     "fat": 0,
-    "lucro": -12.33,
+    "lucro": -14.01,
     "roi": 0
   },
   "contas": [
@@ -446,13 +446,13 @@
       "limite": null,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 12.27,
+      "gasto": 13.95,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -12.27,
+      "lucro": -13.95,
       "roi": 0
     },
     {
@@ -1643,13 +1643,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 0.68,
+      "gasto": 1.12,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -0.68,
+      "lucro": -1.12,
       "roi": 0,
       "fronts": 0,
       "fronts_3d": 6
@@ -1668,13 +1668,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 11.59,
+      "gasto": 12.83,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -11.59,
+      "lucro": -12.83,
       "roi": 0,
       "fronts": 0,
       "fronts_3d": 20
@@ -6317,10 +6317,10 @@
   "reprovados_utmify": [],
   "paises": {},
   "fontes": {
-    "conta": "2027-01-01T03:50:37.185Z",
-    "campanha": "2027-01-01T03:50:37.185Z",
+    "conta": "2027-01-01T04:01:00.739Z",
+    "campanha": "2027-01-01T04:01:00.739Z",
     "anuncio": "2027-01-01T03:50:37.185Z",
-    "meta": "2027-01-01T03:50:37.185Z"
+    "meta": "2027-01-01T04:01:00.739Z"
   },
   "contas_gm": [
     {
@@ -6583,12 +6583,15 @@
   "paises_meta": {
     "US": {
       "gasto": 0.06,
-      "imp": 27,
+      "imp": 29,
       "click": 0
     }
   },
   "paises_meta_fx": 0.18181818181818182,
-  "atualizado_em": "2027-01-01T03:50:37.195Z",
+  "atualizado_em": "2027-01-01T04:01:00.746Z",
   "aviso_gasto": "gasto LA pode estar incompleto",
+  "niveis_pendentes": [
+    "ad"
+  ],
   "campanhas_hora": {}
 }
