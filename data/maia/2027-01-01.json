@@ -1,14 +1,14 @@
 {
   "subidas": [],
   "resumo": {
-    "gasto": 28.3,
+    "gasto": 28.82,
     "vendas": 1,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 0,
     "fat": 34.03,
-    "lucro": 5.73,
-    "roi": 1.2
+    "lucro": 5.21,
+    "roi": 1.18
   },
   "contas": [
     {
@@ -54,18 +54,18 @@
       "moeda": "USD",
       "limite": "US$ 50,00",
       "status_meta": 1,
-      "saldo": 73.17,
+      "saldo": 74.6,
       "disable_reason": 0,
       "dsl": 50,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 3.08,
+      "gasto": 3.53,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -3.08,
+      "lucro": -3.53,
       "roi": 0
     },
     {
@@ -446,13 +446,13 @@
       "limite": null,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 24.98,
+      "gasto": 24.99,
       "vendas": 1,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 34.03,
-      "lucro": 9.05,
+      "lucro": 9.04,
       "roi": 1.36
     },
     {
@@ -550,18 +550,18 @@
       "moeda": "USD",
       "limite": "US$ 463,27",
       "status_meta": 1,
-      "saldo": 0.19,
+      "saldo": 0.2,
       "disable_reason": 0,
       "dsl": 463.27,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 0.24,
+      "gasto": 0.3,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -0.24,
+      "lucro": -0.3,
       "roi": 0
     },
     {
@@ -1618,13 +1618,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 0.24,
+      "gasto": 0.3,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -0.24,
+      "lucro": -0.3,
       "roi": 0,
       "fronts": 0,
       "fronts_3d": 0
@@ -1643,13 +1643,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 4.1,
+      "gasto": 4.11,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -4.1,
+      "lucro": -4.11,
       "roi": 0,
       "fronts": 0,
       "fronts_3d": 6
@@ -2683,13 +2683,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 3.08,
+      "gasto": 3.53,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -3.08,
+      "lucro": -3.53,
       "roi": 0,
       "fronts": 0,
       "fronts_3d": 6
@@ -6186,14 +6186,14 @@
       "campanha_id": "52678645241677",
       "id": "52678645448877",
       "status": "ACTIVE",
-      "gasto": 6.52,
+      "gasto": 6.57,
       "vendas": 1,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 34.03,
-      "lucro": 27.51,
-      "roi": 5.22
+      "lucro": 27.46,
+      "roi": 5.18
     }
   ],
   "reprovados": [
@@ -6345,10 +6345,10 @@
     }
   },
   "fontes": {
-    "conta": "2027-01-01T06:00:50.367Z",
-    "campanha": "2027-01-01T06:00:50.367Z",
-    "anuncio": "2027-01-01T06:00:50.367Z",
-    "meta": "2027-01-01T06:00:50.367Z"
+    "conta": "2027-01-01T06:10:34.549Z",
+    "campanha": "2027-01-01T06:10:34.549Z",
+    "anuncio": "2027-01-01T06:10:34.549Z",
+    "meta": "2027-01-01T06:10:34.549Z"
   },
   "contas_gm": [
     {
@@ -6610,9 +6610,9 @@
   ],
   "paises_meta": {
     "US": {
-      "gasto": 3.75,
-      "imp": 137,
-      "click": 1
+      "gasto": 4.86,
+      "imp": 148,
+      "click": 2
     },
     "AU": {
       "gasto": 0.01,
@@ -6633,10 +6633,20 @@
       "gasto": 0,
       "imp": 1,
       "click": 0
+    },
+    "NA": {
+      "gasto": 0.11,
+      "imp": 3,
+      "click": 0
+    },
+    "VI": {
+      "gasto": 0.01,
+      "imp": 1,
+      "click": 0
     }
   },
   "paises_meta_fx": 0.18181818181818182,
-  "atualizado_em": "2027-01-01T06:00:50.373Z",
+  "atualizado_em": "2027-01-01T06:10:34.556Z",
   "gasto_brt": {
     "contas": [
       {
