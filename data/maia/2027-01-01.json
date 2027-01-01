@@ -1,14 +1,14 @@
 {
   "subidas": [],
   "resumo": {
-    "gasto": 0,
+    "gasto": 0.23,
     "vendas": 0,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 0,
     "fat": 0,
-    "lucro": 0,
-    "roi": null
+    "lucro": -0.23,
+    "roi": 0
   },
   "contas": [
     {
@@ -236,7 +236,7 @@
       "moeda": "USD",
       "limite": "US$ 993,06",
       "status_meta": 1,
-      "saldo": 4.63,
+      "saldo": 4.72,
       "disable_reason": 0,
       "dsl": 993.06,
       "status": "ACTIVE",
@@ -426,7 +426,7 @@
       "moeda": "USD",
       "limite": "US$ 3.465,12",
       "status_meta": 1,
-      "saldo": 20.48,
+      "saldo": 20.52,
       "disable_reason": 0,
       "dsl": 3465.12,
       "status": "ACTIVE",
@@ -446,14 +446,14 @@
       "limite": null,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 0,
+      "gasto": 0.23,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": 0,
-      "roi": null
+      "lucro": -0.23,
+      "roi": 0
     },
     {
       "conta": "GM CA7-5 USD",
@@ -550,7 +550,7 @@
       "moeda": "USD",
       "limite": "US$ 675,23",
       "status_meta": 1,
-      "saldo": 1.83,
+      "saldo": 1.84,
       "disable_reason": 0,
       "dsl": 675.23,
       "status": "ACTIVE",
@@ -1628,6 +1628,31 @@
       "roi": null,
       "fronts": 0,
       "fronts_3d": 0
+    },
+    {
+      "tipo": "Venda",
+      "conta": "GM CA7-4 USD",
+      "leva": "LEVA 14",
+      "estrutura": "CBO 1-1-X",
+      "campanha": "Maia - CA7-4 - LEVA 14 - CBO 1-1-X - WW - 29/12",
+      "campanha_id": "52678645241677",
+      "criada": null,
+      "inicio": null,
+      "fuso": null,
+      "status": "ACTIVE",
+      "status_utmify": "ACTIVE",
+      "resultado": null,
+      "quantidade": 1,
+      "gasto": 0.23,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -0.23,
+      "roi": 0,
+      "fronts": 0,
+      "fronts_3d": 20
     },
     {
       "tipo": "Venda",
@@ -6178,14 +6203,6 @@
     {
       "fonte": "meta",
       "tipo": "Venda",
-      "detalhe": "LEVA 14 · CBO 1-1-X",
-      "leva": "LEVA 14",
-      "quantidade": 9,
-      "total": 193
-    },
-    {
-      "fonte": "meta",
-      "tipo": "Venda",
       "detalhe": "LEVA 15 · BIDCAP 1-1-X",
       "leva": "LEVA 15",
       "quantidade": 5,
@@ -6283,42 +6300,10 @@
   "reprovados_utmify": [],
   "paises": {},
   "fontes": {
-    "conta": "2027-01-01T03:10:33.402Z",
-    "campanha": "2027-01-01T03:10:33.402Z",
-    "anuncio": "2027-01-01T03:10:33.402Z",
-    "meta": "2027-01-01T03:10:33.402Z"
-  },
-  "gasto_brt": {
-    "contas": [
-      {
-        "conta": "GM CA3 BRL",
-        "fuso": "America/Los_Angeles",
-        "original": 0,
-        "moeda": "BRL",
-        "utmify": 0
-      },
-      {
-        "conta": "GM CA4 BRL",
-        "fuso": "America/Los_Angeles",
-        "original": 0,
-        "moeda": "BRL",
-        "utmify": 0
-      },
-      {
-        "conta": "GM CA6 BRL",
-        "fuso": "America/Los_Angeles",
-        "original": 0,
-        "moeda": "BRL",
-        "utmify": 0
-      },
-      {
-        "conta": "GM CA7 BRL",
-        "fuso": "America/Los_Angeles",
-        "original": 0,
-        "moeda": "BRL",
-        "utmify": 0
-      }
-    ]
+    "conta": "2027-01-01T03:20:32.085Z",
+    "campanha": "2027-01-01T03:20:32.085Z",
+    "anuncio": "2027-01-01T03:20:32.085Z",
+    "meta": "2027-01-01T03:20:32.085Z"
   },
   "contas_gm": [
     {
@@ -6578,8 +6563,15 @@
       "fuso": "America/Sao_Paulo"
     }
   ],
-  "paises_meta": {},
+  "paises_meta": {
+    "US": {
+      "gasto": 0,
+      "imp": 8,
+      "click": 0
+    }
+  },
   "paises_meta_fx": 0.18181818181818182,
-  "atualizado_em": "2027-01-01T03:10:33.410Z",
+  "atualizado_em": "2027-01-01T03:20:32.321Z",
+  "aviso_gasto": "gasto LA pode estar incompleto",
   "campanhas_hora": {}
 }

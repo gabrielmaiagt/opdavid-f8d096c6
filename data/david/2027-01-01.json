@@ -1,0 +1,135 @@
+{
+  "resumo": {
+    "gasto": 3.01,
+    "vendas": 1,
+    "imposto": 0,
+    "taxas": 0,
+    "pendentes": 4,
+    "fat": 34.01,
+    "lucro": 31,
+    "roi": 11.299003322259136
+  },
+  "contas": [
+    {
+      "conta": "CA2",
+      "moeda": null,
+      "limite": null,
+      "status": "Conta do David",
+      "status_utmify": null,
+      "gasto": 0,
+      "vendas": 1,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 4,
+      "fat": 34.01,
+      "lucro": 34.01,
+      "roi": null
+    },
+    {
+      "conta": "CA4",
+      "gasto": 0.49,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -0.49,
+      "roi": 0
+    }
+  ],
+  "campanhas": [
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "CA2",
+      "leva": "Outras",
+      "estrutura": "1-1-5",
+      "campanha": "DAVID 5 PAISES FACE BID 1-1-5 CA2",
+      "campanha_id": "DAVID 5 PAISES FACE BID 1-1-5 CA2",
+      "status": "Com pedido",
+      "status_utmify": null,
+      "resultado": null,
+      "quantidade": 1,
+      "gasto": 0,
+      "vendas": 1,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 4,
+      "fat": 34.01,
+      "lucro": 34.01,
+      "roi": null
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "CA4",
+      "leva": "Outras",
+      "estrutura": "Outra",
+      "campanha": "DAVID 5 PAISES FACE BID CA4",
+      "campanha_id": "120273279938630362",
+      "quantidade": 1,
+      "gasto": 0.49,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -0.49,
+      "roi": 0
+    }
+  ],
+  "anuncios": [
+    {
+      "nome": "LEVA 10 CTV8 - 28/12/2026 — Cópia",
+      "conta": "CA2",
+      "tipo": "Venda",
+      "objetivo": null,
+      "leva": "Outras",
+      "estrutura": "1-1-5",
+      "campanha": "DAVID 5 PAISES FACE BID 1-1-5 CA2",
+      "campanha_id": "DAVID 5 PAISES FACE BID 1-1-5 CA2",
+      "id": "DAVID 5 PAISES FACE BID 1-1-5 CA2|LEVA 10 CTV8 - 28/12/2026 — Cópia",
+      "status": null,
+      "gasto": 0,
+      "vendas": 1,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 4,
+      "fat": 34.01,
+      "lucro": 0,
+      "roi": null
+    }
+  ],
+  "reprovados": [],
+  "reprovados_utmify": [],
+  "nota": "David · US$ · só vendas pela UTM (utmCampaign com \"david\"), gasto Meta da dash David",
+  "paises": {
+    "US": {
+      "f": 1,
+      "u": 0,
+      "a": 0,
+      "b": 0,
+      "cents": 3401
+    }
+  },
+  "upsell_pendente": {
+    "vendas": 2,
+    "fat": 105.68
+  },
+  "atualizado_em": "2027-01-01T03:20:41.952Z",
+  "fontes": {
+    "conta": "2027-01-01T03:20:41.952Z",
+    "campanha": "2027-01-01T03:20:41.952Z",
+    "anuncio": "2027-01-01T03:20:41.952Z"
+  },
+  "campanhas_hora": {
+    "0": [
+      {
+        "campanha": "DAVID 5 PAISES FACE BID 1-1-5 CA2",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 0
+      }
+    ]
+  }
+}
