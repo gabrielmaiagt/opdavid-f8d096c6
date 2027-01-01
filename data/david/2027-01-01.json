@@ -4,7 +4,7 @@
     "vendas": 14,
     "imposto": 0,
     "taxas": 0,
-    "pendentes": 24,
+    "pendentes": 25,
     "fat": 713.58,
     "lucro": 128.8,
     "roi": 1.220253770648791,
@@ -24,7 +24,7 @@
       "vendas": 1,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 4,
+      "pendentes": 5,
       "fat": 34.03,
       "lucro": -12.69,
       "roi": 0.7283818493150686
@@ -115,6 +115,27 @@
       "fat": 34.03,
       "lucro": 10.64,
       "roi": 1.4548952543822147
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "CA2",
+      "leva": "Outras",
+      "estrutura": "Outra",
+      "campanha": "DAVID 5 PAISES FACE BID CA2 — Cópia",
+      "campanha_id": "DAVID 5 PAISES FACE BID CA2 — Cópia",
+      "status": "Com pedido",
+      "status_utmify": null,
+      "resultado": null,
+      "quantidade": 1,
+      "gasto": 0,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 1,
+      "fat": 0,
+      "lucro": 0,
+      "roi": null
     },
     {
       "tipo": "Venda",
@@ -810,11 +831,11 @@
       "fat": 158.58
     }
   },
-  "atualizado_em": "2027-01-01T15:32:38.504Z",
+  "atualizado_em": "2027-01-01T15:40:47.813Z",
   "fontes": {
-    "conta": "2027-01-01T15:32:38.504Z",
-    "campanha": "2027-01-01T15:32:38.504Z",
-    "anuncio": "2027-01-01T15:32:38.504Z"
+    "conta": "2027-01-01T15:40:47.813Z",
+    "campanha": "2027-01-01T15:40:47.813Z",
+    "anuncio": "2027-01-01T15:40:47.813Z"
   },
   "campanhas_hora": {
     "0": [
