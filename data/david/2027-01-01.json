@@ -1,13 +1,13 @@
 {
   "resumo": {
-    "gasto": 374.98,
-    "vendas": 11,
+    "gasto": 409.83,
+    "vendas": 12,
     "imposto": 0,
     "taxas": 0,
-    "pendentes": 16,
-    "fat": 611.59,
-    "lucro": 236.61,
-    "roi": 1.6309936529948263,
+    "pendentes": 18,
+    "fat": 645.57,
+    "lucro": 235.74,
+    "roi": 1.575214113168875,
     "upsell": {
       "vendas": 5,
       "fat": 273.71
@@ -20,14 +20,14 @@
       "limite": null,
       "status": "Conta do David",
       "status_utmify": null,
-      "gasto": 33.8,
+      "gasto": 34.13,
       "vendas": 1,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 4,
       "fat": 34.03,
-      "lucro": 0.23,
-      "roi": 1.0068047337278108
+      "lucro": -0.1,
+      "roi": 0.9970700263697626
     },
     {
       "conta": "CA3",
@@ -35,14 +35,14 @@
       "limite": null,
       "status": "Conta do David",
       "status_utmify": null,
-      "gasto": 171.77,
-      "vendas": 9,
+      "gasto": 192.28,
+      "vendas": 10,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 9,
-      "fat": 490.67,
-      "lucro": 318.9,
-      "roi": 2.856552366536648,
+      "pendentes": 11,
+      "fat": 524.65,
+      "lucro": 332.37,
+      "roi": 2.7285729144996878,
       "upsell": {
         "vendas": 4,
         "fat": 220.85
@@ -54,14 +54,14 @@
       "limite": null,
       "status": "Conta do David",
       "status_utmify": null,
-      "gasto": 49.14,
+      "gasto": 55.77,
       "vendas": 1,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 3,
       "fat": 86.89,
-      "lucro": 37.75,
-      "roi": 1.7682132682132683,
+      "lucro": 31.12,
+      "roi": 1.5580060964676348,
       "upsell": {
         "vendas": 1,
         "fat": 52.86
@@ -69,24 +69,24 @@
     },
     {
       "conta": "Sem conta",
-      "gasto": 99.32,
+      "gasto": 103.26,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -99.32,
+      "lucro": -103.26,
       "roi": 0
     },
     {
       "conta": "CA1",
-      "gasto": 15.44,
+      "gasto": 15.88,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -15.44,
+      "lucro": -15.88,
       "roi": 0
     }
   ],
@@ -103,14 +103,14 @@
       "status_utmify": null,
       "resultado": null,
       "quantidade": 1,
-      "gasto": 17.93,
+      "gasto": 18.05,
       "vendas": 1,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 4,
       "fat": 34.03,
-      "lucro": 16.1,
-      "roi": 1.8979364194088122
+      "lucro": 15.98,
+      "roi": 1.8853185595567867
     },
     {
       "tipo": "Venda",
@@ -125,12 +125,12 @@
       "resultado": null,
       "quantidade": 1,
       "gasto": 0,
-      "vendas": 2,
+      "vendas": 3,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 5,
-      "fat": 66.77,
-      "lucro": 66.77,
+      "pendentes": 7,
+      "fat": 100.75,
+      "lucro": 100.75,
       "roi": null
     },
     {
@@ -195,14 +195,14 @@
       "status_utmify": null,
       "resultado": null,
       "quantidade": 1,
-      "gasto": 19.76,
+      "gasto": 22.09,
       "vendas": 1,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 3,
       "fat": 86.89,
-      "lucro": 67.13,
-      "roi": 4.397267206477732,
+      "lucro": 64.8,
+      "roi": 3.933454051607062,
       "upsell": {
         "vendas": 1,
         "fat": 52.86
@@ -214,16 +214,34 @@
       "conta": "Sem conta",
       "leva": "Outras",
       "estrutura": "Outra",
-      "campanha": "DAVID 5 PAISES FACE BID C9",
-      "campanha_id": "120253923533400560",
+      "campanha": "DAVID 5 PAISES FACE BID C8",
+      "campanha_id": "120254019292950114",
       "quantidade": 1,
-      "gasto": 14.05,
+      "gasto": 25.37,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -14.05,
+      "lucro": -25.37,
+      "roi": 0
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "Sem conta",
+      "leva": "Outras",
+      "estrutura": "Outra",
+      "campanha": "DAVID 5 PAISES FACE BID C7",
+      "campanha_id": "120254280121010556",
+      "quantidade": 1,
+      "gasto": 38.37,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -38.37,
       "roi": 0
     },
     {
@@ -235,13 +253,13 @@
       "campanha": "DAVID FACE BID CA4",
       "campanha_id": "120273279709260362",
       "quantidade": 1,
-      "gasto": 13.57,
+      "gasto": 17.17,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -13.57,
+      "lucro": -17.17,
       "roi": 0
     },
     {
@@ -253,13 +271,13 @@
       "campanha": "DAVID FACE BID CA4",
       "campanha_id": "120273279782970362",
       "quantidade": 1,
-      "gasto": 0.73,
+      "gasto": 0.75,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -0.73,
+      "lucro": -0.75,
       "roi": 0
     },
     {
@@ -271,13 +289,31 @@
       "campanha": "DAVID 5 PAISES FACE BID CA4",
       "campanha_id": "120273279938630362",
       "quantidade": 1,
-      "gasto": 15.08,
+      "gasto": 15.76,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -15.08,
+      "lucro": -15.76,
+      "roi": 0
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "Sem conta",
+      "leva": "Outras",
+      "estrutura": "Outra",
+      "campanha": "DAVID 5 PAISES FACE BID C5",
+      "campanha_id": "120251357009290352",
+      "quantidade": 1,
+      "gasto": 16.55,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -16.55,
       "roi": 0
     },
     {
@@ -307,13 +343,13 @@
       "campanha": "DAVID 5 PAISES FACE BID CA3",
       "campanha_id": "120251608986160207",
       "quantidade": 1,
-      "gasto": 148.46,
+      "gasto": 168.71,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -148.46,
+      "lucro": -168.71,
       "roi": 0
     },
     {
@@ -343,13 +379,13 @@
       "campanha": "David - CA3 - LEVA 10 - CBO EUA - 21/12/2026",
       "campanha_id": "120251506925570207",
       "quantidade": 1,
-      "gasto": 6.15,
+      "gasto": 6.16,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -6.15,
+      "lucro": -6.16,
       "roi": 0
     },
     {
@@ -361,31 +397,13 @@
       "campanha": "David - CA3 - LEVA 12 - CBO EUA - 16/12/2026",
       "campanha_id": "120251436979860207",
       "quantidade": 1,
-      "gasto": 16.46,
+      "gasto": 16.71,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -16.46,
-      "roi": 0
-    },
-    {
-      "tipo": "Venda",
-      "objetivo": null,
-      "conta": "Sem conta",
-      "leva": "Outras",
-      "estrutura": "Outra",
-      "campanha": "DAVID 5 PAISES FACE BID C8",
-      "campanha_id": "120254019292950114",
-      "quantidade": 1,
-      "gasto": 24.16,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": -24.16,
+      "lucro": -16.71,
       "roi": 0
     },
     {
@@ -397,13 +415,13 @@
       "campanha": "DAVID 5 PAISES FACE BID 1-1-5 CA1",
       "campanha_id": "120254603224240067",
       "quantidade": 1,
-      "gasto": 15.44,
+      "gasto": 15.88,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -15.44,
+      "lucro": -15.88,
       "roi": 0
     },
     {
@@ -412,34 +430,16 @@
       "conta": "Sem conta",
       "leva": "Outras",
       "estrutura": "Outra",
-      "campanha": "DAVID 5 PAISES FACE BID C7",
-      "campanha_id": "120254280121010556",
+      "campanha": "DAVID 5 PAISES FACE BID C9",
+      "campanha_id": "120253923533400560",
       "quantidade": 1,
-      "gasto": 35.84,
+      "gasto": 14.05,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -35.84,
-      "roi": 0
-    },
-    {
-      "tipo": "Venda",
-      "objetivo": null,
-      "conta": "Sem conta",
-      "leva": "Outras",
-      "estrutura": "Outra",
-      "campanha": "DAVID 5 PAISES FACE BID C5",
-      "campanha_id": "120251357009290352",
-      "quantidade": 1,
-      "gasto": 16.55,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": -16.55,
+      "lucro": -14.05,
       "roi": 0
     },
     {
@@ -469,13 +469,13 @@
       "campanha": "DAVID 5 PAISES FACE BID CA2",
       "campanha_id": "120250725838040641",
       "quantidade": 1,
-      "gasto": 15.44,
+      "gasto": 15.65,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -15.44,
+      "lucro": -15.65,
       "roi": 0
     },
     {
@@ -487,13 +487,13 @@
       "campanha": "AQUECIMENTO BR - 21/12/2026 - $5",
       "campanha_id": "120252657511430588",
       "quantidade": 1,
-      "gasto": 0.97,
+      "gasto": 1.1,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -0.97,
+      "lucro": -1.1,
       "roi": 0
     },
     {
@@ -505,13 +505,13 @@
       "campanha": "DAVID 5 PAISES FACE BID C6",
       "campanha_id": "120252751861870588",
       "quantidade": 1,
-      "gasto": 7.75,
+      "gasto": 7.82,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -7.75,
+      "lucro": -7.82,
       "roi": 0
     }
   ],
@@ -636,11 +636,11 @@
       "id": "DAVID FACE BID 5P CA3|LEVA 11 CTV12 - 28/12/2026 — Cópia",
       "status": null,
       "gasto": 0,
-      "vendas": 1,
+      "vendas": 2,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 5,
-      "fat": 32.79,
+      "pendentes": 7,
+      "fat": 66.77,
       "lucro": 0,
       "roi": null
     },
@@ -698,11 +698,11 @@
   "nota": "David · US$ · só vendas pela UTM (utmCampaign com \"david\"), gasto Meta da dash David",
   "paises": {
     "US": {
-      "f": 7,
+      "f": 8,
       "u": 4,
       "a": 4,
       "b": 0,
-      "cents": 44203
+      "cents": 47601
     },
     "ZA": {
       "f": 2,
@@ -720,8 +720,8 @@
     }
   },
   "upsell_pendente": {
-    "vendas": 14,
-    "fat": 759.04
+    "vendas": 15,
+    "fat": 821.23
   },
   "upsell_horas": {
     "09": {
@@ -737,11 +737,11 @@
       "fat": 158.58
     }
   },
-  "atualizado_em": "2027-01-01T12:40:44.757Z",
+  "atualizado_em": "2027-01-01T12:50:54.611Z",
   "fontes": {
-    "conta": "2027-01-01T12:40:44.757Z",
-    "campanha": "2027-01-01T12:40:44.757Z",
-    "anuncio": "2027-01-01T12:40:44.757Z"
+    "conta": "2027-01-01T12:50:54.611Z",
+    "campanha": "2027-01-01T12:50:54.611Z",
+    "anuncio": "2027-01-01T12:50:54.611Z"
   },
   "campanhas_hora": {
     "0": [
@@ -795,6 +795,12 @@
       }
     ],
     "9": [
+      {
+        "campanha": "DAVID FACE BID 5P CA3",
+        "front": 1,
+        "upsell": 0,
+        "recuperado": 0
+      },
       {
         "campanha": "DAVID FACE BID CA3 — Cópia",
         "front": 1,
