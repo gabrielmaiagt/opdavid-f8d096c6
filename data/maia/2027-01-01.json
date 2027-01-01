@@ -6300,10 +6300,10 @@
   "reprovados_utmify": [],
   "paises": {},
   "fontes": {
-    "conta": "2027-01-01T03:20:32.085Z",
+    "conta": "2027-01-01T03:31:05.006Z",
     "campanha": "2027-01-01T03:20:32.085Z",
     "anuncio": "2027-01-01T03:20:32.085Z",
-    "meta": "2027-01-01T03:20:32.085Z"
+    "meta": "2027-01-01T03:31:05.006Z"
   },
   "contas_gm": [
     {
@@ -6573,5 +6573,9 @@
   "paises_meta_fx": 0.18181818181818182,
   "atualizado_em": "2027-01-01T03:20:32.321Z",
   "aviso_gasto": "gasto LA pode estar incompleto",
+  "niveis_pendentes": [
+    "campaign",
+    "ad"
+  ],
   "campanhas_hora": {}
 }
