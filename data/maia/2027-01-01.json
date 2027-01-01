@@ -1,14 +1,14 @@
 {
   "subidas": [],
   "resumo": {
-    "gasto": 49.82,
+    "gasto": 50.71,
     "vendas": 2,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 0,
     "fat": 51.11,
-    "lucro": 1.29,
-    "roi": 1.03
+    "lucro": 0.4,
+    "roi": 1.01
   },
   "contas": [
     {
@@ -54,18 +54,18 @@
       "moeda": "USD",
       "limite": "US$ 50,00",
       "status_meta": 1,
-      "saldo": 94.18,
+      "saldo": 94.63,
       "disable_reason": 0,
       "dsl": 50,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 23.79,
+      "gasto": 24.67,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -23.79,
+      "lucro": -24.67,
       "roi": 0
     },
     {
@@ -550,18 +550,18 @@
       "moeda": "USD",
       "limite": "US$ 463,27",
       "status_meta": 1,
-      "saldo": 0.76,
+      "saldo": 0.79,
       "disable_reason": 0,
       "dsl": 463.27,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 0.87,
+      "gasto": 0.88,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -0.87,
+      "lucro": -0.88,
       "roi": 0
     },
     {
@@ -1618,13 +1618,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 0.87,
+      "gasto": 0.88,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -0.87,
+      "lucro": -0.88,
       "roi": 0,
       "fronts": 0,
       "fronts_3d": 0
@@ -2683,13 +2683,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 23.79,
+      "gasto": 24.67,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -23.79,
+      "lucro": -24.67,
       "roi": 0,
       "fronts": 0,
       "fronts_3d": 6
@@ -6364,10 +6364,10 @@
     }
   },
   "fontes": {
-    "conta": "2027-01-01T09:00:57.436Z",
-    "campanha": "2027-01-01T09:00:57.436Z",
-    "anuncio": "2027-01-01T08:50:35.996Z",
-    "meta": "2027-01-01T09:00:57.436Z"
+    "conta": "2027-01-01T09:10:35.220Z",
+    "campanha": "2027-01-01T09:10:35.220Z",
+    "anuncio": "2027-01-01T09:10:35.220Z",
+    "meta": "2027-01-01T09:10:35.220Z"
   },
   "contas_gm": [
     {
@@ -6629,9 +6629,9 @@
   ],
   "paises_meta": {
     "US": {
-      "gasto": 22.86,
-      "imp": 404,
-      "click": 9
+      "gasto": 22.87,
+      "imp": 407,
+      "click": 10
     },
     "DM": {
       "gasto": 0,
@@ -6639,7 +6639,7 @@
       "click": 0
     },
     "SX": {
-      "gasto": 0.23,
+      "gasto": 0.22,
       "imp": 3,
       "click": 2
     },
@@ -6649,7 +6649,7 @@
       "click": 0
     },
     "AU": {
-      "gasto": 0.36,
+      "gasto": 0.41,
       "imp": 10,
       "click": 0
     },
@@ -6678,6 +6678,11 @@
       "imp": 1,
       "click": 0
     },
+    "EG": {
+      "gasto": 0.01,
+      "imp": 1,
+      "click": 0
+    },
     "FO": {
       "gasto": 0,
       "imp": 1,
@@ -6699,7 +6704,7 @@
       "click": 0
     },
     "MY": {
-      "gasto": 1.88,
+      "gasto": 1.82,
       "imp": 6,
       "click": 3
     },
@@ -6714,11 +6719,16 @@
       "click": 0
     },
     "NA": {
-      "gasto": 0.08,
-      "imp": 2,
+      "gasto": 0.09,
+      "imp": 3,
       "click": 0
     },
     "OM": {
+      "gasto": 0.01,
+      "imp": 1,
+      "click": 0
+    },
+    "PR": {
       "gasto": 0.01,
       "imp": 1,
       "click": 0
@@ -6738,9 +6748,14 @@
       "imp": 1,
       "click": 0
     },
+    "TN": {
+      "gasto": 0,
+      "imp": 1,
+      "click": 0
+    },
     "VI": {
-      "gasto": 0.02,
-      "imp": 2,
+      "gasto": 0.06,
+      "imp": 3,
       "click": 0
     },
     "ZM": {
@@ -6750,7 +6765,7 @@
     }
   },
   "paises_meta_fx": 0.18181818181818182,
-  "atualizado_em": "2027-01-01T09:00:57.442Z",
+  "atualizado_em": "2027-01-01T09:10:35.229Z",
   "gasto_brt": {
     "contas": [
       {
@@ -6787,9 +6802,6 @@
     "vendas": 7,
     "fat": 369.96
   },
-  "niveis_pendentes": [
-    "ad"
-  ],
   "campanhas_hora": {
     "1": [
       {
