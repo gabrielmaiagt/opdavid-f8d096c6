@@ -1091,13 +1091,13 @@
       "campanha_id": "120253333347100371",
       "id": "120253333349730371",
       "status": "ACTIVE",
-      "gasto": 11.44,
+      "gasto": 11.46,
       "vendas": 1,
       "imposto": 1.39,
       "taxas": 0,
       "pendentes": 0,
       "fat": 34.03,
-      "lucro": 21.2,
+      "lucro": 21.18,
       "roi": 2.97
     },
     {
@@ -1133,14 +1133,14 @@
       "campanha_id": "120253333347100371",
       "id": "120253333349430371",
       "status": "ACTIVE",
-      "gasto": 31.89,
+      "gasto": 32.02,
       "vendas": 1,
-      "imposto": 3.87,
+      "imposto": 3.89,
       "taxas": 0,
       "pendentes": 1,
       "fat": 96.17,
-      "lucro": 60.41,
-      "roi": 3.02,
+      "lucro": 60.26,
+      "roi": 3,
       "upsell": {
         "vendas": 1,
         "fat": 62.19
@@ -1229,11 +1229,11 @@
     }
   },
   "fontes": {
-    "conta": "2027-01-01T17:03:23.422Z",
-    "campanha": "2027-01-01T17:03:23.422Z",
-    "anuncio": "2027-01-01T17:03:23.422Z"
+    "conta": "2027-01-01T17:10:42.791Z",
+    "campanha": "2027-01-01T17:10:42.791Z",
+    "anuncio": "2027-01-01T17:10:42.791Z"
   },
-  "atualizado_em": "2027-01-01T17:03:23.422Z",
+  "atualizado_em": "2027-01-01T17:10:42.791Z",
   "reprovados": [],
   "reprovados_utmify": [],
   "upsell_pendente": {
