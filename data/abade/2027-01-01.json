@@ -676,14 +676,14 @@
       "campanha_id": "120254924021580349",
       "id": "120254924027450349",
       "status": "ACTIVE",
-      "gasto": 10.71,
+      "gasto": 13.48,
       "vendas": 2,
-      "imposto": 1.3,
+      "imposto": 1.64,
       "taxas": 0,
       "pendentes": 1,
       "fat": 183.18,
-      "lucro": 171.17,
-      "roi": 17.1,
+      "lucro": 168.06,
+      "roi": 13.59,
       "upsell": {
         "vendas": 2,
         "fat": 115.13
@@ -699,71 +699,52 @@
       "campanha_id": "120254924021580349",
       "id": "120254924028080349",
       "status": "ACTIVE",
-      "gasto": 6.12,
+      "gasto": 6.89,
       "vendas": 1,
-      "imposto": 0.74,
+      "imposto": 0.84,
       "taxas": 0,
       "pendentes": 0,
       "fat": 34.03,
-      "lucro": 27.17,
-      "roi": 5.56
-    },
-    {
-      "nome": "Abade CTV9 31.12.26",
-      "conta": "Sem conta identificada",
-      "tipo": "Venda",
-      "leva": "LEVA 12",
-      "estrutura": "CBO 1-1-X",
-      "campanha": "Abade - CA Gringa 2 - Leva 12 - CBO 1-1-X - EUA - 31.12",
-      "campanha_id": "Abade - CA Gringa 2 - Leva 12 - CBO 1-1-X - EUA - 31.12",
-      "id": "Abade - CA Gringa 2 - Leva 12 - CBO 1-1-X - EUA - 31.12|Abade CTV9 31.12.26",
-      "status": "sem gasto hoje",
-      "gasto": 0,
-      "vendas": 1,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 34.03,
-      "lucro": 34.03,
-      "roi": null
+      "lucro": 26.3,
+      "roi": 4.94
     },
     {
       "nome": "Abade L10 CTV6 31.12.26",
-      "conta": "Sem conta identificada",
+      "conta": "CA10",
       "tipo": "Venda",
-      "leva": "CAMPEÕES",
+      "leva": "LEVA 10",
       "estrutura": "CBO 1-1-X",
-      "campanha": "Abade - CA10 - Campeões - CBO 1-1-X - WW - 31.12",
-      "campanha_id": "Abade - CA10 - Campeões - CBO 1-1-X - WW - 31.12",
-      "id": "Abade - CA10 - Campeões - CBO 1-1-X - WW - 31.12|Abade L10 CTV6 31.12.26",
-      "status": "sem gasto hoje",
-      "gasto": 0,
+      "campanha": "Abade - CA10 - Leva 10-14-20-21 Campeões - CBO 1-1-X - WW - 31.12",
+      "campanha_id": "120253789011920520",
+      "id": "120253789013550520",
+      "status": "ACTIVE",
+      "gasto": 5.91,
       "vendas": 1,
-      "imposto": 0,
+      "imposto": 0.72,
       "taxas": 0,
       "pendentes": 3,
       "fat": 34.03,
-      "lucro": 34.03,
-      "roi": null
+      "lucro": 27.4,
+      "roi": 5.76
     },
     {
       "nome": "Abade L23 CTV1 31.12.26",
-      "conta": "Sem conta identificada",
+      "conta": "CA3",
       "tipo": "Venda",
-      "leva": "CAMPEÕES",
+      "leva": "LEVA 14",
       "estrutura": "CBO 1-1-X",
-      "campanha": "Abade - CA3 - Campeões - CBO 1-1-X - EUA - 31.12",
-      "campanha_id": "Abade - CA3 - Campeões - CBO 1-1-X - EUA - 31.12",
-      "id": "Abade - CA3 - Campeões - CBO 1-1-X - EUA - 31.12|Abade L23 CTV1 31.12.26",
-      "status": "sem gasto hoje",
-      "gasto": 0,
+      "campanha": "Abade - CA3 - Leva 14-21-23 Campeões - CBO 1-1-X - EUA - 31.12",
+      "campanha_id": "120249806159050125",
+      "id": "120249806177830125",
+      "status": "ACTIVE",
+      "gasto": 18.01,
       "vendas": 1,
-      "imposto": 0,
+      "imposto": 2.19,
       "taxas": 0,
       "pendentes": 2,
       "fat": 34.03,
-      "lucro": 34.03,
-      "roi": null
+      "lucro": 13.83,
+      "roi": 1.89
     }
   ],
   "paises": {
@@ -776,11 +757,11 @@
     }
   },
   "fontes": {
-    "conta": "2027-01-01T05:30:59.058Z",
-    "campanha": "2027-01-01T05:30:59.058Z",
-    "anuncio": "2027-01-01T05:30:59.058Z"
+    "conta": "2027-01-01T05:41:01.579Z",
+    "campanha": "2027-01-01T05:31:46.323Z",
+    "anuncio": "2027-01-01T05:41:01.579Z"
   },
-  "atualizado_em": "2027-01-01T05:30:59.058Z",
+  "atualizado_em": "2027-01-01T05:31:46.324Z",
   "reprovados": [],
   "reprovados_utmify": [],
   "upsell_pendente": {
@@ -793,5 +774,8 @@
       "fat": 115.13
     }
   },
+  "niveis_pendentes": [
+    "campaign"
+  ],
   "campanhas_hora": {}
 }
