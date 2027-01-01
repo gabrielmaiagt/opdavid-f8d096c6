@@ -1,16 +1,16 @@
 {
   "resumo": {
     "gasto": 222.71,
-    "vendas": 4,
+    "vendas": 7,
     "imposto": 0,
     "taxas": 0,
-    "pendentes": 5,
-    "fat": 186.5,
-    "lucro": -36.21,
-    "roi": 0.8374118809213775,
+    "pendentes": 7,
+    "fat": 324.43,
+    "lucro": 101.72,
+    "roi": 1.4567374612725068,
     "upsell": {
-      "vendas": 1,
-      "fat": 52.86
+      "vendas": 2,
+      "fat": 105.72
     }
   },
   "contas": [
@@ -36,16 +36,16 @@
       "status": "Conta do David",
       "status_utmify": null,
       "gasto": 80.96,
-      "vendas": 3,
+      "vendas": 6,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 1,
-      "fat": 152.47,
-      "lucro": 71.51,
-      "roi": 1.883275691699605,
+      "pendentes": 3,
+      "fat": 290.4,
+      "lucro": 209.44,
+      "roi": 3.5869565217391304,
       "upsell": {
-        "vendas": 1,
-        "fat": 52.86
+        "vendas": 2,
+        "fat": 105.72
       }
     },
     {
@@ -117,12 +117,12 @@
       "resultado": null,
       "quantidade": 1,
       "gasto": 0,
-      "vendas": 1,
+      "vendas": 2,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
-      "fat": 32.79,
-      "lucro": 32.79,
+      "fat": 66.77,
+      "lucro": 66.77,
       "roi": null
     },
     {
@@ -138,16 +138,16 @@
       "resultado": null,
       "quantidade": 1,
       "gasto": 0,
-      "vendas": 2,
+      "vendas": 4,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 1,
-      "fat": 119.68,
-      "lucro": 119.68,
+      "pendentes": 3,
+      "fat": 223.63,
+      "lucro": 223.63,
       "roi": null,
       "upsell": {
-        "vendas": 1,
-        "fat": 52.86
+        "vendas": 2,
+        "fat": 105.72
       }
     },
     {
@@ -501,6 +501,26 @@
       }
     },
     {
+      "nome": "LEVA 10 CTV6 - 28/12/2026 — Cópia",
+      "conta": "CA3",
+      "tipo": "Venda",
+      "objetivo": null,
+      "leva": "Outras",
+      "estrutura": "Outra",
+      "campanha": "DAVID FACE BID 5P CA3",
+      "campanha_id": "DAVID FACE BID 5P CA3",
+      "id": "DAVID FACE BID 5P CA3|LEVA 10 CTV6 - 28/12/2026 — Cópia",
+      "status": null,
+      "gasto": 0,
+      "vendas": 1,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 33.98,
+      "lucro": 0,
+      "roi": null
+    },
+    {
       "nome": "LEVA 10 CTV8 - 28/12/2026 — Cópia",
       "conta": "CA2",
       "tipo": "Venda",
@@ -535,7 +555,7 @@
       "vendas": 1,
       "imposto": 0,
       "taxas": 0,
-      "pendentes": 1,
+      "pendentes": 3,
       "fat": 32.79,
       "lucro": 0,
       "roi": null
@@ -559,6 +579,30 @@
       "fat": 32.79,
       "lucro": 0,
       "roi": null
+    },
+    {
+      "nome": "LEVA 12 CTV10 - 28/12/2026",
+      "conta": "CA3",
+      "tipo": "Venda",
+      "objetivo": null,
+      "leva": "Outras",
+      "estrutura": "Outra",
+      "campanha": "DAVID FACE BID CA3 — Cópia",
+      "campanha_id": "DAVID FACE BID CA3 — Cópia",
+      "id": "DAVID FACE BID CA3 — Cópia|LEVA 12 CTV10 - 28/12/2026",
+      "status": null,
+      "gasto": 0,
+      "vendas": 2,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 103.95,
+      "lucro": 52.86,
+      "roi": null,
+      "upsell": {
+        "vendas": 1,
+        "fat": 52.86
+      }
     }
   ],
   "reprovados": [],
@@ -566,11 +610,11 @@
   "nota": "David · US$ · só vendas pela UTM (utmCampaign com \"david\"), gasto Meta da dash David",
   "paises": {
     "US": {
-      "f": 2,
-      "u": 1,
-      "a": 1,
+      "f": 5,
+      "u": 2,
+      "a": 2,
       "b": 0,
-      "cents": 12091
+      "cents": 25884
     },
     "GB": {
       "f": 2,
@@ -581,20 +625,20 @@
     }
   },
   "upsell_pendente": {
-    "vendas": 7,
-    "fat": 360.93
+    "vendas": 9,
+    "fat": 466.58
   },
   "upsell_horas": {
     "06": {
-      "vendas": 1,
-      "fat": 52.86
+      "vendas": 2,
+      "fat": 105.72
     }
   },
-  "atualizado_em": "2027-01-01T09:10:39.363Z",
+  "atualizado_em": "2027-01-01T09:20:45.992Z",
   "fontes": {
-    "conta": "2027-01-01T09:10:39.363Z",
-    "campanha": "2027-01-01T09:10:39.363Z",
-    "anuncio": "2027-01-01T09:10:39.363Z"
+    "conta": "2027-01-01T09:20:45.992Z",
+    "campanha": "2027-01-01T09:20:45.992Z",
+    "anuncio": "2027-01-01T09:20:45.992Z"
   },
   "campanhas_hora": {
     "0": [
@@ -622,9 +666,15 @@
     "6": [
       {
         "campanha": "DAVID FACE BID CA3 — Cópia",
+        "front": 3,
+        "upsell": 0,
+        "recuperado": 2
+      },
+      {
+        "campanha": "DAVID FACE BID 5P CA3",
         "front": 1,
         "upsell": 0,
-        "recuperado": 1
+        "recuperado": 0
       }
     ]
   }
