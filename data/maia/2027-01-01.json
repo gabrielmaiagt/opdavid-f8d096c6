@@ -1,13 +1,13 @@
 {
   "subidas": [],
   "resumo": {
-    "gasto": 11.97,
+    "gasto": 12.33,
     "vendas": 0,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 0,
     "fat": 0,
-    "lucro": -11.97,
+    "lucro": -12.33,
     "roi": 0
   },
   "contas": [
@@ -426,7 +426,7 @@
       "moeda": "USD",
       "limite": "US$ 3.465,12",
       "status_meta": 1,
-      "saldo": 20.53,
+      "saldo": 20.58,
       "disable_reason": 0,
       "dsl": 3465.12,
       "status": "ACTIVE",
@@ -446,13 +446,13 @@
       "limite": null,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 11.91,
+      "gasto": 12.27,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -11.91,
+      "lucro": -12.27,
       "roi": 0
     },
     {
@@ -550,7 +550,7 @@
       "moeda": "USD",
       "limite": "US$ 675,23",
       "status_meta": 1,
-      "saldo": 1.92,
+      "saldo": 1.93,
       "disable_reason": 0,
       "dsl": 675.23,
       "status": "ACTIVE",
@@ -1643,13 +1643,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 0.67,
+      "gasto": 0.68,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -0.67,
+      "lucro": -0.68,
       "roi": 0,
       "fronts": 0,
       "fronts_3d": 6
@@ -1668,13 +1668,13 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 11.24,
+      "gasto": 11.59,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -11.24,
+      "lucro": -11.59,
       "roi": 0,
       "fronts": 0,
       "fronts_3d": 20
@@ -6317,10 +6317,10 @@
   "reprovados_utmify": [],
   "paises": {},
   "fontes": {
-    "conta": "2027-01-01T03:40:34.962Z",
-    "campanha": "2027-01-01T03:40:34.962Z",
-    "anuncio": "2027-01-01T03:40:34.962Z",
-    "meta": "2027-01-01T03:40:34.962Z"
+    "conta": "2027-01-01T03:50:37.185Z",
+    "campanha": "2027-01-01T03:50:37.185Z",
+    "anuncio": "2027-01-01T03:50:37.185Z",
+    "meta": "2027-01-01T03:50:37.185Z"
   },
   "contas_gm": [
     {
@@ -6583,12 +6583,12 @@
   "paises_meta": {
     "US": {
       "gasto": 0.06,
-      "imp": 20,
+      "imp": 27,
       "click": 0
     }
   },
   "paises_meta_fx": 0.18181818181818182,
-  "atualizado_em": "2027-01-01T03:40:34.972Z",
+  "atualizado_em": "2027-01-01T03:50:37.195Z",
   "aviso_gasto": "gasto LA pode estar incompleto",
   "campanhas_hora": {}
 }
