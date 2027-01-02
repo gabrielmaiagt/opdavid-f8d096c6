@@ -1,16 +1,16 @@
 {
   "resumo": {
-    "gasto": 1164.46,
+    "gasto": 1164.78,
     "vendas": 25,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 36,
-    "fat": 1685.91,
-    "lucro": 521.45,
-    "roi": 1.4478041323875446,
+    "fat": 1685.41,
+    "lucro": 520.63,
+    "roi": 1.4469771115575474,
     "upsell": {
       "vendas": 15,
-      "fat": 872.65
+      "fat": 872.45
     }
   },
   "contas": [
@@ -39,14 +39,14 @@
       "limite": null,
       "status": "Conta do David",
       "status_utmify": null,
-      "gasto": 91.67,
+      "gasto": 91.76,
       "vendas": 3,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 6,
-      "fat": 349.55,
-      "lucro": 257.88,
-      "roi": 3.813134067852078,
+      "fat": 349.52,
+      "lucro": 257.76,
+      "roi": 3.8090671316477764,
       "upsell": {
         "vendas": 4,
         "fat": 247.62
@@ -58,17 +58,17 @@
       "limite": null,
       "status": "Conta do David",
       "status_utmify": null,
-      "gasto": 392.28,
+      "gasto": 392.45,
       "vendas": 17,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 19,
-      "fat": 989.34,
-      "lucro": 597.06,
-      "roi": 2.5220250841235856,
+      "fat": 988.94,
+      "lucro": 596.49,
+      "roi": 2.519913364759842,
       "upsell": {
         "vendas": 8,
-        "fat": 447.89
+        "fat": 447.73
       }
     },
     {
@@ -77,17 +77,17 @@
       "limite": null,
       "status": "Conta do David",
       "status_utmify": null,
-      "gasto": 140.97,
+      "gasto": 140.98,
       "vendas": 3,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 6,
-      "fat": 154.84,
-      "lucro": 13.87,
-      "roi": 1.0983897283109882,
+      "fat": 154.77,
+      "lucro": 13.79,
+      "roi": 1.0978152929493548,
       "upsell": {
         "vendas": 1,
-        "fat": 52.86
+        "fat": 52.82
       }
     },
     {
@@ -96,14 +96,14 @@
       "limite": null,
       "status": "Conta do David",
       "status_utmify": null,
-      "gasto": 492.72,
+      "gasto": 492.77,
       "vendas": 1,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 2,
       "fat": 96.09,
-      "lucro": -396.63,
-      "roi": 0.19501948368241598,
+      "lucro": -396.68,
+      "roi": 0.19499969559835217,
       "upsell": {
         "vendas": 1,
         "fat": 62.14
@@ -153,9 +153,9 @@
       "imposto": 0,
       "taxas": 0,
       "pendentes": 5,
-      "fat": 130.12,
-      "lucro": 84.81,
-      "roi": 2.8717722357095563,
+      "fat": 130.09,
+      "lucro": 84.78,
+      "roi": 2.8711101302140807,
       "upsell": {
         "vendas": 1,
         "fat": 62.14
@@ -249,8 +249,8 @@
       "imposto": 0,
       "taxas": 0,
       "pendentes": 12,
-      "fat": 367.5,
-      "lucro": 367.5,
+      "fat": 367.42,
+      "lucro": 367.42,
       "roi": null,
       "upsell": {
         "vendas": 3,
@@ -274,12 +274,12 @@
       "imposto": 0,
       "taxas": 0,
       "pendentes": 5,
-      "fat": 353.96,
-      "lucro": 353.96,
+      "fat": 353.69,
+      "lucro": 353.69,
       "roi": null,
       "upsell": {
         "vendas": 3,
-        "fat": 167.99
+        "fat": 167.87
       }
     },
     {
@@ -299,12 +299,12 @@
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
-      "fat": 69.94,
-      "lucro": 69.94,
+      "fat": 69.89,
+      "lucro": 69.89,
       "roi": null,
       "upsell": {
         "vendas": 1,
-        "fat": 52.86
+        "fat": 52.82
       }
     },
     {
@@ -324,12 +324,12 @@
       "imposto": 0,
       "taxas": 0,
       "pendentes": 3,
-      "fat": 120.89,
-      "lucro": 72.62,
-      "roi": 2.504454112285063,
+      "fat": 120.82,
+      "lucro": 72.55,
+      "roi": 2.503003936192252,
       "upsell": {
         "vendas": 1,
-        "fat": 52.86
+        "fat": 52.82
       }
     },
     {
@@ -381,24 +381,6 @@
     {
       "tipo": "Venda",
       "objetivo": null,
-      "conta": "Sem conta",
-      "leva": "Outras",
-      "estrutura": "Outra",
-      "campanha": "DAVID 5 PAISES FACE BID C8",
-      "campanha_id": "120254019292950114",
-      "quantidade": 1,
-      "gasto": 45.4,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": -45.4,
-      "roi": 0
-    },
-    {
-      "tipo": "Venda",
-      "objetivo": null,
       "conta": "CA3",
       "leva": "Outras",
       "estrutura": "Outra",
@@ -423,13 +405,13 @@
       "campanha": "DAVID 5 PAISES FACE BID CA3",
       "campanha_id": "120251608986160207",
       "quantidade": 1,
-      "gasto": 329.55,
+      "gasto": 329.72,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -329.55,
+      "lucro": -329.72,
       "roi": 0
     },
     {
@@ -448,24 +430,6 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": -0.73,
-      "roi": 0
-    },
-    {
-      "tipo": "Venda",
-      "objetivo": null,
-      "conta": "Sem conta",
-      "leva": "Outras",
-      "estrutura": "Outra",
-      "campanha": "DAVID 5 PAISES FACE BID C7",
-      "campanha_id": "120254280121010556",
-      "quantidade": 1,
-      "gasto": 319.27,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": -319.27,
       "roi": 0
     },
     {
@@ -507,37 +471,37 @@
     {
       "tipo": "Venda",
       "objetivo": null,
-      "conta": "CA2",
+      "conta": "Sem conta",
       "leva": "Outras",
       "estrutura": "Outra",
-      "campanha": "DAVID FACE BID CA2",
-      "campanha_id": "120250725666260641",
+      "campanha": "DAVID 5 PAISES FACE BID C8",
+      "campanha_id": "120254019292950114",
       "quantidade": 1,
-      "gasto": 0.43,
+      "gasto": 45.4,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -0.43,
+      "lucro": -45.4,
       "roi": 0
     },
     {
       "tipo": "Venda",
       "objetivo": null,
-      "conta": "CA2",
+      "conta": "Sem conta",
       "leva": "Outras",
       "estrutura": "Outra",
-      "campanha": "DAVID 5 PAISES FACE BID CA2",
-      "campanha_id": "120250725838040641",
+      "campanha": "DAVID 5 PAISES FACE BID C7",
+      "campanha_id": "120254280121010556",
       "quantidade": 1,
-      "gasto": 45.93,
+      "gasto": 319.27,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -45.93,
+      "lucro": -319.27,
       "roi": 0
     },
     {
@@ -567,13 +531,13 @@
       "campanha": "DAVID 5 PAISES FACE BID C6",
       "campanha_id": "120252751861870588",
       "quantidade": 1,
-      "gasto": 29.5,
+      "gasto": 29.55,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -29.5,
+      "lucro": -29.55,
       "roi": 0
     },
     {
@@ -603,13 +567,13 @@
       "campanha": "DAVID FACE BID CA4",
       "campanha_id": "120273279782970362",
       "quantidade": 1,
-      "gasto": 1.43,
+      "gasto": 1.44,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": -1.43,
+      "lucro": -1.44,
       "roi": 0
     },
     {
@@ -628,6 +592,42 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": -45.29,
+      "roi": 0
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "CA2",
+      "leva": "Outras",
+      "estrutura": "Outra",
+      "campanha": "DAVID FACE BID CA2",
+      "campanha_id": "120250725666260641",
+      "quantidade": 1,
+      "gasto": 0.43,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -0.43,
+      "roi": 0
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "CA2",
+      "leva": "Outras",
+      "estrutura": "Outra",
+      "campanha": "DAVID 5 PAISES FACE BID CA2",
+      "campanha_id": "120250725838040641",
+      "quantidade": 1,
+      "gasto": 46.02,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -46.02,
       "roi": 0
     }
   ],
@@ -756,12 +756,12 @@
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
-      "fat": 183.19,
-      "lucro": 115.13,
+      "fat": 183.05,
+      "lucro": 115.05,
       "roi": null,
       "upsell": {
         "vendas": 2,
-        "fat": 115.13
+        "fat": 115.05
       }
     },
     {
@@ -780,7 +780,7 @@
       "imposto": 0,
       "taxas": 0,
       "pendentes": 1,
-      "fat": 300.73,
+      "fat": 300.7,
       "lucro": 164.9,
       "roi": null,
       "upsell": {
@@ -824,7 +824,7 @@
       "imposto": 0,
       "taxas": 0,
       "pendentes": 4,
-      "fat": 130.12,
+      "fat": 130.09,
       "lucro": 62.14,
       "roi": null,
       "upsell": {
@@ -896,7 +896,7 @@
       "imposto": 0,
       "taxas": 0,
       "pendentes": 5,
-      "fat": 66.82,
+      "fat": 66.77,
       "lucro": 0,
       "roi": null
     },
@@ -916,12 +916,12 @@
       "imposto": 0,
       "taxas": 0,
       "pendentes": 3,
-      "fat": 120.89,
-      "lucro": 52.86,
+      "fat": 120.82,
+      "lucro": 52.82,
       "roi": null,
       "upsell": {
         "vendas": 1,
-        "fat": 52.86
+        "fat": 52.82
       }
     },
     {
@@ -940,7 +940,7 @@
       "imposto": 0,
       "taxas": 0,
       "pendentes": 11,
-      "fat": 66.77,
+      "fat": 66.72,
       "lucro": 0,
       "roi": null
     },
@@ -960,12 +960,12 @@
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
-      "fat": 103.95,
-      "lucro": 52.86,
+      "fat": 103.87,
+      "lucro": 52.82,
       "roi": null,
       "upsell": {
         "vendas": 1,
-        "fat": 52.86
+        "fat": 52.82
       }
     },
     {
@@ -984,12 +984,12 @@
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
-      "fat": 69.94,
-      "lucro": 52.86,
+      "fat": 69.89,
+      "lucro": 52.82,
       "roi": null,
       "upsell": {
         "vendas": 1,
-        "fat": 52.86
+        "fat": 52.82
       }
     }
   ],
@@ -1002,7 +1002,7 @@
       "u": 13,
       "a": 12,
       "b": 1,
-      "cents": 138631
+      "cents": 138595
     },
     "CA": {
       "f": 1,
@@ -1023,14 +1023,14 @@
       "u": 1,
       "a": 1,
       "b": 0,
-      "cents": 10397
+      "cents": 10389
     },
     "GB": {
       "f": 2,
       "u": 0,
       "a": 0,
       "b": 0,
-      "cents": 6559
+      "cents": 6554
     }
   },
   "upsell_pendente": {
@@ -1064,22 +1064,22 @@
     },
     "09": {
       "vendas": 1,
-      "fat": 62.27
+      "fat": 62.23
     },
     "07": {
       "vendas": 1,
-      "fat": 52.86
+      "fat": 52.82
     },
     "06": {
       "vendas": 3,
-      "fat": 158.58
+      "fat": 158.46
     }
   },
-  "atualizado_em": "2027-01-02T03:11:00.353Z",
+  "atualizado_em": "2027-01-02T03:21:06.899Z",
   "fontes": {
-    "conta": "2027-01-02T03:11:00.353Z",
-    "campanha": "2027-01-02T03:11:00.353Z",
-    "anuncio": "2027-01-02T03:11:00.353Z"
+    "conta": "2027-01-02T03:21:06.899Z",
+    "campanha": "2027-01-02T03:21:06.899Z",
+    "anuncio": "2027-01-02T03:21:06.899Z"
   },
   "campanhas_hora": {
     "0": [

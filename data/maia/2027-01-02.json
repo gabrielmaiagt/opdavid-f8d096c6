@@ -1,14 +1,14 @@
 {
   "subidas": [],
   "resumo": {
-    "gasto": 0,
+    "gasto": 1.8,
     "vendas": 0,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 0,
     "fat": 0,
-    "lucro": 0,
-    "roi": null
+    "lucro": -1.8,
+    "roi": 0
   },
   "contas": [
     {
@@ -236,19 +236,19 @@
       "moeda": "USD",
       "limite": "US$ 993,06",
       "status_meta": 1,
-      "saldo": 13.54,
+      "saldo": 3.03,
       "disable_reason": 0,
       "dsl": 993.06,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
-      "gasto": 0,
+      "gasto": 1.8,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": 0,
-      "roi": null
+      "lucro": -1.8,
+      "roi": 0
     },
     {
       "conta": "GM CA4-3 USD",
@@ -550,7 +550,7 @@
       "moeda": "USD",
       "limite": "US$ 389,33",
       "status_meta": 1,
-      "saldo": 0.34,
+      "saldo": 0.46,
       "disable_reason": 0,
       "dsl": 389.33,
       "status": "ACTIVE",
@@ -1631,6 +1631,31 @@
     },
     {
       "tipo": "Venda",
+      "conta": "GM CA7-5 USD",
+      "leva": "CAMPEÕES",
+      "estrutura": "CBO 1-1-X",
+      "campanha": "Maia - CA7-5 - CAMPEOES MIX - CBO 1-1-X - WW - 02/01",
+      "campanha_id": "52607431866963",
+      "criada": null,
+      "inicio": null,
+      "fuso": null,
+      "status": "ACTIVE",
+      "status_utmify": "ACTIVE",
+      "resultado": null,
+      "quantidade": 1,
+      "gasto": 0,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": 0,
+      "roi": null,
+      "fronts": 0,
+      "fronts_3d": 0
+    },
+    {
+      "tipo": "Venda",
       "objetivo": "OUTCOME_SALES",
       "conta": "GM CA1 BRL",
       "leva": "LEVA 10",
@@ -2511,8 +2536,8 @@
       "criada": "2027-01-02T00:07:35-0300",
       "inicio": "2027-01-02T00:07:37-0300",
       "fuso": "America/Sao_Paulo",
-      "total_ads": 8,
-      "rejeitados": 0,
+      "total_ads": 10,
+      "rejeitados": 1,
       "status": "ACTIVE",
       "status_utmify": "ACTIVE",
       "resultado": null,
@@ -4025,14 +4050,14 @@
       "status_utmify": "ACTIVE",
       "resultado": null,
       "quantidade": 1,
-      "gasto": 0,
+      "gasto": 1.8,
       "vendas": 0,
       "imposto": 0,
       "taxas": 0,
       "pendentes": 0,
       "fat": 0,
-      "lucro": 0,
-      "roi": null,
+      "lucro": -1.8,
+      "roi": 0,
       "fronts": 0,
       "fronts_3d": 8
     },
@@ -6445,14 +6470,6 @@
     {
       "fonte": "meta",
       "tipo": "Venda",
-      "detalhe": "CAMPEÕES · CBO 1-1-X",
-      "leva": "CAMPEÕES",
-      "quantidade": 7,
-      "total": 219
-    },
-    {
-      "fonte": "meta",
-      "tipo": "Venda",
       "detalhe": "LEVA 22 · CBO 1-1-X",
       "leva": "LEVA 22",
       "quantidade": 3,
@@ -6483,13 +6500,26 @@
       "total": 1
     }
   ],
-  "reprovados_utmify": [],
+  "reprovados_utmify": [
+    {
+      "nome": "Maia - L20 CTV9 - 02/01/2027",
+      "conta": "GM CA1-3 USD",
+      "tipo": "Venda",
+      "objetivo": "OUTCOME_SALES",
+      "leva": "CAMPEÕES",
+      "estrutura": "CBO 1-1-X",
+      "campanha": "Maia - CA1-3 - CAMPEOES MIX - CBO 1-1-X - WW - 02/01",
+      "campanha_id": "120249080452610645",
+      "id": "120249080473450645",
+      "status": "DISAPPROVED"
+    }
+  ],
   "paises": {},
   "fontes": {
-    "campanha": "2027-01-02T03:10:40.227Z",
-    "anuncio": "2027-01-02T03:10:40.227Z",
-    "meta": "2027-01-02T03:10:40.227Z",
-    "conta": "2027-01-02T03:10:40.227Z"
+    "campanha": "2027-01-02T03:20:40.474Z",
+    "anuncio": "2027-01-02T03:20:40.474Z",
+    "meta": "2027-01-02T03:20:40.474Z",
+    "conta": "2027-01-02T03:20:40.474Z"
   },
   "gasto_brt": {
     "contas": [
@@ -6781,8 +6811,29 @@
       "fuso": "America/Sao_Paulo"
     }
   ],
-  "paises_meta": {},
+  "paises_meta": {
+    "US": {
+      "gasto": 3.81,
+      "imp": 76,
+      "click": 0
+    },
+    "BB": {
+      "gasto": 0.09,
+      "imp": 3,
+      "click": 0
+    },
+    "CR": {
+      "gasto": 0.06,
+      "imp": 3,
+      "click": 0
+    },
+    "SB": {
+      "gasto": 0.06,
+      "imp": 3,
+      "click": 0
+    }
+  },
   "paises_meta_fx": 0.18181818181818182,
-  "atualizado_em": "2027-01-02T03:10:40.235Z",
+  "atualizado_em": "2027-01-02T03:20:40.480Z",
   "campanhas_hora": {}
 }
