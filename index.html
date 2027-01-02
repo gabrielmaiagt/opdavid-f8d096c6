@@ -40,8 +40,8 @@ strong{display:block;font-size:clamp(24px,2.25vw,34px);letter-spacing:-1.2px;mar
 .periods{display:flex;gap:2px;padding:3px;background:#09151b;border:1px solid var(--b);border-radius:16px;margin:18px 0 8px;width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none}
 .periods button{border:0;background:transparent;min-height:34px;border-radius:12px;padding:6px 14px;white-space:nowrap}
 .periods .selected{background:#62ffc6;color:#092820}
-.navdays{position:relative}.rail{margin:0 0 14px;min-width:0}.rail .chips{flex:1;min-width:0;gap:6px;overflow:hidden}
-.rail .chips button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 4px;line-height:1.15}
+.navdays{position:relative}.rail{margin:0 0 14px;min-width:0}.rail .chips{flex:1;min-width:0;gap:6px;overflow-x:auto}
+.rail .chips button{flex:1 1 0;min-width:max-content;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 4px;line-height:1.15}
 .rail .chips button span{font-size:12px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .rail .chips button span:first-child{font-size:13px;font-weight:650}
 .rail .chips button.in{background:#ffffff10}.calbtn{font-size:18px}
@@ -56,7 +56,7 @@ strong{display:block;font-size:clamp(24px,2.25vw,34px);letter-spacing:-1.2px;mar
 .periods{width:100%;margin:10px 0 6px}.periods::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}.periods button{flex:1 0 auto;padding:6px 10px}
 .rail{margin:8px 0 10px;gap:4px}.arrow{width:32px;min-height:40px}
 .rail .chips{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
-.rail .chips button{flex:0 0 21%;min-width:0;scroll-snap-align:center;padding:6px 1px}
+.rail .chips button{flex:0 0 21%;min-width:max-content;scroll-snap-align:center;padding:6px 5px}
 .calback:not([hidden]){display:block;position:fixed;inset:0;background:#000a;z-index:35}
 .calpop{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;z-index:40;border-radius:20px 20px 0 0;padding:4px 12px calc(14px + env(safe-area-inset-bottom));max-height:86vh;overflow:auto;animation:rise .28s ease}
 .grab{display:flex;align-items:center;justify-content:center;height:28px;touch-action:none}.grab:before{content:"";width:40px;height:5px;border-radius:4px;background:#ffffff66}
@@ -373,7 +373,10 @@ function paintNav(bounds){
  })
  $('.chips').innerHTML=stripDays().map(t=>{
   const lucro=days[t]?.resumo?.['lucro'], on=single&&t===start, inside=!single&&t>=start&&t<=end
-  return `<button type="button" data-act="day" data-d="${t}" class="${on?'selected':''}${inside?' in':''}" aria-pressed="${on}" aria-label="${t===today?'Hoje, ':''}${short(t)}, lucro ${lucro==null?'sem dados':tiny(lucro)}"><span class="${t===today?'today':''}">${t===today?'Hoje':short(t)}</span><span class="${lucro==null?'':tone(lucro)}">${lucro==null?'—':tiny(lucro)}</span></button>`
+  const ratio=days[t]?.resumo?.roi
+  const valor=lucro==null?"—":tiny(lucro).replace(/^([+−]?)/,(_,sign)=>sign+moedaPainel.label()+" ")
+  const retorno="ROI "+(ratio==null?"—":ratio.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2}))
+  return `<button type="button" data-act="day" data-d="${t}" class="${on?'selected':''}${inside?' in':''}" aria-pressed="${on}" aria-label="${t===today?"Hoje, ":""}${short(t)}, lucro ${valor}, ${retorno}"><span class="${t===today?'today':''}">${t===today?'Hoje':short(t)}</span><span class="${lucro==null?'':tone(lucro)}">${valor}</span><span class="${ratio==null?"":tone(ratio-1)}">${retorno}</span></button>`
  }).join('')
  const sel=$('.chips .selected')||$('.chips button:last-child')
  if(sel){const box=sel.parentElement; box.scrollLeft=sel.offsetLeft-(box.clientWidth-sel.clientWidth)/2}
