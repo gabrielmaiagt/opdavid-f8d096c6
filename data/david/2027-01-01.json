@@ -1,13 +1,13 @@
 {
   "resumo": {
-    "gasto": 1166.7,
+    "gasto": 1166.85,
     "vendas": 25,
     "imposto": 0,
     "taxas": 0,
     "pendentes": 36,
     "fat": 1685.41,
-    "lucro": 518.71,
-    "roi": 1.444595868689466,
+    "lucro": 518.56,
+    "roi": 1.4444101641170675,
     "upsell": {
       "vendas": 15,
       "fat": 872.45
@@ -435,6 +435,24 @@
     {
       "tipo": "Venda",
       "objetivo": null,
+      "conta": "Sem conta",
+      "leva": "Outras",
+      "estrutura": "Outra",
+      "campanha": "DAVID 5 PAISES FACE BID C7",
+      "campanha_id": "120254280121010556",
+      "quantidade": 1,
+      "gasto": 319.27,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -319.27,
+      "roi": 0
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
       "conta": "CA2",
       "leva": "Outras",
       "estrutura": "Outra",
@@ -466,42 +484,6 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": -46.5,
-      "roi": 0
-    },
-    {
-      "tipo": "Venda",
-      "objetivo": null,
-      "conta": "Sem conta",
-      "leva": "Outras",
-      "estrutura": "Outra",
-      "campanha": "DAVID 5 PAISES FACE BID C5",
-      "campanha_id": "120251357009290352",
-      "quantidade": 1,
-      "gasto": 45.55,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": -45.55,
-      "roi": 0
-    },
-    {
-      "tipo": "Venda",
-      "objetivo": null,
-      "conta": "Sem conta",
-      "leva": "Outras",
-      "estrutura": "Outra",
-      "campanha": "DAVID 5 PAISES FACE BID C8",
-      "campanha_id": "120254019292950114",
-      "quantidade": 1,
-      "gasto": 45.43,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": -45.43,
       "roi": 0
     },
     {
@@ -564,24 +546,6 @@
       "conta": "Sem conta",
       "leva": "Outras",
       "estrutura": "Outra",
-      "campanha": "DAVID 5 PAISES FACE BID C7",
-      "campanha_id": "120254280121010556",
-      "quantidade": 1,
-      "gasto": 319.27,
-      "vendas": 0,
-      "imposto": 0,
-      "taxas": 0,
-      "pendentes": 0,
-      "fat": 0,
-      "lucro": -319.27,
-      "roi": 0
-    },
-    {
-      "tipo": "Venda",
-      "objetivo": null,
-      "conta": "Sem conta",
-      "leva": "Outras",
-      "estrutura": "Outra",
       "campanha": "DAVID 5 PAISES FACE BID C9",
       "campanha_id": "120253923533400560",
       "quantidade": 1,
@@ -592,6 +556,24 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": -46.67,
+      "roi": 0
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "Sem conta",
+      "leva": "Outras",
+      "estrutura": "Outra",
+      "campanha": "DAVID 5 PAISES FACE BID C5",
+      "campanha_id": "120251357009290352",
+      "quantidade": 1,
+      "gasto": 45.55,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -45.55,
       "roi": 0
     },
     {
@@ -628,6 +610,24 @@
       "pendentes": 0,
       "fat": 0,
       "lucro": -29.64,
+      "roi": 0
+    },
+    {
+      "tipo": "Venda",
+      "objetivo": null,
+      "conta": "Sem conta",
+      "leva": "Outras",
+      "estrutura": "Outra",
+      "campanha": "DAVID 5 PAISES FACE BID C8",
+      "campanha_id": "120254019292950114",
+      "quantidade": 1,
+      "gasto": 45.43,
+      "vendas": 0,
+      "imposto": 0,
+      "taxas": 0,
+      "pendentes": 0,
+      "fat": 0,
+      "lucro": -45.43,
       "roi": 0
     }
   ],
@@ -1075,11 +1075,11 @@
       "fat": 158.46
     }
   },
-  "atualizado_em": "2027-01-02T05:10:57.415Z",
+  "atualizado_em": "2027-01-02T05:20:56.870Z",
   "fontes": {
-    "conta": "2027-01-02T05:10:57.415Z",
-    "campanha": "2027-01-02T05:10:57.415Z",
-    "anuncio": "2027-01-02T05:10:57.415Z"
+    "conta": "2027-01-02T05:20:56.870Z",
+    "campanha": "2027-01-02T05:20:56.870Z",
+    "anuncio": "2027-01-02T05:20:56.870Z"
   },
   "campanhas_hora": {
     "0": [
