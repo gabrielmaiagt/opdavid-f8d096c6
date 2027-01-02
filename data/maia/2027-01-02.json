@@ -1,5 +1,24 @@
 {
-  "subidas": [],
+  "subidas": [
+    {
+      "detalhe": "~00h · CA7-3 CAMPEÕES MIX 01/01 religada US$ 150 (ordem do Gabriel)."
+    },
+    {
+      "detalhe": "~00h · CA2-4 CAMPEÕES MIX 01/01 pausada (conta não entrega)."
+    },
+    {
+      "detalhe": "~00h · 2 MIX novas US$ 150: CA1-3 MIX 02/01 e CA7-5 MIX 02/01 (10 anúncios)."
+    },
+    {
+      "detalhe": "06:0x · Fim do freio da virada: CA7-4 L14 WW 29/12 US$ 300 → US$ 620."
+    },
+    {
+      "detalhe": "06:1x · Alerta CA4-2 MIX 01/01 US$ 30 sem front; front 06:36, seguiu."
+    },
+    {
+      "detalhe": "09:1x · Duplicada US$ 300 CA7-3 CAMPEÕES 02/01 (da CA4-2 CAMPEÕES 01/01)."
+    }
+  ],
   "resumo": {
     "gasto": 474.45,
     "vendas": 12,
@@ -6900,6 +6919,13 @@
       "leva": "LEVA 20",
       "quantidade": 1,
       "total": 1
+    },
+    {
+      "fonte": "manual",
+      "nome": "L20 CTV9",
+      "conta": "GM CA1-3 USD",
+      "leva": "CAMPEOES MIX",
+      "detalhe": "reprovado na subida (motivo não lido)"
     }
   ],
   "reprovados_utmify": [
@@ -8025,6 +8051,7 @@
       "fat": 370.96
     }
   },
+  "nota": "Parcial de 02/01 até 11h40 de Brasília (sync). Só Meta rastreada, upsells vinculados, TikTok fora. Gasto USD (imposto 0). Maia +US$ 634, ROI 2,34 (12 fronts). CA7-5 em cobrança; CA7-4 e CA8 em carência.",
   "campanhas_hora": {
     "0": [
       {
