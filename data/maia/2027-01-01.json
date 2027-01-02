@@ -592,7 +592,7 @@
       "moeda": "USD",
       "limite": "US$ 389,33",
       "status_meta": 1,
-      "saldo": 0.87,
+      "saldo": 0.89,
       "disable_reason": 0,
       "dsl": 389.33,
       "status": "ACTIVE",
@@ -6321,8 +6321,8 @@
       "fuso": "America/Sao_Paulo",
       "total_ads": 10,
       "rejeitados": 0,
-      "status": "ACTIVE",
-      "status_utmify": "ACTIVE",
+      "status": "PAUSED",
+      "status_utmify": "PAUSED",
       "resultado": null,
       "quantidade": 1,
       "gasto": 42.99,
@@ -6938,10 +6938,10 @@
     }
   },
   "fontes": {
-    "conta": "2027-01-02T00:01:38.319Z",
-    "campanha": "2027-01-02T00:01:38.319Z",
-    "anuncio": "2027-01-02T00:01:38.319Z",
-    "meta": "2027-01-02T00:01:38.319Z"
+    "conta": "2027-01-02T00:03:08.942Z",
+    "campanha": "2027-01-02T00:03:08.942Z",
+    "anuncio": "2027-01-02T00:03:08.942Z",
+    "meta": "2027-01-02T00:03:08.942Z"
   },
   "contas_gm": [
     {
@@ -7203,8 +7203,8 @@
   ],
   "paises_meta": {
     "US": {
-      "gasto": 629.56,
-      "imp": 5973,
+      "gasto": 627.36,
+      "imp": 5980,
       "click": 231
     },
     "AF": {
@@ -7214,7 +7214,7 @@
     },
     "DZ": {
       "gasto": 0.2,
-      "imp": 81,
+      "imp": 82,
       "click": 19
     },
     "AS": {
@@ -7223,7 +7223,7 @@
       "click": 0
     },
     "AO": {
-      "gasto": 0.23,
+      "gasto": 0.22,
       "imp": 44,
       "click": 4
     },
@@ -7238,7 +7238,7 @@
       "click": 1
     },
     "AR": {
-      "gasto": 1.38,
+      "gasto": 1.37,
       "imp": 10,
       "click": 4
     },
@@ -7253,7 +7253,7 @@
       "click": 1
     },
     "AU": {
-      "gasto": 60.7,
+      "gasto": 60.48,
       "imp": 339,
       "click": 24
     },
@@ -7264,7 +7264,7 @@
     },
     "AZ": {
       "gasto": 0.03,
-      "imp": 168,
+      "imp": 170,
       "click": 30
     },
     "BH": {
@@ -7313,7 +7313,7 @@
       "click": 0
     },
     "BW": {
-      "gasto": 0.56,
+      "gasto": 0.55,
       "imp": 102,
       "click": 9
     },
@@ -7348,7 +7348,7 @@
       "click": 0
     },
     "CM": {
-      "gasto": 1.11,
+      "gasto": 1.1,
       "imp": 45,
       "click": 6
     },
@@ -7398,7 +7398,7 @@
       "click": 0
     },
     "CW": {
-      "gasto": 0.34,
+      "gasto": 0.33,
       "imp": 14,
       "click": 2
     },
@@ -7463,7 +7463,7 @@
       "click": 0
     },
     "SZ": {
-      "gasto": 0.51,
+      "gasto": 0.5,
       "imp": 16,
       "click": 0
     },
@@ -7498,13 +7498,13 @@
       "click": 0
     },
     "DE": {
-      "gasto": 1.18,
+      "gasto": 1.17,
       "imp": 20,
       "click": 1
     },
     "GH": {
-      "gasto": 2.58,
-      "imp": 138,
+      "gasto": 2.57,
+      "imp": 139,
       "click": 3
     },
     "GI": {
@@ -7553,7 +7553,7 @@
       "click": 1
     },
     "HN": {
-      "gasto": 1.18,
+      "gasto": 1.16,
       "imp": 6,
       "click": 1
     },
@@ -7563,7 +7563,7 @@
       "click": 1
     },
     "HU": {
-      "gasto": 1.27,
+      "gasto": 1.25,
       "imp": 4,
       "click": 1
     },
@@ -7574,12 +7574,12 @@
     },
     "ID": {
       "gasto": 0.18,
-      "imp": 145,
+      "imp": 144,
       "click": 11
     },
     "IQ": {
       "gasto": 0.22,
-      "imp": 212,
+      "imp": 213,
       "click": 41
     },
     "IM": {
@@ -7588,7 +7588,7 @@
       "click": 0
     },
     "IT": {
-      "gasto": 2.23,
+      "gasto": 2.22,
       "imp": 31,
       "click": 2
     },
@@ -7598,7 +7598,7 @@
       "click": 9
     },
     "JP": {
-      "gasto": 1.07,
+      "gasto": 1.06,
       "imp": 5,
       "click": 0
     },
@@ -7614,7 +7614,7 @@
     },
     "KZ": {
       "gasto": 0.17,
-      "imp": 605,
+      "imp": 606,
       "click": 88
     },
     "XK": {
@@ -7643,7 +7643,7 @@
       "click": 0
     },
     "LB": {
-      "gasto": 0.37,
+      "gasto": 0.36,
       "imp": 10,
       "click": 0
     },
@@ -7683,7 +7683,7 @@
       "click": 2
     },
     "MY": {
-      "gasto": 3.94,
+      "gasto": 3.93,
       "imp": 63,
       "click": 13
     },
@@ -7713,7 +7713,7 @@
       "click": 1
     },
     "MU": {
-      "gasto": 0.52,
+      "gasto": 0.51,
       "imp": 27,
       "click": 1
     },
@@ -7759,7 +7759,7 @@
     },
     "NA": {
       "gasto": 1,
-      "imp": 70,
+      "imp": 71,
       "click": 3
     },
     "NE": {
@@ -7798,7 +7798,7 @@
       "click": 0
     },
     "PY": {
-      "gasto": 0.23,
+      "gasto": 0.22,
       "imp": 8,
       "click": 3
     },
@@ -7808,7 +7808,7 @@
       "click": 0
     },
     "PL": {
-      "gasto": 0.23,
+      "gasto": 0.22,
       "imp": 7,
       "click": 0
     },
@@ -7838,7 +7838,7 @@
       "click": 0
     },
     "RO": {
-      "gasto": 3.98,
+      "gasto": 3.96,
       "imp": 31,
       "click": 3
     },
@@ -7878,13 +7878,13 @@
       "click": 0
     },
     "SA": {
-      "gasto": 1.2,
+      "gasto": 1.19,
       "imp": 22,
       "click": 3
     },
     "SN": {
       "gasto": 0.1,
-      "imp": 75,
+      "imp": 76,
       "click": 15
     },
     "RS": {
@@ -7898,7 +7898,7 @@
       "click": 1
     },
     "SL": {
-      "gasto": 0.18,
+      "gasto": 0.17,
       "imp": 35,
       "click": 1
     },
@@ -7943,7 +7943,7 @@
       "click": 0
     },
     "SE": {
-      "gasto": 1.18,
+      "gasto": 1.17,
       "imp": 13,
       "click": 3
     },
@@ -8009,7 +8009,7 @@
     },
     "UG": {
       "gasto": 0.16,
-      "imp": 61,
+      "imp": 62,
       "click": 4
     },
     "UA": {
@@ -8053,7 +8053,7 @@
       "click": 0
     },
     "ZM": {
-      "gasto": 0.9,
+      "gasto": 0.89,
       "imp": 69,
       "click": 9
     },
@@ -8068,7 +8068,7 @@
       "click": 0
     },
     "AL": {
-      "gasto": 1.35,
+      "gasto": 1.33,
       "imp": 8,
       "click": 2
     },
@@ -8094,7 +8094,7 @@
     }
   },
   "paises_meta_fx": 0.18181818181818182,
-  "atualizado_em": "2027-01-02T00:01:38.332Z",
+  "atualizado_em": "2027-01-02T00:03:08.949Z",
   "nota": "Parcial de 01/01 até ~17h40 de Brasília (sync). Só Meta rastreada, upsells vinculados, TikTok fora. Gasto USD (imposto 0). 1º do ano fraco: ROI 1,10, +US$ 61, puxado pela CA4-2 CAMPEÕES 01/01. Nenhuma conta caiu; CA4-2 teve cobrança paga pelo Gabriel ~10h2x. Sem recusa nova.",
   "gasto_brt": {
     "contas": [
